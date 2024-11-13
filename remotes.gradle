@@ -1,0 +1,23 @@
+remotes {
+    dev {
+        host = "mokou.dedi.c7x.dev"
+        user = System.getenv("SSH_USER")
+        identity = file(System.getenv("PRIVATE_KEY"))
+        passphrase = System.getenv("SSH_PASSPHRASE")
+        knownHosts = allowAnyHosts
+    }
+    test {
+        host = "mokou.dedi.c7x.dev"
+        user = System.getenv("SSH_USER")
+        identity = file(System.getenv("PRIVATE_KEY"))
+        passphrase = System.getenv("SSH_PASSPHRASE")
+        knownHosts = allowAnyHosts
+    }
+    prod {
+        host = "mokou.dedi.c7x.dev"
+        user = System.getenv("SSH_USER")
+        identity = file(System.getenv("PRIVATE_KEY"))
+        passphrase = System.getenv("SSH_PASSPHRASE")
+        knownHosts = allowAnyHosts
+    }
+}

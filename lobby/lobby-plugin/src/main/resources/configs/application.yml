@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: "scp"
+sprukkit:
+  resources:
+    storage: ""
+  sound:
+    command: true
