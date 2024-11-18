@@ -12,7 +12,7 @@ def registerSsh(String name) {
                 ssh.run {
                     session(remotes.getByName(name)) { // do not use 'named' to avoid StackOverflowError
                         put from: "${buildDir}/libs/${project.ext.get("fileName")}",
-                                into: "${project.ext.get("$name-outPath")}/${project.name}-${version}.jar"
+                                into: "${project.ext.get("$name-outPath")}/${project.name}.jar"
                     }
                 }
             }

@@ -4,7 +4,7 @@ import dev.matswuuu.sprukkit.bootstarter.SprukkitApplication;
 import dev.matswuuu.sprukkit.bootstarter.plugin.AbstractSpringPlugin;
 import ru.cristalix.core.multiarena.IMultiArenaService;
 
-@SprukkitApplication(springApplicationClass = ScpApplication.class)
+@SprukkitApplication(ScpApplication.class)
 public class ScpPlugin extends AbstractSpringPlugin {
 
 }
