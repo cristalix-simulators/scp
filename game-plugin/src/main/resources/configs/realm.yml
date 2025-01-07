@@ -1,0 +1,6 @@
+sprukkit:
+  realm:
+    status: "WAITING_FOR_PLAYERS"
+    readableName: "SCP #$realmId"
+    groupName: "SCP"
+    maxPlayers: 1000

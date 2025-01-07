@@ -3,5 +3,4 @@ game:
     groups:
       - type: "SCP"
         maps:
-          - "scpMap2"
-          - "old-map"
+          - "lobby"

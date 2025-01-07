@@ -3,13 +3,10 @@ sprukkit:
     staffMap:
       LOCAL_STAFF:
         - "sprukkit.command.util.play-sound"
-      MIDDLE_DEVELOPER:
+      SENIOR_DEVELOPER:
         - "*"
     operators:
       - b05e4b16-2b9c-11ee-8a22-a620890c036c # matswuuu
+    localStaff:
       - f3d2e648-91b1-11ed-bb13-1cb72cb014ae # Daniel4
       - 09865e22-433f-11ee-bf26-1cb72cb014ae # _Ydo4ka_
-      - 3090bddb-2c69-11e8-b5ea-1cb72caa35fd # andrex11
-    localStaff:
-#      - f3d2e648-91b1-11ed-bb13-1cb72cb014ae # Daniel4
-#      - 09865e22-433f-11ee-bf26-1cb72cb014ae # _Ydo4ka_

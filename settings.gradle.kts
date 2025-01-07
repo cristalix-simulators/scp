@@ -15,8 +15,6 @@ pluginManagement {
 }
 
 rootProject.name = "scp"
-include("lobby")
 include("lobby-plugin")
-include("lobby:lobby-mod")
-findProject(":lobby:lobby-mod")?.name = "lobby-mod"
-include("scp-service")
+include("game-plugin")
+include("lobby-mod")

@@ -1,28 +1,26 @@
+import dev.matswuuu.sprukkit.management.extension.ManagementExtension
+
 plugins {
-    id("org.springframework.boot") version "3.3.3"
-    id("io.spring.dependency-management") version "1.1.6"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+sprukkitManagement {
+    type = ManagementExtension.Type.PLUGIN
 }
 
 project.ext {
-    set("dev-outPath", "${get("dev-path")}/server/plugins")
-    set("test-outPath", "${get("test-path")}/server/plugins")
+    set("dev-outPath", "${get("dev-path")}/lobby/plugins")
+    set("test-outPath", "${get("test-path")}/lobby/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 
 dependencies {
-    implementation("dev.matswuuu.sprukkit:sprukkit:+")
-    compileOnly("dev.matswuuu.sprukkit:sprukkit-boot-starter:+")
+    implementation(libs.sprukkit)
+    implementation(libs.sprukkit.multiarena)
+    implementation(libs.wada)
 
-    implementation("ru.cristalix:wada:3.4.1")
-    compileOnly("net.diamondden:diamondpaper:+")
-    compileOnly("ru.cristalix.core:bukkit-api:+")
-
-    implementation("org.jetbrains:annotations:24.0.0")
+    annotationProcessor(libs.lombok)
 }
 
 tasks {
@@ -39,12 +37,8 @@ tasks {
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
-        manifest {
-            attributes["Manifest-Version"] = "1.0"
-            attributes["Class-Path"] = "./libs/sprukkit-boot-starter-0.0.2-plain.jar"
-        }
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        archiveFileName = "${rootProject.name}-plugin-${version}.jar"
+        archiveFileName = project.ext.get("fileName") as String
     }
 }

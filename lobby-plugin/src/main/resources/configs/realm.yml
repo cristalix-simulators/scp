@@ -1,5 +1,6 @@
-realm:
-  status: "WAITING_FOR_PLAYERS"
-  readableName: "SCP-LOBBY"
-  groupName: "scpm"
-  maxPlayers: 1000
+sprukkit:
+  realm:
+    status: "WAITING_FOR_PLAYERS"
+    readableName: "SCP-LOBBY"
+    groupName: "SCP"
+    maxPlayers: 1000
