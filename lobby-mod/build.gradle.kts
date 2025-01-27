@@ -3,6 +3,7 @@ import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("sprukkit-mod-reflector") version "0.0.2"
+    id("dev.matswuuu.mod.code-generator") version "0.0.1"
 }
 
 sprukkitManagement {
@@ -20,18 +21,18 @@ apply {
 }
 
 project.ext {
-    set("dev-outPath", "${get("dev-path")}/server/mods")
-    set("test-outPath", "${get("test-path")}/server/mods")
-    set("prod-outPath", "${get("prod-path")}/server/mods")
-    set("fileName", "${rootProject.name}-mod-bundle-${version}.jar")
+    set("dev-outPath", "${get("dev-path")}/lobby/mods")
+    set("test-outPath", "${get("test-path")}/lobby/mods")
+    set("prod-outPath", "${get("prod-path")}/lobby/mods")
+    set("fileName", "lobby-mod-bundle-${version}.jar")
 }
 
 repositories {
     mavenLocal()
+    mavenCentral()
 }
 
 dependencies {
-//    implementation(project(":beeswarm-constants"))
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
     annotationProcessor(libs.lombok)
@@ -48,6 +49,7 @@ tasks {
 
     generateDependentClasses {
         reflector {
+            packageName = "scp"
             beanClasses = setOf(
                 "Bean",
                 "BeanPostProcessor",
@@ -62,7 +64,6 @@ tasks {
 
     compileJava {
         dependsOn("generateDependentClasses")
-        options.encoding = "UTF-8"
     }
 
     build {

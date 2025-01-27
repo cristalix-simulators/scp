@@ -1,13 +1,13 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
+//import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
 }
 
-sprukkitManagement {
-    type = ManagementExtension.Type.PLUGIN
-}
+//sprukkitManagement {
+//    type = ManagementExtension.Type.PLUGIN
+//}
 
 project.ext {
     set("dev-outPath", "${get("dev-path")}/game/plugins")
