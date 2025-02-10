@@ -2,8 +2,8 @@ import dev.matswuuu.sprukkit.management.extension.ManagementExtension
 
 plugins {
     alias(libs.plugins.cristalix.bundler)
-    id("sprukkit-mod-reflector") version "0.0.2"
-    id("dev.matswuuu.mod.code-generator") version "0.0.1"
+    id("io.freefair.lombok") version "8.12"
+    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
 }
 
 sprukkitManagement {
@@ -13,10 +13,14 @@ sprukkitManagement {
 java {
     targetCompatibility = JavaVersion.VERSION_1_8
     sourceCompatibility = JavaVersion.VERSION_1_8
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
 }
 
 apply {
     plugin("dev.matswuuu.sprukkit.sprukkit-management")
+    plugin("io.freefair.lombok")
     plugin("gg.cristalix.bundler")
 }
 
@@ -25,11 +29,6 @@ project.ext {
     set("test-outPath", "${get("test-path")}/lobby/mods")
     set("prod-outPath", "${get("prod-path")}/lobby/mods")
     set("fileName", "lobby-mod-bundle-${version}.jar")
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
 }
 
 dependencies {
@@ -47,32 +46,11 @@ tasks {
         modVersion = version.toString()
     }
 
-    generateDependentClasses {
-        reflector {
-            packageName = "scp"
-            beanClasses = setOf(
-                "Bean",
-                "BeanPostProcessor",
-                "Manager",
-                "EventListener",
-                "MessageListener",
-                "ByteBufReader",
-                "ByteBufWriter"
-            )
-        }
-    }
-
-    compileJava {
-        dependsOn("generateDependentClasses")
-    }
-
     build {
         bundle.get()
     }
 
     jar {
-//        dependsOn(":beeswarm-constants:jar")
-
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })

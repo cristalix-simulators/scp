@@ -5,15 +5,12 @@ pluginManagement {
         gradlePluginPortal()
 
         maven {
-            url = uri("https://repo.c7x.dev/repository/maven-releases/")
+            url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = providers.gradleProperty("C7X_USERNAME").get()
-                password = providers.gradleProperty("C7X_PASSWORD").get()
+                username = System.getenv("C7X_USERNAME")
+                password = System.getenv("C7X_PASSWORD")
             }
         }
-    }
-    plugins {
-        kotlin("jvm") version "2.0.21"
     }
 }
 

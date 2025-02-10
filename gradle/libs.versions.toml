@@ -5,7 +5,7 @@ spring-dependency-management = "1.1.6"
 sprukkit = "0.0.6"
 wada = "3.6.1"
 cristalix-commons = "1.4.9"
-cristalix-bundler = "6.0.5"
+cristalix-bundler = "6.0.7"
 ssh = "2.11.2"
 
 [plugins]
