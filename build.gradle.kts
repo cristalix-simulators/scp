@@ -1,6 +1,6 @@
 plugins {
     java
-    alias(libs.plugins.sprukkit.management)
+//    alias(libs.plugins.sprukkit.management)
     alias(libs.plugins.ssh)
 }
 
@@ -20,7 +20,7 @@ allprojects {
 
     apply {
         plugin("java")
-        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+//        plugin("dev.matswuuu.sprukkit.sprukkit-management")
     }
 }
 

@@ -17,7 +17,7 @@ project.ext {
 
 dependencies {
     implementation(libs.sprukkit)
-    implementation(libs.sprukkit.multiarena)
+//    implementation(libs.sprukkit.multiarena)
     implementation(libs.wada)
 
     annotationProcessor(libs.lombok)
