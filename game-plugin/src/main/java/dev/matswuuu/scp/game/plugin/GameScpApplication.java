@@ -15,7 +15,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
         }
 )
 @ConfigurationPropertiesScan("dev.matswuuu")
-//@EnableReactiveMongoRepositories
 @EnableAsync
 @EnableScheduling
 public class GameScpApplication {

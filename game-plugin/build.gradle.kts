@@ -1,13 +1,7 @@
-//import dev.matswuuu.sprukkit.management.extension.ManagementExtension
-
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
 }
-
-//sprukkitManagement {
-//    type = ManagementExtension.Type.PLUGIN
-//}
 
 project.ext {
     set("dev-outPath", "${get("dev-path")}/game/plugins")
@@ -16,11 +10,7 @@ project.ext {
 }
 
 dependencies {
-    implementation(libs.sprukkit)
-//    implementation(libs.sprukkit.multiarena)
-    implementation(libs.wada)
-
-    annotationProcessor(libs.lombok)
+    implementation(project(":commons-plugin"))
 }
 
 tasks {

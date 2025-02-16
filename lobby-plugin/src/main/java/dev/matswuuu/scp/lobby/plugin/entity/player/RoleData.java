@@ -1,20 +1,31 @@
 package dev.matswuuu.scp.lobby.plugin.entity.player;
 
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import dev.matswuuu.scp.plugin.entity.match.MatchResult;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
-@Data
+import java.util.HashMap;
+import java.util.Map;
+
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RoleData {
 
-    int games; // only wins and loses
-    int wins;
-    long lastMatch;
+    Map<MatchResult, Integer> games = new HashMap<>();
+
+    @NonFinal
+    long lastMatchId = -1;
+
+    public void addResult(MatchResult matchResult) {
+        games.merge(matchResult, 1, Integer::sum);
+    }
 
     public double getWinRate() {
-        return (double) wins / (double) games;
+        var wins = (double) games.getOrDefault(MatchResult.WIN, 0);
+        var loses = (double) games.getOrDefault(MatchResult.LOSE, 0);
+        return wins / loses;
     }
 
 }

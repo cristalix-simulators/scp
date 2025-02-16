@@ -1,18 +1,26 @@
 package dev.matswuuu.scp.lobby.plugin.entity.player;
 
 import dev.matswuuu.sprukkit.library.game.player.GamePlayer;
-import lombok.Value;
+import dev.matswuuu.sprukkit.multiarena.entity.player.SessionGamePlayer;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
 import java.util.*;
 
-@Value
-public class SCPGamePlayer extends GamePlayer {
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class SCPGamePlayer extends SessionGamePlayer {
 
     List<Long> matches = new ArrayList<>();
     /**
-     * key - название роли
+     * Key - название роли
      */
-    Map<String, RoleData> roleData = new HashMap<>();
+    Map<String, RoleData> roleDataMap = new HashMap<>();
     Set<String> roles = new HashSet<>();
+
+    public SCPGamePlayer(UUID id) {
+        super(id);
+    }
 
 }

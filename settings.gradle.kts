@@ -18,3 +18,5 @@ rootProject.name = "scp"
 include("lobby-plugin")
 include("game-plugin")
 include("lobby-mod")
+include("commons-plugin")
+include("config-server")

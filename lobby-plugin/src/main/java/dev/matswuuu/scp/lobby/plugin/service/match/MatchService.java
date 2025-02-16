@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.lobby.plugin.service.match;
 
-import dev.matswuuu.scp.lobby.plugin.entity.match.MatchData;
 import dev.matswuuu.scp.lobby.plugin.repository.MatchRepository;
+import dev.matswuuu.scp.plugin.entity.match.MatchData;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +19,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class MatchService {
 
-    Map<UUID, MatchData> matchMap = new HashMap<>();
     MatchRepository matchRepository;
 
     @Cacheable(cacheNames = "matches", key="#matchData.id")
@@ -34,10 +33,6 @@ public class MatchService {
     @Cacheable(cacheNames = "matches", key="#matchData.id")
     public Mono<MatchData> save(MatchData matchData) {
         return matchRepository.save(matchData);
-    }
-
-    public MatchData getMatchData(UUID queueId) {
-        return matchMap.get(queueId);
     }
 
 }

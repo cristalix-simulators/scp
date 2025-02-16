@@ -7,7 +7,6 @@ wada = "3.6.1"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.7"
 ssh = "2.11.2"
-jgrapht = "1.5.2"
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
@@ -19,14 +18,14 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref="cristalix-bundle
 [libraries]
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
 
-sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit", version.ref = "sprukkit" }
+spring-cloud-config-server = { group = "org.springframework.cloud", name = "spring-cloud-config-server" }
+spring-cloud-starter-config = { group = "org.springframework.cloud", name = "spring-cloud-starter-config", version = "4.2.0" }
+spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2"  }
+
+sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
-sprukkit-queue-server = { group = "dev.matswuuu.sprukkit", name = "sprukkit-queue-server", version.ref = "sprukkit" }
-sprukkit-queue-api = { group = "dev.matswuuu.sprukkit", name = "sprukkit-queue-api", version.ref = "sprukkit" }
+sprukkit-multiarena = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena", version.ref = "sprukkit" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
-cristalix-common = { group = "ru.cristalix.core", name = "common", version.ref = "cristalix-commons" }
-
-jgrapht = { group = "org.jgrapht", name = "jgrapht-core", version.ref = "jgrapht" }

@@ -13,7 +13,5 @@ import org.springframework.context.annotation.Configuration;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class MatchConfiguration {
-
-    int last;
-
+    
 }

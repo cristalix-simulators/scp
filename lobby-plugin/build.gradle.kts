@@ -16,11 +16,10 @@ project.ext {
 }
 
 dependencies {
-    implementation(libs.sprukkit)
-    implementation(libs.sprukkit.multiarena)
-    implementation(libs.wada)
+    implementation(project(":commons-plugin"))
+    implementation(libs.spring.cloud.starter.config)
+    implementation(libs.spring.boot.starter.web)
 
-    annotationProcessor(libs.lombok)
 }
 
 tasks {
@@ -34,9 +33,13 @@ tasks {
     }
 
     jar {
+        dependsOn(":commons-plugin:jar")
+
         from(configurations.getByName("runtimeClasspath").map {
             if (it.isDirectory) it else zipTree(it)
         })
+
+        exclude("META-INF/*.RSA", "META-INF/*.SF")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String
