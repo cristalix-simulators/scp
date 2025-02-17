@@ -1,13 +1,6 @@
-import dev.matswuuu.sprukkit.management.extension.ManagementExtension
-
 plugins {
     alias(libs.plugins.cristalix.bundler)
-    id("io.freefair.lombok") version "8.12"
-    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
-}
-
-sprukkitManagement {
-    type = ManagementExtension.Type.MOD
+    alias(libs.plugins.delombok)
 }
 
 java {
@@ -19,12 +12,11 @@ java {
 }
 
 apply {
-    plugin("dev.matswuuu.sprukkit.sprukkit-management")
-    plugin("io.freefair.lombok")
-    plugin("gg.cristalix.bundler")
+    plugin(libs.plugins.delombok.get().pluginId)
+    plugin(libs.plugins.cristalix.bundler.get().pluginId)
 }
 
-project.ext {
+ext {
     set("dev-outPath", "${get("dev-path")}/lobby/mods")
     set("test-outPath", "${get("test-path")}/lobby/mods")
     set("prod-outPath", "${get("prod-path")}/lobby/mods")
@@ -34,7 +26,6 @@ project.ext {
 dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
-    annotationProcessor(libs.lombok)
 }
 
 tasks {

@@ -12,7 +12,7 @@ project.ext {
 }
 
 dependencies {
-    implementation(libs.spring.cloud.config.server)
+//    implementation(libs.spring.cloud.config.server)
 }
 
 tasks {

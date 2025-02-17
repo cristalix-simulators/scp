@@ -1,31 +1,29 @@
 [versions]
 lombok = "1.18.36"
+delombok = "8.12"
 spring = "3.4.0"
 spring-dependency-management = "1.1.6"
 sprukkit = "0.0.6"
-wada = "3.6.1"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.7"
 ssh = "2.11.2"
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
-sprukkit-management = { id = "dev.matswuuu.sprukkit.sprukkit-management", version.ref = "sprukkit" }
+delombok = { id = "io.freefair.lombok", version.ref = "delombok" }
 spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
-cristalix-bundler = { id = "gg.cristalix.bundler", version.ref="cristalix-bundler"}
+cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bundler" }
 
 [libraries]
-lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok"}
+lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 
 spring-cloud-config-server = { group = "org.springframework.cloud", name = "spring-cloud-config-server" }
 spring-cloud-starter-config = { group = "org.springframework.cloud", name = "spring-cloud-starter-config", version = "4.2.0" }
-spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2"  }
+spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2" }
 
-sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
+sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit", version.ref = "sprukkit" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version.ref = "sprukkit" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
 sprukkit-multiarena = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena", version.ref = "sprukkit" }
-
-wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }

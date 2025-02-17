@@ -3,7 +3,12 @@ plugins {
     alias(libs.plugins.spring.dependency.management)
 }
 
-project.ext {
+java {
+    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_21
+}
+
+ext {
     set("dev-outPath", "${get("dev-path")}/game/plugins")
     set("test-outPath", "${get("test-path")}/game/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
@@ -16,11 +21,6 @@ dependencies {
 tasks {
     bootJar {
         enabled = false
-    }
-
-    compileJava {
-        options.encoding = "UTF-8"
-        options.compilerArgs.add("--enable-preview")
     }
 
     jar {

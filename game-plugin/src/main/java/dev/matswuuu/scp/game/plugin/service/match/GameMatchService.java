@@ -4,7 +4,10 @@ import dev.matswuuu.scp.plugin.entity.match.MatchData;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.scheduler.BukkitTask;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.multiarena.Arena;
+import ru.cristalix.core.multiarena.IBukkitArena;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.HashMap;
@@ -24,6 +27,8 @@ public class GameMatchService {
         matchData.setRealm(realmService.getCurrentRealmInfo().getRealmId().getRealmName());
         matchData.setStartTime(System.currentTimeMillis());
         currentMatches.put(arenaId, matchData);
+
+        Arena
     }
 
 }

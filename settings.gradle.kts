@@ -1,14 +1,19 @@
 pluginManagement {
+    fun getValue(key: String): String {
+        var value = System.getenv(key)
+        if (value == null) value = settings.extra[key] as String
+        return value
+    }
+
     repositories {
         mavenLocal()
         mavenCentral()
         gradlePluginPortal()
-
         maven {
             url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = System.getenv("C7X_USERNAME")
-                password = System.getenv("C7X_PASSWORD")
+                username = getValue("C7X_USERNAME")
+                password = getValue("C7X_PASSWORD")
             }
         }
     }
@@ -17,6 +22,6 @@ pluginManagement {
 rootProject.name = "scp"
 include("lobby-plugin")
 include("game-plugin")
-include("lobby-mod")
 include("commons-plugin")
 include("config-server")
+include("lobby-mod")
