@@ -1,0 +1,22 @@
+package dev.matswuuu.scp.lobby.plugin;
+
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.springframework.stereotype.Component;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@Component
+public class Costyl {
+
+    public static final Map<UUID, SCPGamePlayer> players = new HashMap<>();
+
+    @GenericEventHandler
+    public void onEvent(PlayerJoinEvent event) {
+        var id = event.getPlayer().getUniqueId();
+        players.put(id, new SCPGamePlayer(id));
+    }
+
+}

@@ -1,0 +1,10 @@
+sprukkit:
+  core:
+    realm:
+      id:
+        type: "${REALM_TYPE}"
+        id: "${REALM_ID}"
+      status: "WAITING_FOR_PLAYERS"
+      readableName: "SCP-LOBBY"
+      groupName: "SCP"
+      maxPlayers: 1000

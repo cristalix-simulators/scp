@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 
 @Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-@Repeatable(ArenaSchedules.class)
+//@Repeatable(ArenaSchedules.class)
 @Reflective
 public @interface ArenaScheduled {
 

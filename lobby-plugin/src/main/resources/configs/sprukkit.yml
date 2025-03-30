@@ -1,62 +1,11 @@
 sprukkit:
-  realm:
-    status: "WAITING_FOR_PLAYERS"
-    readableName: "SCP-LOBBY"
-    groupName: "SCP"
-    maxPlayers: 1000
-  permission:
-    groups:
-      - name: "JUNIOR_LS"
-        prefix: "Jr. LS"
-        tabPrefix: "Jr. LS"
-        nameColor: "¨3494e6"
-        prefixColor: "¨3494e6"
-        tabPrefixColor: "¨3494e6"
-        chatMessageColor: "§a"
-        priority: 1000
-        staffGroup: false
-        defaultGroup: false
-      - name: "LS"
-        prefix: "LS"
-        tabPrefix: "LS"
-        nameColor: "§c"
-        prefixColor: "§c"
-        tabPrefixColor: "§c"
-        chatMessageColor: "§a"
-        priority: 5000
-        staffGroup: false
-        defaultGroup: false
-        skin: "https://cdn.discordapp.com/attachments/1310589865825538139/1328327626431008768/custom-18-17147151.png?ex=67864d01&is=6784fb81&hm=5bf46aaac27d0d44f1253f5622d5e7338eccfacdddcd501294b20515b6a39f60&"
-      - name: "GAME_DEVELOPER"
-        prefix: "Dev"
-        tabPrefix: "Dev"
-        nameColor: "§c"
-        prefixColor: "§c"
-        tabPrefixColor: "§c"
-        chatMessageColor: "§a"
-        priority: 10000
-        staffGroup: false
-        defaultGroup: false
-        cape: "https://api.minecraftcapes.net/api/gallery/7cb4483ec1423ff8f3e491ba28a861b0d62ccee00ab833702b46ef81478aedf1/download"
-        permissions:
-          - "*"
-#        p13n:
-#          models:
-#            - "ALL"
-#          emotions:
-#            - "ALL"
-#          graffities:
-#            - "ALL"
-    groupMembers:
-      b05e4b16-2b9c-11ee-8a22-a620890c036c: "GAME_DEVELOPER"
-      f3d2e648-91b1-11ed-bb13-1cb72cb014ae: "LS"
-      09865e22-433f-11ee-bf26-1cb72cb014ae: "JUNIOR_LS"
+
   whitelist:
     applyHigherGroups: true
     whitelistedGroups:
-      - "JUNIOR_DEVELOPER"
-    blacklistedGroups:
-      - "YOUTUBE"
+      - "PLAYER"
+#    blacklistedGroups:
+#      - "YOUTUBE"
   multiarena:
     game: false
 
@@ -81,43 +30,48 @@ sprukkit:
           settings:
             maps:
               SCP:
-                - "lobby"
+#                - "lobby"
+#                - "old-lobby"
+                - "scpMap2"
+
 
     lobby:
-      world: "lobby"
-      inventory:
-        defaultSlot: 1
-        items:
-          0:
-            type: "COMPASS"
-            displayName: "arcade.lobby.item.navigator.name"
-            nbt:
-              menu: "navigator"
-              glob: "navigator"
-          1:
-            type: "CLAY_BALL"
-            displayName: "arcade.lobby.item.compass.name"
-            nbt:
-              skyblock: "settings"
-          2:
-            type: "BOOK"
-            displayName: "arcade.lobby.item.activegames.name"
-            nbt:
-              permission-role: "helper"
-          6:
-            type: "CLAY_BALL"
-            displayName: "arcade.lobby.item.special.name"
-            nbt:
-              other: "clothes"
-          7:
-            type: "CLAY_BALL"
-            displayName: "arcade.lobby.item.donate.name"
-            nbt:
-              skyblock: "donate"
-          8:
-            type: "CLAY_BALL"
-            displayName: "arcade.lobby.item.leave.name"
-            nbt:
-              other: "arrow_back"
-              sprukkit: "hub-back"
-
+      world: "scpMap2"
+#      world: "lobby"
+#      world: "scpMap2"
+#      inventory:
+#        defaultSlot: 1
+#        items:
+#          0:
+#            type: "COMPASS"
+#            displayName: "arcade.lobby.item.navigator.name"
+#            nbt:
+#              menu: "navigator"
+#              glob: "navigator"
+#          1:
+#            type: "CLAY_BALL"
+#            displayName: "arcade.lobby.item.compass.name"
+#            nbt:
+#              skyblock: "settings"
+#          2:
+#            type: "BOOK"
+#            displayName: "arcade.lobby.item.activegames.name"
+#            nbt:
+#              permission-role: "helper"
+#          6:
+#            type: "CLAY_BALL"
+#            displayName: "arcade.lobby.item.special.name"
+#            nbt:
+#              other: "clothes"
+#          7:
+#            type: "CLAY_BALL"
+#            displayName: "arcade.lobby.item.donate.name"
+#            nbt:
+#              skyblock: "donate"
+#          8:
+#            type: "CLAY_BALL"
+#            displayName: "arcade.lobby.item.leave.name"
+#            nbt:
+#              other: "arrow_back"
+#              sprukkit: "hub-back"
+#

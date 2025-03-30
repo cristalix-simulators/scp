@@ -65,22 +65,17 @@ allprojects {
         }
 
         tasks {
-            compileJava {
-                options.encoding = "UTF-8"
-                if (java.targetCompatibility >= JavaVersion.VERSION_21) {
-                    options.compilerArgs.add("--enable-preview")
-                }
-            }
-
             register("upload-${name}") {
                 dependsOn(build)
                 doLast {
                     ssh.run(delegateClosureOf<RunHandler> {
                         session(remote, delegateClosureOf<SessionHandler> {
-                            put(hashMapOf(
-                                "from" to jar.get().archiveFile.get().asFile,
-                                "into" to ext.get("${name}-outPath/${project.name}.jar")
-                            ))
+                            put(
+                                hashMapOf(
+                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
+                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
+                                )
+                            )
                         })
                     })
                 }
@@ -90,5 +85,5 @@ allprojects {
 
     addRemote("dev", "star.dedi.c7x.dev")
     addRemote("test", "star.dedi.c7x.dev")
-    addRemote("prod", "star.dedi.c7x.dev")
+    addRemote("prod", "new2b2t.dedi.c7x.dev")
 }

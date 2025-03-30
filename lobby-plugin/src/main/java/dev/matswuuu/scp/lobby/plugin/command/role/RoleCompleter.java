@@ -2,8 +2,8 @@ package dev.matswuuu.scp.lobby.plugin.command.role;
 
 import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
-import dev.matswuuu.sprukkit.library.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.library.command.annotations.completer.TabCompleter;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.completer.TabCompleter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.configuration.role;
 
-import dev.matswuuu.sprukkit.library.configuration.bukkit.ItemStackProperties;
+import dev.matswuuu.sprukkit.configuration.bukkit.ItemStackProperties;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

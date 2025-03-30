@@ -1,10 +1,9 @@
 package dev.matswuuu.scp.lobby.plugin.listener.queue;
 
-import dev.matswuuu.scp.lobby.plugin.entity.player.SCPGamePlayer;
-import dev.matswuuu.scp.lobby.plugin.service.role.LobbyRoleService;
-import dev.matswuuu.scp.plugin.service.role.RoleService;
-import dev.matswuuu.sprukkit.library.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.library.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.lobby.plugin.player.data.SCPGamePlayer;
+import dev.matswuuu.scp.lobby.plugin.role.LobbyRoleService;
+import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import dev.matswuuu.sprukkit.multiarena.event.queue.PlayerJoinQueueEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

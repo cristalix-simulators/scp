@@ -28,7 +28,7 @@ public class GameMatchService {
         matchData.setStartTime(System.currentTimeMillis());
         currentMatches.put(arenaId, matchData);
 
-        Arena
+//        Arena
     }
 
 }

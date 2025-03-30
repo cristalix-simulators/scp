@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.lobby.plugin.command.role;
 
-import dev.matswuuu.sprukkit.library.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.Command;
 import org.springframework.stereotype.Component;
 
 @Command(

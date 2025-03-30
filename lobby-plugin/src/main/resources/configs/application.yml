@@ -1,8 +1,12 @@
 spring:
   application:
     name: "scp"
-  config:
-    import: "configserver:http://${SPRING_SECURITY_USERNAME}:${SPRING_SECURITY_PASSWORD}@localhost:${SPRING_SERVER_PORT}"
+  main:
+    allow-bean-definition-overriding: true
+#  config:
+#    import: "configserver:http://${SPRING_SECURITY_USERNAME}:${SPRING_SECURITY_PASSWORD}@localhost:${SPRING_SERVER_PORT}"
 logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+server:
+  port: "${SPRING_PORT}"

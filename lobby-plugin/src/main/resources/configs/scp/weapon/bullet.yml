@@ -1,0 +1,21 @@
+scp:
+  weapon:
+    bullet:
+      - name: "9x19mm"
+        maxAmount: -1
+      - name: "44-MAG-(FMJ)"
+        maxAmount: -1
+      - name: "5.56x45mm"
+        maxAmount: -1
+      - name: "7.62x39mm"
+        maxAmount: -1
+      - name: "7.62x39mm"
+        maxAmount: -1
+      - name: "12/70-Buckshot"
+        maxAmount: -1
+      - name: "micro-hid-bullet"
+        maxAmount: -1
+      - name: "9x19mm"
+        maxAmount: -1
+      - name: "9x19mm"
+        maxAmount: -1

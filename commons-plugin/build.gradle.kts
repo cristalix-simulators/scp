@@ -11,7 +11,6 @@ java {
 
 dependencies {
     api(libs.sprukkit.multiarena)
-    api("dev.matswuuu.sprukkit:sprukkit:0.0.6")
 }
 
 tasks {
