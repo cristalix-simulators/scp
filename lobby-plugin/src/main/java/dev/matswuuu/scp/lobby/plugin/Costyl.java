@@ -1,8 +1,10 @@
 package dev.matswuuu.scp.lobby.plugin;
 
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.permission.SprukkitPermissionService;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.BukkitCorePlugin;
 
 import java.util.HashMap;
 import java.util.Map;

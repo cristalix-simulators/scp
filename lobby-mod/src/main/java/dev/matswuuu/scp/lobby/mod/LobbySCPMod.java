@@ -10,8 +10,4 @@ import java.util.Collection;
 
 public class LobbySCPMod extends AbstractSprukkitMod {
 
-    public Collection<Resource> getResources() {
-        return new ArrayList<>();
-    }
-
 }

@@ -28,7 +28,7 @@ scp:
       name: "mtf-e11-sr"
       damage: 22
       rechargeDuration: "pt5s"
-      shootCooldown: "pt0.25S"
+      shootCooldown: "pt0.2S"
       bulletsCapacity: 40
       bulletType: "5.56x45mm"
 
@@ -36,7 +36,7 @@ scp:
       name: "ak"
       damage: 25
       rechargeDuration: "pt5s"
-      shootCooldown: "pt0.255s"
+      shootCooldown: "pt0.2s"
       bulletsCapacity: 30
       bulletType: "7.62x39mm"
 

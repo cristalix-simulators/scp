@@ -1,0 +1,12 @@
+package dev.matswuuu.scp.util.i18n;
+
+import lombok.experimental.UtilityClass;
+
+@UtilityClass
+public class I18nPattern {
+
+    public final String ITEM_LOCALIZED_NAME = "scp.item.%s.localized-name";
+    public final String ITEM_LORE = "scp.item.lore.%s";
+    public final String ITEM_DESCRIPTION = "scp.item.%s.description";
+
+}

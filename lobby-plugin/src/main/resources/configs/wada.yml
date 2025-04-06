@@ -1,16 +1,15 @@
 sprukkit:
   wada:
-    tt: 123
-#    hud:
-#      enabled:
-#        - "HIDE_HEALTH"
-#        - "HIDE_EXP"
-#        - "HIDE_HUNGER"
-#        - "HIDE_ARMOR"
-#        - "HIDE_VEHICLE"
-#        - "HIDE_AIR_BAR"
-#        - "HIDE_POTIONS"
-#        - "HIDE_BOSS_BAR"
+    hud:
+      enabled:
+        - "HIDE_HEALTH"
+        - "HIDE_EXP"
+        - "HIDE_HUNGER"
+        - "HIDE_ARMOR"
+        - "HIDE_VEHICLE"
+        - "HIDE_AIR_BAR"
+        - "HIDE_POTIONS"
+        - "HIDE_BOSS_BAR"
 #    npc:
 #      properties:
 #        - key: "queue-npc"

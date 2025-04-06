@@ -6,11 +6,14 @@ import net.minecraft.server.v1_12_R1.NBTBase;
 import net.minecraft.server.v1_12_R1.NBTTagCompound;
 import ru.cristalix.core.nbt.*;
 
+import java.util.List;
 import java.util.Map;
 
-public interface ItemNbtProvider<S extends VItem, T extends ItemDefinition> {
+public interface ItemNbtProvider<T extends ItemDefinition> {
 
     boolean match(ItemDefinition itemDefinition);
+
+    List<String> getLore(T itemDefinition);
 
     Map<String, NBTBase> getNbt(T itemDefinition);
 

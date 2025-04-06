@@ -19,6 +19,8 @@ dependencies {
     implementation(project(":commons"))
     implementation(project(":commons-plugin"))
 
+    implementation("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
+
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:public:1.5.7")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")

@@ -48,9 +48,6 @@ public class J {
 
         itemService.getItemDefinitions().keySet().forEach(e -> {
             var stack = itemService.getItemStack(e);
-            var m = stack.getItemMeta();
-            m.setDisplayName(e);
-            stack.setItemMeta(m);
 
             event.getPlayer().getInventory().addItem(stack);
         });

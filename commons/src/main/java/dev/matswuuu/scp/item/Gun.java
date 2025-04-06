@@ -13,6 +13,7 @@ public class Gun extends VItem {
 
     public static final String TYPE = "GUN";
     public static final String BULLETS_CAPACITY = "bullets-capacity";
+    public static final String DAMAGE = "damage";
     public static final String RECHARGE_DURATION = "recharge-duration";
     public static final String SHOOT_COOLDOWN = "shoot-cooldown";
     public static final String BULLETS = "bullets";

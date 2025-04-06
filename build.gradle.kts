@@ -1,17 +1,91 @@
+import net.lingala.zip4j.ZipFile
+import net.lingala.zip4j.model.ZipParameters
+import org.apache.commons.io.FileUtils
 import org.hidetake.groovy.ssh.connection.AllowAnyHosts
 import org.hidetake.groovy.ssh.core.Remote
 import org.hidetake.groovy.ssh.core.RunHandler
 import org.hidetake.groovy.ssh.session.SessionHandler
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.Path
+import java.util.*
+import kotlin.io.path.createFile
 
 plugins {
     java
     alias(libs.plugins.ssh)
 }
 
+buildscript {
+    dependencies {
+        classpath("net.lingala.zip4j:zip4j:2.11.5")
+        classpath("com.google.code.gson:gson:2.11.0")
+        classpath("commons-io:commons-io:2.16.1")
+        classpath("commons-codec:commons-codec:1.17.1")
+    }
+}
+
 fun getValue(key: String) : String {
     var value = System.getenv(key)
     if (value == null) value = project.findProperty(key) as String
     return value
+}
+
+tasks {
+
+    register("bundleResourcePack") {
+        val resourcesPath = "${rootProject.rootDir}/resources"
+        val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"
+        val nbtKey = "scp"
+
+        fun processTexture(name: String): Properties {
+            return Properties().apply {
+                setProperty("type", "item")
+                setProperty("items", "clay_ball")
+                setProperty("texture", name)
+                setProperty("nbt.$nbtKey", name)
+            }
+        }
+
+        fun processModel(name: String): Properties {
+            return processTexture(name).apply {
+                setProperty("model", "$name.json")
+            }
+        }
+
+        val out = File(outPath)
+        if (out.exists()) out.delete()
+
+        ZipFile(out).use { zip ->
+            val tmp = Files.createTempDirectory("${rootProject.name}-rp-bundler").toFile()
+            val cit = File(tmp, "assets/minecraft/mcpatcher/cit/")
+            cit.mkdirs()
+
+            FileUtils.listFiles(File(resourcesPath), arrayOf("png"), true).forEach { file ->
+                val name = file.name.replace(".png", "")
+                val modelFile = File(file.parentFile, "$name.json")
+                val properties = if (modelFile.exists()) {
+                    modelFile.copyTo(File(cit, modelFile.name))
+                    processModel(name)
+                } else {
+                    processTexture(name)
+                }
+                val propertiesFile = File(cit, "$name.properties")
+
+                propertiesFile.createNewFile()
+                file.copyTo(File(cit, file.name))
+
+                FileOutputStream(propertiesFile).use {
+                    properties.store(it, "")
+                }
+            }
+
+            val resourcePackDir = "${rootProject.rootDir}/resources/resourcepack"
+            zip.addFolder(File(tmp, "assets"))
+            zip.addFile("$resourcePackDir/pack.mcmeta")
+            zip.addFile("$resourcePackDir/pack.png")
+        }
+    }
 }
 
 allprojects {
