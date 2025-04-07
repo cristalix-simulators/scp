@@ -17,6 +17,7 @@ import org.bukkit.event.player.PlayerPostJoinEvent;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,9 +26,10 @@ public class J {
 
     GameWorldService gameWorldService;
     ItemService itemService;
+    Wada wada;
 
     @PostConstruct
-    public void a() {
+    public void a() {z
         for (GameWorld value : gameWorldService.getGameWorlds().values()) {
             var loc = new Location(value.getWorld(), 0, 101, 0);
             var e = value.getWorld().spawnEntity(loc, EntityType.COW);
@@ -36,6 +38,10 @@ public class J {
             e.setCustomNameVisible(true);
             e.setCustomName("МИШЕНЬ");
         }
+
+        wada.getHealthDisplayModule().enableEntityDamageDisplay(true, (damage) ->
+                "&c-%s &r\uE19A".formatted(damage.intValue())
+        );
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)

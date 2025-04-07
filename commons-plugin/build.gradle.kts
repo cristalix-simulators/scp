@@ -11,6 +11,7 @@ java {
 
 dependencies {
     api(libs.sprukkit.multiarena)
+    api(libs.wada)
 }
 
 tasks {

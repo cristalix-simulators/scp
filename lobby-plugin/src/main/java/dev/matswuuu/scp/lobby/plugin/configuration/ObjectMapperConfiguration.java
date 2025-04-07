@@ -17,6 +17,7 @@ public class ObjectMapperConfiguration {
 
     @Bean
     public ObjectMapper objectMapper(JsonComponentModule jsonComponentModule) {
+        
         return new ObjectMapper()
                 .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                 .registerModule(jsonComponentModule)

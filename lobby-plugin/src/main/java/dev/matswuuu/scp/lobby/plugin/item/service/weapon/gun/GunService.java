@@ -25,6 +25,8 @@ import net.minecraft.server.v1_12_R1.PacketPlayOutEntityTeleport;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
 import org.bukkit.entity.*;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 import org.checkerframework.checker.units.qual.C;
 import org.springframework.aop.interceptor.SimpleAsyncUncaughtExceptionHandler;
@@ -54,6 +56,7 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
+    @SuppressWarnings("deprecated")
     @Async
     @Scheduled(fixedRate = 20)
     public void tick() {
@@ -73,7 +76,9 @@ public class GunService {
                         .findFirst()
                         .orElse(null);
                 if (target != null) {
+                    var damager = Bukkit.getPlayer(shooter);
                     target.damage(1);
+                    new EntityDamageByEntityEvent(damager, target, EntityDamageEvent.DamageCause.CUSTOM, 1).callEvent();
                     break;
                 }
             }
