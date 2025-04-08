@@ -54,12 +54,12 @@ public class CancellablePlayerLobbyEventListener {
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onInventoryClick(InventoryClickEvent event) {
-        event.setCancelled(PREDICATE.test(event.getWhoClicked()));
+//        event.setCancelled(PREDICATE.test(event.getWhoClicked()));
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onInventoryDrag(InventoryDragEvent event) {
-        event.setCancelled(PREDICATE.test(event.getWhoClicked()));
+//        event.setCancelled(PREDICATE.test(event.getWhoClicked()));
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)

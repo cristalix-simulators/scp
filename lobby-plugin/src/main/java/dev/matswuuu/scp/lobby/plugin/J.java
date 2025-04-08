@@ -29,7 +29,7 @@ public class J {
     Wada wada;
 
     @PostConstruct
-    public void a() {z
+    public void a() {
         for (GameWorld value : gameWorldService.getGameWorlds().values()) {
             var loc = new Location(value.getWorld(), 0, 101, 0);
             var e = value.getWorld().spawnEntity(loc, EntityType.COW);

@@ -1,40 +1,23 @@
 package dev.matswuuu.scp.lobby.plugin.item.service.weapon.gun;
 
-import dev.matswuuu.scp.item.Gun;
-import dev.matswuuu.scp.lobby.plugin.Costyl;
+import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.lobby.plugin.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.plugin.item.data.weapon.gun.ShotBullet;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.MessageChannel;
-import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
-import dev.matswuuu.sprukkit.game.cooldown.annotation.Cooldown;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
-import dev.matswuuu.sprukkit.util.WorldUtil;
-import gg.cristalix.core.addon.DMaterial;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.md_5.bungee.api.chat.TextComponent;
-import net.minecraft.server.v1_12_R1.ChunkProviderServer;
-import net.minecraft.server.v1_12_R1.MinecraftServer;
-import net.minecraft.server.v1_12_R1.PacketPlayOutEntityTeleport;
 import org.bukkit.*;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftEntity;
-import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.util.Vector;
-import org.checkerframework.checker.units.qual.C;
-import org.springframework.aop.interceptor.SimpleAsyncUncaughtExceptionHandler;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import org.w3c.dom.Text;
-import ru.cristalix.wada.util.ModTransfer;
 
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
@@ -87,17 +70,11 @@ public class GunService {
         shotBullets.clear();
     }
 
-    public boolean hasGun(Player player) {
-        var itemStack = player.getInventory().getItemInMainHand();
-        var type = NBTUtils.getString(itemStack, "type");
-        return type != null && type.equals(Gun.TYPE);
-    }
-
     public void shoot(SCPGamePlayer gamePlayer) {
         var player = gamePlayer.getPlayer();
 
         var gun = player.getInventory().getItemInMainHand();
-        var shootCooldown = NBTUtils.getLong(gun, Gun.SHOOT_COOLDOWN);
+        var shootCooldown = NBTUtils.getLong(gun, ItemNBT.GUN_SHOOT_COOLDOWN);
 
         cooldownService.cacheExecute(gamePlayer, "gun-shoot", () -> {
             var location = player.getLocation().clone().add(0, 1.25, 0);

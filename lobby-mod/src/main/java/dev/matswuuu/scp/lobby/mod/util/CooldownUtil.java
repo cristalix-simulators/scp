@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.lobby.mod.util;
 
 import lombok.experimental.UtilityClass;
+import org.lwjgl.input.Keyboard;
 
 import java.util.HashMap;
 import java.util.Map;

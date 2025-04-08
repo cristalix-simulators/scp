@@ -1,22 +1,18 @@
 package dev.matswuuu.scp.lobby.plugin.item.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.scp.lobby.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.lobby.plugin.item.configuration.ItemsProperties;
-import dev.matswuuu.scp.lobby.plugin.item.data.AbstractItem;
 import dev.matswuuu.scp.lobby.plugin.item.provider.ItemNbtProvider;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
+import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.item.ItemModifier;
-import ru.cristalix.core.item.ItemStackSerializer;
 
 import java.util.Collection;
 import java.util.Map;
@@ -31,6 +27,11 @@ public class ItemService {
 
     public Map<String, ItemDefinition> getItemDefinitions() {
         return itemsProperties.getItems();
+    }
+
+    public String getCurrentItemType(Player player) {
+        var itemStack = player.getInventory().getItemInMainHand();
+        return NBTUtils.getString(itemStack, "type");
     }
 
     public ItemStack getItemStack(String itemName) {

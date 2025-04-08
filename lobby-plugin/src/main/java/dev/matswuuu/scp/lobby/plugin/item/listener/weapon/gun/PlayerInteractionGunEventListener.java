@@ -1,18 +1,15 @@
 package dev.matswuuu.scp.lobby.plugin.item.listener.weapon.gun;
 
-import dev.matswuuu.scp.item.Gun;
+import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.lobby.plugin.Costyl;
+import dev.matswuuu.scp.lobby.plugin.item.service.ItemService;
 import dev.matswuuu.scp.lobby.plugin.item.service.weapon.gun.GunService;
-import dev.matswuuu.scp.util.MessageChannel;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.EquipmentSlot;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -21,6 +18,7 @@ import org.springframework.stereotype.Component;
 public class PlayerInteractionGunEventListener
         implements BukkitEventListener<PlayerInteractEvent> {
 
+    ItemService itemService;
     GunService gunService;
 
     @Override
@@ -34,7 +32,7 @@ public class PlayerInteractionGunEventListener
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
 
         var player = event.getPlayer();
-        if (gunService.hasGun(player)) {
+        if (itemService.getCurrentItemType(player).equals(ItemNBT.GUN_TYPE)) {
             gunService.shoot(Costyl.players.get(player.getUniqueId()));
         }
     }

@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "items/frag_grenade",
-		"particle": "items/frag_grenade"
+		"0": "./frag-grenade",
+		"particle": "./frag-grenade"
 	},
 	"elements": [
 		{

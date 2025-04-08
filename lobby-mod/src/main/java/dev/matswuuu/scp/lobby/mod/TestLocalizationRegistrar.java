@@ -3,6 +3,7 @@ package dev.matswuuu.scp.lobby.mod;
 import com.google.gson.JsonObject;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
@@ -18,14 +19,21 @@ public class TestLocalizationRegistrar implements Manager {
 
     @Override
     public void initialize() {
-        val json = JsonUtils.loadFromResources("/localization/ru_RU.json").getAsJsonObject();
+        val paths = CollectionUtils.setOf(
+                "/localization/ru_RU.json",
+                "/localization/grenade/ru_RU.json"
+        );
 
-        val flatMap = new HashMap<String, String>();
-        flattenJSON(json, "", flatMap);
+        for (val path : paths) {
+            val json = JsonUtils.loadFromResources(path).getAsJsonObject();
 
-        val locale = Enginex.getClientApi().languageManager().getCurrentLocale();
-        for (val e : flatMap.entrySet()) {
-            locale.register(e.getKey(), e.getValue());
+            val flatMap = new HashMap<String, String>();
+            flattenJSON(json, "", flatMap);
+
+            val locale = Enginex.getClientApi().languageManager().getCurrentLocale();
+            for (val e : flatMap.entrySet()) {
+                locale.register(e.getKey(), e.getValue());
+            }
         }
     }
 
