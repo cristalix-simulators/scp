@@ -11,9 +11,11 @@ public class ItemNBT {
     public final String GUN_TYPE = "gun";
     public final String GUN_BULLETS_CAPACITY = "bullets-capacity";
     public final String GUN_DAMAGE = "damage";
+    public final String GUN_MAX_DISTANCE = "max-distance";
     public final String GUN_RECHARGE_DURATION = "recharge-duration";
     public final String GUN_SHOOT_COOLDOWN = "shoot-cooldown";
     public final String GUN_BULLETS = "bullets";
+    public final String SHOTGUN_MAX_DAMAGE = "max-damage";
 
     public final String GRENADE_TYPE = "GRENADE";
     public final String GRENADE_RADIUS = "radius";

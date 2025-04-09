@@ -7,6 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Egg;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.util.UUID;
@@ -17,6 +18,7 @@ public class ShotBullet {
 
     long shotTime = System.currentTimeMillis();
     UUID shooter;
+    ItemStack gun;
     Vector direction;
     double stepSize;
 
@@ -24,8 +26,10 @@ public class ShotBullet {
     @NonFinal
     Location location;
 
-    public ShotBullet(UUID shooter, Vector direction, Location location) {
+    public ShotBullet(UUID shooter, ItemStack gun,
+                      Vector direction, Location location) {
         this.shooter = shooter;
+        this.gun = gun;
         this.direction = direction;
         this.stepSize = direction.length() / 10D;
         this.location = location;

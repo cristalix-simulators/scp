@@ -1,23 +1,26 @@
 package dev.matswuuu.scp.lobby.plugin.item.provider;
 
-import dev.matswuuu.scp.item.VItem;
+import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.lobby.plugin.item.configuration.ItemDefinition;
-import net.minecraft.server.v1_12_R1.NBTBase;
-import net.minecraft.server.v1_12_R1.NBTTagCompound;
-import ru.cristalix.core.nbt.*;
+import net.minecraft.server.v1_12_R1.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public interface ItemNbtProvider<T extends ItemDefinition> {
+public abstract class ItemNbtProvider<T extends ItemDefinition> {
 
-    boolean match(ItemDefinition itemDefinition);
+    abstract public boolean match(ItemDefinition itemDefinition);
 
-    List<String> getLore(T itemDefinition);
+    abstract public List<String> getLore(T itemDefinition);
 
-    Map<String, NBTBase> getNbt(T itemDefinition);
+    public Map<String, NBTBase> getNbt(T itemDefinition) {
+        var nbtMap = new HashMap<String, NBTBase>();
+        nbtMap.put(ItemNBT.NAME, new NBTTagString(itemDefinition.getName()));
+        return nbtMap;
+    }
 
-    default NBTTagCompound getNbtTag(T itemDefinition) {
+    public NBTTagCompound getNbtTag(T itemDefinition) {
         var nbt = getNbt(itemDefinition);
         var tag = new NBTTagCompound();
         tag.setString("scp", itemDefinition.getName());

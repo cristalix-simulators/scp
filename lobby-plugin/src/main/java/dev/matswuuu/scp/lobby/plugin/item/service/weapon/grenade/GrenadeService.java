@@ -27,43 +27,42 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class GrenadeService {
 
-    Set<ThrownGrenade> thrownGrenade = ConcurrentHashMap.newKeySet();
+    Set<ThrownGrenade> thrownGrenades = ConcurrentHashMap.newKeySet();
     CooldownService cooldownService;
     Wada wada;
 
     private void explode(ThrownGrenade grenade) {
         var grenadeEntity = grenade.getEntity();
+        grenadeEntity.remove();
+
+        var thrower = Bukkit.getPlayer(grenade.getThrower());
+        if (thrower == null) return;
+
         var location = grenadeEntity.getLocation();
         var radius = grenade.getRadius();
-
         var entities = EntityUtil.getNearbyEntities(location, radius, e ->
                 !(e instanceof LivingEntity livingEntity) || livingEntity.hasLineOfSight(grenadeEntity)
         );
 
-        thrownGrenade.remove(grenade);
-        grenadeEntity.remove();
-
         if (!entities.isEmpty()) {
-            var thrower = Bukkit.getPlayer(grenade.getThrower());
             wada.getHudManager().sendVignette(thrower, Color.LIGHT_GREEN, 2, 0.62);
+            new GrenadeExplodeEvent(grenade, entities).callEvent();
         }
 
         var particle = grenade.getExplosionParticle();
         var particleCount = grenade.getParticleCount();
         var particleLocation = location.clone().add(0, 1, 0);
         location.getWorld().spawnParticle(particle, particleLocation, particleCount);
-
-        new GrenadeExplodeEvent(grenade, entities).callEvent();
     }
 
     @Async
     @Scheduled(fixedRate = 100)
     public void explode() {
-        var removed = thrownGrenade.stream()
+        var removed = thrownGrenades.stream()
                 .filter(ThrownGrenade::canExplode)
                 .peek(this::explode)
                 .collect(Collectors.toSet());
-        thrownGrenade.removeAll(removed);
+        thrownGrenades.removeAll(removed);
     }
 
     public void throwGrenade(SCPGamePlayer gamePlayer) {
@@ -72,7 +71,7 @@ public class GrenadeService {
             var spawmLocation = player.getLocation().clone().add(0, 1.25, 0);
 
             var grenadeEntity = spawmLocation.getWorld().spawn(spawmLocation, Item.class);
-            var itemStack = player.getInventory().getItemInMainHand();
+            var itemStack = player.getInventory().getItemInMainHand().clone();
             var thrownGrenade = new ThrownGrenade(player.getUniqueId(), grenadeEntity, itemStack);
 
             grenadeEntity.setItemStack(itemStack);
@@ -80,7 +79,7 @@ public class GrenadeService {
             var direction = player.getEyeLocation().getDirection().multiply(thrownGrenade.getSpeed());
             grenadeEntity.setVelocity(direction);
 
-            this.thrownGrenade.add(thrownGrenade);
+            thrownGrenades.add(thrownGrenade);
         }, 1, TimeUnit.SECONDS);
     }
 

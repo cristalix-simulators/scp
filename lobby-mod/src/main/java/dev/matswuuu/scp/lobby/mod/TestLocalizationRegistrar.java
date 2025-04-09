@@ -7,12 +7,16 @@ import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
+import ru.cristalix.enginex.animation.Animation;
+import ru.cristalix.enginex.element.Container;
 import ru.cristalix.enginex.utils.JsonUtils;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
+import static ru.cristalix.enginex.animation.EasingFunc.EASE_OUT_BACK;
 
 @Component
 public class TestLocalizationRegistrar implements Manager {

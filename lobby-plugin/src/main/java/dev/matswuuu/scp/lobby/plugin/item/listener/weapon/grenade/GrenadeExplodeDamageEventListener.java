@@ -1,6 +1,8 @@
 package dev.matswuuu.scp.lobby.plugin.item.listener.weapon.grenade;
 
 import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.lobby.plugin.Costyl;
+import dev.matswuuu.scp.lobby.plugin.damage.DamageService;
 import dev.matswuuu.scp.lobby.plugin.item.event.item.weapon.GrenadeExplodeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -15,8 +17,12 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.wada.Wada;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
 public class GrenadeExplodeDamageEventListener
         implements BukkitEventListener<GrenadeExplodeEvent> {
+
+    DamageService damageService;
 
     @Override
     public void onEvent(GrenadeExplodeEvent event) {
@@ -24,7 +30,7 @@ public class GrenadeExplodeDamageEventListener
         var itemStack = grenade.getItemStack();
         if (!NBTUtils.hasKey(itemStack, ItemNBT.FRAG_GRENADE_MAX_DAMAGE)) return;
 
-        var thrower = Bukkit.getPlayer(grenade.getThrower());
+        var thrower = grenade.getThrower();
         var grenadeLocation = grenade.getEntity().getLocation();
         var maxDamage = NBTUtils.getInt(itemStack, ItemNBT.FRAG_GRENADE_MAX_DAMAGE);
 
@@ -35,7 +41,7 @@ public class GrenadeExplodeDamageEventListener
             if (damage < 1) continue;
 
             if (entity instanceof LivingEntity livingEntity) {
-                new EntityDamageByEntityEvent(thrower, livingEntity, EntityDamageEvent.DamageCause.CUSTOM, damage).callEvent();
+                damageService.damage(livingEntity, thrower, damage);
             }
         }
     }

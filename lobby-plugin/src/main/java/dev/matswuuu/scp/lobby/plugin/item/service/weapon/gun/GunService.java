@@ -1,8 +1,11 @@
 package dev.matswuuu.scp.lobby.plugin.item.service.weapon.gun;
 
 import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.lobby.plugin.Costyl;
 import dev.matswuuu.scp.lobby.plugin.SCPGamePlayer;
+import dev.matswuuu.scp.lobby.plugin.damage.DamageService;
 import dev.matswuuu.scp.lobby.plugin.item.data.weapon.gun.ShotBullet;
+import dev.matswuuu.scp.lobby.plugin.item.event.item.weapon.PlayerShootEntityEvent;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.MessageChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -30,6 +33,7 @@ public class GunService {
 
     Collection<ShotBullet> shotBullets = ConcurrentHashMap.newKeySet();
     CooldownService cooldownService;
+    DamageService damageService;
 
     private boolean canPass(Location location) {
         var block = BlockUtils.getBlock(location);
@@ -39,7 +43,6 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
-    @SuppressWarnings("deprecated")
     @Async
     @Scheduled(fixedRate = 20)
     public void tick() {
@@ -59,9 +62,10 @@ public class GunService {
                         .findFirst()
                         .orElse(null);
                 if (target != null) {
-                    var damager = Bukkit.getPlayer(shooter);
-                    target.damage(1);
-                    new EntityDamageByEntityEvent(damager, target, EntityDamageEvent.DamageCause.CUSTOM, 1).callEvent();
+                    var gamePlayer = Costyl.players.get(shooter);
+                    var event = new PlayerShootEntityEvent(gamePlayer, target, bullet.getGun());
+                    event.callEvent();
+                    damageService.damage(target, gamePlayer, event.getDamage());
                     break;
                 }
             }
@@ -80,7 +84,7 @@ public class GunService {
             var location = player.getLocation().clone().add(0, 1.25, 0);
             var direction = player.getEyeLocation().getDirection().multiply(3);
 
-            var bullet = new ShotBullet(gamePlayer.getId(), direction, location);
+            var bullet = new ShotBullet(gamePlayer.getId(), gun, direction, location);
             shotBullets.add(bullet);
 
             ModTransferManager.get().sendAll(MessageChannel.GUN_SHOOT, player.getEntityId());

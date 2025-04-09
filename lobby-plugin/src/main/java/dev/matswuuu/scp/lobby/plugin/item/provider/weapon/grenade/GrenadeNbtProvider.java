@@ -17,7 +17,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public abstract class GrenadeNbtProvider<T extends GrenadeDefinition> implements ItemNbtProvider<T> {
+public abstract class GrenadeNbtProvider<T extends GrenadeDefinition>
+        extends ItemNbtProvider<T> {
 
     @Override
     public List<String> getLore(T itemDefinition) {
@@ -35,7 +36,6 @@ public abstract class GrenadeNbtProvider<T extends GrenadeDefinition> implements
     @Override
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = new HashMap<String, NBTBase>();
-        nbtMap.put(ItemNBT.NAME, new NBTTagString(itemDefinition.getName()));
         nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.GRENADE_TYPE));
         nbtMap.put(ItemNBT.GRENADE_RADIUS, new NBTTagDouble(itemDefinition.getRadius()));
         nbtMap.put(ItemNBT.GRENADE_EXPLOSION_PARTICLE, new NBTTagString(itemDefinition.getExplosionParticle().name()));
