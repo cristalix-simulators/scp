@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.sprukkit.mod)
     implementation(libs.sprukkit.mod.addons)
 
-    implementation("ru.cristalix:enginex:4.10.1")
+    implementation("ru.cristalix:enginex:4.11.1")
 }
 
 

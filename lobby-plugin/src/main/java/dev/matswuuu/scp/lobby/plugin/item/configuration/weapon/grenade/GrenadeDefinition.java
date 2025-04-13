@@ -22,6 +22,6 @@ public abstract class GrenadeDefinition extends ItemDefinition {
     @Builder.Default
     double speedMultiplier = 1;
     @Builder.Default
-    long explosionTime = TimeUnit.SECONDS.toMillis(4);
+    long explosionTime = TimeUnit.SECONDS.toMillis(3);
 
 }

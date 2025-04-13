@@ -20,6 +20,8 @@ public abstract class AbstractGunDefinition extends ItemDefinition {
     Duration rechargeDuration;
     Duration shootCooldown;
     int bulletsCapacity;
+    @Builder.Default
+    double bulletRadius = 0.1;
     String bulletType;
 
 }

@@ -131,6 +131,7 @@ allprojects {
             "passphrase" to getValue("SSH_PASSPHRASE"),
             "knownHosts" to AllowAnyHosts.instance
         ))
+        ext["$name-remote"] = remote
 
         ssh {
             remotes {
@@ -157,7 +158,16 @@ allprojects {
         }
     }
 
-    addRemote("dev", "star.dedi.c7x.dev")
-    addRemote("test", "star.dedi.c7x.dev")
-    addRemote("prod", "new2b2t.dedi.c7x.dev")
+    val hosts: Map<String, String> = mapOf(
+        "dev" to "star.dedi.c7x.dev",
+        "test" to "star.dedi.c7x.dev",
+        "prod" to "new2b2t.dedi.c7x.dev",
+        "no-wipe" to "new2b2t.dedi.c7x.dev"
+    )
+
+    ext["hosts"] = hosts
+
+    hosts.forEach {
+        addRemote(it.key, it.value)
+    }
 }

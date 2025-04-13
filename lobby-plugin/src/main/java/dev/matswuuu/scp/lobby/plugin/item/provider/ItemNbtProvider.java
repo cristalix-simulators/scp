@@ -2,13 +2,22 @@ package dev.matswuuu.scp.lobby.plugin.item.provider;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.lobby.plugin.item.configuration.ItemDefinition;
+import dev.matswuuu.sprukkit.util.TimeFormatter;
 import net.minecraft.server.v1_12_R1.*;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public abstract class ItemNbtProvider<T extends ItemDefinition> {
+
+    protected String formatDuration(Duration duration) {
+        return TimeFormatter.ofMilliseconds(duration.toMillis())
+                .with(TimeFormatter.TimeField.SECOND)
+                .with(TimeFormatter.TimeField.MILLISECOND)
+                .get();
+    }
 
     abstract public boolean match(ItemDefinition itemDefinition);
 

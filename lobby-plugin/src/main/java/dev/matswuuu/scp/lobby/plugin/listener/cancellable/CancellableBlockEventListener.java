@@ -5,6 +5,7 @@ import dev.matswuuu.sprukkit.multiarena.annotation.condition.ConditionalOnArenaM
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.block.BlockEvent;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.display.BukkitDisplayService;
 
 @ConditionalOnArenaMode
 @Component

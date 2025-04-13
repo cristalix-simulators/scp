@@ -10,6 +10,7 @@ sprukkit:
         - "HIDE_AIR_BAR"
         - "HIDE_POTIONS"
         - "HIDE_BOSS_BAR"
+#        - "HIDE_ITEM_NAME"
 #    npc:
 #      properties:
 #        - key: "queue-npc"

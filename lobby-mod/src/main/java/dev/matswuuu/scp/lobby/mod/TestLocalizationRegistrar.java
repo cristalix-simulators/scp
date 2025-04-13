@@ -25,7 +25,9 @@ public class TestLocalizationRegistrar implements Manager {
     public void initialize() {
         val paths = CollectionUtils.setOf(
                 "/localization/ru_RU.json",
-                "/localization/grenade/ru_RU.json"
+                "/localization/grenade/ru_RU.json",
+                "/localization/healing/ru_RU.json",
+                "/localization/element/consumable/ru_RU.json"
         );
 
         for (val path : paths) {

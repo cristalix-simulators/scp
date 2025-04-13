@@ -23,7 +23,7 @@ public class CancellableEntityEventListener<T extends EntityEvent & Cancellable>
             event1.setCancelled(event1.getCause() != EntityDamageEvent.DamageCause.CUSTOM);
 
             if (event instanceof Player player) {
-                if (player.getHealth() <= 4) player.setHealth(1000);
+                if (player.getHealth() <= 4) player.setHealth(4);
             }
 
             return;

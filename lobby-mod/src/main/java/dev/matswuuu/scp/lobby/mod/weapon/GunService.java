@@ -13,6 +13,7 @@ import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.math.AxisAlignedBB;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

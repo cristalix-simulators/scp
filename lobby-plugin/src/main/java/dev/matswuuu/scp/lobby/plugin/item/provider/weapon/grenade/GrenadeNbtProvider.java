@@ -35,7 +35,7 @@ public abstract class GrenadeNbtProvider<T extends GrenadeDefinition>
 
     @Override
     public Map<String, NBTBase> getNbt(T itemDefinition) {
-        var nbtMap = new HashMap<String, NBTBase>();
+        var nbtMap = super.getNbt(itemDefinition);
         nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.GRENADE_TYPE));
         nbtMap.put(ItemNBT.GRENADE_RADIUS, new NBTTagDouble(itemDefinition.getRadius()));
         nbtMap.put(ItemNBT.GRENADE_EXPLOSION_PARTICLE, new NBTTagString(itemDefinition.getExplosionParticle().name()));

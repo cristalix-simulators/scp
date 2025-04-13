@@ -8,7 +8,8 @@ import ru.cristalix.enginex.element.*;
 import ru.cristalix.enginex.renderer.contexts.PostOverlay;
 import ru.cristalix.enginex.renderer.tooltip.AbstractTooltip;
 import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.DefaultMinecraftColor;
+import ru.cristalix.enginex.util.color.C7xColor;
+import ru.cristalix.enginex.util.color.MinecraftColor;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
@@ -80,7 +81,7 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
         val hasDescription = !description.isEmpty();
         val descriptionText = new Text(description)
                 .setAutoSkip(290)
-                .setColor(DefaultMinecraftColor.MINECRAFT_7);
+                .setColor(MinecraftColor.MINECRAFT_7);
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 8));
 
         val layout = new VerticalLayout(8)

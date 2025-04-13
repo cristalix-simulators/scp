@@ -7,7 +7,7 @@ sprukkit = "0.0.8"
 cristalix-commons = "1.4.9"
 cristalix-bundler = "6.0.7"
 ssh = "2.11.2"
-wada = "3.9.0"
+wada = "3.9.1"
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }

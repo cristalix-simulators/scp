@@ -35,7 +35,7 @@ public class DamageService {
     public void damage(LivingEntity entity, SCPGamePlayer damager, double damage) {
         var gamePlayer = Costyl.players.get(entity.getUniqueId());
         if (gamePlayer == null) {
-            damage(entity, damager, damage);
+            damage(entity, damager.getPlayer(), damage);
         } else {
             damage(gamePlayer, damager, damage);
         }

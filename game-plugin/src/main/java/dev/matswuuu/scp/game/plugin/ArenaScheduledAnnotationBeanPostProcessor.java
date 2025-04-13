@@ -252,7 +252,7 @@ public class ArenaScheduledAnnotationBeanPostProcessor extends ScheduledAnnotati
 
             // Finally register the scheduled tasks
             synchronized (scheduledTasks) {
-                var regTasks = scheduledTasks.computeIfAbsent(bean, _ -> new LinkedHashSet<>(4));
+                var regTasks = scheduledTasks.computeIfAbsent(bean, v -> new LinkedHashSet<>(4));
                 regTasks.addAll(tasks);
             }
         } catch (IllegalArgumentException ex) {

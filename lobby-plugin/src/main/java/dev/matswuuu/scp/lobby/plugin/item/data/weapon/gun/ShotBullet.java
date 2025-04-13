@@ -20,7 +20,6 @@ public class ShotBullet {
     UUID shooter;
     ItemStack gun;
     Vector direction;
-    double stepSize;
 
     @Setter
     @NonFinal
@@ -31,7 +30,6 @@ public class ShotBullet {
         this.shooter = shooter;
         this.gun = gun;
         this.direction = direction;
-        this.stepSize = direction.length() / 10D;
         this.location = location;
     }
 

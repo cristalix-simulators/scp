@@ -20,6 +20,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.display.DisplayService;
 import ru.cristalix.wada.Wada;
 
 @Component
@@ -61,7 +62,6 @@ public class J {
 
         itemService.getItemDefinitions().keySet().forEach(e -> {
             var stack = itemService.getItemStack(e);
-
             event.getPlayer().getInventory().addItem(stack);
         });
     }

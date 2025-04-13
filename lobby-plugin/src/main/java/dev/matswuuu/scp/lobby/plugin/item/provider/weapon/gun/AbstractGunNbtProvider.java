@@ -21,19 +21,10 @@ public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
 
     @Override
     public List<String> getLore(T itemDefinition) {
-        var rechargeDuration = TimeFormatter.ofMilliseconds(itemDefinition.getRechargeDuration().toMillis())
-                .with(TimeFormatter.TimeField.SECOND)
-                .with(TimeFormatter.TimeField.MILLISECOND)
-                .get();
-        var shootCooldown = TimeFormatter.ofMilliseconds(itemDefinition.getShootCooldown().toMillis())
-                .with(TimeFormatter.TimeField.SECOND)
-                .with(TimeFormatter.TimeField.MILLISECOND)
-                .get();
-
         var lore = new ArrayList<String>();
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_BULLETS_CAPACITY), itemDefinition.getBulletsCapacity()));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_RECHARGE_DURATION), rechargeDuration));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_SHOOT_COOLDOWN), shootCooldown));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_RECHARGE_DURATION), formatDuration(itemDefinition.getRechargeDuration())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_SHOOT_COOLDOWN), formatDuration(itemDefinition.getShootCooldown())));
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_MAX_DISTANCE), FormatUtil.format(itemDefinition.getMaxDistance())));
         return lore;
     }
@@ -46,6 +37,7 @@ public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
         nbtMap.put(ItemNBT.GUN_RECHARGE_DURATION, new NBTTagLong(itemDefinition.getRechargeDuration().toMillis()));
         nbtMap.put(ItemNBT.GUN_SHOOT_COOLDOWN, new NBTTagLong(itemDefinition.getShootCooldown().toMillis()));
         nbtMap.put(ItemNBT.GUN_MAX_DISTANCE, new NBTTagDouble(itemDefinition.getMaxDistance()));
+        nbtMap.put(ItemNBT.GUN_BULLET_RADIUS, new NBTTagDouble(itemDefinition.getBulletRadius()));
         nbtMap.put(ItemNBT.GUN_BULLETS, new NBTTagDouble(itemDefinition.getBulletsCapacity()));
         return nbtMap;
     }

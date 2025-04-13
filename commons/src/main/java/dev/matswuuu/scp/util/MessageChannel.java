@@ -12,6 +12,8 @@ public class MessageChannel {
 
     public final String GUN_SHOOT = registerChannel("scp:gun-shoot");
 
+    public final String CONSUMABLE_ITEM_USE = registerChannel("scp:consumable-item");
+
     private String registerChannel(String channel) {
         assert !CHANNELS.contains(channel);
         return channel;
