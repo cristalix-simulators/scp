@@ -41,7 +41,6 @@ dependencies {
     implementation("ru.cristalix:enginex:4.11.1")
 }
 
-
 val exclude = mutableSetOf(
     "resources/textures/blocks",
     "resources/textures/hiveslot",

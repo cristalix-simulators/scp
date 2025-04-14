@@ -7,14 +7,17 @@ import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.element.*;
+import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
 import ru.cristalix.enginex.event.tick.PreTickEvent;
 import ru.cristalix.enginex.renderer.contexts.TabContext;
+import ru.cristalix.enginex.util.LayoutPriority;
 import ru.cristalix.enginex.util.Relative;
 import ru.cristalix.enginex.util.color.MinecraftColor;
 import ru.cristalix.enginex.util.color.Palette;
 import ru.cristalix.enginex.util.math.V3;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 
@@ -34,18 +37,16 @@ public class TabService implements Manager {
 
     @Override
     public void initialize() {
-        TabContext.get().setDisableVanillaTabList(true);
         val cristalixText = new Text("§9\uE0F7§7 0 §2\uE0F7§7 0 §c\uE0F7§7 0") // todo: change to real nums
                 .setColor(MinecraftColor.MINECRAFT_7)
                 .setOriginAndAlign(Relative.CENTER);
         val topCarved = new CarvedRectangle()
                 .setCarveCorners(true, true, false, false)
-                .setSize(new V3(300, 32))
                 .setColor(Palette.BLACK.alpha(0.72))
                 .setOutlineColor(Palette.WHITE_28)
                 .addChild(cristalixText);
 
-        val playerListLayout = new VerticalLayout();
+        val playerListLayout = new GridLayout(LayoutPriority.VERTICAL, 8, -1);
         playerListLayout.registerEvent(PreTickEvent.class, event -> {
             val playerInfos = Enginex.getClientConnection().getPlayerInfos();
             val size = playerInfos.size();
@@ -69,17 +70,23 @@ public class TabService implements Manager {
         val bottomCarved = new CarvedRectangle()
                 .setCarveCorners(false, false, true, true)
                 .setCarveOutlines(false, true, true, true)
-                .setSize(new V3(300, 32))
                 .setColor(Palette.BLACK.alpha(0.72))
                 .setOutlineColor(Palette.WHITE_28)
                 .addChild(rolesText);
-
         val rootElement = new VerticalLayout()
                 .setInset(4)
                 .setPos(new V3(0, 16))
                 .setOriginAndAlign(Relative.TOP)
                 .addChild(topCarved, playerListLayout, bottomCarved);
+
+        playerListLayout.registerEvent(LayoutRescaleEvent.class, event -> {
+            val x = event.getElement().getSize().getX();
+            topCarved.setSize(new V3(x, 32));
+            bottomCarved.setSize(new V3(x, 32));
+        });
+
         TabContext.add(rootElement);
+        TabContext.get().setDisableVanillaTabList(true);
     }
 
     private CarvedRectangle getPlayerElement(NetworkPlayerInfo playerInfo, int index) {
