@@ -1,8 +1,13 @@
 package dev.matswuuu.scp.lobby.mod.hud;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.event.network.PluginMessage;
 import dev.xdark.clientapi.network.NetworkPlayerInfo;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import ru.cristalix.enginex.Enginex;
@@ -24,8 +29,6 @@ import java.util.stream.Collectors;
 @Component
 public class TabService implements Manager {
 
-    int lastSize;
-
     private int getPriority(NetworkPlayerInfo playerInfo) {
         val profile = playerInfo.getGameProfile();
         val properties = profile.getProperties().get("group.priority");
@@ -46,22 +49,20 @@ public class TabService implements Manager {
                 .setOutlineColor(Palette.WHITE_28)
                 .addChild(cristalixText);
 
-        val playerListLayout = new GridLayout(LayoutPriority.VERTICAL, 8, -1);
+        val playerListLayout = new GridLayout(LayoutPriority.VERTICAL, 8, 4)
+                .setCarveSize(0)
+                .setColor(Palette.BLACK_62);
         playerListLayout.registerEvent(PreTickEvent.class, event -> {
             val playerInfos = Enginex.getClientConnection().getPlayerInfos();
-            val size = playerInfos.size();
-            if (size == lastSize) return;
-            lastSize = size;
-
             val sorted = playerInfos.stream()
                     .sorted(Comparator.comparingInt(this::getPriority).reversed())
                     .collect(Collectors.toList());
 
-            playerListLayout.clearChilds();
+            playerListLayout.clearChildren();
             var index = 0;
             for (val playerInfo : sorted) {
                 val element = getPlayerElement(playerInfo, index++);
-                playerListLayout.addChild(element);
+                if (element != null) playerListLayout.addChild(element);
             }
         });
 
@@ -94,8 +95,10 @@ public class TabService implements Manager {
                 .setSize(new V3(16, 16))
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
-        val playerName = playerInfo.getDisplayName().getFormattedText();
-        val nameText = new Text(playerName)
+        val displayName = playerInfo.getDisplayName();
+        if (displayName == null) return null; // When player just joined
+
+        val nameText = new Text(displayName.getFormattedText())
                 .setPos(new V3(34, 0))
                 .setOriginAndAlign(Relative.LEFT);
         val pingText = new Text(String.valueOf(playerInfo.getResponseTime()))
@@ -105,7 +108,7 @@ public class TabService implements Manager {
         return new CarvedRectangle()
                 .setCarveSize(0)
                 .setSize(new V3(300, 32))
-                .setColor(index % 2 == 0 ? Palette.BLACK_62 : Palette.BLACK.alpha(0.72))
+                .setColor(index % 2 == 0 ? Palette.WHITE_0 : Palette.BLACK.alpha(0.28))
                 .setCarveOutlines(false, true, true, true)
                 .setOutlineColor(Palette.WHITE_28)
                 .addChild(skinImage, nameText, pingText);

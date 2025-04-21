@@ -1,0 +1,15 @@
+scp:
+  item:
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.grenade.FragGrenadeDefinition"
+      name: "frag-grenade"
+      radius: 6
+      explosionParticle: EXPLOSION_HUGE
+      particleCount: 5
+      maxDamage: 300
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.grenade.FlashGrenadeDefinition"
+      name: "flash-grenade"
+      radius: 7.1
+      explosionParticle: EXPLOSION_NORMAL
+      particleCount: 15
+      flashDuration: 2.5

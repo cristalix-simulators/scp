@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.lobby.plugin.player.data;
 
+//import dev.matswuuu.sprukkit.multiarena.entity.player.SessionGamePlayer;
+import dev.matswuuu.sprukkit.game.player.GamePlayer;
 import dev.matswuuu.sprukkit.multiarena.entity.player.SessionGamePlayer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;

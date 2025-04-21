@@ -1,0 +1,28 @@
+sprukkit:
+  wada:
+    hud:
+      enabled:
+        - "HIDE_HEALTH"
+        - "HIDE_EXP"
+        - "HIDE_HUNGER"
+        - "HIDE_ARMOR"
+        - "HIDE_VEHICLE"
+        - "HIDE_AIR_BAR"
+        - "HIDE_POTIONS"
+        - "HIDE_BOSS_BAR"
+        - "BEDROCK_ITEM_NAME"
+#    npc:
+#      properties:
+#        - key: "queue-npc"
+#          pointLocation: "queue-old"
+#          name: "test"
+#          skin: "https://webdata.c7x.dev/textures/skin/b05e4b16-2b9c-11ee-8a22-a620890c036c"
+#          lookAtPlayer: true
+#          metadata:
+#            arena-name: "SCP_NEW"
+#            arena-type: "TEST"
+#        - key: "queue-npc"
+#          pointLocation: "queue-old"
+#          name: "test"
+#          skin: "https://webdata.c7x.dev/textures/skin/b05e4b16-2b9c-11ee-8a22-a620890c036c"
+#          lookAtPlayer: true

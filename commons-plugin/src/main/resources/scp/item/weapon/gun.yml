@@ -1,0 +1,86 @@
+scp:
+  item:
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "com-15"
+      damage: 15
+      rechargeDuration: "pt1.5s"
+      shootCooldown: "pt0.5s"
+      bulletsCapacity: 12
+      bulletType: "9x19mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "com-18"
+      damage: 18
+      rechargeDuration: "pt1.5s"
+      shootCooldown: "pt0.25s"
+      bulletsCapacity: 12
+      bulletType: "9x19mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "revolver"
+      damage: 35
+      rechargeDuration: "pt5s"
+      shootCooldown: "pt1s"
+      bulletsCapacity: 6
+      bulletType: "44-MAG-(FMJ)"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "mtf-e11-sr"
+      damage: 22
+      rechargeDuration: "pt5s"
+      shootCooldown: "pt0.2S"
+      bulletsCapacity: 40
+      bulletType: "5.56x45mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "ak"
+      damage: 25
+      rechargeDuration: "pt5s"
+      shootCooldown: "pt0.2s"
+      bulletsCapacity: 30
+      bulletType: "7.62x39mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "logicer"
+      damage: 27
+      rechargeDuration: "pt7s"
+      shootCooldown: "pt0.1s"
+      bulletsCapacity: 100
+      bulletType: "7.62x39mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "cross-vector"
+      damage: 18
+      rechargeDuration: "pt3s"
+      shootCooldown: "pt0.2s"
+      bulletsCapacity: 40
+      bulletType: "9x19mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "fsp-9"
+      damage: 16
+      rechargeDuration: "pt3s"
+      shootCooldown: "pt0.2s"
+      bulletsCapacity: 30
+      bulletType: "9x19mm"
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.ShotgunDefinition"
+      name: "shotgun"
+      rechargeDuration: "pt5s"
+      maxDistance: 6
+      shootCooldown: "pt1s"
+      bulletsCapacity: 12
+      bulletRadius: 1
+      bulletType: "12/70-Buckshot"
+      maxDamage: 75
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "micro-hid"
+      damage: 125
+      rechargeDuration: "pt0s"
+      shootCooldown: "pt0.2s"
+      bulletsCapacity: 20
+      bulletType: "energy"
+      startTime: "pt4s"
+      enabledTime: "pt10s"
+      shutdownTime: "pt4s"

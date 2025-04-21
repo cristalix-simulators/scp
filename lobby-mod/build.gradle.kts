@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets
 plugins {
     alias(libs.plugins.cristalix.bundler)
     id("io.freefair.lombok") version "8.12"
-    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.6"
+    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
 }
 
 java {
@@ -24,6 +24,12 @@ apply {
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
     plugin("io.freefair.lombok")
     plugin("gg.cristalix.bundler")
+}
+
+sprukkit {
+    i18n.apply {
+        isDirectRegistration = true
+    }
 }
 
 project.ext {
@@ -71,8 +77,8 @@ fun generateResourcesConfig() {
             .replace("\\", "/")
 
         val clazz = when {
-            file.name.endsWith(".ogg") -> "dev.matswuuu.sprukkit.mod.data.resource.sound.SoundResource"
-            else -> "dev.matswuuu.sprukkit.mod.data.resource.texture.TextureResource"
+            file.name.endsWith(".ogg") -> "dev.matswuuu.sprukkit.mod.resource.sound.SoundResource"
+            else -> "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource"
         }
 
         val obj = JsonObject().apply {

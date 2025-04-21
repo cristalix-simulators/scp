@@ -19,6 +19,10 @@ dependencies {
 }
 
 tasks {
+    compileJava {
+        options.compilerArgs.add("--enable-preview")
+    }
+
     bootJar {
         enabled = false
     }

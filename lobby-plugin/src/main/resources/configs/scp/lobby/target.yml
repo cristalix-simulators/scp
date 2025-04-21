@@ -1,0 +1,8 @@
+scp:
+  lobby:
+    target:
+      entities:
+        - pointLocation: "target"
+          entityType: "IRON_GOLEM"
+          name: "Мишень"
+          maxHealth: 1000

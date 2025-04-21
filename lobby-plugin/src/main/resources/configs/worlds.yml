@@ -4,5 +4,4 @@ game:
       - type: "SCP"
         maps:
 #          - "lobby"
-#          - "old-lobby"
-          - "scpMap2"
+          - "old-lobby"

@@ -30,15 +30,11 @@ sprukkit:
           settings:
             maps:
               SCP:
-#                - "lobby"
-#                - "old-lobby"
                 - "scpMap2"
 
 
     lobby:
-      world: "scpMap2"
-#      world: "lobby"
-#      world: "scpMap2"
+      world: "old-lobby"
 #      inventory:
 #        defaultSlot: 1
 #        items:

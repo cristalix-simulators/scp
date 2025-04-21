@@ -25,8 +25,8 @@ spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-b
 
 sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
-sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version = "0.0.7" }
-sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version = "0.0.7" }
+sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
+sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
 sprukkit-multiarena = { group = "dev.matswuuu.sprukkit", name = "multiarena-bukkit-api", version.ref = "sprukkit" }
 
 wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }
