@@ -1,19 +1,13 @@
+import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import net.lingala.zip4j.ZipFile
-import net.lingala.zip4j.model.ZipParameters
 import org.apache.commons.io.FileUtils
-import org.hidetake.groovy.ssh.connection.AllowAnyHosts
-import org.hidetake.groovy.ssh.core.Remote
-import org.hidetake.groovy.ssh.core.RunHandler
-import org.hidetake.groovy.ssh.session.SessionHandler
 import java.io.FileOutputStream
 import java.nio.file.Files
-import java.nio.file.Path
 import java.util.*
-import kotlin.io.path.createFile
 
 plugins {
     java
-    alias(libs.plugins.ssh)
+    id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.8"
 }
 
 buildscript {
@@ -32,7 +26,6 @@ fun getValue(key: String) : String {
 }
 
 tasks {
-
     register("bundleResourcePack") {
         val resourcesPath = "${rootProject.rootDir}/resources"
         val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"
@@ -102,7 +95,15 @@ allprojects {
 
     apply {
         plugin("java")
-        plugin(rootProject.libs.plugins.ssh.get().pluginId)
+        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+    }
+
+    remote {
+        hosts = setOf(
+            Remote("dev", "star.dedi.c7x.dev"),
+            Remote("test", "star.dedi.c7x.dev"),
+            Remote("prod", "new2b2t.dedi.c7x.dev")
+        )
     }
 
     repositories {
@@ -122,52 +123,52 @@ allprojects {
         annotationProcessor(rootProject.libs.lombok)
     }
 
-    fun addRemote(name: String, host: String) {
-        val remote = Remote(mapOf<String, Any>(
-            "name" to name,
-            "host" to host,
-            "user" to getValue("SSH_USER"),
-            "identity" to file(getValue("PRIVATE_KEY")),
-            "passphrase" to getValue("SSH_PASSPHRASE"),
-            "knownHosts" to AllowAnyHosts.instance
-        ))
-        ext["$name-remote"] = remote
-
-        ssh {
-            remotes {
-                add(remote)
-            }
-        }
-
-        tasks {
-            register("upload-${name}") {
-                dependsOn(build)
-                doLast {
-                    ssh.run(delegateClosureOf<RunHandler> {
-                        session(remote, delegateClosureOf<SessionHandler> {
-                            put(
-                                hashMapOf(
-                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
-                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
-                                )
-                            )
-                        })
-                    })
-                }
-            }
-        }
-    }
-
-    val hosts: Map<String, String> = mapOf(
-        "dev" to "star.dedi.c7x.dev",
-        "test" to "star.dedi.c7x.dev",
-        "prod" to "new2b2t.dedi.c7x.dev",
-        "no-wipe" to "new2b2t.dedi.c7x.dev"
-    )
-
-    ext["hosts"] = hosts
-
-    hosts.forEach {
-        addRemote(it.key, it.value)
-    }
+//    fun addRemote(name: String, host: String) {
+//        val remote = Remote(mapOf<String, Any>(
+//            "name" to name,
+//            "host" to host,
+//            "user" to getValue("SSH_USER"),
+//            "identity" to file(getValue("PRIVATE_KEY")),
+//            "passphrase" to getValue("SSH_PASSPHRASE"),
+//            "knownHosts" to AllowAnyHosts.instance
+//        ))
+//        ext["$name-remote"] = remote
+//
+//        ssh {
+//            remotes {
+//                add(remote)
+//            }
+//        }
+//
+//        tasks {
+//            register("upload-${name}") {
+//                dependsOn(build)
+//                doLast {
+//                    ssh.run(delegateClosureOf<RunHandler> {
+//                        session(remote, delegateClosureOf<SessionHandler> {
+//                            put(
+//                                hashMapOf(
+//                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
+//                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
+//                                )
+//                            )
+//                        })
+//                    })
+//                }
+//            }
+//        }
+//    }
+//
+//    val hosts: Map<String, String> = mapOf(
+//        "dev" to "star.dedi.c7x.dev",
+//        "test" to "star.dedi.c7x.dev",
+//        "prod" to "new2b2t.dedi.c7x.dev",
+//        "no-wipe" to "new2b2t.dedi.c7x.dev"
+//    )
+//
+//    ext["hosts"] = hosts
+//
+//    hosts.forEach {
+//        addRemote(it.key, it.value)
+//    }
 }
