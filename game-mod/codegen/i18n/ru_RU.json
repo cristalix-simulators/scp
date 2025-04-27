@@ -1,0 +1,63 @@
+{
+  "beeswarm": {
+    "util": {
+      "time": {
+        "millisecond": "%sмс"
+      }
+    }
+  },
+  "scp": {
+    "item": {
+      "com-15": {
+        "localized-name": "COM-9",
+        "description": ""
+      },
+      "com-18": {
+        "localized-name": "COM-18",
+        "description": ""
+      },
+      "revolver": {
+        "localized-name": "Револьвер",
+        "description": ""
+      },
+      "mtf-e11-sr": {
+        "localized-name": "MTF-E11-SR",
+        "description": ""
+      },
+      "ak": {
+        "localized-name": "AK",
+        "description": ""
+      },
+      "logicer": {
+        "localized-name": "Logicer",
+        "description": ""
+      },
+      "shotgun": {
+        "localized-name": "Дробовик",
+        "description": ""
+      },
+      "micro-hid": {
+        "localized-name": "Micro H.I.D.",
+        "description": ""
+      },
+      "cross-vector": {
+        "localized-name": "Crossvec",
+        "description": ""
+      },
+      "fsp-9": {
+        "localized-name": "FSP-9",
+        "description": ""
+      },
+
+      "lore": {
+        "bullets-capacity": "Магазин §a%s",
+        "damage": "Урон §a%s",
+        "max-distance": "Максимальное расстояние §a%a",
+        "recharge-duration": "Перезарядка §a%a",
+        "shoot-cooldown": "Задержка §a%a",
+
+        "max-damage": "Максимальный урон §a%a"
+      }
+    }
+  }
+}

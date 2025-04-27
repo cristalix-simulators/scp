@@ -1,0 +1,5 @@
+scp:
+  donate:
+    items:
+      test:
+        price: 123

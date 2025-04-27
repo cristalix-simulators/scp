@@ -1,0 +1,9 @@
+{
+  "scp": {
+    "element": {
+      "consumable": {
+        "time-remaining": "Применение %s сек."
+      }
+    }
+  }
+}
