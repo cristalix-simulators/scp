@@ -8,3 +8,5 @@ sprukkit:
       readableName: "SCP-LOBBY"
       groupName: "SCP"
       maxPlayers: 1000
+      servicedServers:
+        - "SCPG"

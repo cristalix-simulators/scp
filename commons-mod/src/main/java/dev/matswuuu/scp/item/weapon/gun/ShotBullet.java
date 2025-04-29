@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.weapon.data;
+package dev.matswuuu.scp.item.weapon.gun;
 
 import dev.xdark.clientapi.entity.Entity;
 import lombok.*;
@@ -14,6 +14,7 @@ public class ShotBullet {
 
     UUID shooter;
     Entity entity;
+    double maxDistance;
     V3 startPos;
 
 }

@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.lobby.plugin.listener.cancellable;
+package dev.matswuuu.scp.game.plugin.listener.cancellable;
 
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import org.bukkit.event.Cancellable;

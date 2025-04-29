@@ -2,7 +2,6 @@ package dev.matswuuu.scp.game.plugin;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
-import dev.matswuuu.sprukkit.library.scheduler.SchedulerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,28 +28,28 @@ import java.util.concurrent.ScheduledExecutorService;
 public class ArenaSchedulerService {
 
     Table<String, String, Collection<Task>> taskTable = HashBasedTable.create();
-    SchedulerService schedulerService;
+//    SchedulerService schedulerService;
 
-    public Collection<BukkitTask> runTasks(IArena arena) {
-        var info = arena.getData().getInfo();
-        var type = info.getType();
-        var name = info.getName();
-        var tasks = taskTable.get(type, name);
-        if (tasks == null) return null;
+//    public Collection<BukkitTask> runTasks(IArena arena) {
+//        var info = arena.getData().getInfo();
+//        var type = info.getType();
+//        var name = info.getName();
+//        var tasks = taskTable.get(type, name);
+//        if (tasks == null) return null;
 
-        schedulerService.scheduleSyncDelayedTask()
+//        schedulerService.scheduleSyncDelayedTask()
 
-        // todo: store tasks in arena instance
+//         todo: store tasks in arena instance
 
-        OneTime Task
-        ScheduledAnnotationBeanPostProcessor
-        for (CraftTask task : tasks) {
-            task.de
-        }
-        new CraftTask().cancel();
-
-        schedulerService.runtas()
-    }
+//        OneTime Task
+//        ScheduledAnnotationBeanPostProcessor
+//        for (CraftTask task : tasks) {
+//            task.de
+//        }
+//        new CraftTask().cancel();
+//
+//        schedulerService.runtas()
+//    }
 
 }
  

@@ -1,21 +1,15 @@
-package dev.matswuuu.scp.lobby.plugin.listener.cancellable;
+package dev.matswuuu.scp.game.plugin.listener.cancellable;
 
 import com.destroystokyo.paper.event.player.*;
 import com.destroystokyo.paper.loottable.LootableInventoryReplenishEvent;
-import dev.declario.paper.PlayerPostLoginEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import net.diamondden.api.AsyncPreLoginEvent;
-import net.diamondden.api.PreAsyncPlayerJoinEvent;
 import net.diamondden.api.event.PlayerFertilizePlantEvent;
 import net.diamondden.api.event.PlayerSaveEvent;
 import net.diamondden.event.PlayerItemInteractionEvent;
 import org.bukkit.GameMode;
 import org.bukkit.event.Cancellable;
-import org.bukkit.event.Event;
 import org.bukkit.event.player.*;
-import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.event.PlayerWadaLoaded;
 
 import java.util.Set;
 
@@ -31,18 +25,15 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             LootableInventoryReplenishEvent.class,
             PlayerFertilizePlantEvent.class,
             PlayerSaveEvent.class,
-            PlayerItemInteractionEvent.class,
             PlayerArmorStandManipulateEvent.class,
-            PlayerAttemptPickupItemEvent.class,
             PlayerBedEnterEvent.class,
             PlayerBucketEmptyEvent.class,
             PlayerBucketFillEvent.class,
-            PlayerDropItemEvent.class,
             PlayerEditBookEvent.class,
             PlayerFishEvent.class,
-//            PlayerInteractAtEntityEvent.class,
-//            PlayerInteractEntityEvent.class,
-//            PlayerInteractEvent.class,
+            PlayerInteractEvent.class,
+            PlayerInteractEntityEvent.class,
+            PlayerInteractAtEntityEvent.class,
             PlayerItemConsumeEvent.class,
             PlayerItemDamageEvent.class,
             PlayerItemMendEvent.class,

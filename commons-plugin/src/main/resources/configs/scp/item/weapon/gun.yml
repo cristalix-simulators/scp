@@ -19,6 +19,7 @@ scp:
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "revolver"
       damage: 35
+      maxDistance: 64
       rechargeDuration: "pt5s"
       shootCooldown: "pt1s"
       bulletsCapacity: 6
@@ -28,7 +29,7 @@ scp:
       name: "mtf-e11-sr"
       damage: 22
       rechargeDuration: "pt5s"
-      shootCooldown: "pt0.2S"
+      shootCooldown: "pt0.2s"
       bulletsCapacity: 40
       bulletType: "5.56x45mm"
 

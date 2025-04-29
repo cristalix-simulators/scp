@@ -1,4 +1,6 @@
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
+import dev.matswuuu.sprukkit.task.UploadDependenciesTask
+import dev.matswuuu.sprukkit.task.UploadJarTask
 import net.lingala.zip4j.ZipFile
 import org.apache.commons.io.FileUtils
 import java.io.FileOutputStream
@@ -85,17 +87,17 @@ allprojects {
     group = "dev.matswuuu.scp"
     version = "0.0.1"
 
+    apply {
+        plugin("java")
+        plugin("dev.matswuuu.sprukkit.sprukkit-management")
+    }
+
     ext {
         val path = "/home/matswuuu/scp"
         set("path", path)
         set("dev-path", "$path/dev")
         set("test-path", "$path/test")
         set("prod-path", "$path/prod")
-    }
-
-    apply {
-        plugin("java")
-        plugin("dev.matswuuu.sprukkit.sprukkit-management")
     }
 
     remote {
@@ -123,52 +125,19 @@ allprojects {
         annotationProcessor(rootProject.libs.lombok)
     }
 
-//    fun addRemote(name: String, host: String) {
-//        val remote = Remote(mapOf<String, Any>(
-//            "name" to name,
-//            "host" to host,
-//            "user" to getValue("SSH_USER"),
-//            "identity" to file(getValue("PRIVATE_KEY")),
-//            "passphrase" to getValue("SSH_PASSPHRASE"),
-//            "knownHosts" to AllowAnyHosts.instance
-//        ))
-//        ext["$name-remote"] = remote
-//
-//        ssh {
-//            remotes {
-//                add(remote)
-//            }
-//        }
-//
-//        tasks {
-//            register("upload-${name}") {
-//                dependsOn(build)
-//                doLast {
-//                    ssh.run(delegateClosureOf<RunHandler> {
-//                        session(remote, delegateClosureOf<SessionHandler> {
-//                            put(
-//                                hashMapOf(
-//                                    "from" to "${buildDir}/libs/${project.ext.get("fileName")}",
-//                                    "into" to ext.get("${name}-outPath") as String + "/${project.name}.jar"
-//                                )
-//                            )
-//                        })
-//                    })
-//                }
-//            }
-//        }
-//    }
-//
-//    val hosts: Map<String, String> = mapOf(
-//        "dev" to "star.dedi.c7x.dev",
-//        "test" to "star.dedi.c7x.dev",
-//        "prod" to "new2b2t.dedi.c7x.dev",
-//        "no-wipe" to "new2b2t.dedi.c7x.dev"
-//    )
-//
-//    ext["hosts"] = hosts
-//
-//    hosts.forEach {
-//        addRemote(it.key, it.value)
-//    }
+    afterEvaluate {
+        tasks {
+            withType(UploadJarTask::class.java).configureEach {
+                remotePath = ext.get("${remoteName.get()}-outPath") as String
+            }
+            withType(UploadDependenciesTask::class.java).configureEach {
+                remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
+                exclude = setOf(
+                    "log4j-slf4j2-impl", // Prefer logback
+                    "snakeyaml", // Paper uses older version
+                    "paper", // Avoid duplication
+                )
+            }
+        }
+    }
 }

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.event.item.weapon;
 
-import dev.matswuuu.scp.plugin.player.SessionPlayer;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ public class PlayerShootEntityEvent extends Event {
 
     public static final HandlerList handlers = new HandlerList();
 
-    SessionPlayer gamePlayer;
+    SCPPlayer gamePlayer;
     LivingEntity target;
     ItemStack gun;
 

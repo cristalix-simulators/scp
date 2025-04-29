@@ -1,7 +1,7 @@
-package dev.matswuuu.scp.weapon;
+package dev.matswuuu.scp.item.weapon.gun;
 
+import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.util.BlockUtil;
-import dev.matswuuu.scp.weapon.data.ShotBullet;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.MessageChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -40,6 +40,7 @@ public class GunService implements Manager {
             val entity = bullet.getEntity();
             val currentPos = EntityUtil.getEntityV3(entity);
             val start = bullet.getStartPos();
+            val maxDistance = bullet.getMaxDistance();
             val block = world.getBlockState(currentPos.getX(), currentPos.getY(), currentPos.getZ()).getBlock();
             val id = block.getId();
 
@@ -49,7 +50,7 @@ public class GunService implements Manager {
                 continue;
             }
 
-            if (start.squaredDistance(currentPos) > 32 * 32) {
+            if (start.squaredDistance(currentPos) > maxDistance) {
                 iterator.remove();
                 world.removeEntity(entity);
                 continue;
@@ -70,7 +71,11 @@ public class GunService implements Manager {
         }
     }
 
-    private void shoot(Entity shooter) {
+    private void shoot(EntityPlayer shooter) {
+        val gun = shooter.getHeldItemMainhand();
+        val nbt = gun.getTagCompound();
+        val maxDistance = Math.pow(nbt.getDouble(ItemNBT.GUN_MAX_DISTANCE), 2);
+
         val start = new V3(shooter.getX(), shooter.getY() + 1.25, shooter.getZ());
 
         val vec3d = shooter.getLookVec();
@@ -83,7 +88,7 @@ public class GunService implements Manager {
         entity.setNoGravity(true);
         world.spawnEntity(entity);
 
-        val bullet = new ShotBullet(shooter.getUniqueID(), entity, start);
+        val bullet = new ShotBullet(shooter.getUniqueID(), entity, maxDistance, start);
         shotBullets.add(bullet);
     }
 
@@ -91,7 +96,7 @@ public class GunService implements Manager {
         val self = Enginex.getPlayer();
         Entity entity = entityId == self.getEntityId() ?
                 self : Enginex.getWorld().getEntity(entityId);
-        if (entity != null) shoot(entity);
+        if (entity != null) shoot((EntityPlayer) entity);
     }
 
     @Override

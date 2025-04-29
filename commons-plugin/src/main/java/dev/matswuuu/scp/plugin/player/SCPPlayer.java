@@ -16,7 +16,7 @@ import java.util.*;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-public class SessionPlayer implements Cooldownable {
+public class SCPPlayer implements Cooldownable {
 
     final UUID id;
 

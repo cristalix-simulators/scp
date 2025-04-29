@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.hud;
 
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.listener.properties.ModPreInitializedPropertiesListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.network.PluginMessage;
@@ -33,7 +34,6 @@ public class TabService implements Manager {
         val profile = playerInfo.getGameProfile();
         val properties = profile.getProperties().get("group.priority");
         if (properties.isEmpty()) return 0;
-
         val property = new ArrayList<>(properties).get(0);
         return Integer.parseInt(property.getValue());
     }

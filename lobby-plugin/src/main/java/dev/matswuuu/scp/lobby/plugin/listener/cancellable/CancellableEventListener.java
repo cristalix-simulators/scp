@@ -72,7 +72,6 @@ public class CancellableEventListener<T extends Event & Cancellable>
             FireworkExplodeEvent.class,
             FoodLevelChangeEvent.class,
             HorseJumpEvent.class,
-            ItemDespawnEvent.class,
             LingeringPotionSplashEvent.class,
             PigZapEvent.class,
             PotionSplashEvent.class,
@@ -125,7 +124,10 @@ public class CancellableEventListener<T extends Event & Cancellable>
 
     @Override
     public void onEvent(T event) {
-        event.setCancelled(CANCELLABLE_EVENTS.contains(event.getClass()));
+        var cancelled = CANCELLABLE_EVENTS.contains(event.getClass());
+        if (cancelled) {  // Set only if cancelled
+            event.setCancelled(true);
+        }
     }
 
 }

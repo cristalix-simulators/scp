@@ -1,0 +1,27 @@
+package dev.matswuuu.scp.lobby.plugin;
+
+import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.ChatColor;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.player.PlayerPostJoinEvent;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class J {
+
+    @GenericEventHandler(priority = EventPriority.MONITOR)
+    public void on(PlayerPostJoinEvent event) {
+        var player = event.getPlayer();
+        player.sendMessage(ChatColor.RED + "Привет! На данный момент SCP находится на стадии переписывания и обновления");
+        player.sendMessage(ChatColor.RED + "К сожалению, запустить прошлый не представляется возможным");
+        player.sendMessage(ChatColor.RED + "На этом сервере переодически будут выходить переписанные или бета механики");
+        player.sendMessage("Следить на новостями можно в " + ChatColor.GREEN + "https://discord.gg/pMTgX5Sjur");
+    }
+
+}

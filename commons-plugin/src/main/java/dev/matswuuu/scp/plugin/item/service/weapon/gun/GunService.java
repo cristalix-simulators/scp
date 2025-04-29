@@ -2,7 +2,7 @@ package dev.matswuuu.scp.plugin.item.service.weapon.gun;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SessionPlayer;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.item.data.weapon.gun.ShotBullet;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
@@ -58,6 +58,7 @@ public class GunService {
             var shooter = bullet.getShooter();
             var gun = bullet.getGun();
             var radius = NBTUtils.getDouble(gun, ItemNBT.GUN_BULLET_RADIUS);
+            var maxDistance = NBTUtils.getDouble(gun, ItemNBT.GUN_MAX_DISTANCE);
             var direction = bullet.getDirection();
             var stepSize = direction.length() / 10;
 
@@ -65,7 +66,7 @@ public class GunService {
             var location = startLocation.clone();
 
             while (canPass(location) &&
-                    startLocation.distanceSquared(location) < 32 * 32) {
+                    startLocation.distanceSquared(location) < maxDistance * maxDistance) {
                 location.add(direction.clone().normalize().multiply(stepSize));
 
                 var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
@@ -85,7 +86,7 @@ public class GunService {
         shotBullets.clear();
     }
 
-    public void instantShoot(SessionPlayer gamePlayer) {
+    public void instantShoot(SCPPlayer gamePlayer) {
         var player = gamePlayer.getPlayer();
         var gun = player.getInventory().getItemInMainHand();
         var bullets = NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS);
@@ -101,10 +102,10 @@ public class GunService {
         var bullet = new ShotBullet(gamePlayer.getId(), gun, direction, location);
         shotBullets.add(bullet);
 
-        ModTransferManager.get().sendAll(MessageChannel.GUN_SHOOT, player.getEntityId());
+        ModTransferManager.get().sendAll(MessageChannel.GUN_SHOOT, player.getWorld(), player.getEntityId());
     }
 
-    public void shoot(SessionPlayer gamePlayer) {
+    public void shoot(SCPPlayer gamePlayer) {
         var player = gamePlayer.getPlayer();
         var gun = player.getInventory().getItemInMainHand();
         var shootCooldown = NBTUtils.getLong(gun, ItemNBT.GUN_SHOOT_COOLDOWN);
@@ -113,7 +114,7 @@ public class GunService {
                 instantShoot(gamePlayer), shootCooldown, TimeUnit.MILLISECONDS);
     }
 
-    public void reloadGun(SessionPlayer gamePlayer) {
+    public void reloadGun(SCPPlayer gamePlayer) {
         if (gamePlayer.getStateMap().containsAnyKey(DISABLE_RELOAD)) {
             // todo: send message
             return;

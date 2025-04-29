@@ -1,9 +1,7 @@
 package dev.matswuuu.scp;
 
-public class Main {
+import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 
-    public static void main(String[] args) {
-        System.out.println("Hello world!");
-    }
+public class GameSCPMod extends AbstractSprukkitMod {
 
 }

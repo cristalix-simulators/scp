@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.lobby.mod;
+package dev.matswuuu.scp;
 
 import dev.matswuuu.sprukkit.mod.AbstractSprukkitMod;
 

@@ -1,3 +1,7 @@
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
+import dev.matswuuu.sprukkit.task.UploadDependenciesTask
+import dev.matswuuu.sprukkit.task.UploadJarTask
+
 plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
@@ -9,14 +13,20 @@ java {
 }
 
 ext {
-    set("dev-outPath", "${get("dev-path")}/lobby/plugins")
-    set("test-outPath", "${get("test-path")}/lobby/plugins")
-    set("prod-outPath", "${get("prod-path")}/lobby/plugins")
+    set("project-path", "/lobby")
+    set("dev-outPath", "${get("dev-path")}/${get("project-path")}/plugins")
+    set("test-outPath", "${get("test-path")}/${get("project-path")}/plugins")
+    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/plugins")
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
+}
+
+sprukkitManagement {
+    type = SprukkitExtension.Type.PLUGIN
 }
 
 dependencies {
     implementation(project(":commons-plugin"))
+    implementation(libs.sprukkit.multiarena.lobby)
 
     implementation("ru.cristalix.core:unsafe:1.4.9")
     implementation("ru.cristalix.core:public:1.5.7")
@@ -40,7 +50,7 @@ tasks {
     jar {
         dependsOn(":commons-plugin:jar")
 
-        from(configurations.getByName("runtimeClasspath").map {
+        from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
 
@@ -49,36 +59,4 @@ tasks {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String
     }
-
-    val exclude = setOf(
-        "log4j-slf4j2-impl", // Prefer logback
-        "snakeyaml", // Paper uses older version
-        "paper", // Avoid duplication
-    )
-//
-//    (ext["hosts"] as Map<*, *>).keys.forEach {
-//        val remote = ext["${it}-remote"]
-//        register("load-libs-${it}") {
-//            doLast {
-//                val filteredFiles = (configurations.compileClasspath.get() - configurations.runtimeClasspath.get())
-//                    .filterNot { file ->
-//                        exclude.any { excludeFile ->
-//                            file.name.contains(excludeFile, ignoreCase = true)
-//                        }
-//                    }
-//
-//                ssh.run(delegateClosureOf<RunHandler> {
-//                    session(remote, delegateClosureOf<SessionHandler> {
-//                        execute("rm -rf ${ext.get("$it-path")}/lobby/libs/*")
-//                        put(
-//                            hashMapOf(
-//                                "from" to filteredFiles,
-//                                "into" to "${ext.get("$it-path")}/lobby/libs/"
-//                            )
-//                        )
-//                    })
-//                })
-//            }
-//        }
-//    }
 }

@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.listener;
+package dev.matswuuu.scp.item.weapon.grenade.listener;
 
 import dev.matswuuu.scp.player.PlayerManager;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;

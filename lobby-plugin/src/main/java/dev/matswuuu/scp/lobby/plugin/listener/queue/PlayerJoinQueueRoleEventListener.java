@@ -21,7 +21,7 @@ public class PlayerJoinQueueRoleEventListener
     @Override
     public void onEvent(PlayerJoinQueueEvent event) {
         var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(event.getPlayer());
-        roleService.getChosenRole(gamePlayer);
+//        roleService.getChosenRole(gamePlayer);
     }
 
 }

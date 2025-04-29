@@ -3,5 +3,3 @@ main: "dev.matswuuu.scp.game.plugin.GameScpPlugin"
 version: "0.0.1"
 api-version: "1.12.2"
 author: "matswuuu"
-depend:
-  - "CoreAPI"

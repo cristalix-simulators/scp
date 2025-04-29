@@ -8,6 +8,7 @@ import net.diamondden.api.AsyncPreLoginEvent;
 import net.diamondden.api.PreAsyncPlayerJoinEvent;
 import net.diamondden.api.event.PlayerFertilizePlantEvent;
 import net.diamondden.api.event.PlayerSaveEvent;
+import net.diamondden.event.PlayerItemInteractionEvent;
 import org.bukkit.GameMode;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
@@ -29,9 +30,8 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             PlayerTeleportEndGatewayEvent.class,
             LootableInventoryReplenishEvent.class,
             PlayerFertilizePlantEvent.class,
-//            PlayerSaveEvent.class,
-//            PlayerItemInteractionEvent.class,
-            PlayerAchievementAwardedEvent.class,
+            PlayerSaveEvent.class,
+            PlayerItemInteractionEvent.class,
             PlayerArmorStandManipulateEvent.class,
             PlayerAttemptPickupItemEvent.class,
             PlayerBedEnterEvent.class,
@@ -45,10 +45,8 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
 //            PlayerInteractEvent.class,
             PlayerItemConsumeEvent.class,
             PlayerItemDamageEvent.class,
-            PlayerItemHeldEvent.class,
             PlayerItemMendEvent.class,
             PlayerPickupArrowEvent.class,
-            PlayerPickupItemEvent.class,
             PlayerPortalEvent.class,
             PlayerShearEntityEvent.class,
             PlayerStatisticIncrementEvent.class
@@ -66,7 +64,9 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
     public void onEvent(T event) {
         var cancelled = CANCELLABLE_EVENTS.contains(event.getClass())
                 && event.getPlayer().getGameMode() != GameMode.CREATIVE;
-        event.setCancelled(cancelled);
+        if (cancelled) {  // Set only if cancelled
+            event.setCancelled(true);
+        }
     }
 
 }

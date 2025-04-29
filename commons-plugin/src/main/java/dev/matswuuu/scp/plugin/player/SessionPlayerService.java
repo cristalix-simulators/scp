@@ -13,10 +13,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SessionPlayerService {
 
-    Map<UUID, SessionPlayer> players = new ConcurrentHashMap<>();
+    Map<UUID, SCPPlayer> players = new ConcurrentHashMap<>();
 
     public void addSessionPlayer(UUID playerId) {
-        var sessionPlayer = new SessionPlayer(playerId);
+        var sessionPlayer = new SCPPlayer(playerId);
         players.put(playerId, sessionPlayer);
     }
 
@@ -24,11 +24,11 @@ public class SessionPlayerService {
         players.remove(playerId);
     }
 
-    public SessionPlayer getSessionPlayer(UUID playerId) {
+    public SCPPlayer getSessionPlayer(UUID playerId) {
         return players.get(playerId);
     }
 
-    public SessionPlayer getSessionPlayer(Player player) {
+    public SCPPlayer getSessionPlayer(Player player) {
         return getSessionPlayer(player.getUniqueId());
     }
 

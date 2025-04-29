@@ -1,15 +1,9 @@
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import dev.matswuuu.sprukkit.extension.SprukkitExtension
-import org.apache.commons.io.FileUtils
-import org.apache.commons.io.IOUtils
-import java.io.FileOutputStream
-import java.nio.charset.StandardCharsets
 
 plugins {
     id("io.freefair.lombok") version "8.12"
     id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
+    alias(libs.plugins.cristalix.bundler)
 }
 
 java {
@@ -23,6 +17,7 @@ java {
 apply {
     plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
     plugin("io.freefair.lombok")
+    plugin("gg.cristalix.bundler")
 }
 
 sprukkitManagement {
@@ -36,9 +31,9 @@ sprukkit {
 }
 
 ext {
-    set("dev-outPath", "${get("dev-path")}/lobby/mods")
-    set("test-outPath", "${get("test-path")}/lobby/mods")
-    set("prod-outPath", "${get("prod-path")}/lobby/mods")
+    set("dev-outPath", "${get("dev-path")}/game/mods")
+    set("test-outPath", "${get("test-path")}/game/mods")
+    set("prod-outPath", "${get("prod-path")}/game/mods")
     set("fileName", "${name}-bundle-${version}.jar")
 }
 
@@ -66,7 +61,7 @@ tasks {
 
     jar {
         dependsOn(generateResourcesConfig)
-        dependsOn(":commons:jar")
+        dependsOn(":commons-mod:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         from(configurations.getByName("runtimeClasspath").map {

@@ -7,15 +7,13 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+
 @SpringBootApplication(
         scanBasePackages = "dev.matswuuu",
-        exclude = {
-                MongoAutoConfiguration.class,
-                MongoReactiveAutoConfiguration.class
-        }
+        exclude = MongoAutoConfiguration.class
 )
 @ConfigurationPropertiesScan("dev.matswuuu")
-@EnableAsync
+@EnableAsync(proxyTargetClass = true)
 @EnableScheduling
 public class GameScpApplication {
 }

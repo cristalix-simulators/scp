@@ -2,7 +2,7 @@ package dev.matswuuu.scp.plugin.item.service.consumable;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SessionPlayer;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.item.data.consumable.ConsumingItem;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.util.MessageChannel;
@@ -52,7 +52,7 @@ public class HealingItemService {
         items.removeAll(removed);
     }
 
-    public void heal(SessionPlayer gamePlayer) {
+    public void heal(SCPPlayer gamePlayer) {
         var player = gamePlayer.getPlayer();
         var item = player.getInventory().getItemInMainHand().clone();
         var stateMap = gamePlayer.getStateMap();

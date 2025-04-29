@@ -1,3 +1,5 @@
+import dev.matswuuu.sprukkit.extension.SprukkitExtension
+
 plugins {
     `java-library`
     alias(libs.plugins.spring.boot)
@@ -11,9 +13,9 @@ java {
 
 dependencies {
     implementation(project(":commons"))
+    api(libs.sprukkit.multiarena.commons)
     api("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
 
-    api(libs.sprukkit.multiarena)
     api(libs.wada)
 }
 

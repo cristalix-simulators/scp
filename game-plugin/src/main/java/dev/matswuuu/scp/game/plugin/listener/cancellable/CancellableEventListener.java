@@ -1,10 +1,8 @@
-package dev.matswuuu.scp.lobby.plugin.listener.cancellable;
+package dev.matswuuu.scp.game.plugin.listener.cancellable;
 
 import com.destroystokyo.paper.event.block.BeaconEffectEvent;
 import com.destroystokyo.paper.event.entity.*;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.event.listener.EventListener;
-import net.diamondden.api.AsyncPreLoginEvent;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.*;
@@ -16,16 +14,12 @@ import org.bukkit.event.inventory.BrewEvent;
 import org.bukkit.event.inventory.BrewingStandFuelEvent;
 import org.bukkit.event.inventory.FurnaceBurnEvent;
 import org.bukkit.event.inventory.FurnaceSmeltEvent;
-import org.bukkit.event.player.*;
+import org.bukkit.event.player.PlayerUnleashEntityEvent;
 import org.spigotmc.event.entity.EntityDismountEvent;
 import org.spigotmc.event.entity.EntityMountEvent;
-import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Component
 public class CancellableEventListener<T extends Event & Cancellable>
@@ -56,7 +50,6 @@ public class CancellableEventListener<T extends Event & Cancellable>
             EntityCreatePortalEvent.class,
             EntityExplodeEvent.class,
             EntityInteractEvent.class,
-            EntityPickupItemEvent.class,
             EntityPortalEvent.class,
             EntityPortalExitEvent.class,
             EntityRegainHealthEvent.class,

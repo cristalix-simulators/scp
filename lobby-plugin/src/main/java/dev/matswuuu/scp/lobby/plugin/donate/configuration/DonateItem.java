@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.lobby.plugin.donate.configuration;
 
-public class DonateItem {
+import lombok.Value;
+
+public record DonateItem(int price) {
 
 }

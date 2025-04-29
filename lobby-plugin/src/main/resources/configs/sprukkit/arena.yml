@@ -15,9 +15,9 @@ sprukkit:
     tags:
       SCP_NEW:
         TEST:
-          #          minPlayers: 2
           minPlayers: 1
-          maxPlayers: 32
+          initPlayers: 1
+          maxPlayers: 16
           bannerProperties:
             type: "BANNER"
             title: "test"
@@ -27,7 +27,23 @@ sprukkit:
                 - "$waiting"
                 - "$left"
             image: "test"
-          #          queueType: "FLEXIBLE"
+          settings:
+            maps:
+              SCP:
+                - "scpMap2"
+        GAME:
+          minPlayers: 16
+          initPlayers: 16
+          maxPlayers: 32
+          bannerProperties:
+            type: "BANNER"
+            title: "GAME"
+            description:
+              key: "arcade.lobby.queue.description"
+              args:
+                - "$waiting"
+                - "$left"
+            image: "test"
           settings:
             maps:
               SCP:

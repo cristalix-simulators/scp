@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.service.weapon.grenade;
 
-import dev.matswuuu.scp.plugin.player.SessionPlayer;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.item.data.weapon.grenade.ThrownGrenade;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.GrenadeExplodeEvent;
 import dev.matswuuu.scp.plugin.util.EntityUtil;
@@ -9,10 +9,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftIronGolem;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.event.entity.ItemMergeEvent;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -67,13 +65,14 @@ public class GrenadeService {
         thrownGrenades.removeAll(removed);
     }
 
-    public void throwGrenade(SessionPlayer gamePlayer) {
+    public void throwGrenade(SCPPlayer gamePlayer) {
         cooldownService.cacheExecute(gamePlayer, "grenade-throw", () -> {
             var player = gamePlayer.getPlayer();
             var spawmLocation = player.getLocation().clone().add(0, 1.25, 0);
 
             var grenadeEntity = spawmLocation.getWorld().spawn(spawmLocation, Item.class);
             var itemStack = player.getInventory().getItemInMainHand().clone();
+            itemStack.setAmount(1);
             var thrownGrenade = new ThrownGrenade(player.getUniqueId(), grenadeEntity, itemStack);
 
             grenadeEntity.setItemStack(itemStack);
