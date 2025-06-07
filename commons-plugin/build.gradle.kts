@@ -15,7 +15,7 @@ dependencies {
     implementation(project(":commons"))
     api(libs.sprukkit.multiarena.commons)
     api("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
-    api("dev.matswuuu.twindetector:twin-detector-mod:1.0.0")
+    api("dev.matswuuu.twindetector:server:1.0.0")
 }
 
 tasks {

@@ -26,6 +26,7 @@ dependencies {
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
     api("gg.cristalix:enginex:5.1.2")
+    api("dev.matswuuu.twindetector:mod:1.0.0")
 }
 
 tasks {

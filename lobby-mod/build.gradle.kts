@@ -59,7 +59,7 @@ tasks {
 
     generateResourcesConfig {
         storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version"
-        assetsDir = File(projectDir.parent, "resources")
+        assetsDir = File(rootProject.projectDir, "resources")
     }
 
     build {
