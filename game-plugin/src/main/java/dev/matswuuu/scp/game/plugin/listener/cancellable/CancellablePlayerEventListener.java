@@ -40,6 +40,7 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             PlayerPickupArrowEvent.class,
             PlayerPortalEvent.class,
             PlayerShearEntityEvent.class,
+            PlayerSwapHandItemsEvent.class,
             PlayerStatisticIncrementEvent.class
     );
 

@@ -12,7 +12,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import ru.cristalix.enginex.renderer.contexts.Overlay;
+import gg.cristalix.enginex.render.context.type.Overlay;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

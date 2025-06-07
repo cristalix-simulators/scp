@@ -28,6 +28,15 @@ fun getValue(key: String) : String {
 }
 
 tasks {
+    generateI18n {
+        localPath = File(rootProject.rootDir, "localization")
+        constantClass = File(rootProject.rootDir, "/commons/src/main/java/dev/matswuuu/scp/util/SCPi18n.java")
+    }
+    stagingI18n {
+        localPath = File(rootProject.rootDir, "localization")
+        remotePath = "minigame/scp/"
+    }
+
     register("bundleResourcePack") {
         val resourcesPath = "${rootProject.rootDir}/resources"
         val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"

@@ -1,0 +1,15 @@
+sprukkit:
+  wada:
+    menu:
+      top:
+        command: true
+        tops:
+          global:
+            fields:
+              - key: "test"
+                displayName: "test"
+                statOptions:
+                  - key: "kills"
+                    displayName: "kills"
+                  - key: "test"
+                    displayName: "test"

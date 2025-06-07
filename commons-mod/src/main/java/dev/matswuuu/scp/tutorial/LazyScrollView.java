@@ -1,18 +1,18 @@
-package dev.matswuuu.scp.guide;
+package dev.matswuuu.scp.tutorial;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.animation.Animation;
-import ru.cristalix.enginex.element.AbstractElement;
-import ru.cristalix.enginex.element.AbstractLayout;
-import ru.cristalix.enginex.element.VerticalScrollView;
-import ru.cristalix.enginex.event.input.MouseWheelEvent;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.element.AbstractElement;
+import gg.cristalix.enginex.element.layout.AbstractLayout;
+import gg.cristalix.enginex.element.scrollview.type.VerticalScrollView;
+import gg.cristalix.enginex.event.input.MouseWheelEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -48,17 +48,17 @@ public class LazyScrollView<T extends AbstractLayout<T>> extends VerticalScrollV
         setSize(new V3(1244, 500, 0));
         setInteractive(true);
 
-        handle.setColor(Palette.getPaletteByColor(Palette.BACKGROUND_COLOR).getHoverColor().alpha(1));
+        handle.setColor(Palette.getHoverColor(Palette.BACKGROUND_COLOR).alpha(1));
         bar.setColor(Palette.BACKGROUND_COLOR);
 
         handle.setSizeX(6);
         bar.setSize(new V3(6, 896, 0));
 
-        bar.setPos(new V3(-26, 0, 0));
+//        bar.setPos(new V3(-26, 0, 0));
         scrollStep = 250;
 
-        handle.setEnabled(false);
-        bar.setEnabled(false);
+//        handle.setEnabled(false);
+//        bar.setEnabled(false);
     }
 
     private void registerEvents() {

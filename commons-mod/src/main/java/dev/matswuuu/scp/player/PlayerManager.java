@@ -8,7 +8,7 @@ import dev.xdark.clientapi.event.entity.PlayerSprint;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.Enginex;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE)

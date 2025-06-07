@@ -3,7 +3,7 @@ package dev.matswuuu.scp.item.weapon.gun;
 import dev.xdark.clientapi.entity.Entity;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.UUID;
 

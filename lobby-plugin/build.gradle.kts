@@ -28,11 +28,11 @@ dependencies {
     implementation(project(":commons-plugin"))
     implementation(libs.sprukkit.multiarena.lobby)
 
-    implementation("ru.cristalix.core:unsafe:1.4.9")
-    implementation("ru.cristalix.core:public:1.5.7")
+//    implementation("ru.cristalix.core:unsafe:1.7.2")
+//    implementation("ru.cristalix.core:public:1.5.7")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
-    implementation("ru.cristalix.core:common:1.1.10")
-    implementation("ru.cristalix.core:brigadier:1.4.9")
+//    implementation("ru.cristalix.core:common:1.7.2")
+//    implementation("ru.cristalix.core:brigadier:1.4.9")
 
 //    implementation(libs.spring.cloud.starter.config)
 //    implementation(libs.spring.boot.starter.web)

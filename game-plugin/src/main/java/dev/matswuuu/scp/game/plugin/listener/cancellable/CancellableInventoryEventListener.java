@@ -32,8 +32,13 @@ public class CancellableInventoryEventListener<T extends InventoryEvent & Cancel
     @Override
     public void onEvent(T event) {
         var player = event.getView().getPlayer();
-        var cancelled = CANCELLABLE_EVENTS.contains(event.getClass())
-                && player.getGameMode() != GameMode.CREATIVE;
+        var survival = player.getGameMode() != GameMode.CREATIVE;
+        var cancelled = CANCELLABLE_EVENTS.contains(event.getClass()) && survival;
+
+        if (event instanceof InventoryClickEvent clickEvent) {
+            if (clickEvent.getSlot() == 40) cancelled = survival;
+        }
+
         if (cancelled) {  // Set only if cancelled
             event.setCancelled(true);
         }

@@ -4,9 +4,9 @@ import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import lombok.val;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.renderer.contexts.PostOverlay;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.render.context.type.PostOverlay;
+import gg.cristalix.enginex.math.V3;
 
 @Component
 public class ItemTooltipRenderCustomEventListener implements Manager {

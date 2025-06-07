@@ -25,9 +25,7 @@ sprukkitManagement {
 }
 
 sprukkit {
-    i18n.apply {
-        isDirectRegistration = true
-    }
+    i18n.isDirectRegistration = true
 }
 
 ext {
@@ -51,7 +49,7 @@ tasks {
     }
 
     generateResourcesConfig {
-        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version"
+        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version/"
         assetsDir = File(projectDir.parent, "resources")
     }
 

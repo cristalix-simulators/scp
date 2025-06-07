@@ -25,7 +25,7 @@ dependencies {
     api(project(":commons"))
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
-    api("ru.cristalix:enginex:4.11.27")
+    api("gg.cristalix:enginex:5.1.2")
 }
 
 tasks {

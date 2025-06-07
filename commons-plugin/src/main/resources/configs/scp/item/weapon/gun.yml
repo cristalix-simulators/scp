@@ -81,6 +81,7 @@ scp:
       rechargeDuration: "pt0s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 20
+      bulletRadius: 0.5
       bulletType: "energy"
       startTime: "pt4s"
       enabledTime: "pt10s"

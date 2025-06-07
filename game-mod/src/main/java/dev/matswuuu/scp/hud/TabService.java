@@ -11,21 +11,28 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
-import ru.cristalix.enginex.Enginex;
-import ru.cristalix.enginex.element.*;
-import ru.cristalix.enginex.event.element.LayoutRescaleEvent;
-import ru.cristalix.enginex.event.tick.PreTickEvent;
-import ru.cristalix.enginex.renderer.contexts.TabContext;
-import ru.cristalix.enginex.util.LayoutPriority;
-import ru.cristalix.enginex.util.Relative;
-import ru.cristalix.enginex.util.color.MinecraftColor;
-import ru.cristalix.enginex.util.color.Palette;
-import ru.cristalix.enginex.util.math.V3;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.element.*;
+import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
+import gg.cristalix.enginex.render.context.type.TabContext;
+import gg.cristalix.enginex.element.layout.LayoutPriority;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.color.palette.MinecraftColor;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.math.V3;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.stream.Collectors;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.carved.CarvedRectangle;
+import gg.cristalix.enginex.element.layout.type.GridLayout;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.Image;
+import gg.cristalix.enginex.element.Rectangle;
+import gg.cristalix.enginex.element.player.PlayerHead;
 
 @Component
 public class TabService implements Manager {

@@ -1,8 +1,7 @@
-package dev.matswuuu.scp.guide;
+package dev.matswuuu.scp.tutorial;
 
 import lombok.Builder;
 import lombok.Value;
-import lombok.extern.jackson.Jacksonized;
 
 import java.util.ArrayList;
 import java.util.List;
