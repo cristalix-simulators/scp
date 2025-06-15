@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import org.springframework.aot.hint.annotation.Reflective;
 

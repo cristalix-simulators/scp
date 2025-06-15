@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;

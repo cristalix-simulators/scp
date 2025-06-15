@@ -1,19 +1,14 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.scheduling.TaskScheduler;
 import org.springframework.scheduling.config.FixedRateTask;
-import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 import org.springframework.stereotype.Component;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.util.ArrayList;
 import java.util.Collection;
 
 @Component

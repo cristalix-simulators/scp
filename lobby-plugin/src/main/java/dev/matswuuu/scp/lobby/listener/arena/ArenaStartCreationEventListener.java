@@ -18,14 +18,15 @@ public class ArenaStartCreationEventListener
 
     @Override
     public void onEvent(ArenaStartCreationEvent event) {
-//        var arenaProperties = event.getArenaProperties();
+//        var arenaProperties = event.getArenaInfo();
 //        var playerSettings = arenaProperties.getPlayerSettings();
 
-        for (var playerId : event.getPlayers()) {
+//        for (var playerId : event.getPlayers()) {
 //            var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(playerId);
 //            var role = roleService.getChosenRole(gamePlayer);
 //            var settings = playerSettings.computeIfAbsent(playerId, _ -> new HashMap<>());
 //            settings.put("role", role.name());
+//        todo: set player role using profile properties
         }
     }
 

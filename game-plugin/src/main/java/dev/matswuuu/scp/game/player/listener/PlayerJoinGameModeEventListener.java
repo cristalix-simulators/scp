@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin.player.listener;
+package dev.matswuuu.scp.game.player.listener;
 
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import org.bukkit.GameMode;

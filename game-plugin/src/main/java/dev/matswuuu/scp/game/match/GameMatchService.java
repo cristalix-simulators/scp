@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin.match;
+package dev.matswuuu.scp.game.match;
 
 import dev.matswuuu.scp.plugin.entity.match.MatchData;
 import lombok.AccessLevel;

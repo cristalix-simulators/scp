@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration;

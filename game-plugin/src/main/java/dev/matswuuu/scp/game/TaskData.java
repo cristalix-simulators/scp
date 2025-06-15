@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import org.springframework.scheduling.config.FixedRateTask;
 import org.springframework.scheduling.config.OneTimeTask;

@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

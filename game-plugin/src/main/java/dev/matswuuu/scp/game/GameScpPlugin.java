@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.annotation.SprukkitApplication;

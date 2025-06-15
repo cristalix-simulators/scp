@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin;
+package dev.matswuuu.scp.game;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;

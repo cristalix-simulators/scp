@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin.role;
+package dev.matswuuu.scp.game.role;
 
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
 import dev.matswuuu.scp.plugin.service.role.RoleService;

@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin.listener.cancellable;
+package dev.matswuuu.scp.game.listener.cancellable;
 
 import com.destroystokyo.paper.event.player.*;
 import com.destroystokyo.paper.loottable.LootableInventoryReplenishEvent;

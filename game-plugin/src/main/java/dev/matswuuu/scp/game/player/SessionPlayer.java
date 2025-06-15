@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.plugin.player;
+package dev.matswuuu.scp.game.player;
 
 public class SessionPlayer {
 
