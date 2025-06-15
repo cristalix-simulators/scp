@@ -8,7 +8,7 @@ import dev.matswuuu.scp.plugin.item.data.weapon.gun.ShotBullet;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.util.Constant;
-import dev.matswuuu.scp.util.MessageChannel;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.BlockUtils;
@@ -102,7 +102,7 @@ public class GunService {
         var bullet = new ShotBullet(gamePlayer.getId(), gun, direction, location);
         shotBullets.add(bullet);
 
-        ModTransferManager.get().sendAll(MessageChannel.GUN_SHOOT, player.getWorld(), player.getEntityId());
+        ModTransferManager.get().sendAll(SCPChannel.GUN_SHOOT, player.getWorld(), player.getEntityId());
     }
 
     public void shoot(SCPPlayer gamePlayer) {

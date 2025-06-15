@@ -5,14 +5,22 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.entity.PlayerJump;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
+import dev.xdark.clientapi.event.inventory.WindowClick;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
+import dev.xdark.clientapi.event.render.RecipeBookRender;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.Enginex;
+import lombok.val;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class PlayerManager implements Manager {
+
+    private static final List<Integer> DISABLED_SLOTS = Arrays.asList(0, 1, 2, 3, 4, 45);
 
     long unconfusedTime;
 
@@ -27,6 +35,10 @@ public class PlayerManager implements Manager {
         Enginex.registerEvent(PlayerSprint.class, event ->
                 event.setSprinting(event.isSprinting() && unconfusedTime == 0)
         );
+        Enginex.registerEvent(WindowClick.class, event -> {
+            val slot = event.getSlot();
+            event.setCancelled(DISABLED_SLOTS.contains(slot));
+        });
     }
 
     public void setConfused(long removeTime) {

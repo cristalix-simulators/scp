@@ -3,13 +3,16 @@ package dev.matswuuu.scp;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
+import dev.matswuuu.twindetector.HardwareService;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.block.BlockRightClick;
 import dev.xdark.clientapi.event.chat.ChatSend;
+import dev.xdark.clientapi.event.render.RenderTickPost;
 import dev.xdark.clientapi.text.Text;
 import dev.xdark.clientapi.util.ActionResult;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
 import ru.cristalix.enginex.utils.RandomUtils;
@@ -21,8 +24,11 @@ public class Test2 implements Manager {
 
     @Override
     public void initialize() {
+
+
         Enginex.sendChatMessage("§ato disable/enable rgb write: /rgb");
         Enginex.registerEvent(ChatSend.class, event -> {
+
             if (!event.getMessage().equals("/rgb")) return;
             rgb = !rgb;
             Enginex.sendChatMessage("§crgb state: " + rgb);
@@ -38,7 +44,7 @@ public class Test2 implements Manager {
             event.setResult(ActionResult.FAIL);
         });
 
-        Enginex.getTimerManager().every(1, self -> {
+        Enginex.registerEvent(RenderTickPost.class, event -> {
             if (!rgb) return;
             for (val e : Enginex.getWorld().getLoadedEntityList()) {
                 if (!(e instanceof EntityPlayer)) continue;

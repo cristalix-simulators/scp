@@ -3,7 +3,7 @@ package dev.matswuuu.scp.item.weapon.gun;
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.util.BlockUtil;
 import dev.matswuuu.scp.util.Constant;
-import dev.matswuuu.scp.util.MessageChannel;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
@@ -107,7 +107,7 @@ public class GunService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                MessageChannel.GUN_SHOOT,
+                SCPChannel.GUN_SHOOT,
                 int.class, this::shoot
         );
     }

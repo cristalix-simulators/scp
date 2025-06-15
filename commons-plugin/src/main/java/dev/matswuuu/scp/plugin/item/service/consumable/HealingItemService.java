@@ -5,7 +5,7 @@ import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.item.data.consumable.ConsumingItem;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
-import dev.matswuuu.scp.util.MessageChannel;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -66,7 +66,7 @@ public class HealingItemService {
             stateMap.put(PlayerState.HEALING, activationTime);
 
             var itemNbt = NBTUtils.getString(item, "scp");
-            ModTransferManager.get().send(MessageChannel.CONSUMABLE_ITEM_USE, player, itemNbt, usageDuration);
+            ModTransferManager.get().send(SCPChannel.CONSUMABLE_ITEM_USE, player, itemNbt, usageDuration);
         }
 
         var consumingItem = new ConsumingItem(gamePlayer.getId(), item, activationTime);

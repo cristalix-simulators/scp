@@ -13,6 +13,4 @@ spring:
 sprukkit:
   data:
     mongodb:
-      gamePlayerClass: "dev.matswuuu.scp.lobby.plugin.player.data.SCPGamePlayer"
-      collectionName: ${MONGO_COLLECTION}
       timeoutEnabled: false

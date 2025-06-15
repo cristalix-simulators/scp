@@ -14,8 +14,12 @@ java {
 dependencies {
     implementation(project(":commons"))
     api(libs.sprukkit.multiarena.commons)
-    api("dev.matswuuu.sprukkit:sprukkit-plugin:0.0.8")
+    api(libs.sprukkit)
     api("dev.matswuuu.twindetector:server:1.0.0")
+
+//    // For overriding old mongo version in Core
+//    compileOnlyApi("org.mongodb:mongodb-driver-core:5.4.0")
+//    compileOnlyApi("org.mongodb:mongodb-driver-reactivestreams:5.4.0")
 }
 
 tasks {

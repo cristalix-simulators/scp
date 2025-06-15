@@ -24,18 +24,20 @@ sprukkitManagement {
     type = SprukkitExtension.Type.PLUGIN
 }
 
+configurations.all {
+    exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
+}
+
 dependencies {
     implementation(project(":commons-plugin"))
     implementation(libs.sprukkit.multiarena.lobby)
 
 //    implementation("ru.cristalix.core:unsafe:1.7.2")
 //    implementation("ru.cristalix.core:public:1.5.7")
+    implementation("ru.cristalix.core:bukkit-api:1.8.4")
+    implementation("ru.cristalix.core:common:1.8.4")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
-//    implementation("ru.cristalix.core:common:1.7.2")
 //    implementation("ru.cristalix.core:brigadier:1.4.9")
-
-//    implementation(libs.spring.cloud.starter.config)
-//    implementation(libs.spring.boot.starter.web)
 }
 
 tasks {
@@ -50,11 +52,14 @@ tasks {
     jar {
         dependsOn(":commons-plugin:jar")
 
-        from(configurations.runtimeClasspath.get().map {
-            if (it.isDirectory) it else zipTree(it)
-        })
+        val excludeDependencies = setOf("mongodb-driver", "mongo-java-driver", "bson")
+        from(configurations.runtimeClasspath.get()
+            .filterNot { excludeDependencies.contains(it.name) }
+            .map { if (it.isDirectory) it else zipTree(it) })
 
         exclude("META-INF/*.RSA", "META-INF/*.SF")
+        exclude("**/org/bson/**")
+        exclude("**/com/mongodb/**")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         archiveFileName = project.ext.get("fileName") as String

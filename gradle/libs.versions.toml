@@ -4,7 +4,6 @@ spring = "3.4.0"
 spring-dependency-management = "1.1.6"
 sprukkit = "0.0.8"
 cristalix-bundler = "6.0.7"
-ssh = "2.11.2"
 wada = "3.10.2"
 
 [plugins]
@@ -19,7 +18,7 @@ spring-cloud-config-server = { group = "org.springframework.cloud", name = "spri
 spring-cloud-starter-config = { group = "org.springframework.cloud", name = "spring-cloud-starter-config", version = "4.2.0" }
 spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2" }
 
-sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version.ref = "sprukkit" }
+sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }

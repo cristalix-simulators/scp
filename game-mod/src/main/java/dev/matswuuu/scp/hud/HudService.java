@@ -3,7 +3,7 @@ package dev.matswuuu.scp.hud;
 import dev.matswuuu.scp.hud.element.BottomHud;
 import dev.matswuuu.scp.hud.element.UsingItemElement;
 import dev.matswuuu.scp.player.PlayerManager;
-import dev.matswuuu.scp.util.MessageChannel;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -30,7 +30,7 @@ public class HudService implements Manager {
     @Override
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
-                MessageChannel.CONSUMABLE_ITEM_USE,
+                SCPChannel.CONSUMABLE_ITEM_USE,
                 AdvancedByteBuf.class, this::addUsingItem
         );
     }
