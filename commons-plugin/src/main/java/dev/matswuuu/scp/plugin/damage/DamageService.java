@@ -2,6 +2,7 @@ package dev.matswuuu.scp.plugin.damage;
 
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
+import dev.matswuuu.scp.plugin.role.RoleService;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +32,11 @@ public class DamageService {
     public void damage(SCPPlayer gamePlayer, SCPPlayer damager, double damage) {
         var targetPlayer = gamePlayer.getPlayer();
         var damagerPlayer = damager.getPlayer();
-        // todo: check if players are in one team
-        damage(targetPlayer, damagerPlayer, damage);
+        var targetGroup = targetPlayer.getRole().getGroup();
+        var damagerGroup = damagerPlayer.getRole().getGroup();
+        if (!targetGroup.equals(damagerGroup)) {
+            damage(targetPlayer, damagerPlayer, damage);
+        }
     }
 
     public void damage(LivingEntity entity, SCPPlayer damager, double damage) {

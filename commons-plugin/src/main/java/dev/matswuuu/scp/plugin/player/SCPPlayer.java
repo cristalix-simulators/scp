@@ -1,10 +1,8 @@
 package dev.matswuuu.scp.plugin.player;
 
+import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
@@ -12,16 +10,15 @@ import org.bukkit.entity.Player;
 
 import java.util.*;
 
-@Setter
-@Getter
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@RequiredArgsConstructor
 public class SCPPlayer implements Cooldownable {
 
     final UUID id;
 
     Map<String, Long> cooldownMap = new HashMap<>();
     StateMap stateMap = new StateMap();
+    Role role;
 
     int stamina;
 
