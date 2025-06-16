@@ -3,18 +3,27 @@ scp:
     lastMatch: 10
     roles:
       - name: "complex-guard"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: 0.5
+        health: 120
+#        inventory:
 
       - name: "scientist"
-      - name: "specialist"
-
-      - name: "private"
-      - name: "sergeant"
-      - name: "captain"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: 0.4
+        health: 100
+#      - name: "specialist"
+#
+#      - name: "private"
+#      - name: "sergeant"
+#      - name: "captain"
 
     # Chaos
-      - name: "d-class"
-      - name: "spy-chaos"
-      - name: "traveller"
-      - name: "marauder"
-      - name: "rifleman"
-      - name: "repressor"
+#      - name: "d-class"
+#      - name: "spy-chaos"
+#      - name: "traveller"
+#      - name: "marauder"
+#      - name: "rifleman"
+#      - name: "repressor"

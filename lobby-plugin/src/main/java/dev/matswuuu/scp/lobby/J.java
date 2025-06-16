@@ -11,10 +11,14 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerPostJoinEvent;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.permissions.GroupType;
+import ru.cristalix.core.permissions.IGroup;
+import ru.cristalix.core.permissions.IPermissionService;
 import sun.misc.Unsafe;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.Collection;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;

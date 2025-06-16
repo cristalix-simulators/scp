@@ -18,8 +18,7 @@ spring-cloud-config-server = { group = "org.springframework.cloud", name = "spri
 spring-cloud-starter-config = { group = "org.springframework.cloud", name = "spring-cloud-starter-config", version = "4.2.0" }
 spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2" }
 
-#sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
-sprukkit = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.8" }
+sprukkit-plugin = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }

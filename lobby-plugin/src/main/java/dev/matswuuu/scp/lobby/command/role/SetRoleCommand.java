@@ -44,6 +44,8 @@ public class SetRoleCommand {
             return;
         }
 
+        if (role.equals("null")) role = null;
+
         if (roleService.getRole(role) == null) {
             sender.sendMessage("Role not found");
         } else {

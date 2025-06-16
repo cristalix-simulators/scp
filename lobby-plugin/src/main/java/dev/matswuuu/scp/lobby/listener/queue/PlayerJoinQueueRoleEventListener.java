@@ -3,8 +3,8 @@ package dev.matswuuu.scp.lobby.listener.queue;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.role.LobbyRoleService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import dev.matswuuu.sprukkit.multiarena.event.queue.PlayerJoinQueueEvent;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -20,8 +20,11 @@ public class PlayerJoinQueueRoleEventListener
 
     @Override
     public void onEvent(PlayerJoinQueueEvent event) {
-        var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(event.getPlayer());
-//        roleService.getChosenRole(gamePlayer);
+        var player = event.getPlayer();
+        var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(player);
+        var metadata = event.getTransferMetadata();
+        var role = roleService.getChosenRole(gamePlayer);
+        metadata.put("scp.role", role.name());
     }
 
 }

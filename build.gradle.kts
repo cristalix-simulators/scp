@@ -130,6 +130,10 @@ allprojects {
         }
     }
 
+    configurations.all {
+        exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
+    }
+
     dependencies {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)

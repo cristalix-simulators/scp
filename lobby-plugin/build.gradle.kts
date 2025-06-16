@@ -24,10 +24,6 @@ sprukkitManagement {
     type = SprukkitExtension.Type.PLUGIN
 }
 
-configurations.all {
-    exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
-}
-
 dependencies {
     implementation(project(":commons-plugin"))
     implementation(libs.sprukkit.multiarena.lobby)

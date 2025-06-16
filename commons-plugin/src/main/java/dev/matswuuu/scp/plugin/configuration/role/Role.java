@@ -2,16 +2,17 @@ package dev.matswuuu.scp.plugin.configuration.role;
 
 import ru.cristalix.core.display.messages.MovementInput;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public record Role(String name, // e.g. SCP-096-2
-                   String group, // e.g. SCP
-                   String subgroup,// e.g. SCP-096
+public record Role(String name, // e.g. SCP-096-2, complex-guard
+                   String group, // e.g. SCP, MTF
+                   String subgroup,// e.g. SCP-096, MTF
                    double probability,
                    int health,
                    Set<Movement> disableMovements,
-                   Map<Integer, InventoryItemProperties> inventory) {
+                   List<InventoryItemProperties> inventory) {
 
     public MovementInput movementInput() {
         return MovementInput.builder()

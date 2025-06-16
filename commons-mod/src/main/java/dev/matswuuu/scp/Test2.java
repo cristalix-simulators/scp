@@ -26,38 +26,38 @@ public class Test2 implements Manager {
     public void initialize() {
 
 
-        Enginex.sendChatMessage("§ato disable/enable rgb write: /rgb");
-        Enginex.registerEvent(ChatSend.class, event -> {
-
-            if (!event.getMessage().equals("/rgb")) return;
-            rgb = !rgb;
-            Enginex.sendChatMessage("§crgb state: " + rgb);
-
-            if (!rgb) {
-                for (val e : Enginex.getWorld().getLoadedEntityList()) {
-                    e.setGlowing(false);
-                }
-            }
-        });
-        Enginex.registerEvent(BlockRightClick.class, event -> {
-            val pos = event.getPosition();
-            event.setResult(ActionResult.FAIL);
-        });
-
-        Enginex.registerEvent(RenderTickPost.class, event -> {
-            if (!rgb) return;
-            for (val e : Enginex.getWorld().getLoadedEntityList()) {
-                if (!(e instanceof EntityPlayer)) continue;
-
-                val player = (EntityPlayer) e;
-                val r = RandomUtils.nextDouble(0, 1);
-                val g = RandomUtils.nextDouble(0, 1);
-                val b = RandomUtils.nextDouble(0, 1);
-
-                player.setGlowColor(new Color(r, g, b).getDecimal());
-                player.setGlowing(true);
-            }
-        });
+//        Enginex.sendChatMessage("§ato disable/enable rgb write: /rgb");
+//        Enginex.registerEvent(ChatSend.class, event -> {
+//
+//            if (!event.getMessage().equals("/rgb")) return;
+//            rgb = !rgb;
+//            Enginex.sendChatMessage("§crgb state: " + rgb);
+//
+//            if (!rgb) {
+//                for (val e : Enginex.getWorld().getLoadedEntityList()) {
+//                    e.setGlowing(false);
+//                }
+//            }
+//        });
+//        Enginex.registerEvent(BlockRightClick.class, event -> {
+//            val pos = event.getPosition();
+//            event.setResult(ActionResult.FAIL);
+//        });
+//
+//        Enginex.registerEvent(RenderTickPost.class, event -> {
+//            if (!rgb) return;
+//            for (val e : Enginex.getWorld().getLoadedEntityList()) {
+//                if (!(e instanceof EntityPlayer)) continue;
+//
+//                val player = (EntityPlayer) e;
+//                val r = RandomUtils.nextDouble(0, 1);
+//                val g = RandomUtils.nextDouble(0, 1);
+//                val b = RandomUtils.nextDouble(0, 1);
+//
+//                player.setGlowColor(new Color(r, g, b).getDecimal());
+//                player.setGlowing(true);
+//            }
+//        });
     }
 
 }
