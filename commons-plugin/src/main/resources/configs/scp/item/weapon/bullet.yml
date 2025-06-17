@@ -1,21 +1,20 @@
 scp:
-  weapon:
-    bullet:
-      - name: "9x19mm"
-        maxAmount: -1
-      - name: "44-MAG-(FMJ)"
-        maxAmount: -1
-      - name: "5.56x45mm"
-        maxAmount: -1
-      - name: "7.62x39mm"
-        maxAmount: -1
-      - name: "7.62x39mm"
-        maxAmount: -1
-      - name: "12/70-Buckshot"
-        maxAmount: -1
-      - name: "micro-hid-bullet"
-        maxAmount: -1
-      - name: "9x19mm"
-        maxAmount: -1
-      - name: "9x19mm"
-        maxAmount: -1
+  item:
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "9x19mm"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "44-MAG-(FMJ)"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "5.56x45mm"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "7.62x39mm"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "7.62x39mm"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "12/70-Buckshot"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "micro-hid-bullet"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "9x19mm"
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
+      name: "9x19mm"

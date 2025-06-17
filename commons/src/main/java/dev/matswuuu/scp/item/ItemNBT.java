@@ -14,6 +14,16 @@ public class ItemNBT {
     public final String NAME = registerNbt("name");
     public final String TYPE = registerNbt("type");
 
+    public final String CARD_TYPE = registerNbt("card");
+    public final String CARD_ACCESS_LEVEL = registerNbt("access-level");
+
+    public final String LINKING_DEVICE_TYPE = registerNbt("linking-device");
+    public final String LINKING_DEVICE_DURATION = registerNbt("linking-device-duration");
+    public final String LINKING_DEVICE_MAX_DISTANCE = registerNbt("linking-device-max-distance");
+    public final String LINKING_DEVICE_MAX_SLOW = registerNbt("linking-device-slow");
+
+    public final String BULLET_TYPE = registerNbt("bullet");
+
     public final String GUN_TYPE = registerNbt("gun");
     public final String GUN_BULLETS_CAPACITY = registerNbt("bullets-capacity");
     public final String GUN_DAMAGE = registerNbt("damage");

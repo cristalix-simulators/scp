@@ -18,14 +18,9 @@ public abstract class GrenadeNbtProvider<T extends GrenadeDefinition>
 
     @Override
     public List<String> getLore(T itemDefinition) {
-        var explosionTime = TimeFormatter.ofMilliseconds(itemDefinition.getExplosionTime())
-                .with(TimeFormatter.TimeField.SECOND)
-                .with(TimeFormatter.TimeField.MILLISECOND)
-                .get();
-
         var lore = new ArrayList<String>();
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GRENADE_RADIUS), FormatUtil.format(itemDefinition.getRadius())));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GRENADE_EXPLOSION_TIME), explosionTime));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GRENADE_EXPLOSION_TIME), formatDuration(itemDefinition.getExplosionTime())));
         return lore;
     }
 

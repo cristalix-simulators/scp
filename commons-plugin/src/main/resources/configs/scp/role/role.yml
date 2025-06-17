@@ -10,12 +10,15 @@ scp:
         inventory:
           - itemId: "fsp-9"
             amount: 1
-#          - itemId: "9x19mm"
-#            amount: 90
+          - itemId: "9x19mm"
+            amount: 90
           - itemId: "first-aid"
             amount: 1
           - itemId: "flash-grenade"
-            amount: 1 # связ устр, card 3 tier
+            amount: 1
+          - itemId: "card-3"
+            amount: 1
+            # связ устр
       - name: "scientist"
         group: "MTF"
         subgroup: "MTF"

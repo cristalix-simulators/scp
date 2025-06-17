@@ -1,0 +1,20 @@
+sc:
+  item:
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-1"
+      accessLevel: 1
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-2"
+      accessLevel: 2
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-3"
+      accessLevel: 3
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-4"
+      accessLevel: 4
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-5"
+      accessLevel: 5
+    - itemClass: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+      name: "card-6"
+      accessLevel: 6

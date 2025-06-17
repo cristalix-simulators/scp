@@ -8,6 +8,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import org.bukkit.Particle;
 
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 @SuperBuilder
@@ -21,6 +22,6 @@ public abstract class GrenadeDefinition extends ItemDefinition {
     @Builder.Default
     double speedMultiplier = 1;
     @Builder.Default
-    long explosionTime = TimeUnit.SECONDS.toMillis(3);
+    Duration explosionTime = Duration.ofSeconds(3);
 
 }
