@@ -24,7 +24,7 @@ public class PlayerJoinQueueRoleEventListener
         var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(player);
         var metadata = event.getTransferMetadata();
         var role = roleService.getChosenRole(gamePlayer);
-        metadata.put("scp.role", role.name());
+        metadata.put("scp.role", role.getName());
     }
 
 }

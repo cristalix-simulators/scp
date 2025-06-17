@@ -8,7 +8,7 @@ import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.donate.service.DonateService;
 import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
-import dev.matswuuu.scp.plugin.service.role.RoleService;
+import dev.matswuuu.scp.plugin.role.RoleService;
 import dev.matswuuu.scp.plugin.utils.collection.CollectionUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -61,7 +61,7 @@ public class LobbyRoleService extends RoleService {
         var availableRoles = new ArrayList<Role>();
 
         for (var role : roleConfiguration.getRoles()) {
-            var name = role.name();
+            var name = role.getName();
             if (!donateService.isDonate(name) || purchasedRoles.contains(name)) {
                 availableRoles.add(role);
             }
@@ -75,7 +75,7 @@ public class LobbyRoleService extends RoleService {
         var roleName = chosenRoles.getIfPresent(playerId);
         if (roleName == null) {
             var randomRole = randomizeRole(gamePlayer);
-            chosenRoles.put(playerId, randomRole.name());
+            chosenRoles.put(playerId, randomRole.getName());
             return randomRole;
         } else {
             return getRole(roleName);
@@ -117,16 +117,16 @@ public class LobbyRoleService extends RoleService {
         var rolesWinRate = HashBasedTable.<String, String, Double>create();
 
         for (var role : availableRoles) {
-            var name = role.name();
-            var group = role.group();
-            var subgroup = role.subgroup();
+            var name = role.getName();
+            var group = role.getGroup();
+            var subgroup = role.getSubgroup();
 
             roleDataMap.putIfAbsent(name, new RoleData());
             var roleData = roleDataMap.get(name);
             var lastIndex = matches.indexOf(roleData.getLastMatchId());
 
             // ((количество игр) - (последняя игра на роли)) * (шанс роли)
-            var amount = (int) ((matches.size() - lastIndex) * role.probability());
+            var amount = (int) ((matches.size() - lastIndex) * role.getProbability());
             lastRoles.put(group, subgroup, amount);
             rolesWinRate.put(group, subgroup, roleData.getWinRate());
         }
@@ -159,8 +159,11 @@ public class LobbyRoleService extends RoleService {
 
         var finalSubgroup = subgroup;
         var roles = availableRoles.stream()
-                .filter(role -> role.subgroup().equals(finalSubgroup))
+                .filter(role -> role.getSubgroup().equals(finalSubgroup))
                 .toList();
+
+        System.out.println(gamePlayer.getId() + " " + roles);
+
         return CollectionUtils.getRandomElement(roles);
     }
 

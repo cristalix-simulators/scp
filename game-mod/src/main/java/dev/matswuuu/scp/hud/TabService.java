@@ -1,18 +1,16 @@
 package dev.matswuuu.scp.hud;
 
+import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.listener.properties.ModPreInitializedPropertiesListener;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.network.PluginMessage;
 import dev.xdark.clientapi.network.NetworkPlayerInfo;
+import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.element.*;
 import gg.cristalix.enginex.event.element.LayoutRescaleEvent;
 import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.render.context.type.TabContext;
@@ -22,20 +20,20 @@ import gg.cristalix.enginex.color.palette.MinecraftColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.math.V3;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.*;
 import java.util.stream.Collectors;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
-import gg.cristalix.enginex.element.Image;
-import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.player.PlayerHead;
 
 @Component
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequiredArgsConstructor
 public class TabService implements Manager {
+
+    Text groupsText;
 
     private int getPriority(NetworkPlayerInfo playerInfo) {
         val profile = playerInfo.getGameProfile();
@@ -47,14 +45,15 @@ public class TabService implements Manager {
 
     @Override
     public void initialize() {
-        val cristalixText = new Text("§9\uE0F7§7 0 §2\uE0F7§7 0 §c\uE0F7§7 0") // todo: change to real nums
+        groupsText = new Text()
                 .setColor(MinecraftColor.MINECRAFT_7)
                 .setOriginAndAlign(Relative.CENTER);
+        updateGroups(new HashMap<>());
         val topCarved = new CarvedRectangle()
                 .setCarveCorners(true, true, false, false)
                 .setColor(Palette.BLACK.alpha(0.72))
                 .setOutlineColor(Palette.WHITE_28)
-                .addChild(cristalixText);
+                .addChild(groupsText);
 
         val playerListLayout = new GridLayout(LayoutPriority.VERTICAL, 8, 4)
                 .setCarveSize(0)
@@ -73,14 +72,14 @@ public class TabService implements Manager {
             }
         });
 
-        val rolesText = new Text("\uE215\uE216 §bCristalix §rSCP")
+        val cristalixText = new Text(SCPi18n.SCP_GAME_TAB_TOOLTIP)
                 .setOriginAndAlign(Relative.CENTER);
         val bottomCarved = new CarvedRectangle()
                 .setCarveCorners(false, false, true, true)
                 .setCarveOutlines(false, true, true, true)
                 .setColor(Palette.BLACK.alpha(0.72))
                 .setOutlineColor(Palette.WHITE_28)
-                .addChild(rolesText);
+                .addChild(cristalixText);
         val rootElement = new VerticalLayout()
                 .setInset(4)
                 .setPos(new V3(0, 16))
@@ -119,6 +118,14 @@ public class TabService implements Manager {
                 .setCarveOutlines(false, true, true, true)
                 .setOutlineColor(Palette.WHITE_28)
                 .addChild(skinImage, nameText, pingText);
+    }
+
+    public void updateGroups(Map<String, Integer> groups) {
+        groupsText.setValue(I18n.of(SCPi18n.SCP_GAME_TAB_ROLES,
+                groups.getOrDefault("mtf", 0),
+                groups.getOrDefault("chaos", 0),
+                groups.getOrDefault("scp", 0))
+        );
     }
 
 }

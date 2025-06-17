@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.hud;
 
-import dev.matswuuu.scp.hud.element.BottomHud;
+import dev.matswuuu.scp.hud.element.StatsContainer;
 import dev.matswuuu.scp.hud.element.UsingItemElement;
 import dev.matswuuu.scp.player.PlayerManager;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -9,6 +9,7 @@ import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -19,7 +20,8 @@ import gg.cristalix.enginex.render.context.type.Overlay;
 @RequiredArgsConstructor
 public class HudService implements Manager {
 
-    BottomHud hud = new BottomHud();
+    @Getter
+    StatsContainer hud = new StatsContainer();
     PlayerManager playerManager;
 
     @Override

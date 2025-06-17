@@ -12,7 +12,7 @@ java {
 }
 
 dependencies {
-    implementation(project(":commons"))
+    api(project(":commons"))
     api(libs.sprukkit.multiarena.commons)
     api(libs.sprukkit.plugin)
     api("dev.matswuuu.twindetector:server:1.0.0")

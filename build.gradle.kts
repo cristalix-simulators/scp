@@ -30,7 +30,7 @@ fun getValue(key: String) : String {
 tasks {
     generateI18n {
         localPath = File(rootProject.rootDir, "localization")
-        constantClass = File(rootProject.rootDir, "/commons/src/main/java/dev/matswuuu/scp/util/SCPi18n.java")
+        constantClass = File(rootProject.rootDir, "/commons/src/main/java/dev/matswuuu/scp/SCPi18n.java")
     }
     stagingI18n {
         localPath = File(rootProject.rootDir, "localization")

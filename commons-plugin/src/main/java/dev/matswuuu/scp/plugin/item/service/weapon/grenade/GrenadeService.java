@@ -4,6 +4,7 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.item.data.weapon.grenade.ThrownGrenade;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.GrenadeExplodeEvent;
 import dev.matswuuu.scp.plugin.util.EntityUtil;
+import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -70,17 +71,18 @@ public class GrenadeService {
             var player = gamePlayer.getPlayer();
             var spawmLocation = player.getLocation().clone().add(0, 1.25, 0);
 
+            var itemStack = player.getInventory().getItemInMainHand();
+            var clone = ItemUtil.clone(itemStack, v -> v.setAmount(1));
             var grenadeEntity = spawmLocation.getWorld().spawn(spawmLocation, Item.class);
-            var itemStack = player.getInventory().getItemInMainHand().clone();
-            itemStack.setAmount(1);
-            var thrownGrenade = new ThrownGrenade(player.getUniqueId(), grenadeEntity, itemStack);
-
-            grenadeEntity.setItemStack(itemStack);
+            grenadeEntity.setItemStack(clone);
             grenadeEntity.setPickupDelay(150);
+
+            var thrownGrenade = new ThrownGrenade(player.getUniqueId(), grenadeEntity, clone);
             var direction = player.getEyeLocation().getDirection().multiply(thrownGrenade.getSpeed());
             grenadeEntity.setVelocity(direction);
 
             thrownGrenades.add(thrownGrenade);
+            itemStack.setAmount(itemStack.getAmount() - 1);
         }, 1, TimeUnit.SECONDS);
     }
 

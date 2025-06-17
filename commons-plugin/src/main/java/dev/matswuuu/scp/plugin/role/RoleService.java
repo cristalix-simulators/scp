@@ -21,7 +21,7 @@ public class RoleService {
 
     public Role getRole(String name) {
         return roleConfiguration.getRoles().stream()
-                .filter(role -> role.name().equals(name))
+                .filter(role -> role.getName().equals(name))
                 .findFirst()
                 .orElse(null);
     }

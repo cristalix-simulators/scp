@@ -1,22 +1,32 @@
 package dev.matswuuu.scp.game;
 
-import dev.matswuuu.scp.game.player.SessionPlayer;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.core.multiarena.ArenaData;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Setter
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPArena extends SprukkitArena {
 
-    Map<UUID, SessionPlayer> playerMap = new HashMap<>();
+    long timerStart;
 
     public SCPArena(ArenaData data) {
         super(data);
     }
+
+    @Override
+    public ArenaPlayer createPlayer(UUID playerId) {
+        return new SCPSessionPlayer(playerId);
+    }
+
 
 }

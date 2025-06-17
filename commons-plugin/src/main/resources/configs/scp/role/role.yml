@@ -7,13 +7,25 @@ scp:
         subgroup: "MTF"
         probability: 0.5
         health: 120
-#        inventory:
-
+        inventory:
+          - itemId: "fsp-9"
+            amount: 1
+#          - itemId: "9x19mm"
+#            amount: 90
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "flash-grenade"
+            amount: 1 # связ устр, card 3 tier
       - name: "scientist"
         group: "MTF"
         subgroup: "MTF"
         probability: 0.4
         health: 100
+        inventory:
+           # card 2 tier
+          - itemId: "first-aid"
+            amount: 1
+
 #      - name: "specialist"
 #
 #      - name: "private"
@@ -21,7 +33,12 @@ scp:
 #      - name: "captain"
 
     # Chaos
-#      - name: "d-class"
+      - name: "d-class"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: 0.4
+        health: 100
+
 #      - name: "spy-chaos"
 #      - name: "traveller"
 #      - name: "marauder"

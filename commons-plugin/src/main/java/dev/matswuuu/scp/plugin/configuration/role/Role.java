@@ -1,18 +1,29 @@
 package dev.matswuuu.scp.plugin.configuration.role;
 
+import dev.matswuuu.scp.plugin.item.configuration.InventoryItem;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.Value;
+import lombok.experimental.FieldDefaults;
 import ru.cristalix.core.display.messages.MovementInput;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public record Role(String name, // e.g. SCP-096-2, complex-guard
-                   String group, // e.g. SCP, MTF
-                   String subgroup,// e.g. SCP-096, MTF
-                   double probability,
-                   int health,
-                   Set<Movement> disableMovements,
-                   List<InventoryItemProperties> inventory) {
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@Data
+public class Role {
+
+    String name; // e.g. SCP-096-2, complex-guard
+    String group; // e.g. SCP, MTF
+    String subgroup; // e.g. SCP-096, MTF
+    double probability;
+    int health;
+    Set<Movement> disableMovements = Set.of();
+    List<InventoryItem> inventory = List.of();
 
     public MovementInput movementInput() {
         return MovementInput.builder()

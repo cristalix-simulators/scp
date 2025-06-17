@@ -13,7 +13,6 @@ import org.springframework.context.annotation.Configuration;
 import java.util.*;
 import java.util.stream.Collectors;
 
-//@ConfigurationProperties("scp.item")
 @Configuration
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

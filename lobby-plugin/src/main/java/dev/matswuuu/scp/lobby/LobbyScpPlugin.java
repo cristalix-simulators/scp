@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.lobby;
 
+import com.destroystokyo.paper.PaperConfig;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.annotation.SprukkitApplication;
 import net.minecraft.server.v1_12_R1.AttributeRanged;

@@ -1,0 +1,5 @@
+scp:
+  timer:
+#    waitingTime: pt30s
+    waitingTime: pt5s
+    speedMultiplier: 0.1

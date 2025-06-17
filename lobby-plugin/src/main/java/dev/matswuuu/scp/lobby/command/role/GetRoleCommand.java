@@ -45,7 +45,7 @@ public class GetRoleCommand {
 
         var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(target);
         var role = roleService.getChosenRole(gamePlayer);
-        sender.sendMessage("%s's role is: %s".formatted(target.getName(), role.name()));
+        sender.sendMessage("%s's role is: %s".formatted(target.getName(), role.getName()));
     }
 
 }

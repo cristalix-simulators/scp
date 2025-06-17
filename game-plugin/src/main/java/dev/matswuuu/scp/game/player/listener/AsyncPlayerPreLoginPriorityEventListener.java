@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.player.listener;
+package dev.matswuuu.scp.game.player.listener;
 
 import com.destroystokyo.paper.profile.ProfileProperty;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -7,14 +7,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
-import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.IPermissionService;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerJoinPriorityEventListener
+public class AsyncPlayerPreLoginPriorityEventListener
         implements BukkitEventListener<AsyncPlayerPreLoginEvent> {
 
     IPermissionService permissionService;

@@ -86,7 +86,6 @@ public class Test {
 
                 var pos = 1;
                 for (IPermissionContext context : contexts) {
-                    System.out.println(context.getId());
                     playersData.add(new PlayerDataTop(
                             pos,
                             context.getId(),

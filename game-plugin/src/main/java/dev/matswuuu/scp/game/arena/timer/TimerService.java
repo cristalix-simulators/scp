@@ -1,0 +1,87 @@
+package dev.matswuuu.scp.game.arena.timer;
+
+import dev.matswuuu.scp.game.GameService;
+import dev.matswuuu.scp.game.SCPArena;
+import dev.matswuuu.scp.game.arena.timer.configuration.TimerProperties;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
+import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+import ru.cristalix.core.multiarena.ArenaStatus;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class TimerService {
+
+    SprukkitArenaController<SprukkitArena> arenaController;
+    GameService gameService;
+    TimerProperties timerProperties;
+
+    @Async
+    @Scheduled(fixedRate = 50)
+    public void updateArenaStatus() {
+        for (var arena : arenaController.getActiveArenas()) {
+            updateArenaStatus((SCPArena) arena);
+        }
+    }
+
+    private void updateArenaStatus(SCPArena arena) {
+        if (arena.getStatus() == ArenaStatus.WAITING_PLAYERS) {
+            var timerStart = arena.getTimerStart();
+            if (timerStart == 0) return;
+
+            if (timerStart + getWaitingTime(arena) < System.currentTimeMillis()) {
+                gameService.startGame(arena);
+            }
+        }
+    }
+
+    private long getWaitingTime(SCPArena arena) {
+        var arenaData = arena.getData();
+        var arenaInfo = arenaData.getInfo();
+        var max = arenaInfo.getMaxPlayers();
+        var waiting = arena.getPlayers().size();
+
+        var waitingTime = timerProperties.getWaitingTime().toMillis();
+        var speedMultiplier = timerProperties.getSpeedMultiplier();
+        return  (long) Math.min(waitingTime,
+                waitingTime * (max - waiting) * speedMultiplier);
+    }
+
+    public void updateTimer(SCPArena arena) {
+        var players = arena.getPlayers();
+        var arenaInfo = arena.getData().getInfo();
+
+        var waiting = players.size();
+        var required = arenaInfo.getMinPlayers();
+        var timerStart = arena.getTimerStart();
+        var timerEnd = 0L;
+
+        if (waiting >= required) {
+            if (timerStart == 0) {
+                timerStart = System.currentTimeMillis();
+                arena.setTimerStart(timerStart);
+            }
+
+            timerEnd = timerStart + getWaitingTime(arena);
+        } else {
+            timerStart = 0;
+            arena.setTimerStart(0);
+        }
+
+        ModTransferManager.get().send(SCPChannel.TIMER_UPDATE, players,
+            waiting,
+            required,
+            timerStart,
+            timerEnd
+        );
+    }
+
+}

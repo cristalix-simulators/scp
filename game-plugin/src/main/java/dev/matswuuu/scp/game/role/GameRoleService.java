@@ -1,14 +1,57 @@
 package dev.matswuuu.scp.game.role;
 
+import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
-import dev.matswuuu.scp.plugin.service.role.RoleService;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.plugin.item.service.ItemService;
+import dev.matswuuu.scp.plugin.role.RoleService;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.display.IDisplayService;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameRoleService extends RoleService {
 
-    public GameRoleService(RoleConfiguration roleConfiguration) {
+    ItemService itemService;
+    IDisplayService displayService;
+
+    public GameRoleService(RoleConfiguration roleConfiguration,
+                           ItemService itemService,
+                           IDisplayService displayService) {
         super(roleConfiguration);
+        this.itemService = itemService;
+        this.displayService = displayService;
+    }
+
+    private void teleportToSpawnLocation(Player player, Role role) {
+        // todo: get role spawn loc and tp player there
+    }
+
+    public void initializePlayerRole(SCPSessionPlayer scpPlayer) {
+        var role = scpPlayer.getRole();
+        var player = scpPlayer.getPlayer();
+
+        displayService.sendMovementInput(scpPlayer.getId(), role.movementInput());
+
+        var playerInventory = player.getInventory();
+        for (var itemProperties : role.getInventory()) {
+            // todo: get player inventory settings (position of each item) for this role and set items
+            var itemId = itemProperties.itemId();
+            var amount = itemProperties.amount();
+            var itemStack = itemService.getItemStack(itemId);
+
+            var amountLeft = amount;
+            while (amountLeft > 0) {
+                var stackSize = Math.min(amountLeft, 64);
+                var stackClone = itemStack.clone();
+                stackClone.setAmount(stackSize);
+                playerInventory.addItem(stackClone);
+                amountLeft -= stackSize;
+            }
+        }
     }
 
 }

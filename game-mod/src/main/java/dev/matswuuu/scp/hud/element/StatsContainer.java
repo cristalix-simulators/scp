@@ -16,11 +16,11 @@ import java.util.stream.Collectors;
 
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BottomHud extends VerticalLayout {
+public class StatsContainer extends VerticalLayout {
 
     VerticalLayout usingItemLayout;
 
-    public BottomHud() {
+    public StatsContainer() {
         usingItemLayout = new VerticalLayout()
                 .setSpacing(8);
 
@@ -48,8 +48,7 @@ public class BottomHud extends VerticalLayout {
             val staminaProgress = player.getCustomNbt().getInteger("stamina") / 100;
             staminaBar.setProgress(staminaProgress);
 
-
-            val removed = usingItemLayout.getChilds().stream()
+            val removed = usingItemLayout.getChildren().stream()
                     .filter(e -> e != null && ((UsingItemElement) e).getProgressBar().getProgress() == 0)
                     .collect(Collectors.toSet());
             usingItemLayout.removeChild(removed);

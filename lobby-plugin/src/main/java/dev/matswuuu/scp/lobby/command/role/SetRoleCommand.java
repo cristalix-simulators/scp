@@ -35,8 +35,8 @@ public class SetRoleCommand {
 
     @CommandHandler
     public void execute(@Sender CommandSender sender,
-                        @Completer(RoleCompleter.class) String role,
-                        @DefaultValue @Completer(PlayerCompleterHandler.class) Player target) {
+                        @DefaultValue @Completer(PlayerCompleterHandler.class) Player target,
+                        @Completer(RoleCompleter.class) String role) {
         if (target == null && sender instanceof Player player) {
             target = player;
         } else if (!(sender instanceof Player)) {
@@ -46,8 +46,8 @@ public class SetRoleCommand {
 
         if (role.equals("null")) role = null;
 
-        if (roleService.getRole(role) == null) {
-            sender.sendMessage("Role not found");
+        if (role != null && roleService.getRole(role) == null) {
+            sender.sendMessage("Role %s not found".formatted(role));
         } else {
             var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(target);
             roleService.setChosenRole(gamePlayer, role);

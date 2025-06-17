@@ -25,7 +25,10 @@ sprukkitManagement {
 }
 
 sprukkit {
-    i18n.isDirectRegistration = true
+    i18n.apply {
+        isDirectRegistration = true
+        localizationDir = File(rootProject.projectDir, "localization")
+    }
 }
 
 ext {
@@ -36,6 +39,7 @@ ext {
 }
 
 dependencies {
+    implementation(project(":commons"))
     implementation(project(":commons-mod"))
 }
 
@@ -50,7 +54,7 @@ tasks {
 
     generateResourcesConfig {
         storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version/"
-        assetsDir = File(projectDir.parent, "resources")
+        assetsDir = File(rootProject.projectDir, "resources")
     }
 
     build {

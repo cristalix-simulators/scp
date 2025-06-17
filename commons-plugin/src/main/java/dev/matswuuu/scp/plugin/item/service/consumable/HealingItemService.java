@@ -5,6 +5,7 @@ import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.item.data.consumable.ConsumingItem;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
+import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -54,23 +55,26 @@ public class HealingItemService {
 
     public void heal(SCPPlayer gamePlayer) {
         var player = gamePlayer.getPlayer();
-        var item = player.getInventory().getItemInMainHand().clone();
+        var itemStack = player.getInventory().getItemInMainHand();
+        var clone = ItemUtil.clone(itemStack, v -> v.setAmount(1));
+
         var stateMap = gamePlayer.getStateMap();
         if (stateMap.containsAnyKey(PlayerState.FLASHED)) return;
 
-        var usageDuration = NBTUtils.getLong(item, ItemNBT.CONSUMABLE_USAGE_DURATION);
+        var usageDuration = NBTUtils.getLong(clone, ItemNBT.CONSUMABLE_USAGE_DURATION);
         var activationTime = System.currentTimeMillis() + usageDuration;
 
         if (usageDuration > 0) {
             if (stateMap.containsAnyKey(PlayerState.HEALING)) return;
             stateMap.put(PlayerState.HEALING, activationTime);
 
-            var itemNbt = NBTUtils.getString(item, "scp");
+            var itemNbt = NBTUtils.getString(clone, "scp");
             ModTransferManager.get().send(SCPChannel.CONSUMABLE_ITEM_USE, player, itemNbt, usageDuration);
         }
 
-        var consumingItem = new ConsumingItem(gamePlayer.getId(), item, activationTime);
+        var consumingItem = new ConsumingItem(gamePlayer.getId(), clone, activationTime);
         items.add(consumingItem);
+        itemStack.setAmount(itemStack.getAmount() - 1);
     }
 
 }

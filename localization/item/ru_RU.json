@@ -1,8 +1,15 @@
 {
+  "beeswarm": {
+    "util": {
+      "time": {
+        "millisecond": "%sмс"
+      }
+    }
+  },
   "scp": {
     "item": {
       "com-15": {
-        "localized-name": "COM-15",
+        "localized-name": "COM-9",
         "description": ""
       },
       "com-18": {
@@ -44,8 +51,12 @@
 
       "lore": {
         "bullets-capacity": "Магазин §a%s",
+        "damage": "Урон §a%s",
+        "max-distance": "Максимальное расстояние §a%a",
         "recharge-duration": "Перезарядка §a%a",
-        "shoot-cooldown": "Задержка §a%a"
+        "shoot-cooldown": "Задержка §a%a",
+
+        "max-damage": "Максимальный урон §a%a"
       }
     }
   }

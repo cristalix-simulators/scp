@@ -21,7 +21,9 @@ public class RoleCompleter {
 
     @CommandHandler
     public List<String> complete() {
-        return roleConfiguration.getRoles().stream().map(Role::name).toList();
+        return roleConfiguration.getRoles().stream()
+                .map(Role::getName)
+                .toList();
     }
 
 }

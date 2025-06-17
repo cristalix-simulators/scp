@@ -9,26 +9,11 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SessionPlayerService {
+public interface SessionPlayerService {
 
-    Map<UUID, SCPPlayer> players = new ConcurrentHashMap<>();
+    SCPPlayer getSessionPlayer(UUID playerId);
 
-    public void addSessionPlayer(UUID playerId) {
-        var sessionPlayer = new SCPPlayer(playerId);
-        players.put(playerId, sessionPlayer);
-    }
-
-    public void removeSessionPlayer(UUID playerId) {
-        players.remove(playerId);
-    }
-
-    public SCPPlayer getSessionPlayer(UUID playerId) {
-        return players.get(playerId);
-    }
-
-    public SCPPlayer getSessionPlayer(Player player) {
+    default SCPPlayer getSessionPlayer(Player player) {
         return getSessionPlayer(player.getUniqueId());
     }
 

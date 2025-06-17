@@ -16,7 +16,7 @@ sprukkit:
       SCP_NEW:
         TEST:
           minPlayers: 1
-          initPlayers: 1
+          initPlayers: 2
           maxPlayers: 16
           bannerProperties:
             type: "BANNER"
