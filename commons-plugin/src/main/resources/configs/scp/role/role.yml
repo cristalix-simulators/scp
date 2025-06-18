@@ -205,3 +205,11 @@ scp:
             amount: 1
           - itemId: "hacking-device"
             amount: 1
+
+      # SCP
+      - name: "scp-173"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 3200
+
