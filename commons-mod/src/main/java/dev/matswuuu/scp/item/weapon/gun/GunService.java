@@ -74,7 +74,7 @@ public class GunService implements Manager {
     private void shoot(EntityPlayer shooter) {
         val gun = shooter.getHeldItemMainhand();
         val nbt = gun.getTagCompound();
-        val maxDistance = Math.pow(nbt.getDouble(ItemNBT.GUN_MAX_DISTANCE), 2);
+        val maxDistance = Math.pow(nbt.getDouble(ItemNBT.MAX_DISTANCE), 2);
 
         val start = new V3(shooter.getX(), shooter.getY() + 1.25, shooter.getZ());
 

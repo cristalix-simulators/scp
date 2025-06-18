@@ -2,6 +2,7 @@ package dev.matswuuu.scp.plugin.item.provider;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
+import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.matswuuu.sprukkit.util.TimeFormatter;
 import net.minecraft.server.v1_12_R1.*;
 
@@ -22,6 +23,16 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
     abstract public boolean match(ItemDefinition itemDefinition);
 
     abstract public List<String> getLore(T itemDefinition);
+
+    public String getLocalizedName(T itemDefinition) {
+        var localizedName = itemDefinition.getLocalizedName();
+        if (localizedName != null && !localizedName.isBlank()) {
+            return localizedName;
+        }
+
+        var itemName = itemDefinition.getName();
+        return I18nPattern.ITEM_LOCALIZED_NAME.formatted(itemName);
+    }
 
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = new HashMap<String, NBTBase>();

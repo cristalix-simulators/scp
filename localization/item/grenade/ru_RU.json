@@ -8,13 +8,6 @@
       "flash-grenade": {
         "localized-name": "Светошумовая граната",
         "description": ""
-      },
-
-      "lore": {
-        "radius": "Радиус §a%a",
-        "explosion-time": "Время взрыва §a%a",
-        "max-damage": "Максимальный урон §a%a",
-        "flash-duration": "Время оглушения §a%a"
       }
     }
   }

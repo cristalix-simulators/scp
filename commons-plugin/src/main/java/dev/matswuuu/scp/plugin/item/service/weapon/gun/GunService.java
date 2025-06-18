@@ -58,7 +58,7 @@ public class GunService {
             var shooter = bullet.getShooter();
             var gun = bullet.getGun();
             var radius = NBTUtils.getDouble(gun, ItemNBT.GUN_BULLET_RADIUS);
-            var maxDistance = NBTUtils.getDouble(gun, ItemNBT.GUN_MAX_DISTANCE);
+            var maxDistance = NBTUtils.getDouble(gun, ItemNBT.MAX_DISTANCE);
             var direction = bullet.getDirection();
             var stepSize = direction.length() / 10;
 

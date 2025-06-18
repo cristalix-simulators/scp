@@ -20,6 +20,7 @@ import java.util.Map;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
+@SuppressWarnings({"unhcecked", "rawtypes"})
 public class ItemService {
 
     Collection<ItemNbtProvider> nbtProviders;
@@ -34,7 +35,7 @@ public class ItemService {
         var nbtProvider = nbtProviders.stream()
                 .filter(v -> v.match(itemDefinition))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new IllegalArgumentException("Item %s not found".formatted(itemName)));
 
         var itemStack = new ItemStack(Material.CLAY_BALL, 1);
 
@@ -43,7 +44,7 @@ public class ItemService {
         itemStack = CraftItemStack.asBukkitCopy(nmsItem);
 
         var itemMeta = itemStack.getItemMeta();
-        itemMeta.setLocalizedName(I18nPattern.ITEM_LOCALIZED_NAME.formatted(itemName));
+        itemMeta.setLocalizedName(nbtProvider.getLocalizedName(itemDefinition));
         itemMeta.setLore(nbtProvider.getLore(itemDefinition));
         itemStack.setItemMeta(itemMeta);
 

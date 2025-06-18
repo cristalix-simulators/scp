@@ -47,16 +47,6 @@
       "fsp-9": {
         "localized-name": "FSP-9",
         "description": ""
-      },
-
-      "lore": {
-        "bullets-capacity": "Магазин §a%s",
-        "damage": "Урон §a%s",
-        "max-distance": "Максимальное расстояние §a%a",
-        "recharge-duration": "Перезарядка §a%a",
-        "shoot-cooldown": "Задержка §a%a",
-
-        "max-damage": "Максимальный урон §a%a"
       }
     }
   }

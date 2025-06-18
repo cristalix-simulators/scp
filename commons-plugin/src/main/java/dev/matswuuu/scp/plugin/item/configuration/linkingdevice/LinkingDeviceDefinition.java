@@ -15,8 +15,8 @@ import java.time.Duration;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LinkingDeviceDefinition extends ItemDefinition {
 
-    Duration duration;
+    Duration linkDuration;
     int maxDistance;
-    double slow;
+    double targetSlowness;
 
 }

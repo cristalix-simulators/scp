@@ -22,7 +22,7 @@ public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_BULLETS_CAPACITY), itemDefinition.getBulletsCapacity()));
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_RECHARGE_DURATION), formatDuration(itemDefinition.getRechargeDuration())));
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_SHOOT_COOLDOWN), formatDuration(itemDefinition.getShootCooldown())));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.GUN_MAX_DISTANCE), FormatUtil.format(itemDefinition.getMaxDistance())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.MAX_DISTANCE), FormatUtil.format(itemDefinition.getMaxDistance())));
         return lore;
     }
 
@@ -33,7 +33,7 @@ public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
         nbtMap.put(ItemNBT.GUN_BULLETS_CAPACITY, new NBTTagInt(itemDefinition.getBulletsCapacity()));
         nbtMap.put(ItemNBT.GUN_RECHARGE_DURATION, new NBTTagLong(itemDefinition.getRechargeDuration().toMillis()));
         nbtMap.put(ItemNBT.GUN_SHOOT_COOLDOWN, new NBTTagLong(itemDefinition.getShootCooldown().toMillis()));
-        nbtMap.put(ItemNBT.GUN_MAX_DISTANCE, new NBTTagDouble(itemDefinition.getMaxDistance()));
+        nbtMap.put(ItemNBT.MAX_DISTANCE, new NBTTagDouble(itemDefinition.getMaxDistance()));
         nbtMap.put(ItemNBT.GUN_BULLET_RADIUS, new NBTTagDouble(itemDefinition.getBulletRadius()));
         nbtMap.put(ItemNBT.GUN_BULLETS, new NBTTagDouble(itemDefinition.getBulletsCapacity()));
         return nbtMap;

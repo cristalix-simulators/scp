@@ -2,6 +2,7 @@ scp:
   role:
     lastMatch: 10
     roles:
+      # MTF
       - name: "complex-guard"
         group: "MTF"
         subgroup: "MTF"
@@ -18,32 +19,189 @@ scp:
             amount: 1
           - itemId: "card-3"
             amount: 1
-            # связ устр
+          - itemId: "linking-device"
+            amount: 1
       - name: "scientist"
         group: "MTF"
         subgroup: "MTF"
         probability: 0.4
         health: 100
         inventory:
-           # card 2 tier
           - itemId: "first-aid"
             amount: 1
+          - itemId: "card-2"
+            amount: 1
 
-#      - name: "specialist"
-#
-#      - name: "private"
-#      - name: "sergeant"
-#      - name: "captain"
+      - name: "specialist"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: -1
+        health: 120
+        inventory:
+          - itemId: "FR-MG-0"
+            amount: 1
+          - itemId: "5.56x45mm"
+            amount: 150
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "adrenaline-syringe"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "card-5"
+            amount: 1
 
-    # Chaos
+      - name: "private"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: -1
+        health: 130
+        inventory:
+          - itemId: "cross-vector"
+            amount: 1
+          - itemId: "9x19mm"
+            amount: 120
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "flash-grenade"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "card-4"
+            amount: 1
+      - name: "sergeant"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: -1
+        health: 140
+        inventory:
+          - itemId: "mtf-e11-sr"
+            amount: 1
+          - itemId: "5.56x45mm"
+            amount: 120
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "card-4"
+            amount: 1
+      - name: "captain"
+        group: "MTF"
+        subgroup: "MTF"
+        probability: -1
+        health: 150
+        inventory:
+          - itemId: "FR-MG-0"
+            amount: 1
+          - itemId: "5.56x45mm"
+            amount: 300
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "adrenaline-syringe"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "card-5"
+            amount: 1
+
+      # Chaos
       - name: "d-class"
         group: "chaos"
         subgroup: "chaos"
         probability: 0.4
         health: 100
 
-#      - name: "spy-chaos"
-#      - name: "traveller"
-#      - name: "marauder"
-#      - name: "rifleman"
-#      - name: "repressor"
+      - name: "spy-chaos"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: -1
+        health: 120
+        inventory:
+          - itemId: "ak"
+            amount: 1
+          - itemId: "7.62x39mm"
+            amount: 90
+          - itemId: "shotgun"
+            amount: 1
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "camouflage"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "hacking-device"
+            amount: 1
+      - name: "traveller"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: -1
+        health: 100
+        inventory:
+          - itemId: "adrenaline-syringe"
+            amount: 1
+          - itemId: "card-2"
+            amount: 1
+            # монетка
+
+      - name: "marauder"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: -1
+        health: 120
+        inventory:
+          - itemId: "shotgun"
+            amount: 1
+          - itemId: "revolver"
+            amount: 1
+          - itemId: "12/70-Buckshot"
+            amount: 36
+          - itemId: "44-MAG-(FMJ)"
+            amount: 18
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "frag-grenade"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "hacking-device"
+            amount: 1
+      - name: "rifleman"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: -1
+        health: 120
+        inventory:
+          - itemId: "ak"
+            amount: 1
+          - itemId: "7.62x39mm"
+            amount: 90
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "hacking-device"
+            amount: 1
+      - name: "repressor"
+        group: "chaos"
+        subgroup: "chaos"
+        probability: -1
+        health: 120
+        inventory:
+          - itemId: "logicer"
+            amount: 1
+          - itemId: "7.62x39mm"
+            amount: 300
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "linking-device"
+            amount: 1
+          - itemId: "hacking-device"
+            amount: 1

@@ -1,0 +1,28 @@
+{
+  "scp": {
+    "item": {
+      "lore": {
+        "access-level": "Уровень доступа §a%a",
+
+        "usage-duration": "Время применения §a%a",
+        "action-duration": "Время действия §a%a",
+        "health-regeneration": "Здоровье §a%a",
+        "stamina-regeneration": "Выносливость §a%a",
+
+        "bullets-capacity": "Магазин §a%s",
+        "damage": "Урон §a%s",
+        "max-distance": "Максимальное расстояние §a%a",
+        "recharge-duration": "Перезарядка §a%a",
+        "shoot-cooldown": "Задержка §a%a",
+
+        "radius": "Радиус §a%a",
+        "explosion-time": "Время взрыва §a%a",
+        "max-damage": "Максимальный урон §a%a",
+        "flash-duration": "Время оглушения §a%a",
+
+        "link-duration": "Время связывания §a%a",
+        "target-slowness": "Замедление цели §a%a\\%"
+      }
+    }
+  }
+}

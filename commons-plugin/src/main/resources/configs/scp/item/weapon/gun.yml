@@ -64,6 +64,13 @@ scp:
       shootCooldown: "pt0.2s"
       bulletsCapacity: 30
       bulletType: "9x19mm"
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+      name: "FR-MG-0"
+      damage: 30
+      rechargeDuration: "pt10s"
+      shootCooldown: "pt0.1s"
+      bulletsCapacity: 100
+      bulletType: "5.56x45mm"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.ShotgunDefinition"
       name: "shotgun"

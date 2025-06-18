@@ -17,7 +17,7 @@ public class PlayerShootEntityShotgunEventListener
 
         var gamePlayer = event.getGamePlayer();
         var target = event.getTarget();
-        var maxDistance = NBTUtils.getDouble(gun, ItemNBT.GUN_MAX_DISTANCE);
+        var maxDistance = NBTUtils.getDouble(gun, ItemNBT.MAX_DISTANCE);
         var maxDamage = NBTUtils.getInt(gun, ItemNBT.SHOTGUN_MAX_DAMAGE);
 
         var distance = target.getLocation().distanceSquared(gamePlayer.getPlayer().getLocation());

@@ -3,6 +3,38 @@ package dev.matswuuu.scp;
 import java.lang.String;
 
 public final class SCPi18n {
+    public static final String SCP_ITEM_LORE_ACCESS_LEVEL = "scp.item.lore.access-level";
+
+    public static final String SCP_ITEM_LORE_USAGE_DURATION = "scp.item.lore.usage-duration";
+
+    public static final String SCP_ITEM_LORE_ACTION_DURATION = "scp.item.lore.action-duration";
+
+    public static final String SCP_ITEM_LORE_HEALTH_REGENERATION = "scp.item.lore.health-regeneration";
+
+    public static final String SCP_ITEM_LORE_STAMINA_REGENERATION = "scp.item.lore.stamina-regeneration";
+
+    public static final String SCP_ITEM_LORE_BULLETS_CAPACITY = "scp.item.lore.bullets-capacity";
+
+    public static final String SCP_ITEM_LORE_DAMAGE = "scp.item.lore.damage";
+
+    public static final String SCP_ITEM_LORE_MAX_DISTANCE = "scp.item.lore.max-distance";
+
+    public static final String SCP_ITEM_LORE_RECHARGE_DURATION = "scp.item.lore.recharge-duration";
+
+    public static final String SCP_ITEM_LORE_SHOOT_COOLDOWN = "scp.item.lore.shoot-cooldown";
+
+    public static final String SCP_ITEM_LORE_RADIUS = "scp.item.lore.radius";
+
+    public static final String SCP_ITEM_LORE_EXPLOSION_TIME = "scp.item.lore.explosion-time";
+
+    public static final String SCP_ITEM_LORE_MAX_DAMAGE = "scp.item.lore.max-damage";
+
+    public static final String SCP_ITEM_LORE_FLASH_DURATION = "scp.item.lore.flash-duration";
+
+    public static final String SCP_ITEM_LORE_LINK_DURATION = "scp.item.lore.link-duration";
+
+    public static final String SCP_ITEM_LORE_TARGET_SLOWNESS = "scp.item.lore.target-slowness";
+
     public static final String SCP_ITEM_FIRST_AID_LOCALIZED_NAME = "scp.item.first-aid.localized-name";
 
     public static final String SCP_ITEM_FIRST_AID_DESCRIPTION = "scp.item.first-aid.description";
@@ -15,13 +47,9 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_PAINKILLER_DESCRIPTION = "scp.item.painkiller.description";
 
-    public static final String SCP_ITEM_LORE_USAGE_DURATION = "scp.item.lore.usage-duration";
+    public static final String SCP_ITEM_LINKING_DEVICE_LOCALIZED_NAME = "scp.item.linking-device.localized-name";
 
-    public static final String SCP_ITEM_LORE_ACTION_DURATION = "scp.item.lore.action-duration";
-
-    public static final String SCP_ITEM_LORE_HEALTH_REGENERATION = "scp.item.lore.health-regeneration";
-
-    public static final String SCP_ITEM_LORE_STAMINA_REGENERATION = "scp.item.lore.stamina-regeneration";
+    public static final String SCP_ITEM_LINKING_DEVICE_DESCRIPTION = "scp.item.linking-device.description";
 
     public static final String BEESWARM_UTIL_TIME_MILLISECOND = "beeswarm.util.time.millisecond";
 
@@ -65,18 +93,6 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_FSP_9_DESCRIPTION = "scp.item.fsp-9.description";
 
-    public static final String SCP_ITEM_LORE_BULLETS_CAPACITY = "scp.item.lore.bullets-capacity";
-
-    public static final String SCP_ITEM_LORE_DAMAGE = "scp.item.lore.damage";
-
-    public static final String SCP_ITEM_LORE_MAX_DISTANCE = "scp.item.lore.max-distance";
-
-    public static final String SCP_ITEM_LORE_RECHARGE_DURATION = "scp.item.lore.recharge-duration";
-
-    public static final String SCP_ITEM_LORE_SHOOT_COOLDOWN = "scp.item.lore.shoot-cooldown";
-
-    public static final String SCP_ITEM_LORE_MAX_DAMAGE = "scp.item.lore.max-damage";
-
     public static final String SCP_ELEMENT_CONSUMABLE_TIME_REMAINING = "scp.element.consumable.time-remaining";
 
     public static final String SCP_ITEM_FRAG_GRENADE_LOCALIZED_NAME = "scp.item.frag-grenade.localized-name";
@@ -86,12 +102,6 @@ public final class SCPi18n {
     public static final String SCP_ITEM_FLASH_GRENADE_LOCALIZED_NAME = "scp.item.flash-grenade.localized-name";
 
     public static final String SCP_ITEM_FLASH_GRENADE_DESCRIPTION = "scp.item.flash-grenade.description";
-
-    public static final String SCP_ITEM_LORE_RADIUS = "scp.item.lore.radius";
-
-    public static final String SCP_ITEM_LORE_EXPLOSION_TIME = "scp.item.lore.explosion-time";
-
-    public static final String SCP_ITEM_LORE_FLASH_DURATION = "scp.item.lore.flash-duration";
 
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 

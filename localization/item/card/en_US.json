@@ -1,8 +1,13 @@
 {
   "scp": {
     "item": {
-      "lore": {
-        "access-level": "Уровень доступа §a%a"
+      "card": {
+        "localized-name": "Ключ-карта %s",
+        "description": ""
+      },
+      "hacking-device": {
+        "localized-name": "Взламывающие устройство",
+        "description": ""
       }
     }
   }

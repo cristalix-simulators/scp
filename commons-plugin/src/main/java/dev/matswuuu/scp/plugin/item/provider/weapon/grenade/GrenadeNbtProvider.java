@@ -31,7 +31,7 @@ public abstract class GrenadeNbtProvider<T extends GrenadeDefinition>
         nbtMap.put(ItemNBT.GRENADE_RADIUS, new NBTTagDouble(itemDefinition.getRadius()));
         nbtMap.put(ItemNBT.GRENADE_EXPLOSION_PARTICLE, new NBTTagString(itemDefinition.getExplosionParticle().name()));
         nbtMap.put(ItemNBT.GRENADE_PARTICLE_COUNT, new NBTTagInt(itemDefinition.getParticleCount()));
-        nbtMap.put(ItemNBT.GRENADE_EXPLOSION_TIME, new NBTTagLong(itemDefinition.getExplosionTime()));
+        nbtMap.put(ItemNBT.GRENADE_EXPLOSION_TIME, new NBTTagLong(itemDefinition.getExplosionTime().toMillis()));
         nbtMap.put(ItemNBT.GRENADE_SPEED_MULTIPLIER, new NBTTagDouble(itemDefinition.getSpeedMultiplier()));
         return nbtMap;
     }

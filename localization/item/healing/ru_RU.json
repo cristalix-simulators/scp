@@ -12,13 +12,6 @@
       "painkiller": {
         "localized-name": "Обезболивающие",
         "description": ""
-      },
-
-      "lore": {
-        "usage-duration": "Время применения §a%a",
-        "action-duration": "Время действия §a%a",
-        "health-regeneration": "Здоровье §a%a",
-        "stamina-regeneration": "Выносливость §a%a"
       }
     }
   }

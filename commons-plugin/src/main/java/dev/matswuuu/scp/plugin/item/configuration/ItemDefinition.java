@@ -12,6 +12,7 @@ import lombok.experimental.SuperBuilder;
 public abstract class ItemDefinition {
 
     String name;
+    String localizedName;
     Class<?> itemClass;
     int maxAmount;
 
