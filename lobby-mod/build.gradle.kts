@@ -34,6 +34,7 @@ sprukkitManagement {
 sprukkit {
     i18n.apply {
         isDirectRegistration = true
+        localizationDir = File(rootProject.projectDir, "localization")
     }
 }
 

@@ -12,6 +12,7 @@ public class ItemNBT {
 
     public final String NAME = registerNbt("name");
     public final String TYPE = registerNbt("type");
+    public final String CAN_BE_DROPPED = registerNbt("can-be-dropped");
     public final String MAX_DISTANCE = registerNbt("max-distance");
 
     public final String CARD_TYPE = registerNbt("card");
@@ -48,7 +49,10 @@ public class ItemNBT {
     public final String HEALING_TYPE = registerNbt("healing");
     public final String HEALING_HEALTH_REGENERATION = registerNbt("health-regeneration");
     public final String HEALING_STAMINA_REGENERATION = registerNbt("stamina-regeneration");
-    
+
+    public final String SCP_428_V = registerNbt("scp-428-v");
+    public final String SCP_428_V_TIME = registerNbt("scp-428-v-time");
+
     private String registerNbt(String nbt) {
         assert !TAGS.contains(nbt);
         TAGS.add(nbt);

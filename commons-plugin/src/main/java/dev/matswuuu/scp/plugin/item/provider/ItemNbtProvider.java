@@ -37,6 +37,7 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = new HashMap<String, NBTBase>();
         nbtMap.put(ItemNBT.NAME, new NBTTagString(itemDefinition.getName()));
+        nbtMap.put(ItemNBT.CAN_BE_DROPPED, new NBTTagByte((byte) (itemDefinition.isCanBeDropped() ? 1 : 0)));
         return nbtMap;
     }
 

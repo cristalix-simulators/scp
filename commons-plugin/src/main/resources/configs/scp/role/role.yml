@@ -133,7 +133,7 @@ scp:
             amount: 1
           - itemId: "hacking-device"
             amount: 1
-      - name: "traveller"
+      - name: "time-traveller"
         group: "chaos"
         subgroup: "chaos"
         probability: -1
@@ -143,7 +143,8 @@ scp:
             amount: 1
           - itemId: "card-2"
             amount: 1
-            # монетка
+          - itemId: "scp-428-v"
+            amount: 1
 
       - name: "marauder"
         group: "chaos"
@@ -212,4 +213,55 @@ scp:
         subgroup: "SCP"
         probability: 0.2
         health: 3200
-
+        walkSpeed: 0.35
+        damage: 10000
+        disableMovements:
+          - "JUMP"
+      - name: "scp-939"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 2200
+        walkSpeed: 0.22
+        damage: 35
+        disableMovements:
+          - "JUMP"
+      - name: "scp-049"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 1600
+        walkSpeed: 0.18
+        damage: 60
+        disableMovements:
+          - "JUMP"
+      - name: "scp-049-2"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 300
+        walkSpeed: 0.16
+        damage: 50
+        disableMovements:
+          - "JUMP"
+      - name: "scp-096"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 1200
+        damage: 10000
+        disableMovements:
+          - "JUMP"
+      - name: "scp-106"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.2
+        health: 2000
+        walkSpeed: 0.18
+        disableMovements:
+          - "JUMP"
+      - name: "scp-035"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: -1
+        health: 200

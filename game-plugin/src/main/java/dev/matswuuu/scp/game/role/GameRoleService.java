@@ -7,6 +7,7 @@ import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.scp.plugin.role.RoleService;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.display.IDisplayService;
@@ -34,6 +35,10 @@ public class GameRoleService extends RoleService {
         var role = scpPlayer.getRole();
         var player = scpPlayer.getPlayer();
 
+        player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
+        player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
+        player.setHealth(role.getHealth());
+        player.setWalkSpeed(role.getWalkSpeed());
         displayService.sendMovementInput(scpPlayer.getId(), role.movementInput());
 
         var playerInventory = player.getInventory();

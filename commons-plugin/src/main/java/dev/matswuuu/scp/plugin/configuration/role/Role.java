@@ -6,6 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.EntityPlayer;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
+import org.bukkit.entity.Player;
 import ru.cristalix.core.display.messages.MovementInput;
 
 import java.util.HashSet;
@@ -22,6 +25,9 @@ public class Role {
     String subgroup; // e.g. SCP-096, MTF
     double probability;
     int health;
+    float walkSpeed = 0.1F;
+    int damage;
+
     Set<Movement> disableMovements = Set.of();
     List<InventoryItem> inventory = List.of();
 

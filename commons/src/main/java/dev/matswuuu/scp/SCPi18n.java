@@ -3,6 +3,8 @@ package dev.matswuuu.scp;
 import java.lang.String;
 
 public final class SCPi18n {
+    public static final String SCP_UTIL_COOLDOWN = "scp.util.cooldown";
+
     public static final String SCP_ITEM_LORE_ACCESS_LEVEL = "scp.item.lore.access-level";
 
     public static final String SCP_ITEM_LORE_USAGE_DURATION = "scp.item.lore.usage-duration";
@@ -46,6 +48,10 @@ public final class SCPi18n {
     public static final String SCP_ITEM_PAINKILLER_LOCALIZED_NAME = "scp.item.painkiller.localized-name";
 
     public static final String SCP_ITEM_PAINKILLER_DESCRIPTION = "scp.item.painkiller.description";
+
+    public static final String SCP_ITEM_SCP_428_V_LOCALIZED_NAME = "scp.item.scp-428-v.localized-name";
+
+    public static final String SCP_ITEM_SCP_428_V_DESCRIPTION = "scp.item.scp-428-v.description";
 
     public static final String SCP_ITEM_LINKING_DEVICE_LOCALIZED_NAME = "scp.item.linking-device.localized-name";
 
@@ -93,6 +99,10 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_FSP_9_DESCRIPTION = "scp.item.fsp-9.description";
 
+    public static final String SCP_ITEM_CAMOUFLAGE_LOCALIZED_NAME = "scp.item.camouflage.localized-name";
+
+    public static final String SCP_ITEM_CAMOUFLAGE_DESCRIPTION = "scp.item.camouflage.description";
+
     public static final String SCP_ELEMENT_CONSUMABLE_TIME_REMAINING = "scp.element.consumable.time-remaining";
 
     public static final String SCP_ITEM_FRAG_GRENADE_LOCALIZED_NAME = "scp.item.frag-grenade.localized-name";
@@ -102,6 +112,14 @@ public final class SCPi18n {
     public static final String SCP_ITEM_FLASH_GRENADE_LOCALIZED_NAME = "scp.item.flash-grenade.localized-name";
 
     public static final String SCP_ITEM_FLASH_GRENADE_DESCRIPTION = "scp.item.flash-grenade.description";
+
+    public static final String SCP_ITEM_CARD_LOCALIZED_NAME = "scp.item.card.localized-name";
+
+    public static final String SCP_ITEM_CARD_DESCRIPTION = "scp.item.card.description";
+
+    public static final String SCP_ITEM_HACKING_DEVICE_LOCALIZED_NAME = "scp.item.hacking-device.localized-name";
+
+    public static final String SCP_ITEM_HACKING_DEVICE_DESCRIPTION = "scp.item.hacking-device.description";
 
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 

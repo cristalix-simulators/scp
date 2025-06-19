@@ -2,3 +2,4 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
       name: "camouflage"
+      canBeDropped: false
