@@ -1,5 +1,0 @@
-scp:
-  item:
-    - class: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
-      name: "scp-428-v"
-      canBeDropped: false

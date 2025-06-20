@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.listener.item;
+package dev.matswuuu.scp.game.player.listener.item;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;

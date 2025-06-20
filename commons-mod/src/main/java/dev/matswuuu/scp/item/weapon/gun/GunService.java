@@ -13,6 +13,7 @@ import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import dev.xdark.clientapi.item.ItemStack;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -71,8 +72,7 @@ public class GunService implements Manager {
         }
     }
 
-    private void shoot(EntityPlayer shooter) {
-        val gun = shooter.getHeldItemMainhand();
+    private void shoot(EntityPlayer shooter, ItemStack gun) {
         val nbt = gun.getTagCompound();
         val maxDistance = Math.pow(nbt.getDouble(ItemNBT.MAX_DISTANCE), 2);
 
@@ -92,11 +92,11 @@ public class GunService implements Manager {
         shotBullets.add(bullet);
     }
 
-    private void shoot(int entityId) {
+    private void shoot(int entityId, ItemStack gun) {
         val self = Enginex.getPlayer();
-        Entity entity = entityId == self.getEntityId() ?
+        val entity = entityId == self.getEntityId() ?
                 self : Enginex.getWorld().getEntity(entityId);
-        if (entity != null) shoot((EntityPlayer) entity);
+        if (entity != null) shoot((EntityPlayer) entity, gun);
     }
 
     @Override
@@ -108,7 +108,11 @@ public class GunService implements Manager {
     public void registerChannels(ModTransferManager modTransferManager) {
         modTransferManager.registerChannel(
                 SCPChannel.GUN_SHOOT,
-                int.class, this::shoot
+                data -> {
+                    val entityId = data.readInt();
+                    val gun = data.readItem();
+                    shoot(entityId, gun);
+                }
         );
     }
 

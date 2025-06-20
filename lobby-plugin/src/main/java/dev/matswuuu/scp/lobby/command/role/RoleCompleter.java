@@ -3,6 +3,7 @@ package dev.matswuuu.scp.lobby.command.role;
 import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.completer.CompleterHandler;
 import dev.matswuuu.sprukkit.command.annotations.completer.TabCompleter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class RoleCompleter {
 
     RoleConfiguration roleConfiguration;
 
-    @CommandHandler
+    @CompleterHandler
     public List<String> complete() {
         return roleConfiguration.getRoles().stream()
                 .map(Role::getName)

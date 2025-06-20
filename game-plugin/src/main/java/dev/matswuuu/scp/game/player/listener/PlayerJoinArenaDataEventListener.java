@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.game.player.listener;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
-import dev.matswuuu.scp.game.SCPArena;
+import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.role.RoleService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -23,6 +23,7 @@ public class PlayerJoinArenaDataEventListener
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
         var roleName = ProfileUtil.getProperties(profile, "scp.role");
         var role = roleService.getRole(roleName);
+        if (role == null) roleService.getRole("d-class"); // todo: remove
         scpPlayer.setRole(role);
     }
 

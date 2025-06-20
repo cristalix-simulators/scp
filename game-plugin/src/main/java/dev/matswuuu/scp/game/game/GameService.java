@@ -1,5 +1,8 @@
-package dev.matswuuu.scp.game;
+package dev.matswuuu.scp.game.game;
 
+import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.event.GameEndEvent;
+import dev.matswuuu.scp.game.game.event.GameStartEvent;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import lombok.AccessLevel;
@@ -24,9 +27,12 @@ public class GameService {
         }
 
         Bukkit.broadcastMessage("резня.");
-        arena.getPlayers().forEach(player -> {
-            player.teleport(arena.getSpawnLocation());
-        });
+
+        new GameStartEvent(arena).callEvent();
+    }
+
+    public void endGame(SCPArena arena) {
+        new GameEndEvent(arena).callEvent();
     }
 
 }

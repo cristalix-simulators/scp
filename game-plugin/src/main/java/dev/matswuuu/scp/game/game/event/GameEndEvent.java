@@ -1,0 +1,28 @@
+package dev.matswuuu.scp.game.game.event;
+
+import dev.matswuuu.scp.game.arena.SCPArena;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.Event;
+import org.bukkit.event.HandlerList;
+
+@Getter
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class GameEndEvent extends Event {
+
+    public static final HandlerList handlers = new HandlerList();
+
+    SCPArena arena;
+
+    public HandlerList getHandlers() {
+        return handlers;
+    }
+
+    public static HandlerList getHandlerList() {
+        return handlers;
+    }
+
+}

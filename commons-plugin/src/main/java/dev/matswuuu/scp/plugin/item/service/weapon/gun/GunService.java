@@ -90,9 +90,7 @@ public class GunService {
         var player = gamePlayer.getPlayer();
         var gun = player.getInventory().getItemInMainHand();
         var bullets = NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS);
-        if (bullets == 0) {
-            return;
-        }
+        if (bullets == 0) return;
 
         NBTUtils.setInt(gun, ItemNBT.GUN_BULLETS, bullets - 1);
 
@@ -102,7 +100,10 @@ public class GunService {
         var bullet = new ShotBullet(gamePlayer.getId(), gun, direction, location);
         shotBullets.add(bullet);
 
-        ModTransferManager.get().sendAll(SCPChannel.GUN_SHOOT, player.getWorld(), player.getEntityId());
+        var stateMap = gamePlayer.getStateMap();
+        stateMap.put(PlayerState.SHOT_RECENTLY, System.currentTimeMillis() + 3_000);
+        ModTransferManager.get().sendAll(SCPChannel.GUN_SHOOT, player.getWorld(),
+                player.getEntityId(), gun);
     }
 
     public void shoot(SCPPlayer gamePlayer) {

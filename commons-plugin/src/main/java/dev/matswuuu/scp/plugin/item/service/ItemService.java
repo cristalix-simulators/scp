@@ -37,7 +37,9 @@ public class ItemService {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Item %s not found".formatted(itemName)));
 
-        var itemStack = new ItemStack(Material.CLAY_BALL, 1);
+        var itemStack = new ItemStack();
+        itemStack.setType(nbtProvider.getMaterial(itemDefinition));
+        itemStack.setAmount(1);
 
         var nmsItem = CraftItemStack.asNMSCopy(itemStack);
         nmsItem.setTag(nbtProvider.getNbtTag(itemDefinition));

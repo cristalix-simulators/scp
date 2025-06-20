@@ -198,7 +198,7 @@ scp:
             amount: 1
           - itemId: "7.62x39mm"
             amount: 300
-          - itemId: "first-aid"
+          - itemId: "adrenaline-syringe"
             amount: 1
           - itemId: "painkiller"
             amount: 1
@@ -217,6 +217,7 @@ scp:
         damage: 10000
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-939"
         group: "SCP"
         subgroup: "SCP"
@@ -226,6 +227,7 @@ scp:
         damage: 35
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-049"
         group: "SCP"
         subgroup: "SCP"
@@ -235,6 +237,7 @@ scp:
         damage: 60
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-049-2"
         group: "SCP"
         subgroup: "SCP"
@@ -244,14 +247,17 @@ scp:
         damage: 50
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-096"
         group: "SCP"
         subgroup: "SCP"
         probability: 0.2
         health: 1200
         damage: 10000
+        walkSpeed: 0.1
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-106"
         group: "SCP"
         subgroup: "SCP"
@@ -260,8 +266,32 @@ scp:
         walkSpeed: 0.18
         disableMovements:
           - "JUMP"
+        canPickupItems: false
       - name: "scp-035"
         group: "SCP"
         subgroup: "SCP"
         probability: -1
         health: 200
+        inventory:
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "card-3"
+            amount: 1
+          - itemId: "first-aid"
+            amount: 1
+            probability: 0.3
+          - itemId: "painkiller"
+            amount: 1
+            probability: 0.3
+          - itemId: "adrenaline-syringe"
+            amount: 1
+            probability: 0.3
+
+      - name: "scp-343"
+        group: "SCP"
+        subgroup: "SCP"
+        probability: 0.1
+        health: 200
+        states:
+          - "INVULNERABLE"
+        canPickupItems: false

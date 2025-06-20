@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.listener.gamemode;
+package dev.matswuuu.scp.game.player.listener.gamemode;
 
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import org.bukkit.GameMode;
@@ -12,7 +12,7 @@ public class PlayerDeathGameModeEventListener
     @Override
     public void onEvent(PlayerDeathEvent event) {
         var player = event.getEntity();
-        player.setGameMode(GameMode.SPECTATOR);
+//        player.setGameMode(GameMode.SPECTATOR);
     }
 
 }

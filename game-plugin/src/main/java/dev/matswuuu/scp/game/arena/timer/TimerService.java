@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.game.arena.timer;
 
-import dev.matswuuu.scp.game.GameService;
-import dev.matswuuu.scp.game.SCPArena;
+import dev.matswuuu.scp.game.game.GameService;
+import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.arena.timer.configuration.TimerProperties;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;

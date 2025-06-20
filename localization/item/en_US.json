@@ -2,6 +2,8 @@
   "scp": {
     "item": {
       "lore": {
+        "cooldown": "Перезарядка §a%a",
+
         "access-level": "Уровень доступа §a%a",
 
         "usage-duration": "Время применения §a%a",
@@ -21,7 +23,9 @@
         "flash-duration": "Время оглушения §a%a",
 
         "link-duration": "Время связывания §a%a",
-        "target-slowness": "Замедление цели §a%a\\%"
+        "target-slowness": "Замедление цели §a%a\\%",
+
+        "scp-428-v-time": "Возвращает назад на §a%a"
       }
     }
   }

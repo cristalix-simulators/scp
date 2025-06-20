@@ -5,6 +5,7 @@ import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.matswuuu.sprukkit.util.TimeFormatter;
 import net.minecraft.server.v1_12_R1.*;
+import org.bukkit.Material;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -13,8 +14,9 @@ import java.util.Map;
 
 public abstract class ItemNbtProvider<T extends ItemDefinition> {
 
-    protected String formatDuration(Duration duration) {
+    protected static String formatDuration(Duration duration) {
         return TimeFormatter.ofMilliseconds(duration.toMillis())
+                .with(TimeFormatter.TimeField.MINUTE)
                 .with(TimeFormatter.TimeField.SECOND)
                 .with(TimeFormatter.TimeField.MILLISECOND)
                 .get();
@@ -23,6 +25,10 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
     abstract public boolean match(ItemDefinition itemDefinition);
 
     abstract public List<String> getLore(T itemDefinition);
+
+    public Material getMaterial(T itemDefinition) {
+        return Material.CLAY_BALL;
+    }
 
     public String getLocalizedName(T itemDefinition) {
         var localizedName = itemDefinition.getLocalizedName();

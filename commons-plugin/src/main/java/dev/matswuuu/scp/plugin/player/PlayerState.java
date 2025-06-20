@@ -2,5 +2,11 @@ package dev.matswuuu.scp.plugin.player;
 
 public enum PlayerState {
     FLASHED,
-    HEALING
+    HEALING,
+
+    BLINKING,
+
+    SHOT_RECENTLY,
+
+    INVULNERABLE,
 }

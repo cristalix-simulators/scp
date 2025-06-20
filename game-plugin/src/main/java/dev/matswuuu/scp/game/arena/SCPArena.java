@@ -1,10 +1,9 @@
-package dev.matswuuu.scp.game;
+package dev.matswuuu.scp.game.arena;
 
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;

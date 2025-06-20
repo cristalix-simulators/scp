@@ -7,6 +7,7 @@ import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.scp.plugin.role.RoleService;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
@@ -35,6 +36,10 @@ public class GameRoleService extends RoleService {
         var role = scpPlayer.getRole();
         var player = scpPlayer.getPlayer();
 
+        for (var state : role.getStates()) {
+            scpPlayer.getStateMap().put(state, Long.MAX_VALUE);
+        }
+
         player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
         player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
         player.setHealth(role.getHealth());
@@ -44,8 +49,12 @@ public class GameRoleService extends RoleService {
         var playerInventory = player.getInventory();
         for (var itemProperties : role.getInventory()) {
             // todo: get player inventory settings (position of each item) for this role and set items
-            var itemId = itemProperties.itemId();
-            var amount = itemProperties.amount();
+            var itemId = itemProperties.getItemId();
+            var amount = itemProperties.getAmount();
+            var probability = itemProperties.getProbability();
+            var v = RandomUtils.nextDouble(0, 1);
+            if (v > probability) continue;
+
             var itemStack = itemService.getItemStack(itemId);
 
             var amountLeft = amount;

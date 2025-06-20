@@ -18,6 +18,8 @@ public class SCPChannel {
 
     public final String CONSUMABLE_ITEM_USE = registerChannel("scp:consumable-item");
 
+    public final String GLOW = registerChannel("scp:glow");
+
     private String registerChannel(String channel) {
         assert !CHANNELS.contains(channel);
         return channel;

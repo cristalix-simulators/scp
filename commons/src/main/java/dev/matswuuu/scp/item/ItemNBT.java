@@ -14,6 +14,7 @@ public class ItemNBT {
     public final String TYPE = registerNbt("type");
     public final String CAN_BE_DROPPED = registerNbt("can-be-dropped");
     public final String MAX_DISTANCE = registerNbt("max-distance");
+    public final String COOLDOWN = registerNbt("cooldown");
 
     public final String CARD_TYPE = registerNbt("card");
     public final String CARD_ACCESS_LEVEL = registerNbt("access-level");

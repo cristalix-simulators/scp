@@ -1,8 +1,8 @@
 package dev.matswuuu.scp.game.item.scp;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.game.GameLifecycle;
-import dev.matswuuu.scp.game.SCPArena;
+import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP428VManager;
@@ -30,7 +30,7 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
 
     private static final String TIME_TRAVELLER = "time-traveller";
 
-    Map<UUID, NavigableMap<Long, Location>> pointMap = new HashMap<>();
+    Map<UUID, NavigableMap<Long, Data>> pointMap = new HashMap<>();
     CooldownService cooldownService;
 
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
@@ -51,9 +51,8 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
                 continue;
             }
 
-            var map = e.getValue();
-            var playerLocation = player.getLocation();
-            map.put(System.currentTimeMillis(), playerLocation);
+            var data = new Data(player.getLocation(), scpPlayer.getHealth(), scpPlayer.getStamina());
+            e.getValue().put(System.currentTimeMillis(), data);
         }
     }
 
@@ -66,7 +65,7 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
 
         var id = "time-travel";
         if (cooldownService.hasCooldown(scpPlayer, id)) {
-            var cooldown = cooldownService.getCooldown(scpPlayer, id);
+            var cooldown = cooldownService.getCooldown(scpPlayer, id) - System.currentTimeMillis();
             var timeLeft = TimeFormatter.ofMilliseconds(cooldown)
                     .with(TimeFormatter.TimeField.HOUR)
                     .with(TimeFormatter.TimeField.MINUTE)
@@ -76,10 +75,17 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
         } else {
             var travelTime = NBTUtils.getLong(itemStack, ItemNBT.SCP_428_V_TIME);
             var past = System.currentTimeMillis() - travelTime;
-            var location = points.floorEntry(past).getValue();
-            scpPlayer.getPlayer().teleport(location);
+            var data = points.floorEntry(past).getValue();
+            var player = scpPlayer.getPlayer();
+            player.teleport(data.location());
+            scpPlayer.setHealth(data.health());
+            scpPlayer.setStamina(data.stamina());
+
             points.clear();
-            cooldownService.setCachedCooldown(scpPlayer, id, travelTime, TimeUnit.MILLISECONDS);
+
+            var cooldown = NBTUtils.getLong(itemStack, ItemNBT.COOLDOWN);
+            cooldownService.setCachedCooldown(scpPlayer, id, cooldown, TimeUnit.MILLISECONDS);
+            player.setCooldown(itemStack.getType(), (int) (cooldown / 50));
         }
     }
 
@@ -98,6 +104,15 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
         for (var playersId : arena.getPlayersIds()) {
             pointMap.remove(playersId);
         }
+    }
+
+    @Override
+    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+        pointMap.remove(player.getId());
+    }
+
+    private record Data(Location location, double health, int stamina) {
+
     }
 
 }

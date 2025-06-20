@@ -16,6 +16,10 @@ public class ItemUtil {
         return NBTUtils.getString(itemStack, ItemNBT.TYPE);
     }
 
+    public String getItemType(ItemStack itemStack) {
+        return NBTUtils.getString(itemStack, ItemNBT.TYPE);
+    }
+
     public ItemStack clone(ItemStack itemStack, Consumer<ItemStack> consumer) {
         var clone = itemStack.clone();
         consumer.accept(clone);

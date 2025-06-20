@@ -21,6 +21,8 @@ import java.util.Set;
 public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & Cancellable>
         implements BukkitEventListener<T> {
 
+    private static final double FALL_DAMAGE_MULTIPLIER = 1.5;
+
     DamageService damageService;
 
     private static final Set<EntityDamageEvent.DamageCause> ENABLED_CAUSES = EnumSet.of(
@@ -39,7 +41,7 @@ public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & 
         }
 
         switch (cause) {
-            case FALL -> event.setDamage(event.getDamage() * 2);
+            case FALL -> event.setDamage(event.getDamage() * FALL_DAMAGE_MULTIPLIER);
             case ENTITY_ATTACK -> {
                 if (event instanceof EntityDamageByEntityEvent damageByEntityEvent) {
                     var target = damageByEntityEvent.getEntity();

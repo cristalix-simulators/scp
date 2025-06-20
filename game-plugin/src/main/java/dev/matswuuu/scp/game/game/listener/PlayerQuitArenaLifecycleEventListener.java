@@ -1,0 +1,34 @@
+package dev.matswuuu.scp.game.game.listener;
+
+import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import dev.matswuuu.sprukkit.multiarena.event.player.PlayerQuitArenaEvent;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Component;
+
+import java.util.Set;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class PlayerQuitArenaLifecycleEventListener
+        implements BukkitEventListener<PlayerQuitArenaEvent<SCPArena>> {
+
+    Set<GameLifecycle> gameLifecycles;
+
+    @Override
+    public void onEvent(PlayerQuitArenaEvent<SCPArena> event) {
+        var player = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
+        var arena = event.getArena();
+
+        for (var gameLifecycle : gameLifecycles) {
+            gameLifecycle.onPlayerQuit(player, arena);
+        }
+    }
+
+}
