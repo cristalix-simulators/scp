@@ -35,7 +35,6 @@ public class CancellableEventListener<T extends Event & Cancellable>
             // Entity
             EndermanAttackPlayerEvent.class,
             EndermanEscapeEvent.class,
-            EntityKnockbackByEntityEvent.class,
             EntityPathfindEvent.class,
             EntityTeleportEndGatewayEvent.class,
             EntityZapEvent.class,

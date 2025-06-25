@@ -45,10 +45,10 @@ public class SCP035Manager implements GameLifecycle {
     public void blink() {
         for (var playerId : players.keySet()) {
             var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
-            var player = scpPlayer.getPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) continue;
+            if (!scpPlayer.isAlive()) continue;
 
-            wada.getHudManager().sendVignette(scpPlayer.getPlayer(), Color.RED, 1.2, 0.86);
+            var player = scpPlayer.getPlayer();
+            wada.getHudManager().sendVignette(player, Color.RED, 1.2, 0.86);
             damageService.damage(player, player, DAMAGE, false);
         }
     }

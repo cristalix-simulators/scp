@@ -1,7 +1,13 @@
 package dev.matswuuu.scp.tooltip;
 
+import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.xdark.clientapi.item.ItemStack;
+import gg.cristalix.enginex.element.layout.AbstractLayout;
+import gg.cristalix.enginex.event.tick.PreRenderEvent;
+import gg.cristalix.enginex.util.TextUtil;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 import gg.cristalix.enginex.element.*;
@@ -21,8 +27,15 @@ import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.Rectangle;
+import org.lwjgl.input.Keyboard;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
+
+    Text nameText;
+    CarvedRectangle nameCarved;
+    AbstractLayout<?> layout;
+    Text descriptionText;
 
     public ItemTooltip() {
         super(new CarvedRectangle());
@@ -51,13 +64,13 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
     public void setItemStack(ItemStack itemStack) {
         element.clearChildren();
 
-        val nameText = new Text(itemStack.getDisplayName())
+        nameText = new Text(itemStack.getDisplayName())
                 .setUpperCase(true)
                 .setBold(true)
                 .setScale(1.24)
                 .setPos(new V3(14, 14))
                 .setOriginAndAlign(Relative.TOP_LEFT);
-        val nameCarved = new CarvedRectangle()
+        nameCarved = new CarvedRectangle()
                 .setColor(Palette.GREY_MIDDLE)
                 .setCarveCorners(true, true, false, false)
                 .addChild(nameText);
@@ -82,13 +95,22 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
             characteristicsLayout.addChild(text);
         }
 
-        val hasDescription = !description.isEmpty();
-        val descriptionText = new Text(description)
+        val hasDescription = !TextUtil.getLocalizedText(description).isEmpty();
+        descriptionText = new Text(SCPi18n.SCP_ITEM_LORE_PRESS_ALT_FOR_FULL)
                 .setAutoSkip(290)
                 .setColor(MinecraftColor.MINECRAFT_7);
+        descriptionText.registerEvent(PreRenderEvent.class, event -> {
+            if (Keyboard.isKeyDown(Keyboard.KEY_LMENU)) {
+                descriptionText.setValue(description);
+            } else {
+                descriptionText.setValue(SCPi18n.SCP_ITEM_LORE_PRESS_ALT_FOR_FULL);
+            }
+
+            resize(hasDescription, hasCharacteristics);
+        });
         if (hasCharacteristics) descriptionText.setPos(new V3(0, 8));
 
-        val layout = new VerticalLayout(8)
+        layout = new VerticalLayout(8)
                 .setPos(new V3(14, 58))
                 .addChild(characteristicsLayout);
         if (hasDescription) layout.addChild(descriptionText);
@@ -98,9 +120,19 @@ public class ItemTooltip extends AbstractTooltip<CarvedRectangle> {
                 .setEnabled(false)
                 .addChild(nameCarved, layout);
 
+        val x = getX();
+        nameCarved.setSize(new V3(x, 48));
+    }
+
+    private double getX() {
         var x = (nameText.getSize().getX() + 14) * 1.24;
         x = Math.max((layout.getSize().getX() + 14) * 1.16, x);
         x += 14;
+        return x;
+    }
+
+    private void resize(boolean hasDescription, boolean hasCharacteristics) {
+        val x = getX();
 
         descriptionText.setAutoSkip(x - 28);
         nameCarved.setSize(new V3(x, 48));

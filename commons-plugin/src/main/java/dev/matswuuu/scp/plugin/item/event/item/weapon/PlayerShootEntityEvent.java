@@ -25,7 +25,7 @@ public class PlayerShootEntityEvent extends Event {
 
     @Setter
     @NonFinal
-    double damage = -1;
+    private double damage = -1;
 
     public static HandlerList getHandlerList() {
         return handlers;

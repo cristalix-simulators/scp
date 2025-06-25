@@ -24,9 +24,19 @@ public class HealingItemNbtProvider extends ConsumableItemNbtProvider<HealingIte
         var lore = super.getLore(itemDefinition);
         var health = itemDefinition.getHealthRegeneration();
         var stamina = itemDefinition.getStaminaRegeneration();
+        var instantHealth = itemDefinition.getInstantHealthRegeneration();
+        var instantStamina = itemDefinition.getInstantStaminaRegeneration();
 
         if (health > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.HEALING_HEALTH_REGENERATION), health));
         if (stamina > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.HEALING_STAMINA_REGENERATION), stamina));
+        if (instantHealth > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.HEALING_INSTANT_HEALTH_REGENERATION), instantHealth));
+        if (instantStamina > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.HEALING_INSTANT_STAMINA_REGENERATION), instantStamina));
+
+        var removeEffects = itemDefinition.getRemoveEffects().stream()
+                .map(I18nPattern.ITEM_LOCALIZED_NAME::formatted)
+                .toArray(Object[]::new);
+        if (removeEffects.length > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.HEALING_REMOVE_EFFECTS), removeEffects));
+
         return lore;
     }
 
@@ -36,6 +46,12 @@ public class HealingItemNbtProvider extends ConsumableItemNbtProvider<HealingIte
         nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.HEALING_TYPE));
         nbtMap.put(ItemNBT.HEALING_HEALTH_REGENERATION, new NBTTagInt(itemDefinition.getHealthRegeneration()));
         nbtMap.put(ItemNBT.HEALING_STAMINA_REGENERATION, new NBTTagDouble(itemDefinition.getStaminaRegeneration()));
+        nbtMap.put(ItemNBT.HEALING_INSTANT_HEALTH_REGENERATION, new NBTTagDouble(itemDefinition.getInstantHealthRegeneration()));
+        nbtMap.put(ItemNBT.HEALING_INSTANT_STAMINA_REGENERATION, new NBTTagDouble(itemDefinition.getInstantStaminaRegeneration()));
+        var effects = itemDefinition.getRemoveEffects().stream()
+                .map(Enum::name)
+                .toList();
+        nbtMap.put(ItemNBT.HEALING_REMOVE_EFFECTS, new NBTTagList(effects));
         return nbtMap;
     }
 

@@ -1,0 +1,8 @@
+{
+  "scp": {
+    "bind": {
+      "reload-gun": "Перезарядить оружие",
+      "micro-hid-stop": "Остановить Micro HID"
+    }
+  }
+}

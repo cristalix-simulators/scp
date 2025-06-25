@@ -15,3 +15,12 @@ scp:
       usageDuration: "pt4s"
       actionDuration: "pt10s"
       healthRegeneration: 5
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition"
+      name: "scp-500"
+      actionDuration: "pt10s"
+      healthRegeneration: 10
+      instantHealthRegeneration: 10000
+      removeEffects:
+        - "SCP_207"
+        - "SCP_106_CORROSION"

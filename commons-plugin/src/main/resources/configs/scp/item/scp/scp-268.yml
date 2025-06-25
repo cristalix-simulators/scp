@@ -1,0 +1,6 @@
+scp:
+  item:
+    - class: "dev.matswuuu.scp.plugin.item.configuration.scp.SCP268ItemDefinition"
+      name: "scp-268"
+      actionDuration: "pt20s"
+      cooldown: "pt2m"

@@ -2,6 +2,7 @@ package dev.matswuuu.scp.hud.element;
 
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
+import dev.matswuuu.sprukkit.mod.util.TimeFormatter;
 import dev.xdark.clientapi.item.Item;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -24,11 +25,9 @@ import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UsingItemElement extends HorizontalLayout {
 
-    private static final DecimalFormat FORMAT = new DecimalFormat("#.#");
-
     ProgressBar progressBar;
 
-    public UsingItemElement(String itemNbt, long duration) {
+    public UsingItemElement(String itemNbt, String text, long duration) {
         val itemStack = ItemBuilder.builder(Item.of(337))
                 .tagInfo("scp", itemNbt)
                 .get();
@@ -45,11 +44,18 @@ public class UsingItemElement extends HorizontalLayout {
                 .setSize(new V3(248, 24));
         progressBar.setTimer(duration);
         progressBar.registerEvent(ProgressBarUpdateEvent.class, event -> {
-            val seconds = event.getProgress() * duration / 1_000;
-            progressBar.setText(I18n.of(SCPi18n.SCP_ELEMENT_CONSUMABLE_TIME_REMAINING, FORMAT.format(seconds)));
+            val millis = (long) (event.getProgress() * duration);
+            val time = TimeFormatter.ofMilliseconds(millis)
+                    .format(new DecimalFormat("#.#"))
+                    .with(TimeFormatter.TimeField.MINUTE)
+                    .with(TimeFormatter.TimeField.SECOND)
+                    .with(TimeFormatter.TimeField.MILLISECOND)
+                    .get();
+            progressBar.setText(I18n.of(SCPi18n.SCP_GAME_HUD_ITEM_USE, text, time));
         });
 
         setSpacing(4);
+        setId(itemNbt);
         setOriginAndAlign(Relative.CENTER);
         addChild(itemLayout, progressBar);
     }

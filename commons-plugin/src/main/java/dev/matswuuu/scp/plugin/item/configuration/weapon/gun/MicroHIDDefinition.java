@@ -14,8 +14,10 @@ import java.time.Duration;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class MicroHIDDefinition extends AbstractGunDefinition {
 
-    Duration startTime;
-    Duration enabledTime;
-    Duration shutdownTime;
+    int damage;
+    Duration preparingTime;
+    Duration shootingTime;
+    Duration stoppingTime;
+    int damageReduction;
 
 }

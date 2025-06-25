@@ -1,12 +1,15 @@
 package dev.matswuuu.scp.game.role;
 
+import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.configuration.role.RoleConfiguration;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.scp.plugin.role.RoleService;
+import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import net.diamondden.api.event.GetPvpVersionEvent;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -33,20 +36,23 @@ public class GameRoleService extends RoleService {
     }
 
     public void initializePlayerRole(SCPSessionPlayer scpPlayer) {
-        var role = scpPlayer.getRole();
         var player = scpPlayer.getPlayer();
+        var role = scpPlayer.getRole();
 
+        var stateMap = scpPlayer.getStateMap();
+        stateMap.clear();
         for (var state : role.getStates()) {
-            scpPlayer.getStateMap().put(state, Long.MAX_VALUE);
+            stateMap.put(state, Long.MAX_VALUE);
         }
 
         player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
         player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
         player.setHealth(role.getHealth());
         player.setWalkSpeed(role.getWalkSpeed());
-        displayService.sendMovementInput(scpPlayer.getId(), role.movementInput());
+        displayService.sendMovementInput(scpPlayer.getId(), GameUtil.getMovementInput(role.getDisableMovements()));
 
         var playerInventory = player.getInventory();
+        playerInventory.clear();
         for (var itemProperties : role.getInventory()) {
             // todo: get player inventory settings (position of each item) for this role and set items
             var itemId = itemProperties.getItemId();

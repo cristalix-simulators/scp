@@ -26,8 +26,6 @@ public class GameService {
             roleService.initializePlayerRole(scpPlayer);
         }
 
-        Bukkit.broadcastMessage("резня.");
-
         new GameStartEvent(arena).callEvent();
     }
 

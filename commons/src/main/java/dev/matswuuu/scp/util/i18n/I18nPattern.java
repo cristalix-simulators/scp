@@ -9,4 +9,6 @@ public class I18nPattern {
     public final String ITEM_LORE = "scp.item.lore.%s";
     public final String ITEM_DESCRIPTION = "scp.item.%s.description";
 
+    public final String ROLE_NAME = "scp.role.%s.localized-name";
+
 }

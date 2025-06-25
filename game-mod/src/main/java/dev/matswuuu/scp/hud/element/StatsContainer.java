@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.hud.element;
 
+import dev.matswuuu.scp.SCPi18n;
+import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -19,17 +21,21 @@ import java.util.stream.Collectors;
 public class StatsContainer extends VerticalLayout {
 
     VerticalLayout usingItemLayout;
+    ProgressBar healthBar;
+    ProgressBar staminaBar;
 
     public StatsContainer() {
         usingItemLayout = new VerticalLayout()
                 .setSpacing(8);
 
-        val healthBar = new ProgressBar(0, 0, Palette.RED)
+        healthBar = new ProgressBar(0, 0, Palette.RED)
                 .setCarveSize(2)
-                .setSize(new V3(364, 24));
-        val staminaBar = new ProgressBar(0, 0, Palette.YELLOW)
+                .setSize(new V3(364, 24))
+                .setTooltip(SCPi18n.SCP_GAME_HUD_HEALTH, true);
+        staminaBar = new ProgressBar(0, 0, Palette.YELLOW)
                 .setCarveSize(2)
-                .setSize(new V3(364, 8));
+                .setSize(new V3(364, 8))
+                .setTooltip(SCPi18n.SCP_GAME_HUD_STAMINA, true);
 
         setSpacing(4);
         setPos(new V3(0, -48));
@@ -38,21 +44,39 @@ public class StatsContainer extends VerticalLayout {
 
         registerEvent(PreTickEvent.class, event -> {
             val player = Enginex.getPlayer();
-            val health = player.getHealth();
-            val maxHealth = player.getMaxHealth();
-            val healthProgress = health / maxHealth;
+            setEnabled(!player.isSpectator());
 
-            healthBar.setProgress(healthProgress)
-                    .setText(String.format("\uE19A %s/%s", (int) health, (int) maxHealth));
-
-            val staminaProgress = player.getCustomNbt().getInteger("stamina") / 100;
-            staminaBar.setProgress(staminaProgress);
+            updateHealth();
+            updateStamina();
 
             val removed = usingItemLayout.getChildren().stream()
                     .filter(e -> e != null && ((UsingItemElement) e).getProgressBar().getProgress() == 0)
                     .collect(Collectors.toSet());
             usingItemLayout.removeChild(removed);
         });
+    }
+
+    private void updateHealth() {
+        val player = Enginex.getPlayer();
+        val health = player.getHealth();
+        val maxHealth = player.getMaxHealth();
+        val healthProgress = health / maxHealth;
+
+        healthBar.setProgress(healthProgress)
+                .setText(String.format("\uE19A %s/%s", (int) health, (int) maxHealth));
+    }
+
+    private void updateStamina() {
+        val player = Enginex.getPlayer();
+        val nbt = player.getCustomNbt();
+        if (!nbt.hasKey("stamina")) return;
+
+        val staminaProgress = nbt.getInteger("stamina") / 500D;
+        if (staminaProgress == 0) {
+            player.setSprinting(false);
+        }
+
+        staminaBar.setProgress(staminaProgress);
     }
 
 }

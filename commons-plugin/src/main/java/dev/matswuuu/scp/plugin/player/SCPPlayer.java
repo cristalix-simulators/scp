@@ -8,6 +8,8 @@ import java.util.UUID;
 
 public interface SCPPlayer extends Cooldownable {
 
+    int MAX_STAMINA = 500;
+
     UUID getId();
 
     Player getPlayer();

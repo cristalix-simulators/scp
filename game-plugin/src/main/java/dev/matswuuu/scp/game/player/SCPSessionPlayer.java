@@ -5,14 +5,19 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
+import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 
 import java.util.*;
 
+@Setter
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
@@ -21,6 +26,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     Role role;
 
     int stamina;
+    int revivalCount;
 
     public SCPSessionPlayer(UUID id) {
         super(id);
@@ -70,7 +76,18 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
     @Override
     public void setStamina(int stamina) {
+        stamina = Math.min(stamina, SCPPlayer.MAX_STAMINA);
+
+        if (this.stamina != stamina) {
+            var player = getPlayer();
+            NBTUtils.setInt(player, "stamina", stamina);
+        }
+
         this.stamina = stamina;
+    }
+
+    public boolean isAlive() {
+        return getPlayer().getGameMode() != GameMode.SPECTATOR;
     }
 
 }

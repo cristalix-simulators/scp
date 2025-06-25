@@ -23,12 +23,11 @@ public class PlayerInteractGunEventListener
 
     @Override
     public void onEvent(PlayerInteractEvent event) {
-        var action = event.getAction();
-        if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
-
         var player = event.getPlayer();
-        if (ItemUtil.getItemType(player).equals(ItemNBT.GUN_TYPE)) {
-            gunService.shoot(playerService.getSessionPlayer(player));
+        var itemStack = player.getInventory().getItemInMainHand();
+        if (ItemUtil.getItemType(itemStack).equals(ItemNBT.GUN_TYPE)) {
+            var scpPlayer = playerService.getSessionPlayer(player);
+            gunService.shoot(scpPlayer, itemStack);
         }
     }
 

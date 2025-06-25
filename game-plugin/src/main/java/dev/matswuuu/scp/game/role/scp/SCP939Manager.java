@@ -23,6 +23,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.*;
 
 @Component
@@ -49,7 +50,7 @@ public class SCP939Manager implements GameLifecycle {
                 scp.showPlayer(plugin, targetPlayer);
             }
 
-            ModTransferManager.get().send(SCPChannel.GLOW, scp, targetPlayer.getEntityId());
+            GameUtil.glow(scp, targetPlayer, Long.MAX_VALUE);
         });
     }
 

@@ -19,6 +19,7 @@ import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import ru.cristalix.wada.Wada;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -32,6 +33,7 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
 
     Map<UUID, NavigableMap<Long, Data>> pointMap = new HashMap<>();
     CooldownService cooldownService;
+    Wada wada;
 
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void savePoints() {
@@ -71,7 +73,8 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
                     .with(TimeFormatter.TimeField.MINUTE)
                     .with(TimeFormatter.TimeField.SECOND)
                     .get();
-            I18n.sendTranslatableMessage(scpPlayer.getPlayer(), SCPi18n.SCP_UTIL_COOLDOWN, timeLeft);
+            wada.getAlertManager().sendToastMessage(scpPlayer.getPlayer(),
+                    I18n.of(SCPi18n.SCP_UTIL_COOLDOWN, timeLeft));
         } else {
             var travelTime = NBTUtils.getLong(itemStack, ItemNBT.SCP_428_V_TIME);
             var past = System.currentTimeMillis() - travelTime;

@@ -23,8 +23,10 @@ public class PlayerInteractAtEntityGunEventListener
     @Override
     public void onEvent(PlayerInteractAtEntityEvent event) {
         var player = event.getPlayer();
-        if (ItemUtil.getItemType(player).equals(ItemNBT.GUN_TYPE)) {
-            gunService.shoot(playerService.getSessionPlayer(player));
+        var itemStack = player.getInventory().getItemInMainHand();
+        if (ItemUtil.getItemType(itemStack).equals(ItemNBT.GUN_TYPE)) {
+            var scpPlayer = playerService.getSessionPlayer(player);
+            gunService.shoot(scpPlayer, itemStack);
         }
     }
 

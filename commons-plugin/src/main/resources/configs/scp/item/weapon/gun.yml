@@ -23,7 +23,7 @@ scp:
       rechargeDuration: "pt5s"
       shootCooldown: "pt1s"
       bulletsCapacity: 6
-      bulletType: "44-MAG-(FMJ)"
+      bulletType: "44-mag-fmj"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "mtf-e11-sr"
@@ -64,13 +64,17 @@ scp:
       shootCooldown: "pt0.2s"
       bulletsCapacity: 30
       bulletType: "9x19mm"
-    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
-      name: "FR-MG-0"
-      damage: 30
+
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.MGFR0Definition"
+      name: "fr-mg-0"
       rechargeDuration: "pt10s"
       shootCooldown: "pt0.1s"
       bulletsCapacity: 100
       bulletType: "5.56x45mm"
+      roleDamage:
+        mtf: 27
+        chaos: 27
+        scp: 33
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.ShotgunDefinition"
       name: "shotgun"
@@ -79,17 +83,18 @@ scp:
       shootCooldown: "pt1s"
       bulletsCapacity: 12
       bulletRadius: 1
-      bulletType: "12/70-Buckshot"
+      bulletType: "12.70-buckshot"
       maxDamage: 75
 
-    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
+    - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.MicroHIDDefinition"
       name: "micro-hid"
       damage: 125
       rechargeDuration: "pt0s"
-      shootCooldown: "pt0.2s"
+      shootCooldown: "pt0.45s"
       bulletsCapacity: 20
       bulletRadius: 0.5
       bulletType: "energy"
-      startTime: "pt4s"
-      enabledTime: "pt10s"
-      shutdownTime: "pt4s"
+      preparingTime: "pt6s"
+      shootingTime: "pt10s"
+      stoppingTime: "pt4s"
+      damageReduction: 25

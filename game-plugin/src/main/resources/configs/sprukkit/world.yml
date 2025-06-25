@@ -1,0 +1,6 @@
+game:
+  world:
+    groups:
+      - type: "SCP"
+        maps:
+          - "scp106-dimension"

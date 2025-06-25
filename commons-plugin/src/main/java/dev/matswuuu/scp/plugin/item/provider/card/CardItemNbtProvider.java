@@ -40,4 +40,15 @@ public class CardItemNbtProvider extends ItemNbtProvider<CardItemDefinition> {
         return nbtMap;
     }
 
+    @Override
+    public String getLocalizedName(CardItemDefinition itemDefinition) {
+        var localizedName = itemDefinition.getLocalizedName();
+        if (localizedName != null && !localizedName.isBlank()) {
+            return localizedName;
+        }
+
+        var key = I18nPattern.ITEM_LOCALIZED_NAME.formatted("card");
+        return I18n.of(key, itemDefinition.getAccessLevel());
+    }
+
 }

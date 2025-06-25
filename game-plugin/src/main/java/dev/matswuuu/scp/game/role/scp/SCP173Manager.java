@@ -6,15 +6,10 @@ import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.MobEffect;
-import net.minecraft.server.v1_12_R1.MobEffectList;
-import net.minecraft.server.v1_12_R1.PacketPlayOutEntityEffect;
-import org.bukkit.GameMode;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -31,8 +26,8 @@ public class SCP173Manager implements GameLifecycle {
 
     private static final String SCP_173 = "scp-173";
     private static final int BLINK_RADIUS = 32;
-    private static final int BLINK_PERIOD = 6;
-    private static final int BLINK_TIME = 2;
+    private static final int BLINK_PERIOD = 4;
+    private static final int BLINK_TIME = 1;
 
     private static final double DAMAGE_RADIUS = 0.2;
 
@@ -45,17 +40,16 @@ public class SCP173Manager implements GameLifecycle {
     public void blink() {
         for (var playerId : players.keySet()) {
             var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
-            var player = scpPlayer.getPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) continue;
+            if (!scpPlayer.isAlive()) continue;
 
-            var scpLocation = player.getLocation();
+            var scpLocation = scpPlayer.getPlayer().getLocation();
             var players = GameUtil.getNearbyHumans(scpLocation, BLINK_RADIUS);
             wada.getChunkUpdateScreenDimmer().sendScreenDimmer(players, Color.BLACK, BLINK_TIME);
 
             for (var p : players) {
                 var nearbyPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(p);
                 var stateMap = nearbyPlayer.getStateMap();
-                stateMap.put(PlayerState.BLINKING, System.currentTimeMillis() + BLINK_TIME * 1_000);
+                stateMap.put(PlayerState.SCP_173_BLINKING, System.currentTimeMillis() + BLINK_TIME * 1_000);
             }
         }
     }
@@ -65,16 +59,19 @@ public class SCP173Manager implements GameLifecycle {
     public void damage() {
         for (var playerId : players.keySet()) {
             var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
-            var player = scpPlayer.getPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) continue;
+            if (!scpPlayer.isAlive()) continue;
 
+            var player = scpPlayer.getPlayer();
             var damage = scpPlayer.getRole().getDamage();
             var scpLocation = scpPlayer.getPlayer().getLocation();
             var players = GameUtil.getNearbyHumans(scpLocation, DAMAGE_RADIUS);
+
+            // todo: use bb here
+
             for (var p : players) {
                 var nearbyPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
                 var stateMap = nearbyPlayer.getStateMap();
-                if (!stateMap.containsKey(PlayerState.BLINKING)) {
+                if (!stateMap.containsKey(PlayerState.SCP_173_BLINKING)) {
                     damageService.damage(p, scpPlayer, damage);
                 }
             }
@@ -86,14 +83,13 @@ public class SCP173Manager implements GameLifecycle {
     public void updateWalkSpeed() {
         for (var e : players.entrySet()) {
             var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(e.getKey());
-            var player = scpPlayer.getPlayer();
-            if (player.getGameMode() == GameMode.SPECTATOR) continue;
+            if (!scpPlayer.isAlive()) continue;
 
+            var player = scpPlayer.getPlayer();
             var arena = e.getValue();
-            var seen = GameUtil.getPlayersInCone(arena, player, 60, BLINK_RADIUS).stream()
-                    .filter(GameUtil::isHuman)
-                    .filter(v -> !v.getStateMap().containsKey(PlayerState.BLINKING))
-                    .anyMatch(v -> v.getPlayer().getGameMode() != GameMode.SPECTATOR);
+            var seen = GameUtil.getPlayersInCone(arena, player, BLINK_RADIUS).stream()
+                    .filter(v -> (v.getRole().getName().equals("scp-343") || GameUtil.isHuman(v)) && v.isAlive())
+                    .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
             player.setWalkSpeed(seen ? 0 : scpPlayer.getRole().getWalkSpeed());
         }
     }

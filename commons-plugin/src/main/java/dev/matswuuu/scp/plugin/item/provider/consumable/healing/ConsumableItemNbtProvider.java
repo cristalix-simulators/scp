@@ -26,7 +26,7 @@ public abstract class ConsumableItemNbtProvider<T extends ConsumableItemDefiniti
             lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.CONSUMABLE_USAGE_DURATION), formatDuration(usageDuration)));
         }
         if (actionDuration.toMillis() > 0) {
-            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.CONSUMABLE_ACTION_DURATION), formatDuration(actionDuration)));
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.ACTION_DURATION), formatDuration(actionDuration)));
         }
         return lore;
     }
@@ -36,7 +36,7 @@ public abstract class ConsumableItemNbtProvider<T extends ConsumableItemDefiniti
         var nbtMap = super.getNbt(itemDefinition);
         nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.CONSUMABLE_TYPE));
         nbtMap.put(ItemNBT.CONSUMABLE_USAGE_DURATION, new NBTTagLong(itemDefinition.getUsageDuration().toMillis()));
-        nbtMap.put(ItemNBT.CONSUMABLE_ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
+        nbtMap.put(ItemNBT.ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
         return nbtMap;
     }
 

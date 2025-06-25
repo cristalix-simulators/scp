@@ -41,48 +41,8 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "conta_cola",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/scp/conta_cola.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "scp_500",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/scp/scp_500.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "scp_268",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/scp/scp_268.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "shkaf",
     "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/scp/shkaf.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "556",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/ammo/556.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "762",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/ammo/762.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "9",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/ammo/9.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "shotgun_bullet_scp",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/ammo/shotgun_bullet_scp.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "linking_device",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/linking_device.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
@@ -146,11 +106,6 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "egg",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/egg.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "helicopter1",
     "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/helicopter1.png"
   },
@@ -173,91 +128,6 @@
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "cris2",
     "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/cris2.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "ak",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/ak/ak.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "com-18",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/com-18/com-18.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "mtf-e11-sr",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/mtf-e11-sr/mtf-e11-sr.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "p90",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/p90/p90.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "logicer",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/logicer/logicer.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "usp",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/usp/usp.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "micro-hid",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/micro-hid/micro-hid.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "cross-vector",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/cross-vector/cross-vector.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "shotgun",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/shotgun/shotgun.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "fsp-9",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/fsp-9/fsp-9.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "revolver",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/revolver/revolver.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "com-15",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/gun/com-15/com-15.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "frag-grenade",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/grenade/frag-grenade/frag-grenade.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "flash-grenade",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/grenade/flash-grenade/flash-grenade.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "painkiller",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/consumbale/painkiller/painkiller.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "adrenaline-syringe",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/consumbale/adrenaline-syringe/adrenaline-syringe.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "first-aid",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/item/consumbale/first-aid/first-aid.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.sound.SoundResource",
@@ -456,18 +326,8 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "mask_button_2",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/other/mask_button_2.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "nimb_2",
     "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/other/nimb_2.png"
-  },
-  {
-    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "mask_button",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/other/mask_button.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
@@ -476,63 +336,193 @@
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_2",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_2.png"
+    "location": "egg",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/textures/items/egg.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_1",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_1.png"
+    "location": "scp049-revive",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/util/scp049-revive.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_8",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_8.png"
+    "location": "12.70-buckshot",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/bullet/12.70-buckshot/12.70-buckshot.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_11",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_11.png"
+    "location": "44-mag-fmj",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/bullet/44-mag-fmj/44-mag-fmj.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_6",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_6.png"
+    "location": "7.62x39mm",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/bullet/7.62x39mm/7.62x39mm.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_7",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_7.png"
+    "location": "9x19mm",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/bullet/9x19mm/9x19mm.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_3",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_3.png"
+    "location": "5.56x45mm",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/bullet/5.56x45mm/5.56x45mm.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_4",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_4.png"
+    "location": "scp-207",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/scp/scp-207/scp-207.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_0",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_0.png"
+    "location": "scp-500",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/scp/scp-500/scp-500.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_5",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_5.png"
+    "location": "scp-268",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/scp/scp-268/scp-268.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_9",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_9.png"
+    "location": "linking-device",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/linking-device/linking-device.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
-    "location": "card_10",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/mcpatcher/cit/card/card_10.png"
+    "location": "ak",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/ak/ak.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "com-18",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/com-18/com-18.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "mtf-e11-sr",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/mtf-e11-sr/mtf-e11-sr.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "p90",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/p90/p90.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "logicer",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/logicer/logicer.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "fr-mg-0",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/fr-mg-0/fr-mg-0.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "usp",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/usp/usp.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "micro-hid",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/micro-hid/micro-hid.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "cross-vector",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/cross-vector/cross-vector.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "shotgun",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/shotgun/shotgun.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "fsp-9",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/fsp-9/fsp-9.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "revolver",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/revolver/revolver.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "com-15",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/gun/com-15/com-15.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "camouflage-disabled",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/camouflage/disabled/camouflage-disabled.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "camouflage-enabled",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/camouflage/enabled/camouflage-enabled.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "frag-grenade",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/grenade/frag-grenade/frag-grenade.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "flash-grenade",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/grenade/flash-grenade/flash-grenade.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "painkiller",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/consumbale/painkiller/painkiller.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "adrenaline-syringe",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/consumbale/adrenaline-syringe/adrenaline-syringe.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "first-aid",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/consumbale/first-aid/first-aid.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-3",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-3.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-1",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-1.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "hacking-device",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/hacking-device.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-5",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-5.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-6",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-6.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-2",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-2.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "card-4",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/in/mcpatcher/item/card/card-4.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",

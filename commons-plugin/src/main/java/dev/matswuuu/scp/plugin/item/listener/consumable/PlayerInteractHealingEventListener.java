@@ -2,6 +2,7 @@ package dev.matswuuu.scp.plugin.item.listener.consumable;
 
 import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.item.service.consumable.HealingItemService;
+import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -27,8 +28,12 @@ public class PlayerInteractHealingEventListener
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
 
         var player = event.getPlayer();
+        var gamePlayer = playerService.getSessionPlayer(player);
+
+        var stateMap = gamePlayer.getStateMap();
+        if (stateMap.containsKey(PlayerState.SLOT_FOCUSED)) return;
+
         if (ItemUtil.getItemType(player).equals(ItemNBT.HEALING_TYPE)) {
-            var gamePlayer = playerService.getSessionPlayer(player);
             healingItemService.heal(gamePlayer);
         }
     }

@@ -29,13 +29,25 @@ public class DamageService {
 
     SessionPlayerService playerService;
 
+    public static boolean canDamage(SCPPlayer target, SCPPlayer damager) {
+        // SCP 343
+        if (target.getStateMap().containsKey(PlayerState.INVULNERABLE)) return false;
+        if (damager == null) return true; // Damager - server
+
+        var targetGroup = target.getRole().getGroup();
+        var damagerGroup = damager.getRole().getGroup();
+        return !damagerGroup.equals(targetGroup);
+    }
+
     @BukkitSync
     @SuppressWarnings("deprecation")
     public void damage(LivingEntity target, LivingEntity damager,
                        double damage, boolean knockback) {
         target.setInvulnerable(false);
 
-        new EntityDamageByEntityEvent(damager, target, EntityDamageEvent.DamageCause.CUSTOM, damage).callEvent();
+        if (damager != null) {
+            new EntityDamageByEntityEvent(damager, target, EntityDamageEvent.DamageCause.CUSTOM, damage).callEvent();
+        }
 
         if (knockback) {
             target.damage(damage);
@@ -55,17 +67,11 @@ public class DamageService {
 
     @BukkitSync
     public void damage(SCPPlayer gamePlayer, SCPPlayer damager, double damage) {
+        if (!canDamage(gamePlayer, damager)) return;
+
         var targetPlayer = gamePlayer.getPlayer();
-        var damagerPlayer = damager.getPlayer();
-
-        // SCP-343
-        if (gamePlayer.getStateMap().containsKey(PlayerState.INVULNERABLE)) return;
-
-        var targetGroup = gamePlayer.getRole().getGroup();
-        var damagerGroup = damager.getRole().getGroup();
-        if (!targetGroup.equals(damagerGroup)) {
-            damage(targetPlayer, damagerPlayer, damage, true);
-        }
+        var damagerPlayer = damager == null ? null : damager.getPlayer();
+        damage(targetPlayer, damagerPlayer, damage, true);
     }
 
     @BukkitSync

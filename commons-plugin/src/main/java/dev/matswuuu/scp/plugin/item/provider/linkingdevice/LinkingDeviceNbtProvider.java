@@ -27,7 +27,7 @@ public class LinkingDeviceNbtProvider extends ItemNbtProvider<LinkingDeviceDefin
         var lore = new ArrayList<String>();
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.LINKING_DURATION), formatDuration(itemDefinition.getLinkDuration())));
         lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.MAX_DISTANCE), FormatUtil.format(itemDefinition.getMaxDistance())));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.LINKING_TARGET_SLOWNESS), itemDefinition.getTargetSlowness() * 100));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.LINKING_TARGET_SLOWNESS), (int) (itemDefinition.getTargetSlowness() * 100)));
         return lore;
     }
 

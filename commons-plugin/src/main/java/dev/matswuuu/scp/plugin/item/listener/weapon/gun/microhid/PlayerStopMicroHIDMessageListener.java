@@ -1,0 +1,25 @@
+package dev.matswuuu.scp.plugin.item.listener.weapon.gun.microhid;
+
+import dev.matswuuu.scp.plugin.item.service.weapon.gun.MicroHIDManager;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
+import dev.matswuuu.sprukkit.modtransfer.annotations.MessageHandler;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class PlayerStopMicroHIDMessageListener {
+
+    MicroHIDManager microHIDManager;
+
+    @MessageHandler(SCPChannel.NAMESPACE + "mh-stop")
+    public void onMessage(@Sender Player player) {
+        microHIDManager.stopMicroHID(player);
+    }
+
+}

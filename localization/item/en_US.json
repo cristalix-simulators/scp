@@ -2,28 +2,45 @@
   "scp": {
     "item": {
       "lore": {
+        "press-alt-for-full": "Нажмите ALT для подробностей",
+
         "cooldown": "Перезарядка §a%a",
+        "action-duration": "Время действия §a%a",
 
         "access-level": "Уровень доступа §a%a",
 
         "usage-duration": "Время применения §a%a",
-        "action-duration": "Время действия §a%a",
         "health-regeneration": "Здоровье §a%a",
         "stamina-regeneration": "Выносливость §a%a",
+        "instant-health-regeneration": "Мгновенное здоровье §a%a",
+        "instant-stamina-regeneration": "Мгновенная выносливость §a%a",
+        "remove-effect": "Убирает эффекты §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s",
 
-        "bullets-capacity": "Магазин §a%s",
         "damage": "Урон §a%s",
         "max-distance": "Максимальное расстояние §a%a",
         "recharge-duration": "Перезарядка §a%a",
         "shoot-cooldown": "Задержка §a%a",
+        "bullets-capacity": "Магазин §a%a",
+        "bullet-type": "Тип патронов §a%a",
+        "mg-fr-0-mtf-damage": "Урон по Фонд и МОГ §a%a",
+        "mg-fr-0-chaos-damage": "Урон по Повстанцам хаоса §a%a",
+        "mg-fr-0-scp-damage": "Урон по SCP §a%a",
+        "mh-preparing-time": "Подготовка §a%a",
+        "mh-shooting-time": "Стрельба §a%a",
+        "mh-stopping-time": "Остановка §a%a",
+        "mh-damage-reduction": "Уменьшение урона за остановку §a%a",
 
         "radius": "Радиус §a%a",
         "explosion-time": "Время взрыва §a%a",
         "max-damage": "Максимальный урон §a%a",
         "flash-duration": "Время оглушения §a%a",
 
-        "link-duration": "Время связывания §a%a",
-        "target-slowness": "Замедление цели §a%a\\%",
+        "ld-duration": "Время связывания §a%a",
+        "ld-target-slowness": "Замедление цели §a%a\\%",
+
+        "scp-207-sprinting-damage": "Урон при беге §a%a",
+        "scp-207-walking-damage": "Урон при ходьбе §a%a",
+        "scp-207-sneaking-damage": "Урон при подкрадывании §a%a",
 
         "scp-428-v-time": "Возвращает назад на §a%a"
       }

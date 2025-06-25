@@ -13,11 +13,15 @@ public class ItemUtil {
 
     public String getItemType(Player player) {
         var itemStack = player.getInventory().getItemInMainHand();
-        return NBTUtils.getString(itemStack, ItemNBT.TYPE);
+        return getItemType(itemStack);
     }
 
     public String getItemType(ItemStack itemStack) {
         return NBTUtils.getString(itemStack, ItemNBT.TYPE);
+    }
+
+    public String getItemName(ItemStack itemStack) {
+        return NBTUtils.getString(itemStack, ItemNBT.NAME);
     }
 
     public ItemStack clone(ItemStack itemStack, Consumer<ItemStack> consumer) {

@@ -1,14 +1,24 @@
 package dev.matswuuu.scp.game.util;
 
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.plugin.configuration.role.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.experimental.UtilityClass;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.multiarena.IArena;
 
+import java.time.Duration;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.function.Predicate;
@@ -16,13 +26,21 @@ import java.util.function.Predicate;
 @UtilityClass
 public class GameUtil {
 
-    public static final String MTF = "MTF";
-    public static final String CHAOS = "chaos";
-    public static final String SCP = "SCP";
-
     public boolean isHuman(SCPPlayer scpPlayer) {
         var playerRole = scpPlayer.getRole().getGroup();
-        return playerRole.equals(MTF) || playerRole.equals(CHAOS);
+        return playerRole.equals(GameClass.MTF) || playerRole.equals(GameClass.CHAOS);
+    }
+
+    public MovementInput getMovementInput(Collection<Role.Movement> disableMovements) {
+        return MovementInput.builder()
+                .allowForward(!disableMovements.contains(Role.Movement.FORWARD))
+                .allowBackwards(!disableMovements.contains(Role.Movement.BACKWARDS))
+                .allowLeft(!disableMovements.contains(Role.Movement.LEFT))
+                .allowRight(!disableMovements.contains(Role.Movement.RIGHT))
+                .allowJumps(!disableMovements.contains(Role.Movement.JUMP))
+                .allowShift(!disableMovements.contains(Role.Movement.SHIFT))
+                .allowSprint(!disableMovements.contains(Role.Movement.SPRINT))
+                .build();
     }
 
     public Collection<Player> getNearbyPlayers(Location location, double radius, Predicate<SCPSessionPlayer> predicate) {
@@ -43,8 +61,8 @@ public class GameUtil {
         return getNearbyHumans(location, radius, _ -> true);
     }
 
-    public Collection<SCPSessionPlayer> getPlayersInCone(SCPArena arena, Player source,
-                                                         double angle, double radius) {
+    public Collection<SCPSessionPlayer> getPlayersInCone(SCPArena arena, Player source, double radius) {
+        var angle = 60;
         var sourceId = source.getUniqueId();
         var sourceLocation = source.getLocation();
         var squaredRadius = radius * radius;
@@ -64,6 +82,25 @@ public class GameUtil {
             players.add(scpPlayer);
         }
         return players;
+    }
+
+    public void glow(Player player, Entity target, long millis) {
+        millis = Math.min(millis, Duration.ofHours(1).toMillis());
+        ModTransferManager.get().send(SCPChannel.GLOW, player, target.getEntityId(), millis);
+    }
+
+    public void showPlayers(Plugin plugin, SprukkitArena arena, Player player) {
+        for (var p : arena.getPlayers()) {
+            p.showPlayer(plugin, player);
+            player.showPlayer(plugin, p);
+        }
+    }
+
+    public void hidePlayers(Plugin plugin, SprukkitArena arena, Player player) {
+        for (var p : arena.getPlayers()) {
+            p.hidePlayer(plugin, player);
+            player.hidePlayer(plugin, p);
+        }
     }
 
 }

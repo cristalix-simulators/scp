@@ -1,0 +1,30 @@
+{
+  "scp": {
+    "item": {
+      "9x19mm": {
+        "localized-name": "9x19mm",
+        "description": ""
+      },
+      "44-mag-fmj": {
+        "localized-name": "44-mag-(FMJ)",
+        "description": ""
+      },
+      "5.56x45mm": {
+        "localized-name": "5.56x45mm",
+        "description": ""
+      },
+      "7.62x39mm": {
+        "localized-name": "7.62x39mm",
+        "description": ""
+      },
+      "12.70-buckshot": {
+        "localized-name": "12/70 Buckshot",
+        "description": ""
+      },
+      "energy": {
+        "localized-name": "Энергия",
+        "description": ""
+      }
+    }
+  }
+}

@@ -37,60 +37,66 @@ tasks {
         remotePath = "minigame/scp/"
     }
 
-//    register("bundleResourcePack") {
-//        val resourcesPath = "${rootProject.rootDir}/resources"
-//        val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"
-//        val nbtKey = "scp"
-//
-//        fun processTexture(name: String): Properties {
-//            return Properties().apply {
-//                setProperty("type", "item")
-//                setProperty("items", "clay_ball")
-//                setProperty("texture", name)
-//                setProperty("nbt.$nbtKey", name)
-//            }
-//        }
-//
-//        fun processModel(name: String): Properties {
-//            return processTexture(name).apply {
-//                setProperty("model", "$name.json")
-//            }
-//        }
-//
-//        val out = File(outPath)
-//        if (out.exists()) out.delete()
-//        out.createNewFile()
-//
-//        ZipFile(out).use { zip ->
-//            val tmp = Files.createTempDirectory("${rootProject.name}-rp-bundler").toFile()
-//            val cit = File(tmp, "assets/minecraft/mcpatcher/cit/")
-//            cit.mkdirs()
-//
-//            FileUtils.listFiles(File(resourcesPath), arrayOf("png"), true).forEach { file ->
-//                val name = file.name.replace(".png", "")
-//                val modelFile = File(file.parentFile, "$name.json")
-//                val properties = if (modelFile.exists()) {
-//                    modelFile.copyTo(File(cit, modelFile.name))
-//                    processModel(name)
-//                } else {
-//                    processTexture(name)
-//                }
-//                val propertiesFile = File(cit, "$name.properties")
-//
-//                propertiesFile.createNewFile()
-//                file.copyTo(File(cit, file.name))
-//
-//                FileOutputStream(propertiesFile).use {
-//                    properties.store(it, "")
-//                }
-//            }
-//
-//            val resourcePackDir = "${rootProject.rootDir}/resources/resourcepack"
-//            zip.addFolder(File(tmp, "assets"))
-//            zip.addFile("$resourcePackDir/pack.mcmeta")
-//            zip.addFile("$resourcePackDir/pack.png")
-//        }
-//    }
+    register("bundleResourcePack") {
+        group = "resourcePack"
+
+        val resourcesPath = "${rootProject.rootDir}/resources/in"
+        val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"
+        val nbtKey = "scp"
+
+        fun processTexture(name: String): Properties {
+            return Properties().apply {
+                setProperty("type", "item")
+                setProperty("items", "clay_ball")
+                setProperty("texture", name)
+                setProperty("nbt.$nbtKey", name)
+            }
+        }
+
+        fun processModel(name: String): Properties {
+            return processTexture(name).apply {
+                setProperty("model", "$name.json")
+            }
+        }
+
+        val out = File(outPath)
+        FileUtils.cleanDirectory(out.parentFile)
+        out.createNewFile()
+
+        ZipFile(out).use { zip ->
+            val tmp = Files.createTempDirectory("${rootProject.name}-rp-bundler").toFile()
+            val assets = File(tmp, "assets/minecraft")
+            assets.mkdirs()
+            val cit = File(assets, "mcpatcher/cit/")
+            cit.mkdirs()
+
+            FileUtils.listFiles(File(resourcesPath, "mcpatcher"), arrayOf("png"), true).forEach { file ->
+                val name = file.name.replace(".png", "")
+                val modelFile = File(file.parentFile, "$name.json")
+                val properties = if (modelFile.exists()) {
+                    modelFile.copyTo(File(cit, modelFile.name))
+                    processModel(name)
+                } else {
+                    processTexture(name)
+                }
+                val propertiesFile = File(cit, "$name.properties")
+
+                propertiesFile.createNewFile()
+                file.copyTo(File(cit, file.name))
+
+                FileOutputStream(propertiesFile).use {
+                    properties.store(it, "")
+                }
+            }
+
+            FileUtils.copyDirectory(File(resourcesPath, "textures"), File(assets, "textures"))
+
+            val resourcePackDir = "${rootProject.rootDir}/resources/resourcepack"
+            zip.addFolder(File(tmp, "assets"))
+            zip.addFile("$resourcePackDir/pack.mcmeta")
+            zip.addFile("$resourcePackDir/pack.png")
+        }
+    }
 }
 
 allprojects {

@@ -1,0 +1,7 @@
+scp:
+  item:
+    - class: "dev.matswuuu.scp.plugin.item.configuration.scp.SCP207ItemDefinition"
+      name: "scp-207"
+      sprintingDamage: 0.2
+      walkingDamage: 0.15
+      sneakingDamage: 0.1

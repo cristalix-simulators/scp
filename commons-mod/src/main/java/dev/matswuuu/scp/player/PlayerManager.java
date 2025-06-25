@@ -1,7 +1,9 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.event.entity.PlayerJump;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
@@ -23,6 +25,14 @@ public class PlayerManager implements Manager {
     private static final List<Integer> DISABLED_SLOTS = Arrays.asList(0, 1, 2, 3, 4, 45);
 
     long unconfusedTime;
+
+    @Override
+    public void registerChannels(ModTransferManager modTransferManager) {
+        modTransferManager.registerChannel(
+                SCPChannel.PLAYER_CONFUSE,
+                long.class, duration -> setConfused(System.currentTimeMillis() + duration)
+        );
+    }
 
     @Override
     public void registerEvents(EventManager eventManager) {

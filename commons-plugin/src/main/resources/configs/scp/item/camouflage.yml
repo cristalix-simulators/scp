@@ -1,5 +1,7 @@
 scp:
   item:
-    - class: "dev.matswuuu.scp.plugin.item.configuration.card.CardItemDefinition"
+    - class: "dev.matswuuu.scp.plugin.item.configuration.camouflage.CamouflageItemDefinition"
       name: "camouflage"
       canBeDropped: false
+      actionDuration: "pt1m"
+      cooldown: "pt2m"

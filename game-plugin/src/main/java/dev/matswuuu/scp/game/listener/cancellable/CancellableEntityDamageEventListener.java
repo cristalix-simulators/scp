@@ -16,20 +16,20 @@ import java.util.EnumSet;
 import java.util.Set;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & Cancellable>
         implements BukkitEventListener<T> {
 
     private static final double FALL_DAMAGE_MULTIPLIER = 1.5;
-
-    DamageService damageService;
-
     private static final Set<EntityDamageEvent.DamageCause> ENABLED_CAUSES = EnumSet.of(
             EntityDamageEvent.DamageCause.CUSTOM,
             EntityDamageEvent.DamageCause.FALL,
             EntityDamageEvent.DamageCause.ENTITY_ATTACK
     );
+
+    @Override
+    public boolean isIgnoringCancelled() {
+        return true;
+    }
 
     @Override
     public void onEvent(T event) {
@@ -40,19 +40,31 @@ public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & 
             return;
         }
 
+        var target = event.getEntity();
+
         switch (cause) {
-            case FALL -> event.setDamage(event.getDamage() * FALL_DAMAGE_MULTIPLIER);
+            case FALL -> {
+                if (target instanceof Player targetPlayer) {
+                    var targetScpPlayer = targetPlayer.<SCPSessionPlayer>getBungeePlayer();
+                    if (!DamageService.canDamage(targetScpPlayer, null)) {
+                        event.setCancelled(true);
+                        return;
+                    }
+                }
+
+                event.setDamage(event.getDamage() * FALL_DAMAGE_MULTIPLIER);
+            }
             case ENTITY_ATTACK -> {
                 if (event instanceof EntityDamageByEntityEvent damageByEntityEvent) {
-                    var target = damageByEntityEvent.getEntity();
                     var damager = damageByEntityEvent.getDamager();
 
                     if (target instanceof Player targetPlayer && damager instanceof Player damagerPlayer) {
                         var targetScpPlayer = targetPlayer.<SCPSessionPlayer>getBungeePlayer();
                         var damageScpPlayer = damagerPlayer.<SCPSessionPlayer>getBungeePlayer();
 
-                        event.setCancelled(true);
-                        damageService.damage(targetScpPlayer, damageScpPlayer, event.getDamage());
+                        if (!DamageService.canDamage(targetScpPlayer, damageScpPlayer)) {
+                            event.setCancelled(true);
+                        }
                     }
                 }
             }

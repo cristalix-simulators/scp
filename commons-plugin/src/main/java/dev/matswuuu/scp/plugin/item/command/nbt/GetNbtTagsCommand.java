@@ -5,6 +5,8 @@ import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.util.NBTUtils;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +23,13 @@ public class GetNbtTagsCommand {
     @CommandHandler
     public void execute(@Sender Player player) {
         var item = player.getInventory().getItemInMainHand();
-        player.sendMessage(NBTUtils.getNbtTag(item).toString());
+        var nbt = NBTUtils.getNbtTag(item);
+
+        var builder = new ComponentBuilder(new TextComponent(""));
+        for (var e : nbt.map.entrySet()) {
+            builder.append("%s §7->§r %s\n".formatted(e.getKey(), e.getValue()));
+        }
+        player.sendMessage(builder.create());
     }
 
 }
