@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.util;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.experimental.UtilityClass;
 import org.bukkit.entity.Player;
@@ -17,11 +17,11 @@ public class ItemUtil {
     }
 
     public String getItemType(ItemStack itemStack) {
-        return NBTUtils.getString(itemStack, ItemNBT.TYPE);
+        return NBTUtils.getString(itemStack, SCPNBT.TYPE);
     }
 
     public String getItemName(ItemStack itemStack) {
-        return NBTUtils.getString(itemStack, ItemNBT.NAME);
+        return NBTUtils.getString(itemStack, SCPNBT.NAME);
     }
 
     public ItemStack clone(ItemStack itemStack, Consumer<ItemStack> consumer) {

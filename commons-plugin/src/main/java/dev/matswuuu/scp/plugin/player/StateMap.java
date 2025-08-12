@@ -1,7 +1,5 @@
 package dev.matswuuu.scp.plugin.player;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.*;
 
 public class StateMap extends EnumMap<PlayerState, Long> {
@@ -50,7 +48,7 @@ public class StateMap extends EnumMap<PlayerState, Long> {
     }
 
     @Override
-    public @NotNull Set<PlayerState> keySet() {
+    public Set<PlayerState> keySet() {
         var keySet = super.keySet();
         keySet.removeIf(this::removeExpired);
         return keySet;

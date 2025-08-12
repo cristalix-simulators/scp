@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.lobby.target.configuration;
 
+import dev.matswuuu.sprukkit.wada.zone.ZoneProperties;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -13,5 +14,6 @@ public class TargetEntityProperties {
     EntityType entityType;
     String name;
     int maxHealth;
+    ZoneProperties zone;
 
 }

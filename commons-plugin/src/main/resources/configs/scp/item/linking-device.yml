@@ -2,6 +2,7 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.linkingdevice.LinkingDeviceDefinition"
       name: "linking-device"
+      group: OTHER
       linkDuration: "pt5s"
       maxDistance: 5
       targetSlowness: 0.75

@@ -1,0 +1,89 @@
+package dev.matswuuu.scp.map.scp914.element;
+
+import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.map.WorldButton;
+import dev.matswuuu.scp.map.WorldObject;
+import dev.matswuuu.scp.map.scp914.SCP914Mode;
+import dev.matswuuu.scp.map.scp914.SCP914State;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.element.Container;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.button.Button;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.element.ButtonRightActionEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
+import lombok.val;
+
+import java.util.Collections;
+import java.util.UUID;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class SCP914StructureControlElement extends VerticalLayout implements WorldObject {
+
+    Button downgradeButton;
+    Button upgradeButton;
+    Button startButton;
+
+    Text modeText;
+
+    @NonFinal
+    SCP914Mode mode;
+
+    public SCP914StructureControlElement(UUID id, V3 pos, int rotation) {
+        this.downgradeButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_DOWNGRADE)
+                .setSize(new V3(20, 16));
+        downgradeButton.registerEvent(ButtonRightActionEvent.class, event -> {
+            setMode(SCP914Mode.DOWNGRADE);
+            ModTransferManager.get().send(SCPChannel.SCP_914_SET_MODE, id, SCP914Mode.DOWNGRADE.name());
+        });
+        this.upgradeButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_UPGRADE)
+                .setSize(new V3(20, 16));
+        upgradeButton.registerEvent(ButtonRightActionEvent.class, event -> {
+            setMode(SCP914Mode.UPGRADE);
+            ModTransferManager.get().send(SCPChannel.SCP_914_SET_MODE, id, SCP914Mode.UPGRADE.name());
+        });
+        this.modeText = new Text()
+                .setLineHeight(16)
+                .setScale(0.16)
+                .setPosZ(-0.01)
+                .setOriginAndAlign(Relative.CENTER);
+        val modeContainer = new Container()
+                .setColor(Palette.WORLD_GRAY)
+                .setSize(new V3(8, 16))
+                .addChild(modeText);
+        val controlLayout = new HorizontalLayout()
+                .addChild(downgradeButton, modeContainer, upgradeButton);
+
+        startButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_START)
+                .setSize(new V3(48, 12));
+        startButton.registerEvent(ButtonRightActionEvent.class, event ->
+                ModTransferManager.get().send(SCPChannel.SCP_914_START, id));
+
+        setMode(SCP914Mode.UPGRADE);
+        setPos(pos.add(0, 0.5, 0), rotation);
+        setSpacing(2);
+        setRenderSize(new V3(48, 32, 48));
+        setOrigin(new V3(0.5, 0.5, 0.5));
+        addChild(controlLayout, startButton);
+    }
+
+    public void setMode(SCP914Mode mode) {
+        this.mode = mode;
+        modeText.setValue(Collections.nCopies(5, mode.getIndicatorText()));
+    }
+
+    public void setState(SCP914State state) {
+        val active = state == SCP914State.WAITING;
+        downgradeButton.setActive(active && mode == SCP914Mode.UPGRADE);
+        upgradeButton.setActive(active && mode == SCP914Mode.DOWNGRADE);
+        startButton.setActive(active).setText(state.getText());
+    }
+
+}

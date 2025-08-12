@@ -2,6 +2,20 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.camouflage.CamouflageItemDefinition"
       name: "camouflage"
+      group: OTHER
       canBeDropped: false
       actionDuration: "pt1m"
       cooldown: "pt2m"
+      roles:
+        - "complex-guard"
+        - "scientist"
+        - "specialist"
+        - "private"
+        - "sergeant"
+        - "captain"
+        - "d-class"
+        - "spy-chaos"
+        - "time-traveller"
+        - "marauder"
+        - "rifleman"
+        - "repressor"

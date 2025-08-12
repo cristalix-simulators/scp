@@ -1,0 +1,124 @@
+package dev.matswuuu.scp.game.map.warhead;
+
+import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.map.configuration.structure.warhead.WarheadActivationStructure;
+import dev.matswuuu.scp.game.map.configuration.structure.warhead.WarheadDetonationStructure;
+import dev.matswuuu.scp.game.map.warhead.configuration.WarheadConfiguration;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.game.util.GameUtil;
+import dev.matswuuu.sprukkit.util.I18n;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.component.worldtext.data.WorldText;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+@Service
+@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class WarheadService implements GameLifecycle {
+
+    WarheadConfiguration warheadConfiguration;
+    Wada wada;
+
+    private boolean canInteract(SCPSessionPlayer scpPlayer) {
+        return GameUtil.isHumanOr(scpPlayer, "scp-035", "scp-343");
+    }
+
+    private void activateWarhead(SCPSessionPlayer scpPlayer, SCPArena arena) {
+        if (!canInteract(scpPlayer)) return;
+
+        if (arena.isActivatedWarhead()) return;
+        arena.setActivatedWarhead(true);
+
+        var gameMap = arena.getGameMap();
+        var worldTextManger = wada.getWorldTextManager();
+
+        for (var structure : gameMap.getStructures(WarheadActivationStructure.class)) {
+            worldTextManger.setText(structure.getWorldText(), SCPi18n.SCP_GAME_MAP_WARHEAD_ENABLED);
+        }
+        for (var structure : gameMap.getStructures(WarheadDetonationStructure.class)) {
+            worldTextManger.setText(structure.getWorldText(), SCPi18n.SCP_GAME_MAP_WARHEAD_DETONATE);
+        }
+    }
+
+    private void detonateWarhead(SCPArena arena) {
+
+    }
+
+    private void prepareDetonation(SCPSessionPlayer scpPlayer, SCPArena arena) {
+        if (!canInteract(scpPlayer)) return;
+
+        if (!arena.isActivatedWarhead()) return;
+        if (arena.getWarheadDetonation() > 0) return;
+
+        var detonationTime = System.currentTimeMillis() +
+                warheadConfiguration.getDetonationDuration().toMillis();
+        arena.setWarheadDetonation(detonationTime);
+
+        var gameMap = arena.getGameMap();
+        var structures = gameMap.getStructures(WarheadDetonationStructure.class);
+        var worldTextManger = wada.getWorldTextManager();
+
+        arena.getContext().every(20, task -> {
+            var current = System.currentTimeMillis();
+            var left = detonationTime - current;
+            if (left <= 0) {
+                task.cancel();
+                detonateWarhead(arena);
+            } else {
+                var seconds = left / 1000;
+                var text = I18n.of(SCPi18n.SCP_GAME_MAP_WARHEAD_TIME_LEFT, seconds);
+                for (var structure : structures) {
+                    worldTextManger.setText(structure.getWorldText(), text);
+                }
+            }
+        });
+    }
+
+    @Override
+    public void initialize(SCPArena arena) {
+        var gameMap = arena.getGameMap();
+        var worldTextManger = wada.getWorldTextManager();
+
+        var activationStructures = gameMap.getStructures(WarheadActivationStructure.class);
+        for (var structure : activationStructures) {
+            var worldText = WorldText.builder()
+                    .location(structure.getScreenLocation())
+                    .text(SCPi18n.SCP_GAME_MAP_WARHEAD_ENABLE)
+                    .lookAtPlayer(false, false)
+                    .backgroundColor(Palette.WHITE_0)
+                    .renderDistance(32)
+                    .scale(2)
+                    .onPlayerInteract((player, _, _) ->
+                            activateWarhead(GamePlayerUtil.getGamePlayer(player), structure.getArena()))
+                    .build();
+            structure.setWorldText(worldText);
+            worldTextManger.add(worldText);
+        }
+
+        var detonationStructures = gameMap.getStructures(WarheadDetonationStructure.class);
+        for (var structure : detonationStructures) {
+            var worldText = WorldText.builder()
+                    .location(structure.getScreenLocation())
+                    .text(SCPi18n.SCP_GAME_MAP_WARHEAD_DISABLED)
+                    .lookAtPlayer(false, false)
+                    .backgroundColor(Palette.WHITE_0)
+                    .renderDistance(32)
+                    .scale(2)
+                    .onPlayerInteract((player, _, _) ->
+                            prepareDetonation(GamePlayerUtil.getGamePlayer(player), structure.getArena()))
+                    .build();
+            structure.setWorldText(worldText);
+            worldTextManger.add(worldText);
+        }
+    }
+
+}

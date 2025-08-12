@@ -1,9 +1,7 @@
 package dev.matswuuu.scp.game.player;
 
 import dev.matswuuu.scp.game.arena.SCPArena;
-import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.plugin.configuration.role.Role;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
@@ -12,9 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import ru.cristalix.core.display.IDisplayService;
 
-import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -22,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class StaminaService implements GameLifecycle {
+public class StaminaService implements PlayerGameLifecycle {
 
     Set<SCPSessionPlayer> players = new HashSet<>();
 

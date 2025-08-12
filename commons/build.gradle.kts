@@ -10,6 +10,8 @@ java {
     }
 }
 
-repositories {
-    mavenCentral()
+tasks {
+    compileJava {
+        dependsOn(rootProject.tasks.getByName("generateI18n"))
+    }
 }

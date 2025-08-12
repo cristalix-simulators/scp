@@ -1,0 +1,10 @@
+{
+  "scp": {
+    "tutorial-npc": {
+      "localized-name": "Баллозар Сильвер\n¨498ae9<Игровые механики>"
+    },
+    "target": {
+      "localized-name": "Мишень\n%a"
+    }
+  }
+}

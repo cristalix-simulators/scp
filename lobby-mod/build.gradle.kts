@@ -47,6 +47,7 @@ ext {
 
 dependencies {
     implementation(project(":commons-mod"))
+    implementation(project(":commons-lobby"))
 }
 
 tasks {
@@ -58,17 +59,17 @@ tasks {
         modVersion = version.toString()
     }
 
-    generateResourcesConfig {
-        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version"
-        assetsDir = File(rootProject.projectDir, "resources")
-    }
+//    generateResourcesConfig {
+//        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version"
+//        assetsDir = File(rootProject.projectDir, "resources")
+//    }
 
     build {
         bundle.get()
     }
 
     jar {
-        dependsOn(generateResourcesConfig)
+//        dependsOn(generateResourcesConfig)
         dependsOn(":commons-mod:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

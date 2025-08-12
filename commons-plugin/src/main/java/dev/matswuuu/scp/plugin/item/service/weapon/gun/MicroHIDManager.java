@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.plugin.item.service.weapon.gun;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
@@ -32,9 +32,9 @@ public class MicroHIDManager {
         var state = data.getState();
         var passed = System.currentTimeMillis() - data.getStartTime();
 
-        var preparingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_PREPARING_TIME);
-        var shootingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_SHOOTING_TIME);
-        var stoppingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_STOPPING_TIME);
+        var preparingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_PREPARING_TIME);
+        var shootingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_SHOOTING_TIME);
+        var stoppingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_STOPPING_TIME);
 
         if (state == MicroHidState.PREPARING) {
             if (passed >= preparingTime) {
@@ -63,6 +63,8 @@ public class MicroHIDManager {
     public void shoot() {
         players.entrySet().removeIf(e -> {
             var player = Bukkit.getPlayer(e.getKey());
+            if (player == null) return true;
+
             var scpPlayer = playerService.getSessionPlayer(player);
             var microHID = player.getInventory().getItemInMainHand();
             return shoot(scpPlayer, microHID, e.getValue());
@@ -75,9 +77,9 @@ public class MicroHIDManager {
         if (players.containsKey(playerId)) return;
 
         var microHID = player.getInventory().getItemInMainHand();
-        var preparingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_PREPARING_TIME);
-        var shootingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_SHOOTING_TIME);
-        var stoppingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_STOPPING_TIME);
+        var preparingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_PREPARING_TIME);
+        var shootingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_SHOOTING_TIME);
+        var stoppingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_STOPPING_TIME);
 
         var stateMap = scpPlayer.getStateMap();
         var end = System.currentTimeMillis() + preparingTime + shootingTime + stoppingTime;
@@ -92,14 +94,14 @@ public class MicroHIDManager {
         if (data == null) return;
 
         var microHID = player.getInventory().getItemInMainHand();
-        var damage = NBTUtils.getInt(microHID, ItemNBT.GUN_DAMAGE);
-        damage -= NBTUtils.getInt(microHID, ItemNBT.MICRO_HID_DAMAGE_REDUCTION);
-        microHID = NBTUtils.setInt(microHID, ItemNBT.GUN_DAMAGE, damage);
+        var damage = NBTUtils.getInt(microHID, SCPNBT.GUN_DAMAGE);
+        damage -= NBTUtils.getInt(microHID, SCPNBT.MICRO_HID_DAMAGE_REDUCTION);
+        microHID = NBTUtils.setInt(microHID, SCPNBT.GUN_DAMAGE, damage);
 
         player.getInventory().setItemInMainHand(microHID);
         data.setState(MicroHidState.FORCE_STOPPING);
 
-        var stoppingTime = NBTUtils.getLong(microHID, ItemNBT.MICRO_HID_STOPPING_TIME);
+        var stoppingTime = NBTUtils.getLong(microHID, SCPNBT.MICRO_HID_STOPPING_TIME);
         var end = System.currentTimeMillis() + stoppingTime;
         data.setEndTime(end);
         HudUtil.useItem(player, microHID, SCPi18n.SCP_GAME_HUD_MICRO_HID_STOPPING, stoppingTime);

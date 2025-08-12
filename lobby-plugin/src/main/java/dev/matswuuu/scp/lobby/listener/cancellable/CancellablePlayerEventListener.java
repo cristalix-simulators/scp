@@ -15,7 +15,6 @@ import org.bukkit.event.Event;
 import org.bukkit.event.player.*;
 import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.event.PlayerWadaLoaded;
 
 import java.util.Set;
 

@@ -97,7 +97,8 @@ public class TabService implements Manager {
     }
 
     private CarvedRectangle getPlayerElement(NetworkPlayerInfo playerInfo, int index) {
-        val skinImage = new PlayerHead(playerInfo.getGameProfile())
+        val url = String.format("https://webdata.c7x.dev/textures/skin/%s", playerInfo.getGameProfile().getId());
+        val skinImage = new PlayerHead(url)
                 .setSize(new V3(16, 16))
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);

@@ -9,7 +9,7 @@ import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
-import dev.matswuuu.sprukkit.wada.npc.SprukkitNPC;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +19,6 @@ import org.bukkit.entity.Player;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -82,11 +81,11 @@ public class FirstAidManager {
         itemStack.setAmount(itemStack.getAmount() - 1);
     }
 
-    public void revive(SCPSessionPlayer scpPlayer, SprukkitNPC npc) {
+    public void revive(SCPSessionPlayer scpPlayer, FlexibleNPC npc) {
         var targetId = npc.getUUID("playerId");
         var corpse = corpseService.getCorpse(targetId);
         var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(targetId);
-        if (targetPlayer.getRevivalCount() > 1) return;
+        if (targetPlayer.getRevivalCount() > 0) return;
 
         var player = scpPlayer.getPlayer();
         if (!corpse.isNear(player)) return;

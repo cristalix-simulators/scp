@@ -39,8 +39,8 @@ ext {
 }
 
 dependencies {
-    implementation(project(":commons"))
     implementation(project(":commons-mod"))
+    implementation(project(":commons-game"))
 }
 
 tasks {
@@ -62,7 +62,7 @@ tasks {
     }
 
     jar {
-        dependsOn(generateResourcesConfig)
+//        dependsOn(generateResourcesConfig)
         dependsOn(":commons-mod:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

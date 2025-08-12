@@ -1,9 +1,9 @@
 package dev.matswuuu.scp.game.item.scp;
 
 import dev.matswuuu.scp.game.arena.SCPArena;
-import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.plugin.player.PlayerState;
@@ -28,7 +28,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SCP207ManagerImpl implements GameLifecycle, SCP207Manager {
+public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
 
     private static final float BONUS_SPEED_PERCENT = 0.2F;
 
@@ -82,11 +82,11 @@ public class SCP207ManagerImpl implements GameLifecycle, SCP207Manager {
 
     private double getDamage(Player player, ItemStack itemStack) {
         if (player.isSprinting()) {
-            return NBTUtils.getDouble(itemStack, ItemNBT.SCP_207_SPRINTING_DAMAGE);
+            return NBTUtils.getDouble(itemStack, SCPNBT.SCP_207_SPRINTING_DAMAGE);
         } else if (player.isSneaking()) {
-            return NBTUtils.getDouble(itemStack, ItemNBT.SCP_207_SNEAKING_DAMAGE);
+            return NBTUtils.getDouble(itemStack, SCPNBT.SCP_207_SNEAKING_DAMAGE);
         } else {
-            return NBTUtils.getDouble(itemStack, ItemNBT.SCP_207_WALKING_DAMAGE);
+            return NBTUtils.getDouble(itemStack, SCPNBT.SCP_207_WALKING_DAMAGE);
         }
     }
 

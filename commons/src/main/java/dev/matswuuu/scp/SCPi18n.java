@@ -3,7 +3,25 @@ package dev.matswuuu.scp;
 import java.lang.String;
 
 public final class SCPi18n {
+    public static final String SCP_UTIL_COLOR = "scp.util.color";
+
+    public static final String SCP_UTIL_PRESS_RMB = "scp.util.press-rmb";
+
     public static final String SCP_UTIL_COOLDOWN = "scp.util.cooldown";
+
+    public static final String SCP_ITEM_GROUP_ALL = "scp.item.group.ALL";
+
+    public static final String SCP_ITEM_GROUP_CARD = "scp.item.group.CARD";
+
+    public static final String SCP_ITEM_GROUP_BULLET = "scp.item.group.BULLET";
+
+    public static final String SCP_ITEM_GROUP_GUN = "scp.item.group.GUN";
+
+    public static final String SCP_ITEM_GROUP_GRENADE = "scp.item.group.GRENADE";
+
+    public static final String SCP_ITEM_GROUP_CONSUMABLE = "scp.item.group.CONSUMABLE";
+
+    public static final String SCP_ITEM_GROUP_OTHER = "scp.item.group.OTHER";
 
     public static final String SCP_ITEM_LORE_PRESS_ALT_FOR_FULL = "scp.item.lore.press-alt-for-full";
 
@@ -63,11 +81,11 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_LORE_LD_TARGET_SLOWNESS = "scp.item.lore.ld-target-slowness";
 
-    public static final String SCP_ITEM_LORE_SPRINTING_DAMAGE = "scp.item.lore.sprinting-damage";
+    public static final String SCP_ITEM_LORE_SCP_207_SPRINTING_DAMAGE = "scp.item.lore.scp-207-sprinting-damage";
 
-    public static final String SCP_ITEM_LORE_WALKING_DAMAGE = "scp.item.lore.walking-damage";
+    public static final String SCP_ITEM_LORE_SCP_207_WALKING_DAMAGE = "scp.item.lore.scp-207-walking-damage";
 
-    public static final String SCP_ITEM_LORE_SNEAKING_DAMAGE = "scp.item.lore.sneaking-damage";
+    public static final String SCP_ITEM_LORE_SCP_207_SNEAKING_DAMAGE = "scp.item.lore.scp-207-sneaking-damage";
 
     public static final String SCP_ITEM_LORE_SCP_428_V_TIME = "scp.item.lore.scp-428-v-time";
 
@@ -95,21 +113,19 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_44_MAG_FMJ_DESCRIPTION = "scp.item.44-mag-fmj.description";
 
-    public static final String SCP_ITEM_5_56X45MM_LOCALIZED_NAME = "scp.item.5.56x45mm.localized-name";
+    public static final String SCP_ITEM_556X45MM_LOCALIZED_NAME = "scp.item.556x45mm.localized-name";
 
-    public static final String SCP_ITEM_5_56X45MM_DESCRIPTION = "scp.item.5.56x45mm.description";
+    public static final String SCP_ITEM_556X45MM_DESCRIPTION = "scp.item.556x45mm.description";
 
-    public static final String SCP_ITEM_7_62X39MM_LOCALIZED_NAME = "scp.item.7.62x39mm.localized-name";
+    public static final String SCP_ITEM_762X39MM_LOCALIZED_NAME = "scp.item.762x39mm.localized-name";
 
-    public static final String SCP_ITEM_7_62X39MM_DESCRIPTION = "scp.item.7.62x39mm.description";
+    public static final String SCP_ITEM_762X39MM_DESCRIPTION = "scp.item.762x39mm.description";
 
-    public static final String SCP_ITEM_12_70_BUCKSHOT_LOCALIZED_NAME = "scp.item.12.70-buckshot.localized-name";
+    public static final String SCP_ITEM_1270_BUCKSHOT_LOCALIZED_NAME = "scp.item.1270-buckshot.localized-name";
 
-    public static final String SCP_ITEM_12_70_BUCKSHOT_DESCRIPTION = "scp.item.12.70-buckshot.description";
+    public static final String SCP_ITEM_1270_BUCKSHOT_DESCRIPTION = "scp.item.1270-buckshot.description";
 
     public static final String SCP_ITEM_ENERGY_LOCALIZED_NAME = "scp.item.energy.localized-name";
-
-    public static final String SCP_ITEM_ENERGY_DESCRIPTION = "scp.item.energy.description";
 
     public static final String SCP_ITEM_SCP_428_V_LOCALIZED_NAME = "scp.item.scp-428-v.localized-name";
 
@@ -195,7 +211,7 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_CARD_LOCALIZED_NAME = "scp.item.card.localized-name";
 
-    public static final String SCP_ITEM_CARD_DESCRIPTION = "scp.item.card.description";
+    public static final String SCP_ITEM_CARD_LOW_LEVEL = "scp.item.card.low-level";
 
     public static final String SCP_ITEM_CARD_1_DESCRIPTION = "scp.item.card-1.description";
 
@@ -217,6 +233,8 @@ public final class SCPi18n {
 
     public static final String SCP_BIND_MICRO_HID_STOP = "scp.bind.micro-hid-stop";
 
+    public static final String SCP_MENU_ITEM_SELECT_TITLE = "scp.menu.item-select.title";
+
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 
     public static final String SCP_GAME_TIMER_PLAYER_JOIN = "scp.game.timer.player-join";
@@ -226,6 +244,54 @@ public final class SCPi18n {
     public static final String SCP_GAME_TIMER_WAITING_PLAYERS = "scp.game.timer.waiting-players";
 
     public static final String SCP_GAME_TIMER_START_IN = "scp.game.timer.start-in";
+
+    public static final String SCP_GAME_MAP_DOOR_ACCESS_BANNER = "scp.game.map.door.access-banner";
+
+    public static final String SCP_GAME_MAP_DOOR_FREE_ACCESS = "scp.game.map.door.free-access";
+
+    public static final String SCP_GAME_MAP_DOOR_CARD_ACCESS = "scp.game.map.door.card-access";
+
+    public static final String SCP_GAME_MAP_DOOR_OPEN = "scp.game.map.door.open";
+
+    public static final String SCP_GAME_MAP_DOOR_CLOSE = "scp.game.map.door.close";
+
+    public static final String SCP_GAME_MAP_DOOR_LOCKED = "scp.game.map.door.locked";
+
+    public static final String SCP_GAME_MAP_DOOR_BROKEN = "scp.game.map.door.broken";
+
+    public static final String SCP_GAME_MAP_WARHEAD_ENABLE = "scp.game.map.warhead.enable";
+
+    public static final String SCP_GAME_MAP_WARHEAD_ENABLED = "scp.game.map.warhead.enabled";
+
+    public static final String SCP_GAME_MAP_WARHEAD_DISABLED = "scp.game.map.warhead.disabled";
+
+    public static final String SCP_GAME_MAP_WARHEAD_DETONATE = "scp.game.map.warhead.detonate";
+
+    public static final String SCP_GAME_MAP_WARHEAD_TIME_LEFT = "scp.game.map.warhead.time-left";
+
+    public static final String SCP_GAME_ITEM_HOLDER_AMOUNT = "scp.game.item-holder.amount";
+
+    public static final String SCP_GAME_ITEM_HOLDER_TAKE = "scp.game.item-holder.take";
+
+    public static final String SCP_GAME_ITEM_HOLDER_COOLDOWN = "scp.game.item-holder.cooldown";
+
+    public static final String SCP_GAME_MAP_SCP914_DOWNGRADE_INDICATOR = "scp.game.map.scp914.downgrade-indicator";
+
+    public static final String SCP_GAME_MAP_SCP914_UPGRADE_INDICATOR = "scp.game.map.scp914.upgrade-indicator";
+
+    public static final String SCP_GAME_MAP_SCP914_DOWNGRADE = "scp.game.map.scp914.downgrade";
+
+    public static final String SCP_GAME_MAP_SCP914_UPGRADE = "scp.game.map.scp914.upgrade";
+
+    public static final String SCP_GAME_MAP_SCP914_START = "scp.game.map.scp914.start";
+
+    public static final String SCP_GAME_MAP_SCP914_PREPARING = "scp.game.map.scp914.preparing";
+
+    public static final String SCP_GAME_MAP_SCP914_WORKING = "scp.game.map.scp914.working";
+
+    public static final String SCP_GAME_MAP_SCP914_INPUT = "scp.game.map.scp914.input";
+
+    public static final String SCP_GAME_MAP_SCP914_OUTPUT = "scp.game.map.scp914.output";
 
     public static final String SCP_GAME_HUD_HEALTH = "scp.game.hud.health";
 
@@ -252,4 +318,116 @@ public final class SCPi18n {
     public static final String SCP_GAME_TAB_ROLES = "scp.game.tab.roles";
 
     public static final String SCP_GAME_TAB_TOOLTIP = "scp.game.tab.tooltip";
+
+    public static final String SCP_MAP_ELEVATOR_N_FLOOR = "scp.map.elevator.n-floor";
+
+    public static final String SCP_MAP_ELEVATOR_CALL = "scp.map.elevator.call";
+
+    public static final String SCP_MAP_ELEVATOR_ARRIVED = "scp.map.elevator.arrived";
+
+    public static final String SCP_MAP_ELEVATOR_CHOOSE_FLOOR = "scp.map.elevator.choose-floor";
+
+    public static final String SCP_LOBBY_ITEM_NAVIGATOR_LOCALIZED_NAME = "scp.lobby.item.navigator.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_COMPASS_LOCALIZED_NAME = "scp.lobby.item.compass.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_ACTIVE_GAMES_LOCALIZED_NAME = "scp.lobby.item.active-games.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_BATTLE_PASS_LOCALIZED_NAME = "scp.lobby.item.battle-pass.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_TEST_PANEL_LOCALIZED_NAME = "scp.lobby.item.test-panel.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_SPECIAL_LOCALIZED_NAME = "scp.lobby.item.special.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_DONATE_LOCALIZED_NAME = "scp.lobby.item.donate.localized-name";
+
+    public static final String SCP_LOBBY_ITEM_LEAVE_LOCALIZED_NAME = "scp.lobby.item.leave.localized-name";
+
+    public static final String SCP_TUTORIAL_NPC_LOCALIZED_NAME = "scp.tutorial-npc.localized-name";
+
+    public static final String SCP_TARGET_LOCALIZED_NAME = "scp.target.localized-name";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_CHOSEN_ROLE = "scp.lobby.menu.admin.chosen-role";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_CHOSEN_MAP = "scp.lobby.menu.admin.chosen-map";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_MAP_PLACEHOLDER = "scp.lobby.menu.admin.map-placeholder";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_STATISTICS = "scp.lobby.menu.admin.statistics";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_ALL = "scp.lobby.menu.admin.all";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_TOOLTIP = "scp.lobby.menu.admin.tooltip";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_GROUP_STATISTICS = "scp.lobby.menu.admin.group-statistics";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_ROLE_LIST = "scp.lobby.menu.admin.role-list";
+
+    public static final String SCP_LOBBY_MENU_ADMIN_ROLE_PRIORITY = "scp.lobby.menu.admin.role-priority";
+
+    public static final String SCP_LOBBY_MENU_INVENTORY_TITLE = "scp.lobby.menu.inventory.title";
+
+    public static final String SCP_LOBBY_MENU_INVENTORY_PROBABILITY = "scp.lobby.menu.inventory.probability";
+
+    public static final String SCP_TOP_PLAYER = "scp.top.player";
+
+    public static final String SCP_TOP_PLAYTIME_TITLE = "scp.top.playtime.title";
+
+    public static final String SCP_TOP_PLAYTIME_COLUMN = "scp.top.playtime.column";
+
+    public static final String SCP_TOP_LOBBY_PLAYTIME_TITLE = "scp.top.lobby-playtime.title";
+
+    public static final String SCP_TOP_LOBBY_PLAYTIME_COLUMN = "scp.top.lobby-playtime.column";
+
+    public static final String SCP_ROLE_GROUP_SCP_LOCALIZED_NAME = "scp.role.group.scp.localized-name";
+
+    public static final String SCP_ROLE_GROUP_MTF_LOCALIZED_NAME = "scp.role.group.mtf.localized-name";
+
+    public static final String SCP_ROLE_GROUP_CHAOS_LOCALIZED_NAME = "scp.role.group.chaos.localized-name";
+
+    public static final String SCP_ROLE_NULL_LOCALIZED_NAME = "scp.role.null.localized-name";
+
+    public static final String SCP_ROLE_COMPLEX_GUARD_LOCALIZED_NAME = "scp.role.complex-guard.localized-name";
+
+    public static final String SCP_ROLE_SCIENTIST_LOCALIZED_NAME = "scp.role.scientist.localized-name";
+
+    public static final String SCP_ROLE_SPECIALIST_LOCALIZED_NAME = "scp.role.specialist.localized-name";
+
+    public static final String SCP_ROLE_PRIVATE_LOCALIZED_NAME = "scp.role.private.localized-name";
+
+    public static final String SCP_ROLE_SERGEANT_LOCALIZED_NAME = "scp.role.sergeant.localized-name";
+
+    public static final String SCP_ROLE_CAPTAIN_LOCALIZED_NAME = "scp.role.captain.localized-name";
+
+    public static final String SCP_ROLE_D_CLASS_LOCALIZED_NAME = "scp.role.d-class.localized-name";
+
+    public static final String SCP_ROLE_SPY_CHAOS_LOCALIZED_NAME = "scp.role.spy-chaos.localized-name";
+
+    public static final String SCP_ROLE_TIME_TRAVELLER_LOCALIZED_NAME = "scp.role.time-traveller.localized-name";
+
+    public static final String SCP_ROLE_MARAUDER_LOCALIZED_NAME = "scp.role.marauder.localized-name";
+
+    public static final String SCP_ROLE_RIFLEMAN_LOCALIZED_NAME = "scp.role.rifleman.localized-name";
+
+    public static final String SCP_ROLE_REPRESSOR_LOCALIZED_NAME = "scp.role.repressor.localized-name";
+
+    public static final String SCP_ROLE_SCP_173_LOCALIZED_NAME = "scp.role.scp-173.localized-name";
+
+    public static final String SCP_ROLE_SCP_939_LOCALIZED_NAME = "scp.role.scp-939.localized-name";
+
+    public static final String SCP_ROLE_SCP_049_LOCALIZED_NAME = "scp.role.scp-049.localized-name";
+
+    public static final String SCP_ROLE_SCP_049_2_0_LOCALIZED_NAME = "scp.role.scp-049-2-0.localized-name";
+
+    public static final String SCP_ROLE_SCP_049_2_1_LOCALIZED_NAME = "scp.role.scp-049-2-1.localized-name";
+
+    public static final String SCP_ROLE_SCP_049_2_2_LOCALIZED_NAME = "scp.role.scp-049-2-2.localized-name";
+
+    public static final String SCP_ROLE_SCP_096_LOCALIZED_NAME = "scp.role.scp-096.localized-name";
+
+    public static final String SCP_ROLE_SCP_106_LOCALIZED_NAME = "scp.role.scp-106.localized-name";
+
+    public static final String SCP_ROLE_SCP_035_LOCALIZED_NAME = "scp.role.scp-035.localized-name";
+
+    public static final String SCP_ROLE_SCP_343_LOCALIZED_NAME = "scp.role.scp-343.localized-name";
 }

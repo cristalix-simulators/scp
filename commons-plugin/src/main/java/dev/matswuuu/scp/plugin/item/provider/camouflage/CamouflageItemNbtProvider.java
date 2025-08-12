@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.provider.camouflage;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.plugin.item.configuration.camouflage.CamouflageItemDefinition;
 import dev.matswuuu.scp.plugin.item.provider.ItemNbtProvider;
@@ -28,18 +28,18 @@ public class CamouflageItemNbtProvider extends ItemNbtProvider<CamouflageItemDef
     @Override
     public List<String> getLore(CamouflageItemDefinition itemDefinition) {
         var lore = new ArrayList<String>();
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.ACTION_DURATION), formatDuration(itemDefinition.getActionDuration())));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.COOLDOWN), formatDuration(itemDefinition.getCooldown())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.ACTION_DURATION), formatDuration(itemDefinition.getActionDuration())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.COOLDOWN), formatDuration(itemDefinition.getCooldown())));
         return lore;
     }
 
     @Override
     public Map<String, NBTBase> getNbt(CamouflageItemDefinition itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
-        nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.CAMOUFLAGE_TYPE));
-        nbtMap.put(ItemNBT.ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
-        nbtMap.put(ItemNBT.COOLDOWN, new NBTTagLong(itemDefinition.getCooldown().toMillis()));
-        nbtMap.put(ItemNBT.CAMOUFLAGE_ROLES, new NBTTagList(itemDefinition.getRoles()));
+        nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.CAMOUFLAGE_TYPE));
+        nbtMap.put(SCPNBT.ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
+        nbtMap.put(SCPNBT.COOLDOWN, new NBTTagLong(itemDefinition.getCooldown().toMillis()));
+        nbtMap.put(SCPNBT.CAMOUFLAGE_ROLES, new NBTTagList(itemDefinition.getRoles()));
         return nbtMap;
     }
 

@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.game.arena;
 
+import dev.matswuuu.scp.game.map.configuration.structure.GameMap;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
@@ -16,16 +17,21 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPArena extends SprukkitArena {
 
+    final GameMap gameMap;
+
     long timerStart;
 
-    public SCPArena(ArenaData data) {
+    boolean activatedWarhead;
+    long warheadDetonation;
+
+    public SCPArena(ArenaData data, GameMap gameMap) {
         super(data);
+        this.gameMap = gameMap;
     }
 
     @Override
     public ArenaPlayer createPlayer(UUID playerId) {
         return new SCPSessionPlayer(playerId);
     }
-
 
 }

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.hide;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
@@ -24,7 +24,7 @@ public class HideService implements Manager {
             val nbt = player.getCustomNbt();
             if (nbt == null) return;
 
-            if (nbt.getBoolean(ItemNBT.SCP_268)) {
+            if (nbt.getBoolean(SCPNBT.SCP_268)) {
                 event.setCancelled(true);
             }
         });

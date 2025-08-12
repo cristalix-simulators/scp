@@ -2,6 +2,7 @@ package dev.matswuuu.scp.lobby;
 
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
+import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -31,10 +32,15 @@ public class J {
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void on(PlayerPostJoinEvent event) {
         var player = event.getPlayer();
+        if (player.getName().toLowerCase().contains("matswuuu")) {
+            NBTUtils.setString(player, "bedrockModel2", "bedrock/miyabi.model");
+            player.updateProfile();
+        }
+
         player.sendMessage(ChatColor.RED + "Привет! На данный момент SCP находится на стадии переписывания и обновления");
-        player.sendMessage(ChatColor.RED + "К сожалению, запустить прошлый не представляется возможным");
         player.sendMessage(ChatColor.RED + "На этом сервере переодически будут выходить переписанные или бета механики");
-        player.sendMessage("Следить на новостями можно в " + ChatColor.GREEN + "https://discord.gg/pMTgX5Sjur");
+        player.sendMessage(ChatColor.YELLOW + "Следить на новостями можно в " + ChatColor.GREEN + "https://discord.gg/pMTgX5Sjur");
+        player.sendMessage(ChatColor.YELLOW + "А также в " + ChatColor.GREEN + "https://t.me/cristalixscp");
     }
 
 }

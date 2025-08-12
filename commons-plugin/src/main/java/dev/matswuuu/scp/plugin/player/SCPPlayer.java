@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.player;
 
-import dev.matswuuu.scp.plugin.configuration.role.Role;
+import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import org.bukkit.entity.Player;
 

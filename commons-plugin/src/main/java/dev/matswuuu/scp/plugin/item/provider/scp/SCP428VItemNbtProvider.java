@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.provider.scp;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.plugin.item.configuration.scp.SCP428VItemDefinition;
 import dev.matswuuu.scp.plugin.item.provider.ItemNbtProvider;
@@ -27,17 +27,17 @@ public class SCP428VItemNbtProvider extends ItemNbtProvider<SCP428VItemDefinitio
     @Override
     public List<String> getLore(SCP428VItemDefinition itemDefinition) {
         var lore = new ArrayList<String>();
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.SCP_428_V_TIME), formatDuration(itemDefinition.getTravelTime())));
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.COOLDOWN), formatDuration(itemDefinition.getCooldown())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.SCP_428_V_TIME), formatDuration(itemDefinition.getTravelTime())));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.COOLDOWN), formatDuration(itemDefinition.getCooldown())));
         return lore;
     }
 
     @Override
     public Map<String, NBTBase> getNbt(SCP428VItemDefinition itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
-        nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.SCP_428_V));
-        nbtMap.put(ItemNBT.SCP_428_V_TIME, new NBTTagLong(itemDefinition.getTravelTime().toMillis()));
-        nbtMap.put(ItemNBT.COOLDOWN, new NBTTagLong(itemDefinition.getCooldown().toMillis()));
+        nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.SCP_428_V));
+        nbtMap.put(SCPNBT.SCP_428_V_TIME, new NBTTagLong(itemDefinition.getTravelTime().toMillis()));
+        nbtMap.put(SCPNBT.COOLDOWN, new NBTTagLong(itemDefinition.getCooldown().toMillis()));
         return nbtMap;
     }
 

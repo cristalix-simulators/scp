@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.role.scp;
 
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
@@ -30,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SCP096Manager implements GameLifecycle {
+public class SCP096Manager implements PlayerGameLifecycle {
 
     private static final String SCP_096 = "scp-096";
     private static final String RAGE_KEY = "scp-096-rage";
@@ -54,7 +55,7 @@ public class SCP096Manager implements GameLifecycle {
             var player = scpPlayer.getPlayer();
             var arena = e.getValue();
             GameUtil.getPlayersInCone(arena, player, RAGE_DISTANCE).stream()
-                    .filter(v -> (v.getRole().getName().equals("scp-343") || GameUtil.isHuman(v)) && v.isAlive())
+                    .filter(GameUtil::isHumanOr343)
                     .filter(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING))
                     .findFirst()
                     .ifPresent(target -> tryRage(scpPlayer, target));
@@ -69,20 +70,22 @@ public class SCP096Manager implements GameLifecycle {
         targets = ArrayUtils.add(targets, targetPlayer.getEntityId());
         NBTUtils.setIntArray(scpPlayer, TARGETS_KEY, targets);
 
-        GameUtil.glow(scpPlayer, targetPlayer, RAGE_DURATION.toMillis());
+        var rageStart = NBTUtils.getLong(scpPlayer, RAGE_KEY);
+        var passed = System.currentTimeMillis() - rageStart;
+        GameUtil.glow(scpPlayer, targetPlayer, RAGE_DURATION.toMillis() - passed);
     }
 
     private void tryRage(SCPSessionPlayer scp096, SCPPlayer target) {
         var scpPlayer = scp096.getPlayer();
 
-        var isRaged = NBTUtils.getBoolean(scpPlayer, RAGE_KEY);
+        var isRaged = NBTUtils.hasKey(scpPlayer, RAGE_KEY);
         if (isRaged) {
             rage(scp096, target);
         } else {
             cooldownService.execute(scp096, "scp096-rage", () -> {
                 rage(scp096, target);
 
-                NBTUtils.setBoolean(scpPlayer, RAGE_KEY, true);
+                NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
 
                 scpPlayer.setWalkSpeed(0);
                 schedulerService.runTaskLater(() -> scpPlayer.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration

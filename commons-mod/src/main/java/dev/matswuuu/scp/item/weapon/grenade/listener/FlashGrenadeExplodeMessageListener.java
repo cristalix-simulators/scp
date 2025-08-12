@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.item.weapon.grenade.listener;
 
 import dev.matswuuu.scp.player.PlayerManager;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.modtransfer.MessageListener;
 import dev.matswuuu.sprukkit.mod.modtransfer.bytebuf.AdvancedByteBuf;
@@ -24,12 +25,12 @@ public class FlashGrenadeExplodeMessageListener implements MessageListener<Advan
 
     @Override
     public String getChannel() {
-        return "w2:crb_s";
+        return SCPChannel.FLASH_GRENADE_EXPLODE;
     }
 
     @Override
     public void onReceived(ByteBufHandlerService context, AdvancedByteBuf object) {
-        val displayTime = (long) object.skipBytes(1).readDouble() * 1_000; // Skipping bytes for correct reading
+        val displayTime = object.readLong() * 1_000;
         playerManager.setConfused(System.currentTimeMillis() + displayTime);
     }
 

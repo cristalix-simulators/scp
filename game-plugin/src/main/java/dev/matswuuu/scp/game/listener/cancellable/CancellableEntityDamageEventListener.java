@@ -22,6 +22,9 @@ public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & 
     private static final double FALL_DAMAGE_MULTIPLIER = 1.5;
     private static final Set<EntityDamageEvent.DamageCause> ENABLED_CAUSES = EnumSet.of(
             EntityDamageEvent.DamageCause.CUSTOM,
+            EntityDamageEvent.DamageCause.VOID,
+            EntityDamageEvent.DamageCause.SUFFOCATION,
+
             EntityDamageEvent.DamageCause.FALL,
             EntityDamageEvent.DamageCause.ENTITY_ATTACK
     );

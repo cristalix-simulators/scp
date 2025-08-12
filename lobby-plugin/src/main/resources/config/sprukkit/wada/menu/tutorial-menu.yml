@@ -1,0 +1,24 @@
+sprukkit:
+  wada:
+    menu:
+      tutorial:
+        enabled: true
+        settings:
+          sections:
+            - sectionName: "1"
+              sectionDescription: "1"
+              topics:
+                - id: "1"
+                  title: "1"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+                      text: "text"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+                      text: "text"
+                - id: "2"
+                  title: "1"
+                  pages:
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+                      text: "text"
+                    - image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+                      text: "text"

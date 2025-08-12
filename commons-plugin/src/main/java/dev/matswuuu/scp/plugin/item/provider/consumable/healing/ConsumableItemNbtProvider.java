@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.provider.consumable.healing;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.consumable.ConsumableItemDefinition;
 import dev.matswuuu.scp.plugin.item.provider.ItemNbtProvider;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
@@ -23,10 +23,10 @@ public abstract class ConsumableItemNbtProvider<T extends ConsumableItemDefiniti
         var actionDuration = itemDefinition.getActionDuration();
 
         if (usageDuration.toMillis() > 0) {
-            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.CONSUMABLE_USAGE_DURATION), formatDuration(usageDuration)));
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.CONSUMABLE_USAGE_DURATION), formatDuration(usageDuration)));
         }
         if (actionDuration.toMillis() > 0) {
-            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.ACTION_DURATION), formatDuration(actionDuration)));
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.ACTION_DURATION), formatDuration(actionDuration)));
         }
         return lore;
     }
@@ -34,9 +34,9 @@ public abstract class ConsumableItemNbtProvider<T extends ConsumableItemDefiniti
     @Override
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
-        nbtMap.put(ItemNBT.TYPE, new NBTTagString(ItemNBT.CONSUMABLE_TYPE));
-        nbtMap.put(ItemNBT.CONSUMABLE_USAGE_DURATION, new NBTTagLong(itemDefinition.getUsageDuration().toMillis()));
-        nbtMap.put(ItemNBT.ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
+        nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.CONSUMABLE_TYPE));
+        nbtMap.put(SCPNBT.CONSUMABLE_USAGE_DURATION, new NBTTagLong(itemDefinition.getUsageDuration().toMillis()));
+        nbtMap.put(SCPNBT.ACTION_DURATION, new NBTTagLong(itemDefinition.getActionDuration().toMillis()));
         return nbtMap;
     }
 

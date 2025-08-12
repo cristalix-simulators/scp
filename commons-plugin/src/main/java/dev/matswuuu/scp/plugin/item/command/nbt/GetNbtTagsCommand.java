@@ -27,7 +27,7 @@ public class GetNbtTagsCommand {
 
         var builder = new ComponentBuilder(new TextComponent(""));
         for (var e : nbt.map.entrySet()) {
-            builder.append("%s §7->§r %s\n".formatted(e.getKey(), e.getValue()));
+            builder.append("%s §7->§r §o%s§r\n".formatted(e.getKey(), e.getValue()));
         }
         player.sendMessage(builder.create());
     }

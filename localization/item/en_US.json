@@ -1,6 +1,15 @@
 {
   "scp": {
     "item": {
+      "group": {
+        "ALL": "Всё",
+        "CARD": "Карта",
+        "BULLET": "Патрон",
+        "GUN": "Оружие",
+        "GRENADE": "Граната",
+        "CONSUMABLE": "Расходные",
+        "OTHER": "Остальные"
+      },
       "lore": {
         "press-alt-for-full": "Нажмите ALT для подробностей",
 
@@ -11,9 +20,9 @@
 
         "usage-duration": "Время применения §a%a",
         "health-regeneration": "Здоровье §a%a",
-        "stamina-regeneration": "Выносливость §a%a",
+        "stamina-regeneration": "Выносливость §a%a\\%",
         "instant-health-regeneration": "Мгновенное здоровье §a%a",
-        "instant-stamina-regeneration": "Мгновенная выносливость §a%a",
+        "instant-stamina-regeneration": "Мгновенная выносливость §a%a\\%",
         "remove-effect": "Убирает эффекты §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s",
 
         "damage": "Урон §a%s",

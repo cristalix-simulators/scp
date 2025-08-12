@@ -1,10 +1,7 @@
 package dev.matswuuu.scp.plugin.item.data.consumable;
 
-import dev.matswuuu.scp.item.ItemNBT;
-import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
@@ -14,7 +11,7 @@ public class ConsumingItem {
 
     UUID playerId;
     int healthRegeneration;
-    int staminaRegeneration;
+    double staminaRegeneration;
     long activationTime;
     long removeTime;
 

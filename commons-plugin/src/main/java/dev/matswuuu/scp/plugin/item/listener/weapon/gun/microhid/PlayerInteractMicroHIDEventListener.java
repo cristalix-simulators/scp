@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.weapon.gun.microhid;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.weapon.gun.MicroHIDManager;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
@@ -27,7 +27,7 @@ public class PlayerInteractMicroHIDEventListener
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
 
         var player = event.getPlayer();
-        if (ItemUtil.getItemType(player).equals(ItemNBT.MICRO_HID_TYPE)) {
+        if (ItemUtil.getItemType(player).equals(SCPNBT.MICRO_HID_TYPE)) {
             var scpPlayer = playerService.getSessionPlayer(player);
             microHIDManager.useMicroHID(scpPlayer);
         }

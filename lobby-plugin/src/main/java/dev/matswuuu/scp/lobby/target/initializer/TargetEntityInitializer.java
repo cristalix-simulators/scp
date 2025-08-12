@@ -2,6 +2,7 @@ package dev.matswuuu.scp.lobby.target.initializer;
 
 import dev.matswuuu.scp.lobby.target.TargetEntityService;
 import dev.matswuuu.scp.lobby.target.configuration.TargetEntityProperties;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

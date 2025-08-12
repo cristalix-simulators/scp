@@ -22,9 +22,8 @@ public class GameService {
     public void startGame(SCPArena arena) {
         arena.setStatus(ArenaStatus.STARTED);
 
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
-            roleService.initializePlayerRole(scpPlayer);
-        }
+        var players = arena.<SCPSessionPlayer>getArenaPlayers();
+        roleService.initializeRoles(players);
 
         new GameStartEvent(arena).callEvent();
     }

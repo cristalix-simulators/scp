@@ -41,7 +41,7 @@ public class SCPArenaConfiguration {
     public Function<ArenaProperties, QueueProperties> queuePropertiesProvider() {
         return arenaProperties -> {
             int initPlayers;
-            if (arenaProperties.getType().equals("TEST")) {
+            if (arenaProperties.getType().contains("TEST")) {
                 initPlayers = arenaProperties.getInitPlayers();
             } else {
                 var min = arenaProperties.getMinPlayers();

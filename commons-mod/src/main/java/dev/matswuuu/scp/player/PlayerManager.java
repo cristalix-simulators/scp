@@ -10,6 +10,8 @@ import dev.xdark.clientapi.event.entity.PlayerSprint;
 import dev.xdark.clientapi.event.inventory.WindowClick;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.event.render.RecipeBookRender;
+import dev.xdark.clientapi.settings.KeyBinding;
+import gg.cristalix.enginex.animation.Animation;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import gg.cristalix.enginex.Enginex;
@@ -50,6 +52,9 @@ public class PlayerManager implements Manager {
             event.setCancelled(DISABLED_SLOTS.contains(slot));
         });
     }
+
+//    KeyBinding sprintKey = Enginex.getClientApi().settingsManager().getBindingByName("key.sprint");
+//        this.setSprinting(sprintKey.isKeyDown());
 
     public void setConfused(long removeTime) {
         if (removeTime > this.unconfusedTime) {

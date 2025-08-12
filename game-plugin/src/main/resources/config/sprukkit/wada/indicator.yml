@@ -1,0 +1,16 @@
+sprukkit:
+  wada:
+    hud:
+      disabled:
+        - "HEALTH"
+        - "EXP"
+        - "HUNGER"
+        - "ARMOR"
+        - "VEHICLE"
+        - "AIR_BAR"
+        - "POTIONS"
+        - "BOSS_BAR"
+        - "HIDE_INVENTORY_RECIPE_BOOK"
+        - "HIDE_INVENTORY_POTION_EFFECTS"
+        - "HIDE_SPECTATOR_MENU"
+        - "CRISTALIX_TOOLTIP"

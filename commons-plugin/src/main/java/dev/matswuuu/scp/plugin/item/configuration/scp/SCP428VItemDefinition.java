@@ -1,7 +1,5 @@
 package dev.matswuuu.scp.plugin.item.configuration.scp;
 
-import dev.matswuuu.scp.item.ItemNBT;
-import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import lombok.AccessLevel;
 import lombok.Getter;

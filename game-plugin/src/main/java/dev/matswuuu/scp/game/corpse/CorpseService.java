@@ -2,9 +2,10 @@ package dev.matswuuu.scp.game.corpse;
 
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.service.wada.npc.FlexibleNpcService;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
-import dev.matswuuu.sprukkit.wada.npc.DefaultSprukkitNPC;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
+import gg.cristalix.wada.component.flexiblenpc.data.NpcState;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,7 +17,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.p13n.IP13nService;
 import ru.cristalix.core.permissions.IPermissionService;
-import ru.cristalix.wada.module.npc.NpcState;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -30,58 +30,69 @@ import java.util.concurrent.TimeUnit;
 public class CorpseService {
 
     private static final UUID TITS = UUID.fromString("1872be06-e3a0-4e30-9f11-38944c4389de");
-    private static final Duration CORPSE_LIFETIME = Duration.ofSeconds(45);
+    private static final Map<Integer, Duration> CORPSE_LIFETIME = Map.of(
+            0, Duration.ofSeconds(45),
+            1, Duration.ofSeconds(30),
+            2, Duration.ofSeconds(15)
+    );
 
     Map<UUID, CorpseData> corpseMap = new HashMap<>();
     SchedulerService schedulerService;
     IPermissionService permissionService;
     IP13nService p13nService;
-    FlexibleNpcService npcService;
+    Wada wada;
 
     @Async
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void clear() {
         var current = System.currentTimeMillis();
-        var lifeTime = CORPSE_LIFETIME.toMillis();
-
-        var iterator = corpseMap.entrySet().iterator();
-        while (iterator.hasNext()) {
-            var data = iterator.next().getValue();
-            if (data.getSpawnTime() + lifeTime < current) {
-                iterator.remove();
+        corpseMap.entrySet().removeIf(e -> {
+            var data = e.getValue();
+            if (current >= data.getRemoveTime()) {
                 removeCorpse(data);
+                return true;
+            } else {
+                return false;
             }
-        }
+        });
     }
 
-    public void spawnCorpse(Player player, UUID killer, Location location) {
-        var playerId = player.getUniqueId();
-        var npc = new DefaultSprukkitNPC(location.add(0.5, 0.5, 0.5), "%s-corpse".formatted(playerId));
+    public void spawnCorpse(SCPSessionPlayer scpPlayer, UUID killer, Location location) {
+        var playerId = scpPlayer.getId();
+        var player = scpPlayer.getPlayer();
+
+        var npcBuilder = FlexibleNPC.builder();
         p13nService.getPersonalization(playerId)
                 .thenAccept(p13nData -> {
                     if (p13nData.getAvailableModels().contains(TITS)) {
-                        npc.setP13n(TITS);
+                        npcBuilder.personalization(TITS);
                     }
                 })
                 .thenCompose(_ -> permissionService.getPermissionContext(playerId))
                 .thenAccept(context -> {
-                    npc.setName(context.toDisplayName());
-                    npc.setLookAtPlayer(false);
-                    npc.setState(NpcState.SIT);
-                    npc.setBodyYaw(player.getLocation().getYaw());
-                    npc.setPlayerProfile(player.getPlayerProfile());
-                    npc.putMetadata("corpse", true);
-                    npc.putMetadata("playerId", playerId);
-                    npcService.addNpc(npc.getKey(), npc);
+                    var npc = npcBuilder.key("%s-corpse".formatted(playerId))
+                            .location(location.add(0.5, 0.5, 0.5))
+                            .customName(context.toDisplayName())
+                            .bodyRotation(player.getLocation().getY())
+                            .playerProfile(player.getPlayerProfile())
+                            .npcState(NpcState.SIT)
+                            .shouldLookAtPlayer(false)
+                            .metadata("corpse", true)
+                            .metadata("playerId", playerId)
+                            .build();
+                    wada.getFlexibleNPCManager().add(npc);
 
-                    var data = corpseMap.put(playerId, new CorpseData(playerId, killer, npc));
+                    var corpseLifetime = CORPSE_LIFETIME.get(scpPlayer.getRevivalCount());
+                    var removeTime = System.currentTimeMillis() + corpseLifetime.toMillis();
+
+                    var data = corpseMap.put(playerId, new CorpseData(playerId, killer, npc, removeTime));
                     if (data != null) removeCorpse(data);
                 });
     }
 
     public void removeCorpse(CorpseData corpse) {
         var npc = corpse.getNpc();
-        npcService.removeNpc(npc);
+        wada.getFlexibleNPCManager().remove(npc);
         npc.putMetadata("removed", true);
     }
 

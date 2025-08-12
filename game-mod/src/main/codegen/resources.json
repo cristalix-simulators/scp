@@ -1,133 +1,203 @@
 [
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "captain",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/captain.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "private",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/private.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "scientist",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/scientist.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "time-traveller",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/time-traveller.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "d-class",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/d-class.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "sergeant",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/sergeant.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "rifleman",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/rifleman.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "spy-chaos",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/spy-chaos.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "scp-049-2",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/scp-049-2.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "complex-guard",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/complex-guard.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "reperssor",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/reperssor.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "marauder",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/marauder.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "specialist",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/specialist.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
+    "location": "scp-035",
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/skin/scp-035.png"
+  },
+  {
+    "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "bar",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/bar.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/bar.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "base",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/base.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/base.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "mtweel",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/mtweel.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/mtweel.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "redstar",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/redstar.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/redstar.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "mtweelar",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/mtweelar.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/mtweelar.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "grweel",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/grweel.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/grweel.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "caterpillar",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/caterpillar.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/caterpillar.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "luke",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/tank/luke.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/tank/luke.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "shkaf",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/scp/shkaf.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/scp/shkaf.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "green_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/green_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/green_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "weapon_control_tablet",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/weapon_control_tablet.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/weapon_control_tablet.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "red_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/red_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/red_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "super_ball",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/super_ball.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/super_ball.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "radio",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/radio.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/radio.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "rainbow_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/rainbow_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/rainbow_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "light_blue_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/light_blue_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/light_blue_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "079",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/079.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/079.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "lantern",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/lantern.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/lantern.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "purple_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/purple_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/purple_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "the_mask_of_obssesion",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/the_mask_of_obssesion.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/the_mask_of_obssesion.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "yellow_candy",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/items/other/yellow_candy.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/items/other/yellow_candy.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "helicopter1",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/helicopter1.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/helicopter/helicopter1.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "aa2",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/aa2.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/helicopter/aa2.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "cris1",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/cris1.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/helicopter/cris1.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "akm4",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/akm4.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/helicopter/akm4.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.texture.TextureResource",
     "location": "cris2",
-    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/helicopter/cris2.png"
+    "url": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/asd/helicopter/cris2.png"
   },
   {
     "class": "dev.matswuuu.sprukkit.mod.resource.sound.SoundResource",

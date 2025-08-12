@@ -13,17 +13,14 @@ public class ItemTooltipRenderCustomEventListener implements Manager {
 
     @Override
     public void initialize() {
-        val tooltip = new ItemTooltip();
-        PostOverlay.add(tooltip.getElement());
-
         Enginex.registerEvent(ItemTooltipRender.class, event -> {
             val item = event.getStack();
             val nbt = item.getTagCompound();
             if (nbt == null) return;
 
             event.setCancelled(true);
-            tooltip.setItemStack(item);
-            tooltip.updateTooltipPosition(new V3(event.getX(), event.getY()));
+            ItemTooltip.INSTANCE.setItemStack(item);
+            ItemTooltip.INSTANCE.updateTooltipPosition(new V3(event.getX(), event.getY()));
         });
     }
 

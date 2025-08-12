@@ -25,7 +25,7 @@ dependencies {
     api(project(":commons"))
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
-    api("gg.cristalix:enginex:5.1.2")
+    api("gg.cristalix:enginex:5.2.9")
     api("dev.matswuuu.twindetector:mod:1.0.0")
 }
 

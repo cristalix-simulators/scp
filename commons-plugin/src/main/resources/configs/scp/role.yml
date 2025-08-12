@@ -1,12 +1,34 @@
 scp:
   role:
-    lastMatch: 10
+    possibleRoles:
+      - percent: 0.25
+        roles:
+          - "complex-guard"
+      - percent: 0.15
+        roles:
+          - "scientist"
+      - percent: 0.5
+        roles:
+          - "d-class"
+          - "spy-chaos"
+          - "time-traveller"
+      - percent: 0.1
+        roles:
+          - "scp-343"
+          - "scp-173"
+          - "scp-939"
+          - "scp-049"
+          - "scp-096"
+          - "scp-106"
+          - "scp-035"
     roles:
       # MTF
       - name: "complex-guard"
         group: "mtf"
         subgroup: "complex-guard"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/complex-guard.png"
         inventory:
           - itemId: "fsp-9"
             amount: 1
@@ -24,6 +46,8 @@ scp:
         group: "mtf"
         subgroup: "scientist"
         health: 100
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scientist.png"
         inventory:
           - itemId: "first-aid"
             amount: 1
@@ -34,10 +58,12 @@ scp:
         group: "mtf"
         subgroup: "specialist"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/specialist.png"
         inventory:
           - itemId: "fr-mg-0"
             amount: 1
-          - itemId: "5.56x45mm"
+          - itemId: "556x45mm"
             amount: 150
           - itemId: "adrenaline-syringe"
             amount: 1
@@ -50,6 +76,8 @@ scp:
         group: "mtf"
         subgroup: "private"
         health: 130
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/private.png"
         inventory:
           - itemId: "cross-vector"
             amount: 1
@@ -67,10 +95,12 @@ scp:
         group: "mtf"
         subgroup: "sergeant"
         health: 140
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/sergeant.png"
         inventory:
           - itemId: "mtf-e11-sr"
             amount: 1
-          - itemId: "5.56x45mm"
+          - itemId: "556x45mm"
             amount: 120
           - itemId: "first-aid"
             amount: 1
@@ -82,10 +112,12 @@ scp:
         group: "mtf"
         subgroup: "captain"
         health: 150
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/captain.png"
         inventory:
           - itemId: "fr-mg-0"
             amount: 1
-          - itemId: "5.56x45mm"
+          - itemId: "556x45mm"
             amount: 300
           - itemId: "first-aid"
             amount: 1
@@ -101,15 +133,19 @@ scp:
         group: "chaos"
         subgroup: "d-class"
         health: 100
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/d-class.png"
 
       - name: "spy-chaos"
         group: "chaos"
         subgroup: "spy-chaos"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/spy-chaos.png"
         inventory:
           - itemId: "ak"
             amount: 1
-          - itemId: "7.62x39mm"
+          - itemId: "762x39mm"
             amount: 90
           - itemId: "shotgun"
             amount: 1
@@ -127,6 +163,8 @@ scp:
         group: "chaos"
         subgroup: "time-traveller"
         health: 100
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/time-traveller.png"
         inventory:
           - itemId: "adrenaline-syringe"
             amount: 1
@@ -139,12 +177,14 @@ scp:
         group: "chaos"
         subgroup: "marauder"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/marauder.png"
         inventory:
           - itemId: "shotgun"
             amount: 1
           - itemId: "revolver"
             amount: 1
-          - itemId: "12.70-buckshot"
+          - itemId: "1270-buckshot"
             amount: 36
           - itemId: "44-mag-fmj"
             amount: 18
@@ -160,10 +200,12 @@ scp:
         group: "chaos"
         subgroup: "rifleman"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/rifleman.png"
         inventory:
           - itemId: "ak"
             amount: 1
-          - itemId: "7.62x39mm"
+          - itemId: "762x39mm"
             amount: 90
           - itemId: "first-aid"
             amount: 1
@@ -177,10 +219,12 @@ scp:
         group: "chaos"
         subgroup: "repressor"
         health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/repressor.png"
         inventory:
           - itemId: "logicer"
             amount: 1
-          - itemId: "7.62x39mm"
+          - itemId: "762x39mm"
             amount: 300
           - itemId: "adrenaline-syringe"
             amount: 1
@@ -197,42 +241,62 @@ scp:
         subgroup: "scp-173"
         health: 3200
         walkSpeed: 0.35
+        model:
+          path: "bedrock/scp-173/scp-173.model"
         damage: 10000
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
           - "JUMP"
         canPickupItems: false
+        spawnCorpse: false
 
       - name: "scp-939"
         group: "scp"
         subgroup: "scp-939"
         health: 2200
         walkSpeed: 0.22
+        model:
+          path: "bedrock/scp-939/scp-939.model"
+          scale:
+            x: 1.5
+            y: 0.5
+            z: 1.5
+          animations:
+            attack: 500
         damage: 35
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
           - "JUMP"
         canPickupItems: false
+        spawnCorpse: false
 
       - name: "scp-049"
         group: "scp"
         subgroup: "scp-049"
         health: 1600
         walkSpeed: 0.18
+        model:
+          path: "bedrock/scp-049/scp-049.model"
+          animations:
+            attack: 500
+            revival: 3000
         damage: 60
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
           - "JUMP"
         canPickupItems: false
+        spawnCorpse: false
       - name: "scp-049-2-0"
         group: "scp"
         subgroup: "scp-049"
         health: 300
         walkSpeed: 0.16
         damage: 50
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -244,6 +308,8 @@ scp:
         health: 200
         walkSpeed: 0.16
         damage: 50
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -255,6 +321,8 @@ scp:
         health: 100
         walkSpeed: 0.16
         damage: 50
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -267,27 +335,50 @@ scp:
         health: 1200
         damage: 10000
         walkSpeed: 0.1
+        model:
+          path: "bedrock/scp-096/scp-096.model"
+          scale:
+            x: 1
+            y: 1
+            z: 1
+          animations:
+            attack: 500
+            scream: 3000
+            idlescream: 1
+            running: 500
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
           - "JUMP"
         canPickupItems: false
+        spawnCorpse: false
 
       - name: "scp-106"
         group: "scp"
         subgroup: "scp-106"
         health: 2000
         walkSpeed: 0.2
+        model:
+          path: "bedrock/scp-106/scp-106.model"
+          scale:
+            x: 1
+            y: 1
+            z: 1
+          animations:
+            attack: 500
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
           - "JUMP"
         canPickupItems: false
+        spawnCorpse: false
 
       - name: "scp-035"
         group: "scp"
         subgroup: "scp-035"
         health: 200
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-035.png"
         inventory:
           - itemId: "first-aid"
             amount: 1
@@ -311,3 +402,4 @@ scp:
           - "UNLIMITED_STAMINA"
           - "INVULNERABLE"
         canPickupItems: false
+        spawnCorpse: false

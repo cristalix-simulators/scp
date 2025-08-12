@@ -2,11 +2,16 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
       name: "9x19mm"
+      group: BULLET
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
       name: "44-mag-fmj"
+      group: BULLET
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
-      name: "5.56x45mm"
+      name: "556x45mm"
+      group: BULLET
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
-      name: "7.62x39mm"
+      name: "762x39mm"
+      group: BULLET
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.bullet.BulletDefinition"
-      name: "12.70-buckshot"
+      name: "1270-buckshot"
+      group: BULLET

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.consumable;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.consumable.HealingItemService;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
@@ -33,7 +33,7 @@ public class PlayerInteractHealingEventListener
         var stateMap = gamePlayer.getStateMap();
         if (stateMap.containsKey(PlayerState.SLOT_FOCUSED)) return;
 
-        if (ItemUtil.getItemType(player).equals(ItemNBT.HEALING_TYPE)) {
+        if (ItemUtil.getItemType(player).equals(SCPNBT.HEALING_TYPE)) {
             healingItemService.heal(gamePlayer);
         }
     }

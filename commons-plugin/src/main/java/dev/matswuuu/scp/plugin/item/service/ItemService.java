@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.plugin.item.service;
 
+import dev.matswuuu.scp.item.ItemGroup;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.plugin.item.configuration.ItemsProperties;
 import dev.matswuuu.scp.plugin.item.provider.ItemNbtProvider;
@@ -14,13 +15,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
-import java.util.Map;
+import java.util.*;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-@SuppressWarnings({"unhcecked", "rawtypes"})
+@SuppressWarnings({"unchecked", "rawtypes"})
 public class ItemService {
 
     Collection<ItemNbtProvider> nbtProviders;
@@ -51,6 +51,19 @@ public class ItemService {
         itemStack.setItemMeta(itemMeta);
 
         return itemStack;
+    }
+
+    public Map<ItemGroup, List<ItemStack>> getItemGroups(Collection<ItemGroup> groups) {
+        var groupMap = new EnumMap<ItemGroup, List<ItemStack>>(ItemGroup.class);
+        for (var itemDefinition : getItemDefinitions().values()) {
+            var itemGroup = itemDefinition.getGroup();
+            if (!groups.contains(itemGroup)) continue;
+
+            var itemName = itemDefinition.getName();
+            var itemStack = getItemStack(itemName);
+            groupMap.computeIfAbsent(itemGroup, _ -> new ArrayList<>()).add(itemStack);
+        }
+        return groupMap;
     }
 
 }

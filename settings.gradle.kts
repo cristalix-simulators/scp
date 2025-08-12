@@ -27,3 +27,6 @@ include("lobby-mod")
 include("commons")
 include("commons-mod")
 include("game-mod")
+
+include("commons-lobby")
+include("commons-game")

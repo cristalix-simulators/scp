@@ -1,0 +1,4 @@
+scp:
+  role:
+    lastMatch: 10
+    minMatch: 3

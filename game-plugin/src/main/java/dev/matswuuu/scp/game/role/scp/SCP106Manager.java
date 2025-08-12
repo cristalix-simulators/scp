@@ -6,8 +6,8 @@ import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.scp.plugin.damage.DamageService;
+import dev.matswuuu.scp.plugin.item.event.item.PlayerAttemptTeleportEvent;
 import dev.matswuuu.scp.plugin.item.event.item.healing.PlayerUseHealingItemEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
@@ -19,6 +19,8 @@ import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
+import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -65,6 +67,7 @@ public class SCP106Manager implements GameLifecycle {
     DamageService damageService;
     SchedulerService schedulerService;
     CooldownService cooldownService;
+    SprukkitArenaController<SprukkitArena> arenaController;
     AbstractSpringPlugin plugin;
 
     @NonFinal
@@ -84,19 +87,35 @@ public class SCP106Manager implements GameLifecycle {
     @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.SECONDS)
     public void damage() {
         playersInDimension.entries().removeIf(e -> {
-            var scp106 = e.getKey();
             var scpPlayer = e.getValue();
             var player = scpPlayer.getPlayer();
+            if (player == null) return true;
+
+            if (player.getHealth() - DAMAGE <= 1) {
+                damageService.damage(player, null, DAMAGE, false);
+                return true;
+            }
+
             damageService.damage(player, null, DAMAGE, false);
 
             var playerLocation = player.getLocation();
-            var nearEscape = escapePoints.stream()
-                    .anyMatch(location -> location.distanceSquared(playerLocation) <= 9);
+            var playerWorld = player.getWorld();
+
+            var nearEscape = false;
+            for (var location : escapePoints) {
+                if (!location.getWorld().equals(playerWorld)) return true;
+                if (location.distanceSquared(playerLocation) <= 9) {
+                    nearEscape = true;
+                    break;
+                }
+            }
+
             if (!nearEscape) return false;
 
             var safePlaces = (int) (escapePoints.size() * ESCAPE_PLACES);
             var escaped = RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
+            var scp106 = e.getKey();
             schedulerService.runTask(() -> {
                 var arena = players.get(scp106);
                 GameUtil.showPlayers(plugin, arena, player);
@@ -131,11 +150,6 @@ public class SCP106Manager implements GameLifecycle {
             players.remove(scpPlayer);
             playersInDimension.removeAll(scpPlayer);
         }
-    }
-
-    @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
-        players.remove(player);
     }
 
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
@@ -265,10 +279,17 @@ public class SCP106Manager implements GameLifecycle {
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         var world = dimension.getWorld();
         if (!world.equals(event.getFrom().getWorld())) return;
-        if (world.equals(event.getTo().getWorld())) return;
 
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
         removePlayer(scpPlayer);
+    }
+
+    @GenericEventHandler
+    public void onPlayerAttemptTeleport(PlayerAttemptTeleportEvent event) {
+        var world = dimension.getWorld();
+        if (world.equals(event.getTo().getWorld())) {
+            event.setCancelled(true);
+        }
     }
 
     @GenericEventHandler

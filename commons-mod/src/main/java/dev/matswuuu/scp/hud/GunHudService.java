@@ -1,10 +1,9 @@
 package dev.matswuuu.scp.hud;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.xdark.clientapi.event.inventory.WindowClick;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
@@ -34,9 +33,9 @@ public class GunHudService implements Manager {
             val nbt = itemStack.getTagCompound();
             if (nbt == null) continue;
 
-            val itemName = nbt.getString(ItemNBT.NAME);
-            val itemType = nbt.getString(ItemNBT.TYPE);
-            if (itemType.equals(ItemNBT.BULLET_TYPE) && itemName.equals(bulletType)) {
+            val itemName = nbt.getString(SCPNBT.NAME);
+            val itemType = nbt.getString(SCPNBT.TYPE);
+            if (itemType.equals(SCPNBT.BULLET_TYPE) && itemName.equals(bulletType)) {
                 totalBullets += itemStack.getCount();
             }
         }
@@ -69,16 +68,16 @@ public class GunHudService implements Manager {
                 return;
             }
 
-            val type = itemNbt.getString(ItemNBT.TYPE);
-            if (type.equals(ItemNBT.GUN_TYPE)) {
-                val gunBullets = itemNbt.getInteger(ItemNBT.GUN_BULLETS);
-                val bulletType = itemNbt.getString(ItemNBT.GUN_BULLET_TYPE);
+            val type = itemNbt.getString(SCPNBT.TYPE);
+            if (type.equals(SCPNBT.GUN_TYPE)) {
+                val gunBullets = itemNbt.getInteger(SCPNBT.GUN_BULLETS);
+                val bulletType = itemNbt.getString(SCPNBT.GUN_BULLET_TYPE);
                 val totalBullets = countBullets(bulletType);
 
                 bulletsText.setValue(String.format("%s/%s", gunBullets, totalBullets));
                 bulletsLayout.setEnabled(true);
-            } else if (type.equals(ItemNBT.MICRO_HID_TYPE)) {
-                val gunBullets = itemNbt.getInteger(ItemNBT.GUN_BULLETS);
+            } else if (type.equals(SCPNBT.MICRO_HID_TYPE)) {
+                val gunBullets = itemNbt.getInteger(SCPNBT.GUN_BULLETS);
                 bulletsText.setValue(String.valueOf(gunBullets));
                 bulletsLayout.setEnabled(true);
             } else {

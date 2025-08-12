@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.weapon.gun;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.weapon.gun.GunService;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
@@ -24,7 +24,7 @@ public class PlayerInteractAtEntityGunEventListener
     public void onEvent(PlayerInteractAtEntityEvent event) {
         var player = event.getPlayer();
         var itemStack = player.getInventory().getItemInMainHand();
-        if (ItemUtil.getItemType(itemStack).equals(ItemNBT.GUN_TYPE)) {
+        if (ItemUtil.getItemType(itemStack).equals(SCPNBT.GUN_TYPE)) {
             var scpPlayer = playerService.getSessionPlayer(player);
             gunService.shoot(scpPlayer, itemStack);
         }

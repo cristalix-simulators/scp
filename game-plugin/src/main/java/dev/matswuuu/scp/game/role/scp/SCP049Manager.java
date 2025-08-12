@@ -5,6 +5,7 @@ import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.corpse.CorpseData;
 import dev.matswuuu.scp.game.corpse.CorpseService;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -12,10 +13,10 @@ import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.role.RoleService;
 import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.event.wada.npc.interaction.PlayerRightClickNpcEvent;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -25,9 +26,7 @@ import org.bukkit.entity.Player;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
-import ru.cristalix.wada.util.Color;
+import gg.cristalix.wada.Wada;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -38,7 +37,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SCP049Manager implements GameLifecycle {
+public class SCP049Manager implements PlayerGameLifecycle {
 
     private static final String SCP_049 = "scp-049";
     private static final String SCP_049_2 = "scp-049-2-%s";
@@ -47,7 +46,6 @@ public class SCP049Manager implements GameLifecycle {
 
     Map<UUID, CorpseData> revivingCorpses = new HashMap<>();
     CorpseService corpseService;
-    SchedulerService schedulerService;
     GameRoleService roleService;
 
     @Async
@@ -111,7 +109,7 @@ public class SCP049Manager implements GameLifecycle {
     }
 
     @GenericEventHandler
-    public void onPlayerRightClickNpc(PlayerRightClickNpcEvent event) {
+    public void onPlayerRightClickNpc(PlayerFlexibleNpcInteractEvent event) {
         var npc = event.getNpc();
         if (!npc.getBoolean("corpse")) return;
 

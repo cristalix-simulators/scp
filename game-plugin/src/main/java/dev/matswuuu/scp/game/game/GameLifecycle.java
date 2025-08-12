@@ -5,10 +5,16 @@ import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 
 public interface GameLifecycle {
 
-    void initialize(SCPArena arena);
+    default void preinitialize(SCPArena arena) {
 
-    void stop(SCPArena arena);
+    }
 
-    void onPlayerQuit(SCPSessionPlayer player, SCPArena arena);
+    default void initialize(SCPArena arena) {
+
+    }
+
+    default void stop(SCPArena arena) {
+
+    }
 
 }

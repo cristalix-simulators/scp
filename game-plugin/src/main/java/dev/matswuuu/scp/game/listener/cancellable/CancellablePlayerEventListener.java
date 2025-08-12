@@ -31,7 +31,6 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             PlayerBucketFillEvent.class,
             PlayerEditBookEvent.class,
             PlayerFishEvent.class,
-            PlayerInteractEvent.class,
             PlayerInteractEntityEvent.class,
             PlayerInteractAtEntityEvent.class,
             PlayerItemConsumeEvent.class,
@@ -54,8 +53,9 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
 
     @Override
     public void onEvent(T event) {
-        var cancelled = CANCELLABLE_EVENTS.contains(event.getClass())
-                && event.getPlayer().getGameMode() != GameMode.CREATIVE;
+        var player = event.getPlayer();
+        var creative = player.getGameMode() == GameMode.CREATIVE;
+        var cancelled = CANCELLABLE_EVENTS.contains(event.getClass()) && !creative;
         if (cancelled) {  // Set only if cancelled
             event.setCancelled(true);
         }

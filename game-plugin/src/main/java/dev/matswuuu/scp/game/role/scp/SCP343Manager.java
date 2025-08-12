@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.role.scp;
 
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
@@ -17,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SCP343Manager implements GameLifecycle {
+public class SCP343Manager implements PlayerGameLifecycle {
 
     private static final String SCP_343 = "scp-343";
     private static final int RADIUS = 6;

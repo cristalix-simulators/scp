@@ -3,27 +3,26 @@
     "item": {
       "9x19mm": {
         "localized-name": "9x19mm",
-        "description": ""
+        "description": "Подходит для... \n— пистолета COM-9 \n— пистолета COM-18 \n— пистолета-пулемёта FSP-9 \n— пистолета-пулемёта Crossvec"
       },
       "44-mag-fmj": {
         "localized-name": "44-mag-(FMJ)",
-        "description": ""
+        "description": "Подходит для Револьвера"
       },
-      "5.56x45mm": {
+      "556x45mm": {
         "localized-name": "5.56x45mm",
-        "description": ""
+        "description": "Подходит для... \n— винтовки MTF-E11-SR \n— пулемёта FR-MG-0"
       },
-      "7.62x39mm": {
+      "762x39mm": {
         "localized-name": "7.62x39mm",
-        "description": ""
+        "description": "Подходит для... \n— Автомата Калашникова \n— пулемёта Logicer"
       },
-      "12.70-buckshot": {
+      "1270-buckshot": {
         "localized-name": "12/70 Buckshot",
-        "description": ""
+        "description": "Подходит для Дробовика"
       },
       "energy": {
-        "localized-name": "Энергия",
-        "description": ""
+        "localized-name": "Энергия"
       }
     }
   }

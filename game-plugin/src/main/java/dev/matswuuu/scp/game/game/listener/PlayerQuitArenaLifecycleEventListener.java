@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.game.listener;
 
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerQuitArenaEvent;
@@ -27,7 +28,9 @@ public class PlayerQuitArenaLifecycleEventListener
         var arena = event.getArena();
 
         for (var gameLifecycle : gameLifecycles) {
-            gameLifecycle.onPlayerQuit(player, arena);
+            if (gameLifecycle instanceof PlayerGameLifecycle playerGameLifecycle) {
+                playerGameLifecycle.onPlayerQuit(player, arena);
+            }
         }
     }
 

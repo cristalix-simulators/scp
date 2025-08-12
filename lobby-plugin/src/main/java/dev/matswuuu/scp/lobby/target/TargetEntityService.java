@@ -3,6 +3,9 @@ package dev.matswuuu.scp.lobby.target;
 import dev.matswuuu.scp.lobby.target.configuration.TargetEntityProperties;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.sprukkit.wada.zone.ZoneInitializer;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.healthdisplay.data.HealthDisplay;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,6 +24,7 @@ public class TargetEntityService {
 
     Map<Integer, TargetEntityProperties> targetEntityMap = new HashMap<>();
     GameWorldService gameWorldService;
+    ZoneInitializer zoneInitializer;
 
     public void spawnTarget(TargetEntityProperties entityProperties) {
         var location = gameWorldService.getUniquePointLocation(entityProperties.getPointLocation());
@@ -42,6 +46,8 @@ public class TargetEntityService {
         NBTUtils.setBoolean(targetEntity, "target", true);
 
         targetEntityMap.put(targetEntity.getEntityId(), entityProperties);
+
+        zoneInitializer.init(entityProperties.getZone());
     }
 
     public boolean isTrackingEntity(Entity entity) {

@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.plugin.item.service.consumable;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.event.item.healing.PlayerUseHealingItemEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
@@ -40,7 +40,7 @@ public class HealingItemService {
         if (gamePlayer == null) return true;
 
         gamePlayer.setHealth(gamePlayer.getHealth() + consumingItem.getHealthRegeneration());
-        gamePlayer.setStamina(gamePlayer.getStamina() + consumingItem.getStaminaRegeneration());
+        gamePlayer.setStamina(gamePlayer.getStamina() + (int) (SCPPlayer.MAX_STAMINA * consumingItem.getStaminaRegeneration()));
 
         return current > consumingItem.getRemoveTime();
     }
@@ -68,13 +68,13 @@ public class HealingItemService {
         var instantHealthRegeneration = event.getInstantHealthRegeneration();
         var instantStaminaRegeneration = event.getInstantStaminaRegeneration();
         gamePlayer.setHealth(gamePlayer.getHealth() + instantHealthRegeneration);
-        gamePlayer.setStamina(gamePlayer.getStamina() + instantStaminaRegeneration);
+        gamePlayer.setStamina(gamePlayer.getStamina() + (int) (SCPPlayer.MAX_STAMINA * instantStaminaRegeneration));
 
-        NBTUtils.getNbtTag(itemStack).getList(ItemNBT.HEALING_REMOVE_EFFECTS, 8).list.stream()
+        NBTUtils.getNbtTag(itemStack).getList(SCPNBT.HEALING_REMOVE_EFFECTS, 8).list.stream()
                 .map(v -> PlayerState.valueOf(((NBTTagString) v).data))
                 .forEach(state -> gamePlayer.getStateMap().remove(state));
 
-        var usageDuration = NBTUtils.getLong(clone, ItemNBT.CONSUMABLE_USAGE_DURATION);
+        var usageDuration = NBTUtils.getLong(clone, SCPNBT.CONSUMABLE_USAGE_DURATION);
         var activationTime = System.currentTimeMillis() + usageDuration;
 
         if (usageDuration > 0) {
@@ -86,7 +86,7 @@ public class HealingItemService {
 
         var healthRegeneration = event.getHealthRegeneration();
         var staminaRegeneration = event.getStaminaRegeneration();
-        var removeTime = activationTime + NBTUtils.getLong(itemStack, ItemNBT.ACTION_DURATION);
+        var removeTime = activationTime + NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
         var consumingItem = new ConsumingItem(gamePlayer.getId(), healthRegeneration, staminaRegeneration, activationTime, removeTime);
         items.add(consumingItem);
         itemStack.setAmount(itemStack.getAmount() - 1);

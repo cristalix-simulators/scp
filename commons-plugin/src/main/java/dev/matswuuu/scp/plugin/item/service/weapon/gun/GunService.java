@@ -1,7 +1,8 @@
 package dev.matswuuu.scp.plugin.item.service.weapon.gun;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.damage.DamageService;
@@ -27,10 +28,10 @@ import org.bukkit.inventory.ItemStack;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import ru.cristalix.wada.Wada;
 
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -51,7 +52,6 @@ public class GunService {
     SchedulerService schedulerService;
     CooldownService cooldownService;
     DamageService damageService;
-    Wada wada;
 
     private boolean canPass(Location location) {
         var block = BlockUtils.getBlock(location);
@@ -67,8 +67,8 @@ public class GunService {
         for (var bullet : shotBullets) {
             var shooter = bullet.getShooter();
             var gun = bullet.getGun();
-            var radius = NBTUtils.getDouble(gun, ItemNBT.GUN_BULLET_RADIUS);
-            var maxDistance = NBTUtils.getDouble(gun, ItemNBT.MAX_DISTANCE);
+            var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
+            var maxDistance = NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE);
             var direction = bullet.getDirection();
             var stepSize = direction.length() / 10;
 
@@ -79,16 +79,19 @@ public class GunService {
                     startLocation.distanceSquared(location) < maxDistance * maxDistance) {
                 location.add(direction.clone().normalize().multiply(stepSize));
 
-                var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
-                        .filter(p -> !p.getUniqueId().equals(shooter))
-                        .findFirst()
-                        .orElse(null);
-                if (target != null) {
-                    var gamePlayer = playerService.getSessionPlayer(shooter);
-                    var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
-                    event.callEvent();
-                    damageService.damage(target, gamePlayer, event.getDamage());
-                    break;
+                try {
+                    var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
+                            .filter(p -> !p.getUniqueId().equals(shooter))
+                            .findFirst()
+                            .orElse(null);
+                    if (target != null) {
+                        var gamePlayer = playerService.getSessionPlayer(shooter);
+                        var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
+                        event.callEvent();
+                        damageService.damage(target, gamePlayer, event.getDamage());
+                        break;
+                    }
+                } catch (NoSuchElementException ignored) { // Async iteration of player list
                 }
             }
         }
@@ -99,13 +102,13 @@ public class GunService {
     public void instantShoot(SCPPlayer gamePlayer, ItemStack gun) {
         var player = gamePlayer.getPlayer();
 
-        var bullets = NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS);
+        var bullets = NBTUtils.getInt(gun, SCPNBT.GUN_BULLETS);
         if (bullets == 0) {
-            wada.getAlertManager().sendToastMessage(player, SCPi18n.SCP_ITEM_GUN_NO_BULLETS_IN_GUN);
+            HudUtil.sendMessage(SCPi18n.SCP_ITEM_GUN_NO_BULLETS_IN_GUN, player);
             return;
         }
 
-        gun = NBTUtils.setInt(gun, ItemNBT.GUN_BULLETS, bullets - 1);
+        gun = NBTUtils.setInt(gun, SCPNBT.GUN_BULLETS, bullets - 1);
         player.getInventory().setItemInMainHand(gun);
 
         var location = player.getLocation().clone().add(0, 1.25, 0);
@@ -118,7 +121,8 @@ public class GunService {
         var stateMap = gamePlayer.getStateMap();
         stateMap.put(PlayerState.SHOT_RECENTLY, System.currentTimeMillis() + 3_000);
 
-        var maxDistance = NBTUtils.getDouble(gun, ItemNBT.MAX_DISTANCE);
+        new PlayerShootEvent(gamePlayer, gun).callEvent();
+        var maxDistance = NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE);
         ModTransferManager.get().sendAll(SCPChannel.GUN_SHOOT, player.getWorld(),
                 player.getEntityId(), maxDistance);
     }
@@ -128,15 +132,15 @@ public class GunService {
             return;
         }
 
-        var shootCooldown = NBTUtils.getLong(gun, ItemNBT.GUN_SHOOT_COOLDOWN);
+        var shootCooldown = NBTUtils.getLong(gun, SCPNBT.GUN_SHOOT_COOLDOWN);
         cooldownService.cacheExecute(scpPlayer, "gun-shoot", () ->
                 instantShoot(scpPlayer, gun), shootCooldown, TimeUnit.MILLISECONDS);
     }
 
     private boolean isBulletMatch(ItemStack itemStack, String bulletType) {
-        var itemName = NBTUtils.getString(itemStack, ItemNBT.NAME);
-        var itemType = NBTUtils.getString(itemStack, ItemNBT.TYPE);
-        return itemType.equals(ItemNBT.BULLET_TYPE) && itemName.equals(bulletType);
+        var itemName = NBTUtils.getString(itemStack, SCPNBT.NAME);
+        var itemType = NBTUtils.getString(itemStack, SCPNBT.TYPE);
+        return itemType.equals(SCPNBT.BULLET_TYPE) && itemName.equals(bulletType);
     }
 
     private int getTotalBullets(Player player, String bulletType) {
@@ -155,29 +159,26 @@ public class GunService {
         var player = gamePlayer.getPlayer();
 
         if (gamePlayer.getStateMap().containsAnyKey(DISABLE_RECHARGE)) {
-            wada.getAlertManager().sendToastMessage(player,
-                    SCPi18n.SCP_ITEM_GUN_CAN_NOT_RELOAD);
+            HudUtil.sendMessage(SCPi18n.SCP_ITEM_GUN_CAN_NOT_RELOAD, player);
             return;
         }
 
         var gun = player.getInventory().getItemInMainHand();
-        var bulletsCapacity = NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS_CAPACITY);
-        if (NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS) == bulletsCapacity) {
-            wada.getAlertManager().sendToastMessage(player,
-                    SCPi18n.SCP_ITEM_GUN_MAX_BULLETS);
+        var bulletsCapacity = NBTUtils.getInt(gun, SCPNBT.GUN_BULLETS_CAPACITY);
+        if (NBTUtils.getInt(gun, SCPNBT.GUN_BULLETS) == bulletsCapacity) {
+            HudUtil.sendMessage(SCPi18n.SCP_ITEM_GUN_MAX_BULLETS, player);
             return;
         }
 
-        var bulletType = NBTUtils.getString(gun, ItemNBT.GUN_BULLET_TYPE);
+        var bulletType = NBTUtils.getString(gun, SCPNBT.GUN_BULLET_TYPE);
 
         var totalBullets = getTotalBullets(player, bulletType);
         if (totalBullets == 0) {
-            wada.getAlertManager().sendToastMessage(player,
-                    SCPi18n.SCP_ITEM_GUN_NO_BULLETS);
+            HudUtil.sendMessage(SCPi18n.SCP_ITEM_GUN_NO_BULLETS, player);
             return;
         }
 
-        var rechargeDuration = NBTUtils.getLong(gun, ItemNBT.GUN_RECHARGE_DURATION);
+        var rechargeDuration = NBTUtils.getLong(gun, SCPNBT.GUN_RECHARGE_DURATION);
         var stateMap = gamePlayer.getStateMap();
         var end = System.currentTimeMillis() + rechargeDuration;
         stateMap.put(PlayerState.GUN_RECHARGING, end);
@@ -187,7 +188,7 @@ public class GunService {
 
         schedulerService.runTaskLater(() -> {
             var newGun = player.getInventory().getItemInMainHand(); // Fix item disappear
-            var currentBullets = NBTUtils.getInt(gun, ItemNBT.GUN_BULLETS);
+            var currentBullets = NBTUtils.getInt(gun, SCPNBT.GUN_BULLETS);
 
             for (var content : player.getInventory().getContents()) {
                 if (!isBulletMatch(content, bulletType)) continue;
@@ -203,7 +204,7 @@ public class GunService {
                 }
             }
 
-            newGun = NBTUtils.setInt(newGun, ItemNBT.GUN_BULLETS, currentBullets);
+            newGun = NBTUtils.setInt(newGun, SCPNBT.GUN_BULLETS, currentBullets);
             player.getInventory().setItemInMainHand(newGun);
         }, rechargeDuration / 50);
     }

@@ -1,0 +1,10 @@
+sprukkit:
+  wada:
+    health:
+      flags:
+        - HEALTH
+        - MAX_HEALTH
+        - CHANGE_COLOR_BY_HEALTH
+        - SHOW_ONLY_MOBS_HEALTH
+        - SMALL_VERSION
+      entityDamageDisplay: true

@@ -1,0 +1,41 @@
+sprukkit:
+  board:
+    mongo:
+      boards:
+        board-lobby-playtime:
+          collectionName: "${MONGO_COLLECTION}"
+          sortingKey: "topData.LOBBY_PLAYTIME"
+          columns:
+            - format: "$player($db(_id))"
+            - format: "$date($db(topData.LOBBY_PLAYTIME))"
+        board-daily-lobby-playtime:
+          collectionName: "${MONGO_COLLECTION}"
+          sortingKey: "LOBBY_PLAYTIME"
+          columns:
+            - format: "$player($db(_id))"
+            - format: "$date($db(value))"
+  wada:
+    boards:
+      - key: "board-lobby-playtime"
+        title: "scp.top.lobby-playtime.title"
+        location: "total-playtime"
+        limit: 100
+        updatePeriod: "pt10m"
+        columns:
+          - name: "scp.top.player"
+            size: 35
+          - name: "scp.top.lobby-playtime.column"
+            size: 35
+        hiddenPlayers:
+          - "b05e4b16-2b9c-11ee-8a22-a620890c036c" # matswuuu
+      - key: "board-daily-lobby-playtime"
+        title: "scp.top.lobby-playtime.title"
+        location: "daily-playtime"
+        limit: 100
+        updatePeriod: "pt10m"
+        dataPeriod: "p1d"
+        columns:
+          - name: "scp.top.player"
+            size: 35
+          - name: "scp.top.lobby-playtime.column"
+            size: 35

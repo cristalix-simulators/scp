@@ -1,0 +1,11 @@
+scp:
+  map:
+    item-holder:
+      default-amount: 1
+      items-per-take:
+        9x19mm: 32
+        44-mag-fmj: 32
+        556x45mm: 32
+        762x39mm: 32
+        1270-buckshot: 32
+      take-cooldown: 1s

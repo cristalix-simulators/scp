@@ -1,0 +1,9 @@
+sprukkit:
+
+  whitelist:
+    applyHigherGroups: true
+    whitelistedGroups:
+      - "PLAYER"
+#      - "JUNIOR_DEVELOPER"
+#    blacklistedGroups:
+#      - "YOUTUBE"

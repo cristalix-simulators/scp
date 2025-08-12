@@ -1,0 +1,12 @@
+{
+  "scp": {
+    "lobby": {
+      "menu": {
+        "inventory": {
+          "title": "Инвентарь %a",
+          "probability": "§cШанс появления %s\\%"
+        }
+      }
+    }
+  }
+}

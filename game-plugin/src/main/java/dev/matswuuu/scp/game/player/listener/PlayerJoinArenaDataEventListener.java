@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.game.player.listener;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
+import com.fasterxml.jackson.core.type.TypeReference;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.role.RoleService;
@@ -10,7 +11,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
+import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.util.ProfileUtil;
+
+import java.util.List;
+import java.util.Map;
+import java.util.SequencedMap;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -21,10 +27,15 @@ public class PlayerJoinArenaDataEventListener
     RoleService roleService;
 
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
-        var roleName = ProfileUtil.getProperties(profile, "scp.role");
-        var role = roleService.getRole(roleName);
-        if (role == null) roleService.getRole("d-class"); // todo: remove
-        scpPlayer.setRole(role);
+        var chosenRole = ProfileUtil.getProperties(profile, "scp.chosenRole");
+        if (chosenRole == null) {
+            var jsonRoles = ProfileUtil.getProperties(profile, "scp.roles");
+            var roles = GlobalSerializers.<List<String>>fromJson(
+                    jsonRoles, new TypeReference<List<String >>() {}.getType());
+            scpPlayer.setAvailableRoles(roles);
+        } else {
+            scpPlayer.setRole(roleService.getRole(chosenRole));
+        }
     }
 
     @Override

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.scp;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP428VManager;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
@@ -28,7 +28,7 @@ public class PlayerInteractSCP428VEventListener
 
         var player = event.getPlayer();
         var itemStack = player.getInventory().getItemInMainHand();
-        if (ItemUtil.getItemType(itemStack).equals(ItemNBT.SCP_428_V)) {
+        if (ItemUtil.getItemType(itemStack).equals(SCPNBT.SCP_428_V)) {
             var gamePlayer = playerService.getSessionPlayer(player);
             scp428VManager.travel(gamePlayer, itemStack);
         }

@@ -19,9 +19,9 @@ import java.util.Set;
 public class HealingItemDefinition extends ConsumableItemDefinition {
 
     int healthRegeneration;
-    int staminaRegeneration;
+    double staminaRegeneration;
     int instantHealthRegeneration;
-    int instantStaminaRegeneration;
+    double instantStaminaRegeneration;
     @Builder.Default
     Set<PlayerState> removeEffects = EnumSet.noneOf(PlayerState.class);
 

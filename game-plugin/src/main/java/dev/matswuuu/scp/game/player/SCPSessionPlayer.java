@@ -1,18 +1,14 @@
 package dev.matswuuu.scp.game.player;
 
-import dev.matswuuu.scp.plugin.configuration.role.Role;
+import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
-import dev.matswuuu.sprukkit.data.cooldown.Cooldownable;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.entity.Player;
 
 import java.util.*;
 
@@ -24,6 +20,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     Map<String, Long> cooldownMap = new HashMap<>();
     StateMap stateMap = new StateMap();
     Role role;
+    List<String> availableRoles;
 
     int stamina;
     int revivalCount;

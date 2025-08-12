@@ -2,22 +2,26 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition"
       name: "first-aid"
+      group: CONSUMABLE
       usageDuration: "pt4s"
       healthRegeneration: 60
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition"
       name: "adrenaline-syringe"
+      group: CONSUMABLE
       healthRegeneration: 30
-      staminaRegeneration: 100
+      staminaRegeneration: 1
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition"
       name: "painkiller"
+      group: CONSUMABLE
       usageDuration: "pt4s"
       actionDuration: "pt10s"
       healthRegeneration: 5
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition"
       name: "scp-500"
+      group: CONSUMABLE
       actionDuration: "pt10s"
       healthRegeneration: 10
       instantHealthRegeneration: 10000

@@ -1,0 +1,115 @@
+scp:
+  map:
+    scp914:
+      recipes:
+        com-15:
+          UPGRADE:
+            - item-name: "com-18"
+        com-18:
+          UPGRADE:
+            - item-name: "fsp-9"
+          DOWNGRADE:
+            - item-name: "com-15"
+        fsp-9:
+          UPGRADE:
+            - item-name: "cross-vector"
+          DOWNGRADE:
+            - item-name: "com-18"
+        cross-vector:
+          UPGRADE:
+            - item-name: "mtf-e11-sr"
+          DOWNGRADE:
+            - item-name: "fsp-9"
+        mtf-e11-sr:
+          UPGRADE:
+            - item-name: "ak"
+          DOWNGRADE:
+            - item-name: "cross-vector"
+        ak:
+          DOWNGRADE:
+            - item-name: "mtf-e11-sr"
+
+        revolver:
+          UPGRADE:
+            - item-name: "shotgun"
+        shotgun:
+          UPGRADE:
+            - item-name: "logicer"
+              probability: 0.5
+            - item-name: "fr-mg-0"
+              probability: 0.5
+          DOWNGRADE:
+            - item-name: "revolver"
+        logicer:
+          UPGRADE:
+            - item-name: "fr-mg-0"
+        fr-mg-0:
+          UPGRADE:
+            - item-name: "logicer"
+
+        frag-grenade:
+          DOWNGRADE:
+            - item-name: "flash-grenade"
+        flash-grenade:
+          UPGRADE:
+            - item-name: "frag-grenade"
+
+        card-1:
+          UPGRADE:
+            - item-name: "card-2"
+        card-2:
+          UPGRADE:
+            - item-name: "card-3"
+        card-3:
+          UPGRADE:
+            - item-name: "card-4"
+        card-4:
+          UPGRADE:
+            - item-name: "card-5"
+              probability: 0.4
+            - item-name: "hacking-device"
+              probability: 0.4
+            - item-name: "card-6"
+              probability: 0.2
+        card-5:
+          UPGRADE:
+            - item-name: "card-6"
+        hacking-device:
+          UPGRADE:
+            - item-name: "card-6"
+
+        adrenaline-syringe:
+          DOWNGRADE:
+            - item-name: "first-aid"
+        first-aid:
+          UPGRADE:
+            - item-name: "adrenaline-syringe"
+          DOWNGRADE:
+            - item-name: "painkiller"
+        painkiller:
+          UPGRADE:
+            - item-name: "first-aid"
+
+        9x19mm:
+          UPGRADE:
+            - item-name: "556x45mm"
+        556x45mm:
+          DOWNGRADE:
+            - item-name: "9x19mm"
+        44-mag-fmj:
+          UPGRADE:
+            - item-name: "1270-buckshot"
+        1270-buckshot:
+          UPGRADE:
+            - item-name: "762x39mm"
+          DOWNGRADE:
+            - item-name: "44-mag-fmj"
+        762x39mm:
+          DOWNGRADE:
+            - item-name: "1270-buckshot"
+
+        micro-hid: # Reload bullets
+          UPGRADE:
+            - item-name: "micro-hid"
+          DOWNGRADE:
+            - item-name: "micro-hid"

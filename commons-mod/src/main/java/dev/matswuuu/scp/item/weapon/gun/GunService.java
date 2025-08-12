@@ -1,8 +1,7 @@
 package dev.matswuuu.scp.item.weapon.gun;
 
-import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.bind.BindInitializer;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.util.BlockUtil;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.CooldownUtil;
@@ -12,22 +11,17 @@ import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.input.KeyBindingChangeState;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
-import dev.xdark.clientapi.item.ItemStack;
-import dev.xdark.clientapi.settings.KeyBinding;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.math.MutableV3;
 import gg.cristalix.enginex.math.V3;
-import org.lwjgl.input.Keyboard;
 
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
@@ -114,7 +108,7 @@ public class GunService implements Manager {
             val currentItem = Enginex.getPlayer().getHeldItemMainhand();
             val nbt = currentItem.getTagCompound();
             if (nbt == null) return;
-            if (!nbt.getString(ItemNBT.TYPE).equals(ItemNBT.GUN_TYPE)) return;
+            if (!nbt.getString(SCPNBT.TYPE).equals(SCPNBT.GUN_TYPE)) return;
 
             CooldownUtil.execute("reload-gun", () ->
                     ModTransferManager.get().send(SCPChannel.GUN_RELOAD), 1, TimeUnit.SECONDS);
@@ -126,7 +120,7 @@ public class GunService implements Manager {
             val currentItem = Enginex.getPlayer().getHeldItemMainhand();
             val nbt = currentItem.getTagCompound();
             if (nbt == null) return;
-            if (!nbt.getString(ItemNBT.TYPE).equals(ItemNBT.MICRO_HID_TYPE)) return;
+            if (!nbt.getString(SCPNBT.TYPE).equals(SCPNBT.MICRO_HID_TYPE)) return;
 
             CooldownUtil.execute("micro-hid-stop", () ->
                     ModTransferManager.get().send(SCPChannel.MICRO_HID_STOP), 1, TimeUnit.SECONDS);

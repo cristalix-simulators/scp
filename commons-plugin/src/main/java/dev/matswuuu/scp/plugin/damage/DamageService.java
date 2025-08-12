@@ -1,19 +1,17 @@
 package dev.matswuuu.scp.plugin.damage;
 
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
-import dev.matswuuu.sprukkit.annotation.scheduling.UnsafeBukkitSync;
+import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.CommandKill;
 import net.minecraft.server.v1_12_R1.DamageSource;
 import net.minecraft.server.v1_12_R1.EntityLiving;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
-import org.bukkit.craftbukkit.v1_12_R1.event.CraftEventFactory;
-import org.bukkit.craftbukkit.v1_12_R1.util.CraftMagicNumbers;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -43,6 +41,8 @@ public class DamageService {
     @SuppressWarnings("deprecation")
     public void damage(LivingEntity target, LivingEntity damager,
                        double damage, boolean knockback) {
+        if (NBTUtils.getBoolean(target, SCPNBT.INVULNERABLE)) return;
+
         target.setInvulnerable(false);
 
         if (damager != null) {

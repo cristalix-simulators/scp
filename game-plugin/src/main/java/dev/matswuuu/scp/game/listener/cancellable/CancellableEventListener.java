@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game.listener.cancellable;
 import com.destroystokyo.paper.event.block.BeaconEffectEvent;
 import com.destroystokyo.paper.event.entity.*;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import org.bukkit.GameMode;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.*;
@@ -86,7 +87,7 @@ public class CancellableEventListener<T extends Event & Cancellable>
 
             // Block
             BeaconEffectEvent.class,
-            BlockBreakEvent.class,
+//            BlockBreakEvent.class,
             BlockBurnEvent.class,
             BlockDamageEvent.class,
             BlockDispenseEvent.class,
@@ -101,7 +102,7 @@ public class CancellableEventListener<T extends Event & Cancellable>
             BlockPistonEvent.class,
             BlockPistonExtendEvent.class,
             BlockPistonRetractEvent.class,
-            BlockPlaceEvent.class,
+//            BlockPlaceEvent.class,
             BlockSpreadEvent.class,
             CauldronLevelChangeEvent.class,
             EntityBlockFormEvent.class,

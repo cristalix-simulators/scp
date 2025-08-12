@@ -1,9 +1,7 @@
 package dev.matswuuu.scp.game.player.listener.item;
 
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.item.ItemNBT;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.springframework.stereotype.Component;

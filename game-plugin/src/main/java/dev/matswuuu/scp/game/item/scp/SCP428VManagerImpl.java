@@ -1,16 +1,14 @@
 package dev.matswuuu.scp.game.item.scp;
 
-import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
+import dev.matswuuu.scp.game.item.ItemCooldownService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.plugin.item.event.item.PlayerAttemptTeleportEvent;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP428VManager;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
-import dev.matswuuu.sprukkit.util.I18n;
 import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.TimeFormatter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,7 +17,6 @@ import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -27,13 +24,12 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
+public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
 
     private static final String TIME_TRAVELLER = "time-traveller";
 
     Map<UUID, NavigableMap<Long, Data>> pointMap = new HashMap<>();
-    CooldownService cooldownService;
-    Wada wada;
+    ItemCooldownService itemCooldownService;
 
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void savePoints() {
@@ -65,30 +61,24 @@ public class SCP428VManagerImpl implements SCP428VManager, GameLifecycle {
             throw new IllegalStateException("Player %s is not tracked".formatted(scpPlayer.getId()));
         }
 
-        var id = "time-travel";
-        if (cooldownService.hasCooldown(scpPlayer, id)) {
-            var cooldown = cooldownService.getCooldown(scpPlayer, id) - System.currentTimeMillis();
-            var timeLeft = TimeFormatter.ofMilliseconds(cooldown)
-                    .with(TimeFormatter.TimeField.HOUR)
-                    .with(TimeFormatter.TimeField.MINUTE)
-                    .with(TimeFormatter.TimeField.SECOND)
-                    .get();
-            wada.getAlertManager().sendToastMessage(scpPlayer.getPlayer(),
-                    I18n.of(SCPi18n.SCP_UTIL_COOLDOWN, timeLeft));
+        if (itemCooldownService.hasCooldown(scpPlayer, itemStack)) {
+            itemCooldownService.notifyCooldown(scpPlayer, itemStack);
         } else {
-            var travelTime = NBTUtils.getLong(itemStack, ItemNBT.SCP_428_V_TIME);
+            var travelTime = NBTUtils.getLong(itemStack, SCPNBT.SCP_428_V_TIME);
             var past = System.currentTimeMillis() - travelTime;
             var data = points.floorEntry(past).getValue();
+
             var player = scpPlayer.getPlayer();
-            player.teleport(data.location());
+            var event = new PlayerAttemptTeleportEvent(player, player.getLocation(), data.location());
+            event.callEvent();
+            if (event.isCancelled()) return;
+
+            player.teleport(event.getTo());
             scpPlayer.setHealth(data.health());
             scpPlayer.setStamina(data.stamina());
 
             points.clear();
-
-            var cooldown = NBTUtils.getLong(itemStack, ItemNBT.COOLDOWN);
-            cooldownService.setCachedCooldown(scpPlayer, id, cooldown, TimeUnit.MILLISECONDS);
-            player.setCooldown(itemStack.getType(), (int) (cooldown / 50));
+            itemCooldownService.setCooldown(scpPlayer, itemStack);
         }
     }
 

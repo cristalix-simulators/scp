@@ -3,7 +3,7 @@ package dev.matswuuu.scp.game.util;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.configuration.role.Role;
+import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -16,9 +16,9 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.display.messages.MovementInput;
-import ru.cristalix.core.multiarena.IArena;
 
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.function.Predicate;
@@ -29,6 +29,23 @@ public class GameUtil {
     public boolean isHuman(SCPPlayer scpPlayer) {
         var playerRole = scpPlayer.getRole().getGroup();
         return playerRole.equals(GameClass.MTF) || playerRole.equals(GameClass.CHAOS);
+    }
+
+    public boolean isHumanOr(SCPSessionPlayer scpPlayer, String... roles) {
+        var listRoles = Arrays.asList(roles);
+        return (listRoles.contains(scpPlayer.getRole().getName()) || GameUtil.isHuman(scpPlayer)) &&
+                scpPlayer.isAlive();
+    }
+
+    public boolean isHumanOr343(SCPSessionPlayer scpPlayer) {
+        return isHumanOr(scpPlayer, "scp-343");
+    }
+
+    public boolean isAlive(Player player) {
+        return player != null &&
+                player.isOnline() &&
+                !player.isDead() &&
+                player.getGameMode() != GameMode.SPECTATOR;
     }
 
     public MovementInput getMovementInput(Collection<Role.Movement> disableMovements) {

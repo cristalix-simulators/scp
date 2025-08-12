@@ -43,11 +43,15 @@ tasks {
         val resourcesPath = "${rootProject.rootDir}/resources/in"
         val outPath = "${rootProject.rootDir}/resources/rp/${rootProject.name}-rp-${rootProject.version}.zip"
         val nbtKey = "scp"
+        val items = mapOf(
+            "scp-268" to "blaze_rod",
+            "scp-428-v" to "flint",
+        )
 
         fun processTexture(name: String): Properties {
             return Properties().apply {
                 setProperty("type", "item")
-                setProperty("items", "clay_ball")
+                setProperty("items", items.getOrDefault(name, "clay_ball"))
                 setProperty("texture", name)
                 setProperty("nbt.$nbtKey", name)
             }
@@ -90,6 +94,7 @@ tasks {
             }
 
             FileUtils.copyDirectory(File(resourcesPath, "textures"), File(assets, "textures"))
+            FileUtils.copyDirectory(File(resourcesPath, "model"), File(assets, "bedrock"))
 
             val resourcePackDir = "${rootProject.rootDir}/resources/resourcepack"
             zip.addFolder(File(tmp, "assets"))
@@ -152,11 +157,7 @@ allprojects {
             }
             withType(UploadDependenciesTask::class.java).configureEach {
                 remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
-                exclude = setOf(
-                    "log4j-slf4j2-impl", // Prefer logback
-                    "snakeyaml", // Paper uses older version
-                    "paper", // Avoid duplication
-                )
+                exclude = setOf("log4j-to-slf4j", "logback")
             }
         }
     }

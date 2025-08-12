@@ -2,6 +2,7 @@ scp:
   item:
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "com-15"
+      group: GUN
       damage: 15
       rechargeDuration: "pt1.5s"
       shootCooldown: "pt0.5s"
@@ -10,6 +11,7 @@ scp:
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "com-18"
+      group: GUN
       damage: 18
       rechargeDuration: "pt1.5s"
       shootCooldown: "pt0.25s"
@@ -18,39 +20,44 @@ scp:
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "revolver"
+      group: GUN
       damage: 35
       maxDistance: 64
-      rechargeDuration: "pt5s"
+      rechargeDuration: "pt1.5s"
       shootCooldown: "pt1s"
       bulletsCapacity: 6
       bulletType: "44-mag-fmj"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "mtf-e11-sr"
+      group: GUN
       damage: 22
       rechargeDuration: "pt5s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 40
-      bulletType: "5.56x45mm"
+      bulletType: "556x45mm"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "ak"
+      group: GUN
       damage: 25
       rechargeDuration: "pt5s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 30
-      bulletType: "7.62x39mm"
+      bulletType: "762x39mm"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "logicer"
+      group: GUN
       damage: 27
       rechargeDuration: "pt7s"
       shootCooldown: "pt0.1s"
       bulletsCapacity: 100
-      bulletType: "7.62x39mm"
+      bulletType: "762x39mm"
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "cross-vector"
+      group: GUN
       damage: 18
       rechargeDuration: "pt3s"
       shootCooldown: "pt0.2s"
@@ -59,6 +66,7 @@ scp:
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "fsp-9"
+      group: GUN
       damage: 16
       rechargeDuration: "pt3s"
       shootCooldown: "pt0.2s"
@@ -67,10 +75,11 @@ scp:
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.MGFR0Definition"
       name: "fr-mg-0"
+      group: GUN
       rechargeDuration: "pt10s"
       shootCooldown: "pt0.1s"
       bulletsCapacity: 100
-      bulletType: "5.56x45mm"
+      bulletType: "556x45mm"
       roleDamage:
         mtf: 27
         chaos: 27
@@ -78,16 +87,18 @@ scp:
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.ShotgunDefinition"
       name: "shotgun"
+      group: GUN
       rechargeDuration: "pt5s"
       maxDistance: 6
       shootCooldown: "pt1s"
       bulletsCapacity: 12
       bulletRadius: 1
-      bulletType: "12.70-buckshot"
+      bulletType: "1270-buckshot"
       maxDamage: 75
 
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.MicroHIDDefinition"
       name: "micro-hid"
+      group: GUN
       damage: 125
       rechargeDuration: "pt0s"
       shootCooldown: "pt0.45s"

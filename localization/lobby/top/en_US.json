@@ -1,0 +1,16 @@
+{
+  "scp": {
+    "top": {
+      "player": "Игрок",
+
+      "playtime": {
+        "title": "Времени в игре",
+        "column": "Время"
+      },
+      "lobby-playtime": {
+        "title": "Времени в лобби",
+        "column": "Время"
+      }
+    }
+  }
+}

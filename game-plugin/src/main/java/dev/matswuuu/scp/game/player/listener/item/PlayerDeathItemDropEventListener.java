@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.player.listener.item;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -11,7 +11,7 @@ public class PlayerDeathItemDropEventListener implements BukkitEventListener<Pla
 
     @Override
     public void onEvent(PlayerDeathEvent event) {
-        event.getDrops().removeIf(itemStack -> !NBTUtils.getBoolean(itemStack, ItemNBT.CAN_BE_DROPPED));
+        event.getDrops().removeIf(itemStack -> !NBTUtils.getBoolean(itemStack, SCPNBT.CAN_BE_DROPPED));
     }
 
 }

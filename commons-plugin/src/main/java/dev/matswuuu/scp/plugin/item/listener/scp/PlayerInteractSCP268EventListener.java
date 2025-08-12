@@ -1,8 +1,7 @@
 package dev.matswuuu.scp.plugin.item.listener.scp;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP268Manager;
-import dev.matswuuu.scp.plugin.item.service.scp.SCP428VManager;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -29,7 +28,7 @@ public class PlayerInteractSCP268EventListener
 
         var player = event.getPlayer();
         var itemStack = player.getInventory().getItemInMainHand();
-        if (ItemUtil.getItemType(itemStack).equals(ItemNBT.SCP_268)) {
+        if (ItemUtil.getItemType(itemStack).equals(SCPNBT.SCP_268)) {
             var gamePlayer = playerService.getSessionPlayer(player);
             scp268Manager.activate(gamePlayer, itemStack);
         }

@@ -1,10 +1,9 @@
 [versions]
 lombok = "1.18.36"
-spring = "3.4.0"
-spring-dependency-management = "1.1.6"
+spring = "3.5.3"
+spring-dependency-management = "1.1.7"
 sprukkit = "0.0.8"
 cristalix-bundler = "6.0.7"
-wada = "3.10.2"
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
@@ -14,10 +13,6 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bund
 [libraries]
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 
-spring-cloud-config-server = { group = "org.springframework.cloud", name = "spring-cloud-config-server" }
-spring-cloud-starter-config = { group = "org.springframework.cloud", name = "spring-cloud-starter-config", version = "4.2.0" }
-spring-boot-starter-web = { group = "org.springframework.boot", name = "spring-boot-starter-web", version = "3.4.2" }
-
 sprukkit-plugin = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
 sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
@@ -25,5 +20,3 @@ sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-ad
 sprukkit-multiarena-commons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-commons", version.ref = "sprukkit" }
 sprukkit-multiarena-game = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-game", version.ref = "sprukkit" }
 sprukkit-multiarena-lobby = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-lobby", version.ref = "sprukkit" }
-
-wada = { group = "ru.cristalix", name = "wada", version.ref = "wada" }

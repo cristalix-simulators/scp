@@ -1,0 +1,258 @@
+package dev.matswuuu.scp.game.map.scp914;
+
+import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.map.configuration.structure.SCP914Structure;
+import dev.matswuuu.scp.game.map.door.DoorState;
+import dev.matswuuu.scp.game.map.scp914.configuration.SCP914Configuration;
+import dev.matswuuu.scp.game.map.scp914.configuration.SCP914Product;
+import dev.matswuuu.scp.game.map.scp914.payload.JsonSCP914AddStructure;
+import dev.matswuuu.scp.game.map.scp914.payload.JsonSCP914UpdatePayload;
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.map.scp914.SCP914Mode;
+import dev.matswuuu.scp.map.scp914.SCP914State;
+import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
+import dev.matswuuu.scp.plugin.item.service.ItemService;
+import dev.matswuuu.scp.plugin.utils.probability.ProbabilityMap;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.sprukkit.util.WorldUtil;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
+import it.unimi.dsi.fastutil.objects.ObjectCollection;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class SCP914Manager implements GameLifecycle {
+
+    Map<UUID, SCP914Structure> structureMap = new HashMap<>();
+    Set<SCP914Structure> workingStructures = new HashSet<>();
+    ItemService itemService;
+    MessageService messageService;
+    SCP914Configuration scp914Configuration;
+
+    private static void setType(Iterable<Location> blocks, Material material) {
+        for (var location : blocks) {
+            location.getBlock().setType(material);
+        }
+    }
+
+    private static double[] toArray(Location location) {
+        return new double[]{location.getX(), location.getY(), location.getZ()};
+    }
+
+    @BukkitSync
+    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    public void update() {
+        var current = System.currentTimeMillis();
+        workingStructures.removeIf(structure -> {
+            if (structure.getNextUpdate() > current) return false;
+            if (structure.getState() == SCP914State.PREPARING) {
+                startMachine(structure);
+                return false;
+            } else {
+                stopMachine(structure);
+                return true;
+            }
+        });
+    }
+
+    public SCP914Structure getStructure(UUID id) {
+        return structureMap.get(id);
+    }
+
+    public Collection<SCP914Structure> getStructures() {
+        return structureMap.values();
+    }
+
+    public Map<String, Map<SCP914Mode, List<SCP914Product>>> getRecipes() {
+        return scp914Configuration.getRecipes();
+    }
+
+    public Map<SCP914Mode, List<SCP914Product>> getRecipes(ItemStack itemStack) {
+        var itemName = NBTUtils.getString(itemStack, SCPNBT.NAME);
+        return itemName == null ? null : getRecipes().get(itemName);
+    }
+
+    public boolean hasRecipe(ItemStack itemStack, SCP914Mode mode) {
+        var recipes = getRecipes(itemStack);
+        return recipes != null && recipes.containsKey(mode);
+    }
+
+    private void addStructure(SCP914Structure structure) {
+        updateDoors(structure, DoorState.OPEN);
+
+        var scheme = structure.getScheme();
+        var control = scheme.getControl();
+        var controlObject = new SCP914AddStructure.Object(
+                toArray(control.getLocation(structure)),
+                control.getRotation(structure)
+        );
+        var inputLabel = scheme.getInputLabel();
+        var inputObject = new SCP914AddStructure.Object(
+                toArray(inputLabel.getLocation(structure)),
+                inputLabel.getRotation(structure)
+        );
+        var outputLabel = scheme.getOutputLabel();
+        var outputObject = new SCP914AddStructure.Object(
+                toArray(outputLabel.getLocation(structure)),
+                outputLabel.getRotation(structure)
+        );
+
+        var id = structure.getId();
+        structureMap.put(id, structure);
+
+        var players = structure.getArena().getPlayers();
+        var payload = new JsonSCP914AddStructure(id, controlObject, inputObject, outputObject);
+        messageService.send(players, SCPChannel.SCP_914_ADD, payload);
+    }
+
+    public void updateDoors(SCP914Structure structure, DoorState state) {
+        var material = state.getMaterial();
+        setType(structure.getInputDoor(), material);
+        setType(structure.getOutputDoor(), material);
+    }
+
+    public void setMode(SCP914Structure structure, Player player, SCP914Mode mode) {
+        structure.setMode(player.getUniqueId(), mode);
+    }
+
+    public void setState(SCP914Structure structure, SCP914State state, long duration) {
+        structure.setState(state);
+        structure.setNextUpdate(System.currentTimeMillis() + duration);
+
+        var players = structure.getArena().getPlayers();
+        var id = structure.getId();
+        var payload = new JsonSCP914UpdatePayload(id, state);
+        messageService.send(players, SCPChannel.SCP_914_UPDATE, payload);
+    }
+
+    private void addInputItemsFromDropped(SCP914Structure structure) {
+        var world = structure.getWorld();
+        var minInputPos = structure.getMinInputPos();
+        var maxInputPos = structure.getMaxInputPos();
+        var inputItems = WorldUtil.<Item>getEntitiesInArea(world, minInputPos, maxInputPos, e -> e instanceof Item);
+
+        for (var item : inputItems) {
+            var itemStack = item.getItemStack();
+            var ownerId = NBTUtils.getUUID(itemStack, SCPNBT.DROPPED_OWNER);
+            if (ownerId == null) continue;
+            var mode = structure.getMode(ownerId);
+            if (!hasRecipe(itemStack, mode)) continue;
+
+            item.remove();
+            structure.addItems(ownerId, itemStack);
+        }
+    }
+
+    private void addInputItemsFromPlayers(SCP914Structure structure) {
+        var world = structure.getWorld();
+        var minInputPos = structure.getMinInputPos();
+        var maxInputPos = structure.getMaxInputPos();
+        var inputPlayers = WorldUtil.<Player>getEntitiesInArea(world, minInputPos, maxInputPos, e -> e instanceof Player);
+        for (var player : inputPlayers) {
+            var inventory = player.getInventory();
+            var mode = structure.getMode(player.getUniqueId());
+            var processingItems = Arrays.stream(inventory.getContents())
+                    .filter(Objects::nonNull)
+                    .filter(itemStack -> hasRecipe(itemStack, mode))
+                    .toArray(ItemStack[]::new);
+            structure.addItems(player.getUniqueId(), processingItems);
+            inventory.removeItem(processingItems);
+        }
+    }
+
+    public void prepareMachine(SCP914Structure structure) {
+        if (workingStructures.contains(structure)) return;
+
+        var scheme = structure.getScheme();
+        var preparingDuration = scheme.getPreparingDuration();
+        setState(structure, SCP914State.PREPARING, preparingDuration.toMillis());
+        workingStructures.add(structure);
+    }
+
+    private void startMachine(SCP914Structure structure) {
+        var scheme = structure.getScheme();
+        var workingDuration = scheme.getWorkingDuration();
+        setState(structure, SCP914State.WORKING, workingDuration.toMillis());
+        updateDoors(structure, DoorState.CLOSED);
+
+        addInputItemsFromDropped(structure);
+        addInputItemsFromPlayers(structure);
+    }
+
+    private void stopMachine(SCP914Structure structure) {
+        setState(structure, SCP914State.WAITING, 0);
+        updateDoors(structure, DoorState.OPEN);
+
+        var itemMap = structure.getInputItemMap();
+        var outputLocation = structure.getOutputLocation();
+        var world = outputLocation.getWorld();
+        for (var e : itemMap.entries()) {
+            var playerId = e.getKey();
+            var player = Bukkit.getPlayer(playerId);
+            if (player == null) continue; // If player left during processing
+
+            var mode = structure.getMode(playerId);
+            var inputItem = e.getValue();
+            var recipes = getRecipes(inputItem).get(mode);
+
+            ItemStack outputItem;
+            if (recipes == null) { // In case if player changed mode and item was dropped
+                outputItem = inputItem;
+            } else {
+                var map = recipes.stream()
+                        .collect(Collectors.toMap(v -> v, SCP914Product::getProbability));
+                var product = new ProbabilityMap<>(map).get();
+                outputItem = itemService.getItemStack(product.getItemName());
+                outputItem.setAmount(inputItem.getAmount());
+            }
+
+            var wasDropped = NBTUtils.hasKey(inputItem, SCPNBT.DROPPED_OWNER);
+            if (wasDropped) {
+                var droppedItem = world.dropItem(outputLocation, outputItem);
+                droppedItem.setVelocity(new Vector());
+                NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
+            } else {
+                player.teleport(outputLocation);
+                player.getInventory().addItem(outputItem);
+            }
+        }
+        itemMap.clear();
+    }
+
+    @BukkitSync
+    @Override
+    public void initialize(SCPArena arena) {
+        var map = arena.getGameMap();
+        var structures = map.getStructures(SCP914Structure.class);
+        for (var structure : structures) {
+            addStructure(structure);
+        }
+    }
+
+    @Override
+    public void stop(SCPArena arena) {
+        structureMap.entrySet().removeIf(e ->
+                e.getValue().getArena().equals(arena));
+    }
+
+}

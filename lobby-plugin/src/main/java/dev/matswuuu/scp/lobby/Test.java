@@ -1,18 +1,27 @@
 package dev.matswuuu.scp.lobby;
 
+import dev.matswuuu.sprukkit.command.annotations.Command;
+import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
+import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import gg.cristalix.wada.color.Color;
+import gg.cristalix.wada.color.palette.Palette;
+import gg.cristalix.wada.common.item.ItemBuilder;
+import gg.cristalix.wada.component.menu.top.data.TopData;
+import gg.cristalix.wada.component.menu.top.data.player.PlayerDataTop;
+import gg.cristalix.wada.component.menu.top.data.player.PlayerStatisticData;
+import gg.cristalix.wada.component.menu.top.data.type.TopType;
+import gg.cristalix.wada.component.menu.top.event.GlobalTopRequestEvent;
+import gg.cristalix.wada.component.menu.top.event.PlayerStatsRequestEvent;
 import lombok.val;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.IPermissionContext;
 import ru.cristalix.core.permissions.IPermissionService;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.menu.top.data.TopData;
-import ru.cristalix.wada.module.menu.top.data.player.PlayerDataTop;
-import ru.cristalix.wada.module.menu.top.data.player.PlayerStatisticData;
-import ru.cristalix.wada.module.menu.top.data.type.TopType;
-import ru.cristalix.wada.module.menu.top.event.GlobalTopRequestEvent;
-import ru.cristalix.wada.module.menu.top.event.PlayerStatsRequestEvent;
+import gg.cristalix.wada.Wada;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,7 +31,7 @@ import java.util.UUID;
 @Component
 public class Test {
 
-    @GenericEventHandler
+    @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onPlayerJoin(PlayerJoinEvent event) {
         val player = event.getPlayer();
 
@@ -64,8 +73,6 @@ public class Test {
 
     @GenericEventHandler
     public void onGlobalTopRequestEvent(GlobalTopRequestEvent event) {
-        System.out.println(event);
-
         var player = event.getPlayer();
         var fields = event.getFields();
 
@@ -86,14 +93,15 @@ public class Test {
 
                 var pos = 1;
                 for (IPermissionContext context : contexts) {
-                    playersData.add(new PlayerDataTop(
-                            pos,
-                            context.getId(),
-                            context.getTextures(),
-                            context.toDisplayName(),
-                            "100,000"
-                    ));
-
+                    playersData.add(
+                            PlayerDataTop.builder()
+                                    .position(pos)
+                                    .playerId(context.getId())
+                                    .textures(context.getTextures())
+                                    .displayName(context.toDisplayName())
+                                    .statValue("123123")
+                                    .build()
+                    );
                     pos++;
                 }
 

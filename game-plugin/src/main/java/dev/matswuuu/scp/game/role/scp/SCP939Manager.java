@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.role.scp;
 
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.player.PlayerState;
@@ -29,7 +30,7 @@ import java.util.*;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class SCP939Manager implements GameLifecycle {
+public class SCP939Manager implements PlayerGameLifecycle {
 
     private static final String SCP_939 = "scp-939";
     private static final int GLOW_DISTANCE = 2;

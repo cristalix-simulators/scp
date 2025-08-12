@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.weapon.grenade;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.weapon.grenade.GrenadeService;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
@@ -27,7 +27,7 @@ public class PlayerInteractGrenadeEventListener
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
 
         var player = event.getPlayer();
-        if (ItemUtil.getItemType(player).equals(ItemNBT.GRENADE_TYPE)) {
+        if (ItemUtil.getItemType(player).equals(SCPNBT.GRENADE_TYPE)) {
             var gamePlayer = playerService.getSessionPlayer(player);
             grenadeService.throwGrenade(gamePlayer);
         }

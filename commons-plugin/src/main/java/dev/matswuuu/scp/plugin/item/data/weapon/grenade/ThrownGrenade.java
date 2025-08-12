@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.data.weapon.grenade;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.Value;
 import org.bukkit.Particle;
@@ -18,23 +18,23 @@ public class ThrownGrenade {
     ItemStack itemStack;
 
     public double getRadius() {
-        return NBTUtils.getDouble(itemStack, ItemNBT.GRENADE_RADIUS);
+        return NBTUtils.getDouble(itemStack, SCPNBT.GRENADE_RADIUS);
     }
 
     public Particle getExplosionParticle() {
-        return Particle.valueOf(NBTUtils.getString(itemStack, ItemNBT.GRENADE_EXPLOSION_PARTICLE));
+        return Particle.valueOf(NBTUtils.getString(itemStack, SCPNBT.GRENADE_EXPLOSION_PARTICLE));
     }
 
     public int getParticleCount() {
-        return NBTUtils.getInt(itemStack, ItemNBT.GRENADE_PARTICLE_COUNT);
+        return NBTUtils.getInt(itemStack, SCPNBT.GRENADE_PARTICLE_COUNT);
     }
 
     public long getExplosionTime() {
-        return NBTUtils.getLong(itemStack, ItemNBT.GRENADE_EXPLOSION_TIME);
+        return NBTUtils.getLong(itemStack, SCPNBT.GRENADE_EXPLOSION_TIME);
     }
 
     public double getSpeed() {
-        return NBTUtils.getDouble(itemStack, ItemNBT.GRENADE_SPEED_MULTIPLIER);
+        return NBTUtils.getDouble(itemStack, SCPNBT.GRENADE_SPEED_MULTIPLIER);
     }
 
     public boolean canExplode() {

@@ -1,0 +1,19 @@
+{
+  "scp": {
+    "game": {
+      "map": {
+        "scp914": {
+          "downgrade-indicator": "§c\uE0DB",
+          "upgrade-indicator": "§a\uE0DC",
+          "downgrade": "УХУДШИТЬ",
+          "upgrade": "УЛУЧШИТЬ",
+          "start": "ЗАПУСТИТЬ [ПКМ]",
+          "preparing": "ЗАПУСКАЕТСЯ",
+          "working": "В ПРОЦЕССЕ",
+          "input": "Место приема",
+          "output": "Место выдачи"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.provider;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.matswuuu.sprukkit.util.TimeFormatter;
@@ -42,8 +42,8 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
 
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = new HashMap<String, NBTBase>();
-        nbtMap.put(ItemNBT.NAME, new NBTTagString(itemDefinition.getName()));
-        nbtMap.put(ItemNBT.CAN_BE_DROPPED, new NBTTagByte((byte) (itemDefinition.isCanBeDropped() ? 1 : 0)));
+        nbtMap.put(SCPNBT.NAME, new NBTTagString(itemDefinition.getName()));
+        nbtMap.put(SCPNBT.CAN_BE_DROPPED, new NBTTagByte((byte) (itemDefinition.isCanBeDropped() ? 1 : 0)));
         return nbtMap;
     }
 

@@ -1,0 +1,32 @@
+{
+  "scp": {
+    "lobby": {
+      "item": {
+        "navigator": {
+          "localized-name": "§aНавигатор §7[ПКМ]"
+        },
+        "compass": {
+          "localized-name": "§aВыбор игры §7[ПКМ]"
+        },
+        "active-games": {
+          "localized-name": "§aАктивные игры §7[ПКМ]"
+        },
+        "battle-pass": {
+          "localized-name": "§aBattlePass §7[ПКМ]"
+        },
+        "test-panel": {
+          "localized-name": "§kТестовая панель §7[ПКМ]"
+        },
+        "special": {
+          "localized-name": "§aСпециальное §7[ПКМ]"
+        },
+        "donate": {
+          "localized-name": "§aДонат §7[ПКМ]"
+        },
+        "leave": {
+          "localized-name": "§aВыйти в хаб §7[ПКМ]"
+        }
+      }
+    }
+  }
+}

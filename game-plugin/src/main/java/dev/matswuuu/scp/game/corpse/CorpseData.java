@@ -1,12 +1,11 @@
 package dev.matswuuu.scp.game.corpse;
 
-import dev.matswuuu.sprukkit.wada.npc.SprukkitNPC;
+import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
-import ru.cristalix.wada.module.flexiblenpc.IFlexibleNPC;
 
 import java.util.UUID;
 
@@ -18,8 +17,9 @@ public class CorpseData {
 
     UUID ownerId;
     UUID killer;
-    SprukkitNPC npc;
+    FlexibleNPC npc;
     long spawnTime = System.currentTimeMillis();
+    long removeTime;
 
     /**
      * Время, когда другой игрок начал возрождать труп

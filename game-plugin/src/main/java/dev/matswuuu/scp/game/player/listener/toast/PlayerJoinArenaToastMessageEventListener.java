@@ -11,8 +11,7 @@ import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.tab.ITabService;
-import ru.cristalix.wada.Wada;
-import ru.cristalix.wada.module.alert.ToastMessageBuilder;
+import gg.cristalix.wada.Wada;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -36,12 +35,12 @@ public class PlayerJoinArenaToastMessageEventListener
             var max = arena.getData().getInfo().getMaxPlayers();
             var count = I18n.of(SCPi18n.SCP_GAME_TIMER_PLAYERS_COUNT, current, max);
 
-            var message = ToastMessageBuilder.create()
-                    .withTranslationKey(SCPi18n.SCP_GAME_TIMER_PLAYER_JOIN)
-                    .addArgument("%head%" + component.toLegacyText(), count)
-                    .addHead("%head%", player.getUniqueId())
-                    .build();
-            wada.getAlertManager().sendToastMessage(arenaPlayers, message);
+//            var message = ToastMessageBuilder.create()
+//                    .withTranslationKey(SCPi18n.SCP_GAME_TIMER_PLAYER_JOIN)
+//                    .addArgument("%head%" + component.toLegacyText(), count)
+//                    .addHead("%head%", player.getUniqueId())
+//                    .build();
+//            wada.getAlertManager().sendToastMessage(arenaPlayers, message);
         });
     }
 

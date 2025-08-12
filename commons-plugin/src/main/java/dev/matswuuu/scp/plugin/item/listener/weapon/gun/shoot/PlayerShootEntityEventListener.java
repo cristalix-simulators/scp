@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.listener.weapon.gun.shoot;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -15,7 +15,7 @@ public class PlayerShootEntityEventListener
         if (event.getDamage() != -1) return;
 
         var gun = event.getGun();
-        var damage = NBTUtils.getInt(gun, ItemNBT.GUN_DAMAGE);
+        var damage = NBTUtils.getInt(gun, SCPNBT.GUN_DAMAGE);
         event.setDamage(damage);
     }
 

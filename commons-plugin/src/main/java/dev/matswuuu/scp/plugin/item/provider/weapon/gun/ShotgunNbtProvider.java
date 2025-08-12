@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.plugin.item.provider.weapon.gun;
 
-import dev.matswuuu.scp.item.ItemNBT;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.plugin.item.configuration.weapon.gun.ShotgunDefinition;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
@@ -23,14 +23,14 @@ public class ShotgunNbtProvider extends AbstractGunNbtProvider<ShotgunDefinition
     @Override
     public List<String> getLore(ShotgunDefinition itemDefinition) {
         var lore = super.getLore(itemDefinition);
-        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, ItemNBT.SHOTGUN_MAX_DAMAGE), itemDefinition.getMaxDamage()));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.SHOTGUN_MAX_DAMAGE), itemDefinition.getMaxDamage()));
         return lore;
     }
 
     @Override
     public Map<String, NBTBase> getNbt(ShotgunDefinition itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
-        nbtMap.put(ItemNBT.SHOTGUN_MAX_DAMAGE, new NBTTagInt(itemDefinition.getMaxDamage()));
+        nbtMap.put(SCPNBT.SHOTGUN_MAX_DAMAGE, new NBTTagInt(itemDefinition.getMaxDamage()));
         return nbtMap;
     }
 

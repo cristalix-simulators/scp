@@ -8,7 +8,7 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryEvent;
 import org.springframework.stereotype.Component;
-import ru.cristalix.wada.Wada;
+import gg.cristalix.wada.Wada;
 
 @Component
 public class CancellableInventoryEventListener<T extends InventoryEvent & Cancellable>

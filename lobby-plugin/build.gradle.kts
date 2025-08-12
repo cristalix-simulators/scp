@@ -1,6 +1,4 @@
 import dev.matswuuu.sprukkit.extension.SprukkitExtension
-import dev.matswuuu.sprukkit.task.UploadDependenciesTask
-import dev.matswuuu.sprukkit.task.UploadJarTask
 
 plugins {
     alias(libs.plugins.spring.boot)
@@ -26,14 +24,9 @@ sprukkitManagement {
 
 dependencies {
     implementation(project(":commons-plugin"))
+    implementation(project(":commons-lobby"))
     implementation(libs.sprukkit.multiarena.lobby)
-
-//    implementation("ru.cristalix.core:unsafe:1.7.2")
-//    implementation("ru.cristalix.core:public:1.5.7")
-    implementation("ru.cristalix.core:bukkit-api:1.8.4")
-    implementation("ru.cristalix.core:common:1.8.4")
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
-//    implementation("ru.cristalix.core:brigadier:1.4.9")
 }
 
 tasks {
@@ -49,7 +42,8 @@ tasks {
         dependsOn(":commons-plugin:jar")
 
         val excludeDependencies = setOf("mongodb-driver", "mongo-java-driver", "bson")
-        from(configurations.runtimeClasspath.get()
+        from(
+            configurations.runtimeClasspath.get()
             .filterNot { excludeDependencies.contains(it.name) }
             .map { if (it.isDirectory) it else zipTree(it) })
 
