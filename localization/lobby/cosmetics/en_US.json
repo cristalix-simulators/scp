@@ -1,0 +1,62 @@
+{
+  "scp": {
+    "lobby": {
+      "cosmetics": {
+        "search": "Поиск",
+        "sort-by": "Сортировка",
+        "sort": {
+          "price": "По цене",
+          "rarity": "По редкости"
+        },
+        "owned": "Есть у Вас (%s)",
+        "purchasable": "Можно купить (%s)",
+        "loading": "Загрузка\n\uF03A",
+        "remove": "Убрать",
+        "state": {
+          "EQUIPPED": "Используется",
+          "BOUGHT": "Выбрать"
+        },
+        "confirmation": {
+          "text": "Вы уверены, что хотите приобрести §a%a§7?",
+          "cancel": "Отмена",
+          "buy-donate": "За донат \uE03A",
+          "buy-coins": "За монеты \uE112"
+        },
+        "tag": {
+          "preview-chat": "%s§r %s §7»§r Вот так этот стильный тег будет отображаться в чате! А снизу - в списке игроков",
+          "preview-tab": "%s§r %s"
+        },
+        "sound": {
+          "volume": "Громкость %s\\% ",
+          "play": "Воспроизвести"
+        },
+        "category": {
+          "item-skins": {
+            "localized-name": "Скины на предметы",
+            "description": ""
+          },
+          "role-skins": {
+            "localized-name": "Скины на роли",
+            "description": ""
+          },
+          "tags": {
+            "localized-name": "Теги",
+            "description": "Теги отображаемые в чате и в списке игроков"
+          },
+          "particles": {
+            "localized-name": "Частицы при ходьбе",
+            "description": "Частицы, которые появляются под Вашими ногами"
+          },
+          "auras": {
+            "localized-name": "Ауры",
+            "description": "Ауры, следующие за Вами"
+          },
+          "sounds": {
+            "localized-name": "Звуки убийства",
+            "description": "Звуки, которые воспроизводятся в радиусе, когда Вы кого-то убиваете"
+          }
+        }
+      }
+    }
+  }
+}

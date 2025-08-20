@@ -19,7 +19,7 @@ public class PlayerRechargeGunPayloadListener {
     SessionPlayerService playerService;
     GunService gunService;
 
-    @MessageHandler(SCPChannel.NAMESPACE + "gun-recharge")
+    @MessageHandler(SCPChannel.DELIMITER + "gun-recharge")
     public void onMessage(@Sender Player player) {
         var scpPlayer = playerService.getSessionPlayer(player);
         gunService.rechargeGun(scpPlayer);

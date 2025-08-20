@@ -1,0 +1,9 @@
+scp:
+  cosmetics:
+    auras:
+      0-aura:
+        image-path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/resources/textures/cosmetics/aura/0-aura.png"
+      1-aura:
+        image-path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/resources/textures/cosmetics/aura/1-aura.png"
+      2-aura:
+        image-path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/resources/textures/cosmetics/aura/2-aura.png"

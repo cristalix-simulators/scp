@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.game.player;
 
+import dev.matswuuu.scp.cosmetics.CosmeticsType;
+import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
@@ -17,6 +19,7 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
+    Map<CosmeticsType, String> cosmetics = new EnumMap<>(CosmeticsType.class);
     Map<String, Long> cooldownMap = new HashMap<>();
     StateMap stateMap = new StateMap();
     Role role;
@@ -27,11 +30,6 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
     public SCPSessionPlayer(UUID id) {
         super(id);
-    }
-
-    @Override
-    public String getUniqueId() {
-        return id.toString();
     }
 
     @Override
@@ -81,6 +79,13 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
         }
 
         this.stamina = stamina;
+    }
+
+    @Override
+    public CosmeticsData getCosmetics() {
+        var data = new CosmeticsData();
+        data.setSelected(cosmetics);
+        return data;
     }
 
     public boolean isAlive() {

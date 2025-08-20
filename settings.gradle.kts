@@ -30,3 +30,4 @@ include("game-mod")
 
 include("commons-lobby")
 include("commons-game")
+include("cosmetics-data")

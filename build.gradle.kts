@@ -1,9 +1,15 @@
+import com.google.gson.Gson
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.stream.JsonWriter
 import dev.matswuuu.sprukkit.extension.SprukkitRemoteExtension.Remote
 import dev.matswuuu.sprukkit.task.UploadDependenciesTask
 import dev.matswuuu.sprukkit.task.UploadJarTask
 import net.lingala.zip4j.ZipFile
 import org.apache.commons.io.FileUtils
+import java.io.BufferedWriter
 import java.io.FileOutputStream
+import java.io.FileWriter
 import java.nio.file.Files
 import java.util.*
 
@@ -48,18 +54,48 @@ tasks {
             "scp-428-v" to "flint",
         )
 
-        fun processTexture(name: String): Properties {
+        fun processDefault(name: String): Properties {
             return Properties().apply {
                 setProperty("type", "item")
-                setProperty("items", items.getOrDefault(name, "clay_ball"))
-                setProperty("texture", name)
+                setProperty("items", items.getOrDefault(name, "CLAY_BALL"))
                 setProperty("nbt.$nbtKey", name)
             }
         }
 
+        fun processTexture(name: String): Properties {
+            return processDefault(name).apply {
+                setProperty("texture", name)
+            }
+        }
+
         fun processModel(name: String): Properties {
-            return processTexture(name).apply {
+            return processDefault(name).apply {
                 setProperty("model", "$name.json")
+            }
+        }
+
+        fun processSounds(namespace: String, inputDir: File, dest: File) {
+            val dir = File(dest, "$namespace/sounds")
+            dir.mkdirs()
+
+            val json = JsonObject()
+            FileUtils.listFiles(inputDir, arrayOf("ogg"), true).forEach { file ->
+                val sounds = JsonArray().apply {
+                    add("$namespace:${file.nameWithoutExtension}")
+                }
+                val soundJson = JsonObject().apply {
+                    add("sounds", sounds)
+                }
+                json.add(file.nameWithoutExtension, soundJson)
+
+                file.copyTo(File(dir, file.name))
+                println("Processing sound '${file.nameWithoutExtension}'")
+            }
+
+            val jsonFile = File(dest, "$namespace/sounds.json")
+            if (!jsonFile.exists()) jsonFile.createNewFile()
+            BufferedWriter(FileWriter(jsonFile)).use {
+                it.write(json.toString())
             }
         }
 
@@ -69,35 +105,43 @@ tasks {
 
         ZipFile(out).use { zip ->
             val tmp = Files.createTempDirectory("${rootProject.name}-rp-bundler").toFile()
-            val assets = File(tmp, "assets/minecraft")
-            assets.mkdirs()
-            val cit = File(assets, "mcpatcher/cit/")
+            val assets = File(tmp, "assets")
+            val minecraft = File(assets, "minecraft")
+            minecraft.mkdirs()
+            val cit = File(minecraft, "mcpatcher/cit")
             cit.mkdirs()
 
             FileUtils.listFiles(File(resourcesPath, "mcpatcher"), arrayOf("png"), true).forEach { file ->
-                val name = file.name.replace(".png", "")
-                val modelFile = File(file.parentFile, "$name.json")
-                val properties = if (modelFile.exists()) {
-                    modelFile.copyTo(File(cit, modelFile.name))
+                var name = file.nameWithoutExtension
+
+                val currentFiles = file.parentFile.listFiles()!!
+                val model = currentFiles.firstOrNull { it.name.endsWith(".json") }
+                val properties = if (model != null) {
+                    currentFiles.forEach {
+                        val dest = File(cit, it.name)
+                        if (!dest.exists()) it.copyTo(dest)
+                    }
+                    name = model.nameWithoutExtension
                     processModel(name)
                 } else {
+                    file.copyTo(File(cit, file.name))
                     processTexture(name)
                 }
+
                 val propertiesFile = File(cit, "$name.properties")
-
+                println("Writing properties for \"$name\"")
                 propertiesFile.createNewFile()
-                file.copyTo(File(cit, file.name))
-
                 FileOutputStream(propertiesFile).use {
                     properties.store(it, "")
                 }
             }
 
-            FileUtils.copyDirectory(File(resourcesPath, "textures"), File(assets, "textures"))
-            FileUtils.copyDirectory(File(resourcesPath, "model"), File(assets, "bedrock"))
+            FileUtils.copyDirectory(File(resourcesPath, "textures"), File(minecraft, "textures"))
+            FileUtils.copyDirectory(File(resourcesPath, "model"), File(minecraft, "bedrock"))
+            processSounds("scp", File(resourcesPath, "sounds"), assets)
 
             val resourcePackDir = "${rootProject.rootDir}/resources/resourcepack"
-            zip.addFolder(File(tmp, "assets"))
+            zip.addFolder(assets)
             zip.addFile("$resourcePackDir/pack.mcmeta")
             zip.addFile("$resourcePackDir/pack.png")
         }
@@ -148,6 +192,13 @@ allprojects {
     dependencies {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)
+    }
+
+    tasks {
+        compileJava {
+            options.compilerArgs.add("-Xlint:unchecked")
+            options.compilerArgs.add("-Xlint:deprecation")
+        }
     }
 
     afterEvaluate {

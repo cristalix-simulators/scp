@@ -1,0 +1,63 @@
+package dev.matswuuu.scp.lobby.player;
+
+import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
+import dev.matswuuu.scp.lobby.player.data.TopDataKey;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
+import dev.matswuuu.scp.plugin.player.SessionPlayerService;
+import dev.matswuuu.sprukkit.statistic.StatisticService;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.common.constant.C7xEmoji;
+import gg.cristalix.wada.component.hud.data.LobbyHud;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Service;
+
+import java.util.UUID;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class LobbyPlayerService implements SessionPlayerService {
+
+    private static final double MULTIPLIER = 100;
+
+    StatisticService statisticService;
+    Wada wada;
+
+    public void addStatistics(SCPGamePlayer gamePlayer, TopDataKey key, long value) {
+        var topData = gamePlayer.getTopData();
+        topData.merge(key, value, Long::sum);
+        statisticService.addStatistic(gamePlayer.getId(), key.name(), value);
+    }
+
+    @Override
+    public SCPPlayer getSessionPlayer(UUID playerId) {
+        return GamePlayerUtil.getGamePlayer(playerId);
+    }
+
+    private int getLevel(int xp) {
+        return (int) Math.floor(Math.sqrt(xp / MULTIPLIER));
+    }
+
+    private int getNextXp(int level) {
+        return (int) (MULTIPLIER * Math.pow(level, 2));
+    }
+
+    public void updateHud(SCPGamePlayer gamePlayer) {
+        var xp = gamePlayer.getXp();
+        var level = Math.max(1, getLevel(xp));
+        var previousLevelXp = getNextXp(level - 1);
+        var nextLevelXp = getNextXp(level + 1);
+
+        var lobbyHud = LobbyHud.builder()
+                .money(gamePlayer.getCoins())
+                .level("§7[%s\uE0D3]".formatted(level))
+                .currentExp(xp - previousLevelXp)
+                .maxExp(nextLevelXp)
+                .build();
+        wada.getHudManager().enableHudElement(lobbyHud, gamePlayer.getPlayer());
+    }
+
+}

@@ -3,6 +3,7 @@ package dev.matswuuu.scp.lobby;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.util.NBTUtils;
+import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

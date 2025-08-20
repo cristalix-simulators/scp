@@ -12,6 +12,7 @@ import net.diamondden.event.PlayerItemInteractionEvent;
 import org.bukkit.GameMode;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.*;
 import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import org.springframework.stereotype.Component;
@@ -39,9 +40,8 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             PlayerDropItemEvent.class,
             PlayerEditBookEvent.class,
             PlayerFishEvent.class,
-//            PlayerInteractAtEntityEvent.class,
-//            PlayerInteractEntityEvent.class,
-//            PlayerInteractEvent.class,
+            PlayerSwapHandItemsEvent.class,
+            PlayerInteractEvent.class,
             PlayerItemConsumeEvent.class,
             PlayerItemDamageEvent.class,
             PlayerItemMendEvent.class,
@@ -57,6 +57,11 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
                 PlayerHandshakeEvent.class.getName(),
                 PlayerLoginEvent.class.getName()
         );
+    }
+
+    @Override
+    public EventPriority getPriority() {
+        return EventPriority.MONITOR;
     }
 
     @Override

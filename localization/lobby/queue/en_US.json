@@ -1,0 +1,10 @@
+{
+  "scp": {
+    "lobby": {
+      "queue": {
+        "banner": "§b%a\nОнлайн §8» §f%s\nОжидают §8» §f%s",
+        "description": "Игра"
+      }
+    }
+  }
+}

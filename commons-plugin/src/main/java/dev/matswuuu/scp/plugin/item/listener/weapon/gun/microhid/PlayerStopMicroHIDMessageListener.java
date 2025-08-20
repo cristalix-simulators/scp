@@ -17,7 +17,7 @@ public class PlayerStopMicroHIDMessageListener {
 
     MicroHIDManager microHIDManager;
 
-    @MessageHandler(SCPChannel.NAMESPACE + "mh-stop")
+    @MessageHandler(SCPChannel.DELIMITER + "mh-stop")
     public void onMessage(@Sender Player player) {
         microHIDManager.stopMicroHID(player);
     }

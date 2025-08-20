@@ -23,24 +23,21 @@ codeGen {
 
 dependencies {
     api(project(":commons"))
+    api(project(":cosmetics-data"))
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
-    api("gg.cristalix:enginex:5.2.9")
+    api("gg.cristalix:enginex:5.5.0")
     api("dev.matswuuu.twindetector:mod:1.0.0")
 }
 
 tasks {
     jar {
         dependsOn(":commons:jar")
+        dependsOn(":cosmetics-data:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
         from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
-    }
-
-    compileJava {
-        options.compilerArgs.add("-Xlint:unchecked")
-        options.compilerArgs.add("-Xlint:deprecation")
     }
 }

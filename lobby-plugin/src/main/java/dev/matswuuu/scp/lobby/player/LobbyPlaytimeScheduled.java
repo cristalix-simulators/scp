@@ -18,7 +18,7 @@ public class LobbyPlaytimeScheduled {
 
     private static final long MILLIS = TimeUnit.MINUTES.toMillis(1);
 
-    LobbySessionPlayerService playerService;
+    LobbyPlayerService playerService;
     GamePlayerService gamePlayerService;
 
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.MINUTES)

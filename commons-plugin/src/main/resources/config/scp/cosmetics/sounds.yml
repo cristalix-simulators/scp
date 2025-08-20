@@ -1,0 +1,5 @@
+scp:
+  cosmetics:
+    sounds:
+      bulb-sound:
+        sound-location: "scp:sounds/bulb.ogg"

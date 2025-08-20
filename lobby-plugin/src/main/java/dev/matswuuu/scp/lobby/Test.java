@@ -4,6 +4,7 @@ import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.util.NBTUtils;
 import gg.cristalix.wada.color.Color;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.common.item.ItemBuilder;
@@ -14,9 +15,14 @@ import gg.cristalix.wada.component.menu.top.data.type.TopType;
 import gg.cristalix.wada.component.menu.top.event.GlobalTopRequestEvent;
 import gg.cristalix.wada.component.menu.top.event.PlayerStatsRequestEvent;
 import lombok.val;
+import net.minecraft.server.v1_12_R1.EntityArmorStand;
 import org.bukkit.Material;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.permissions.IPermissionContext;
@@ -41,6 +47,8 @@ public class Test {
 
     @GenericEventHandler
     public void onPlayerStatsRequestEvent(PlayerStatsRequestEvent event) {
+//        Wada.get()
+
         var player = event.getPlayer();
         var whoRequestId = event.getWhoRequestId();
         var fields = event.getFields();

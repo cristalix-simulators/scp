@@ -11,15 +11,6 @@ sprukkit:
           minPlayers: 1
           initPlayers: 1
           maxPlayers: 16
-          bannerProperties:
-            type: "BANNER"
-            title: "test-solo"
-            description:
-              key: "scp.lobby.queue.description"
-              args:
-                - "$waiting"
-                - "$left"
-            image: "test"
           settings:
             maps:
               SCP:
@@ -74,6 +65,7 @@ sprukkit:
             displayName: "scp.lobby.item.compass.localized-name"
             nbt:
               skyblock: "settings"
+              scp: "game-selection"
           2:
             type: "BOOK"
             displayName: "scp.lobby.item.active-games.localized-name"
@@ -93,6 +85,7 @@ sprukkit:
             displayName: "scp.lobby.item.special.localized-name"
             nbt:
               other: "clothes"
+              scp: "cosmetics"
           7:
             type: "CLAY_BALL"
             displayName: "scp.lobby.item.donate.localized-name"

@@ -17,6 +17,11 @@ spring:
       - classpath:config/scp/map/scp914.yml
       - classpath:config/scp/timer.yml
       - classpath:config/scp/warhead.yml
+      - classpath:config/scp/cosmetics/cosmetics.yml
+      - classpath:config/scp/cosmetics/auras.yml
+      - classpath:config/scp/cosmetics/tags.yml
+      - classpath:config/scp/cosmetics/sounds.yml
+      - classpath:config/scp/cosmetics/particles.yml
 
 server:
   port: 10091

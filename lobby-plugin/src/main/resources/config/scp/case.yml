@@ -1,0 +1,13 @@
+scp:
+  loot-case:
+    cases:
+      - location: case
+        model:
+          type: CLAY_BALL
+          nbt:
+            scp: case
+        title: scp.lobby.loot-case.title
+        size:
+          x: 2
+          y: 2
+          z: 2

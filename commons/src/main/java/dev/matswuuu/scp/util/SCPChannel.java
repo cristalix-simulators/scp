@@ -9,53 +9,68 @@ import java.util.HashSet;
 public class SCPChannel {
 
     private static final Collection<String> CHANNELS = new HashSet<>();
-    public static final String NAMESPACE = "scp:";
+    public static final String NAMESPACE = "scp";
+    public static final String DELIMITER = NAMESPACE + ":";
 
-    public final String CLIENT_INFO = registerChannel(NAMESPACE + "info");
+    public final String CLIENT_INFO = registerChannel(DELIMITER + "info");
 
-    public final String TIMER_UPDATE = registerChannel(NAMESPACE + "timer-update");
+    public final String TIMER_UPDATE = registerChannel(DELIMITER + "timer-update");
 
-    public final String GUN_SHOOT = registerChannel(NAMESPACE + "gun-shoot");
-    public final String GUN_RELOAD = registerChannel(NAMESPACE + "gun-recharge");
-    public final String MICRO_HID_STOP = registerChannel(NAMESPACE + "mh-stop");
+    public final String GUN_SHOOT = registerChannel(DELIMITER + "gun-shoot");
+    public final String GUN_RELOAD = registerChannel(DELIMITER + "gun-recharge");
+    public final String MICRO_HID_STOP = registerChannel(DELIMITER + "mh-stop");
 
-    public final String FLASH_GRENADE_EXPLODE = registerChannel(NAMESPACE + "flash-grenade");
+    public final String FLASH_GRENADE_EXPLODE = registerChannel(DELIMITER + "flash-grenade");
 
-    public final String CAMOUFLAGE_SELECTION_OPEN = registerChannel(NAMESPACE + "cmflg-open");
-    public final String CAMOUFLAGE_SELECTION_CHOOSE = registerChannel(NAMESPACE + "cmflg-choose");
+    public final String CAMOUFLAGE_SELECTION_OPEN = registerChannel(DELIMITER + "cmflg-open");
+    public final String CAMOUFLAGE_SELECTION_CHOOSE = registerChannel(DELIMITER + "cmflg-choose");
 
-    public final String ITEM_USE = registerChannel(NAMESPACE + "item-use");
-    public final String ITEM_REMOVE = registerChannel(NAMESPACE + "item-remove");
+    public final String ITEM_USE = registerChannel(DELIMITER + "item-use");
+    public final String ITEM_REMOVE = registerChannel(DELIMITER + "item-remove");
 
-    public final String PLAYER_CONFUSE = registerChannel(NAMESPACE + "player-confuse");
-    public final String GLOW = registerChannel(NAMESPACE + "glow");
+    public final String PLAYER_CONFUSE = registerChannel(DELIMITER + "player-confuse");
+    public final String GLOW = registerChannel(DELIMITER + "glow");
 
-    public final String ADD_CORROSION = registerChannel(NAMESPACE + "add-corrosion");
-    public final String REMOVE_CORROSION = registerChannel(NAMESPACE + "remove-corrosion");
+    public final String ADD_CORROSION = registerChannel(DELIMITER + "add-corrosion");
+    public final String REMOVE_CORROSION = registerChannel(DELIMITER + "remove-corrosion");
 
-    public final String SPAWN_DOORS = registerChannel(NAMESPACE + "spawn-doors");
-    public final String UPDATE_DOOR = registerChannel(NAMESPACE + "upd-door");
+    public final String SPAWN_DOORS = registerChannel(DELIMITER + "spawn-doors");
+    public final String UPDATE_DOOR = registerChannel(DELIMITER + "upd-door");
 
-    public final String SPAWN_ELEVATORS = registerChannel(NAMESPACE + "spawn-elev");
-    public final String OPEN_ELEVATOR_MENU = registerChannel(NAMESPACE + "op-elev-menu");
-    public final String ELEVATOR_UPDATE = registerChannel(NAMESPACE + "elev-upd");
-    public final String ELEVATOR_MENU_SELECT_TARGET = registerChannel(NAMESPACE + "elev-select");
+    public final String SPAWN_ELEVATORS = registerChannel(DELIMITER + "spawn-elev");
+    public final String OPEN_ELEVATOR_MENU = registerChannel(DELIMITER + "op-elev-menu");
+    public final String ELEVATOR_UPDATE = registerChannel(DELIMITER + "elev-upd");
+    public final String ELEVATOR_MENU_SELECT_TARGET = registerChannel(DELIMITER + "elev-select");
 
-    public final String ITEM_HOLDER_SPAWN = registerChannel(NAMESPACE + "item-h-spawn");
-    public final String ITEM_HOLDER_REMOVE = registerChannel(NAMESPACE + "item-h-remove");
-    public final String ITEM_HOLDER_UPDATE = registerChannel(NAMESPACE + "item-h-update");
+    public final String ITEM_HOLDER_SPAWN = registerChannel(DELIMITER + "item-h-spawn");
+    public final String ITEM_HOLDER_REMOVE = registerChannel(DELIMITER + "item-h-remove");
+    public final String ITEM_HOLDER_UPDATE = registerChannel(DELIMITER + "item-h-update");
 
-    public final String SCP_914_ADD = registerChannel(NAMESPACE + "914-add");
-    public final String SCP_914_SET_MODE = registerChannel(NAMESPACE + "914-set-mode");
-    public final String SCP_914_UPDATE = registerChannel(NAMESPACE + "914-upd-mode");
-    public final String SCP_914_START = registerChannel(NAMESPACE + "914-start");
+    public final String SCP_914_ADD = registerChannel(DELIMITER + "914-add");
+    public final String SCP_914_SET_MODE = registerChannel(DELIMITER + "914-set-mode");
+    public final String SCP_914_UPDATE = registerChannel(DELIMITER + "914-upd-mode");
+    public final String SCP_914_START = registerChannel(DELIMITER + "914-start");
 
-    public final String ITEM_SELECT_MENU_OPEN = registerChannel(NAMESPACE + "item-sel-open");
-    public final String ITEM_SELECT = registerChannel(NAMESPACE + "item-select");
+    public final String ITEM_SELECT_MENU_OPEN = registerChannel(DELIMITER + "item-sel-open");
+    public final String ITEM_SELECT = registerChannel(DELIMITER + "item-select");
+
+    // ======= Cosmetics =======
+    // Common
+    public final String COSMETICS_PARTICLES_ADD = registerChannel(DELIMITER + "cms-part-add");
+    public final String COSMETICS_PARTICLES_REMOVE = registerChannel(DELIMITER + "cms-part-rem");
 
     // Lobby
-    public final String ADMIN_PANEL_OPEN = registerChannel(NAMESPACE + "adm-open");
-    public final String ROLE_INVENTORY_OPEN = registerChannel(NAMESPACE + "role-inv");
+    public final String COSMETICS_MENU_OPEN = registerChannel(DELIMITER + "cms-open");
+    public final String COSMETICS_MENU_UPDATE = registerChannel(DELIMITER + "cms-upd");
+    public final String COSMETICS_CATEGORY_LOAD_REQUEST = registerChannel(DELIMITER + "cms-load-req");
+    public final String COSMETICS_CATEGORY_LOAD = registerChannel(DELIMITER + "cms-load");
+    public final String COSMETICS_BUY = registerChannel(DELIMITER + "cms-buy");
+    public final String COSMETICS_EQUIP = registerChannel(DELIMITER + "cms-equ");
+    public final String COSMETICS_REMOVE = registerChannel(DELIMITER + "cms-rem");
+
+
+    public final String ADMIN_PANEL_OPEN = registerChannel(DELIMITER + "adm-open");
+    public final String ROLE_INVENTORY_OPEN = registerChannel(DELIMITER + "role-inv");
 
     private String registerChannel(String channel) {
         if (CHANNELS.contains(channel)) {

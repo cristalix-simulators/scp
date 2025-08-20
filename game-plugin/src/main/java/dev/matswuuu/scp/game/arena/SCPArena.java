@@ -8,6 +8,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.multiarena.ArenaData;
 
 import java.util.UUID;
@@ -24,8 +25,8 @@ public class SCPArena extends SprukkitArena {
     boolean activatedWarhead;
     long warheadDetonation;
 
-    public SCPArena(ArenaData data, GameMap gameMap) {
-        super(data);
+    public SCPArena(ArenaData data, Plugin plugin, GameMap gameMap) {
+        super(data, plugin);
         this.gameMap = gameMap;
     }
 

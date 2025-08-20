@@ -13,6 +13,7 @@ java {
 
 dependencies {
     api(project(":commons"))
+    api(project(":cosmetics-data"))
     api(libs.sprukkit.multiarena.commons)
     api(libs.sprukkit.plugin)
     api("dev.matswuuu.twindetector:server:1.0.0")

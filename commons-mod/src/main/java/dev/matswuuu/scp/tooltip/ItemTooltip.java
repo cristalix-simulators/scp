@@ -30,7 +30,6 @@ import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.Rectangle;
 import org.lwjgl.input.Keyboard;
-import ru.cristalix.enginex.utils.RandomUtils;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ItemTooltip extends AbstractTooltip<VerticalLayout> {

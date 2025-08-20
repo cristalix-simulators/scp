@@ -7,6 +7,7 @@ spring:
       - classpath:config/sprukkit.yml
       - classpath:config/worlds.yml
       - classpath:config/sprukkit/arena.yml
+      - classpath:config/sprukkit/banner.yml
       - classpath:config/sprukkit/core/permission.yml
       - classpath:config/sprukkit/core/realm.yml
       - classpath:config/sprukkit/core/spectate.yml
@@ -18,8 +19,14 @@ spring:
       - classpath:config/sprukkit/wada/nametag.yml
       - classpath:config/sprukkit/wada/menu/top-menu.yml
       - classpath:config/sprukkit/wada/menu/tutorial-menu.yml
+      - classpath:config/scp/case.yml
       - classpath:config/scp/role.yml
       - classpath:config/scp/target.yml
+      - classpath:config/scp/cosmetics/cosmetics.yml
+      - classpath:config/scp/cosmetics/auras.yml
+      - classpath:config/scp/cosmetics/tags.yml
+      - classpath:config/scp/cosmetics/sounds.yml
+      - classpath:config/scp/cosmetics/particles.yml
 #  config:
 #    import: "configserver:http://${SPRING_SECURITY_USERNAME}:${SPRING_SECURITY_PASSWORD}@localhost:${SPRING_SERVER_PORT}"
 

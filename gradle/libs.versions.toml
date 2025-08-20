@@ -14,7 +14,6 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bund
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 
 sprukkit-plugin = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
-sprukkit-service = { group = "dev.matswuuu.sprukkit", name = "sprukkit-service", version = "0.0.7" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
 sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-addons", version.ref = "sprukkit" }
 sprukkit-multiarena-commons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-commons", version.ref = "sprukkit" }

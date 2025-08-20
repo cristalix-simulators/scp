@@ -12,23 +12,23 @@ public class asdgadsTest implements Manager {
     @Override
     public void initialize() {
         Enginex.registerEvent(ChatSend.class, event -> {
-            BinaryTreeMenuElement.Node root = new BinaryTreeMenuElement.Node(
-                    "Root",
-                    new BinaryTreeMenuElement.Node(
-                            "Left",
-                            new BinaryTreeMenuElement.Node("Left.Left", null, null),
-                            new BinaryTreeMenuElement.Node("Left.Right", null, null)
-                    ),
-                    new BinaryTreeMenuElement.Node(
-                            "Right",
-                            null,
-                            new BinaryTreeMenuElement.Node("Right.Right", null, null)
-                    )
-            );
+//            BinaryTreeMenuElement.Node root = new BinaryTreeMenuElement.Node(
+//                    "Root",
+//                    new BinaryTreeMenuElement.Node(
+//                            "Left",
+//                            new BinaryTreeMenuElement.Node("Left.Left", null, null),
+//                            new BinaryTreeMenuElement.Node("Left.Right", null, null)
+//                    ),
+//                    new BinaryTreeMenuElement.Node(
+//                            "Right",
+//                            null,
+//                            new BinaryTreeMenuElement.Node("Right.Right", null, null)
+//                    )
+//            );
 
-            val e = new BinaryTreeMenuElement(root);
+//            val e = new BinaryTreeMenuElement(root);
 //            val menu = new SCP914RecipeMenu();
-            val menu = new BinaryTreeOpenGLMenu(root);
+//            val menu = new BinaryTreeOpenGLMenu(root);
 //            menu.rootAddChild(e);
 //            menu.open();
         });

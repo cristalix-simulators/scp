@@ -1,5 +1,9 @@
 package dev.matswuuu.scp.lobby.player.data;
 
+import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
+import dev.matswuuu.scp.plugin.player.StateMap;
+import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.sprukkit.multiarena.player.SessionGamePlayer;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -12,7 +16,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SCPGamePlayer extends SessionGamePlayer {
+public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer {
 
     List<Long> matches = new ArrayList<>();
     /**
@@ -21,6 +25,10 @@ public class SCPGamePlayer extends SessionGamePlayer {
     Map<String, RoleData> roleDataMap = new HashMap<>();
     Set<String> roles = new HashSet<>();
     Map<TopDataKey, Long> topData = new EnumMap<>(TopDataKey.class);
+    CosmeticsData cosmetics = new CosmeticsData();
+
+    int coins;
+    int xp;
 
     /**
      * Принудительно поставленная роль, которая будет у
@@ -36,8 +44,46 @@ public class SCPGamePlayer extends SessionGamePlayer {
     @Transient
     String chosenMap;
 
+    // Session
+    @Transient
+    StateMap stateMap = new StateMap();
+
     public SCPGamePlayer(UUID id) {
         super(id);
     }
 
+    @Override
+    public StateMap getStateMap() {
+        return stateMap;
+    }
+
+    @Override
+    public Role getRole() {
+        return Role.NULL;
+    }
+
+    @Override
+    public double getHealth() {
+        return 0;
+    }
+
+    @Override
+    public void setHealth(double health) {
+
+    }
+
+    @Override
+    public int getStamina() {
+        return 0;
+    }
+
+    @Override
+    public void setStamina(int stamina) {
+
+    }
+
+    @Override
+    public Map<String, Long> getCooldownMap() {
+        return Map.of();
+    }
 }

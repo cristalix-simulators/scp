@@ -52,28 +52,31 @@ dependencies {
 
 tasks {
     bundle {
-        modName = "SCP"
+        modName = "SCP Lobby"
         mainClass = "dev.matswuuu.scp.LobbySCPMod"
         author = "matswuuu"
         asyncModLoad = true
         modVersion = version.toString()
     }
 
-//    generateResourcesConfig {
-//        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version"
-//        assetsDir = File(rootProject.projectDir, "resources")
-//    }
+    generateResourcesConfig {
+        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version/"
+        assets = setOf(
+            File(rootProject.projectDir, "resources/textures/cosmetics")
+        )
+    }
 
     build {
         bundle.get()
     }
 
     jar {
-//        dependsOn(generateResourcesConfig)
+        dependsOn(generateResourcesConfig)
+        dependsOn(":commons:jar")
         dependsOn(":commons-mod:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        from(configurations.getByName("runtimeClasspath").map {
+        from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
     }
