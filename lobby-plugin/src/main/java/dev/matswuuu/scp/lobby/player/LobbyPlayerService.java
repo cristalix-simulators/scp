@@ -53,7 +53,7 @@ public class LobbyPlayerService implements SessionPlayerService {
 
         var lobbyHud = LobbyHud.builder()
                 .money(gamePlayer.getCoins())
-                .level("§7[%s\uE0D3]".formatted(level))
+                .level(level + C7xEmoji.STAR)
                 .currentExp(xp - previousLevelXp)
                 .maxExp(nextLevelXp)
                 .build();

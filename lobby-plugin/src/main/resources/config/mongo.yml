@@ -5,11 +5,13 @@ spring:
       port: 27017
       additionalHosts:
         - "db3.hive.c7x.dev"
+        - "db4.hive.c7x.dev"
       replicaSetName: cri0
       database: ${MONGO_DATABASE}
       username: ${MONGO_USERNAME}
       password: ${MONGO_PASSWORD}
       uuidRepresentation: STANDARD
+      auto-index-creation: true
 sprukkit:
   data:
     mongodb:

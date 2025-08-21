@@ -381,6 +381,8 @@ public final class SCPi18n {
 
     public static final String SCP_LOBBY_QUEUE_BANNER = "scp.lobby.queue.banner";
 
+    public static final String SCP_LOBBY_QUEUE_TITLE = "scp.lobby.queue.title";
+
     public static final String SCP_LOBBY_QUEUE_DESCRIPTION = "scp.lobby.queue.description";
 
     public static final String SCP_LOBBY_ITEM_NAVIGATOR_LOCALIZED_NAME = "scp.lobby.item.navigator.localized-name";
@@ -500,4 +502,30 @@ public final class SCPi18n {
     public static final String SCP_TOP_LOBBY_PLAYTIME_TITLE = "scp.top.lobby-playtime.title";
 
     public static final String SCP_TOP_LOBBY_PLAYTIME_COLUMN = "scp.top.lobby-playtime.column";
+
+    public static final String SCP_TOP_MENU_DISPLAY_NAME = "scp.top.menu.display-name";
+
+    public static final String SCP_TOP_MENU_FIELDS_GAMES = "scp.top.menu.fields.games";
+
+    public static final String SCP_TOP_MENU_FIELDS_WINS = "scp.top.menu.fields.wins";
+
+    public static final String SCP_TOP_MENU_FIELDS_LOSES = "scp.top.menu.fields.loses";
+
+    public static final String SCP_TOP_MENU_FIELDS_KILLS = "scp.top.menu.fields.kills";
+
+    public static final String SCP_TOP_MENU_FIELDS_PLAYTIME = "scp.top.menu.fields.playtime";
+
+    public static final String SCP_TOP_MENU_FIELDS_LOBBY_PLAYTIME = "scp.top.menu.fields.lobby-playtime";
+
+    public static final String SCP_TOP_MENU_TIME_HOUR = "scp.top.menu.time.hour";
+
+    public static final String SCP_TOP_MENU_TIME_DAY = "scp.top.menu.time.day";
+
+    public static final String SCP_TOP_MENU_TIME_WEEK = "scp.top.menu.time.week";
+
+    public static final String SCP_TOP_MENU_TIME_MONTH = "scp.top.menu.time.month";
+
+    public static final String SCP_TOP_MENU_TIME_3_MONTH = "scp.top.menu.time.3-month";
+
+    public static final String SCP_TOP_MENU_TIME_ALL_TIME = "scp.top.menu.time.all-time";
 }

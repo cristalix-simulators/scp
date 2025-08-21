@@ -32,6 +32,7 @@ sprukkit:
           pointLocation: "tutorial-npc"
           name: "scp.tutorial-npc.localized-name"
           skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          lookAtPlayer: true
           metadata:
             tutorial-menu: true
 

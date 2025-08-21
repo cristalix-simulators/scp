@@ -3,13 +3,82 @@ sprukkit:
     menu:
       top:
         command: true
-        tops:
-          global:
-            fields:
-              - key: "test"
-                displayName: "test"
-                statOptions:
-                  - key: "kills"
-                    displayName: "kills"
-                  - key: "test"
-                    displayName: "test"
+        settings:
+          collection-name: "${MONGO_COLLECTION}"
+          limit: 100
+          hiddenPlayers:
+            - "b05e4b16-2b9c-11ee-8a22-a620890c036c"
+          fields:
+            - key: "scp"
+              display-name: "scp.top.menu.display-name"
+              stat-options:
+                - key: "games"
+                  displayName: "scp.top.menu.fields.games"
+                  format: "$formatting-number($db(value))"
+                  path:
+                    hour: "GAMES"
+                    day: "GAMES"
+                    week: "GAMES"
+                    month: "GAMES"
+                    all-time: "topData.GAMES"
+                - key: "wins"
+                  displayName: "scp.top.menu.fields.wins"
+                  format: "$formatting-number($db(value))"
+                  path:
+                    hour: "WINS"
+                    day: "WINS"
+                    week: "WINS"
+                    month: "WINS"
+                    all-time: "topData.WINS"
+                - key: "loses"
+                  displayName: "scp.top.menu.fields.loses"
+                  format: "$formatting-number($db(value))"
+                  path:
+                    hour: "LOSES"
+                    day: "LOSES"
+                    week: "LOSES"
+                    month: "LOSES"
+                    all-time: "topData.LOSES"
+                - key: "kills"
+                  displayName: "scp.top.menu.fields.kills"
+                  format: "$formatting-number($db(value))"
+                  path:
+                    hour: "KILLS"
+                    day: "KILLS"
+                    week: "KILLS"
+                    month: "KILLS"
+                    all-time: "topData.KILLS"
+                - key: "playtime"
+                  displayName: "scp.top.menu.fields.playtime"
+                  format: "$date($db(value))"
+                  path:
+                    hour: "PLAYTIME"
+                    day: "PLAYTIME"
+                    week: "PLAYTIME"
+                    month: "PLAYTIME"
+                    all-time: "topData.PLAYTIME"
+                - key: "lobby-playtime"
+                  displayName: "scp.top.menu.fields.lobby-playtime"
+                  format: "$date($db(value))"
+                  path:
+                    hour: "LOBBY_PLAYTIME"
+                    day: "LOBBY_PLAYTIME"
+                    week: "LOBBY_PLAYTIME"
+                    month: "LOBBY_PLAYTIME"
+                    all-time: "topData.LOBBY_PLAYTIME"
+          timeFilters:
+            - key: "hour"
+              displayName: "scp.top.menu.time.hour"
+              dataPeriod: "pt1h"
+            - key: "day"
+              displayName: "scp.top.menu.time.day"
+              dataPeriod: "p1d"
+            - key: "week"
+              displayName: "scp.top.menu.time.week"
+              dataPeriod: "p7d"
+            - key: "month"
+              displayName: "scp.top.menu.time.month"
+              dataPeriod: "p30d"
+            - key: "all-time"
+              displayName: "scp.top.menu.time.all-time"
+              dataPeriod: "pt0s"

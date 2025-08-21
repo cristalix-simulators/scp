@@ -22,21 +22,19 @@ sprukkit:
         SCP_NEW:
           GAME:
             type: "BANNER"
-            title: "Game"
+            title: "scp.lobby.queue.title"
             description:
               key: "scp.lobby.queue.description"
               args:
                 - "$waiting"
                 - "$left"
             image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.1.1/resources/tutorial/core/flame.png"
-            mode: "1x1"
           TEST:
             type: "BANNER"
-            title: "TEST"
+            title: "scp.lobby.queue.title"
             description:
               key: "scp.lobby.queue.description"
               args:
                 - "$waiting"
                 - "$left"
             image: "https://storage.c7x.dev/matswuuu/beeswarm/v3.1.1/resources/tutorial/core/flame.png"
-            mode: "1x1"
