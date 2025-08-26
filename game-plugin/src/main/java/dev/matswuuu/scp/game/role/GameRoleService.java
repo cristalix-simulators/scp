@@ -1,5 +1,9 @@
 package dev.matswuuu.scp.game.role;
 
+import com.google.common.collect.HashMultimap;
+import dev.matswuuu.scp.game.map.configuration.scheme.SpawnPoint;
+import dev.matswuuu.scp.game.map.configuration.structure.GameMap;
+import dev.matswuuu.scp.game.map.configuration.structure.MapStructure;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.role.configuration.Model;
 import dev.matswuuu.scp.plugin.role.configuration.PossibleRole;
@@ -37,6 +41,7 @@ import ru.cristalix.core.util.UtilEntity;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Slf4j
@@ -93,10 +98,6 @@ public class GameRoleService extends RoleService {
                 amountLeft -= stackSize;
             }
         }
-    }
-
-    private void teleportToSpawnLocation(Player player, Role role) {
-        // todo: get role spawn loc and tp player there
     }
 
     public void initializePlayerRole(SCPSessionPlayer scpPlayer) {

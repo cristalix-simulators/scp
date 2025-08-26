@@ -46,6 +46,14 @@ public class CancellableEntityDamageEventListener<T extends EntityDamageEvent & 
         var target = event.getEntity();
 
         switch (cause) {
+            case SUFFOCATION -> {
+                if (target instanceof Player targetPlayer) {
+                    var targetScpPlayer = targetPlayer.<SCPSessionPlayer>getBungeePlayer();
+                    if (targetScpPlayer.getRole().getName().equals("scp-106")) {
+                        event.setCancelled(true);
+                    }
+                }
+            }
             case FALL -> {
                 if (target instanceof Player targetPlayer) {
                     var targetScpPlayer = targetPlayer.<SCPSessionPlayer>getBungeePlayer();

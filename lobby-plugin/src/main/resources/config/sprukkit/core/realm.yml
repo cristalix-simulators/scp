@@ -5,7 +5,7 @@ sprukkit:
         type: "${REALM_TYPE}"
         id: "${REALM_ID}"
       status: "WAITING_FOR_PLAYERS"
-      readableName: "SCP-LOBBY"
+      readableName: "SCP Lobby"
       groupName: "SCP"
       maxPlayers: 1000
       servicedServers:

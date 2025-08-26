@@ -1,12 +1,11 @@
 package dev.matswuuu.scp.lobby.player.data;
 
-import dev.matswuuu.scp.plugin.entity.match.MatchResult;
+import dev.matswuuu.scp.plugin.match.MatchResult;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 
 @Setter

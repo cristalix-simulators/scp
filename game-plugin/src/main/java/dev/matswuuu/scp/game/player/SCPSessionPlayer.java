@@ -1,7 +1,9 @@
 package dev.matswuuu.scp.game.player;
 
-import dev.matswuuu.scp.cosmetics.CosmeticsType;
+import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.plugin.match.MatchResult;
+import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
@@ -9,7 +11,6 @@ import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 
 import java.util.*;
@@ -19,17 +20,31 @@ import java.util.*;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
-    Map<CosmeticsType, String> cosmetics = new EnumMap<>(CosmeticsType.class);
+    CosmeticsData cosmetics = new CosmeticsData();
     Map<String, Long> cooldownMap = new HashMap<>();
+    Map<StatisticsKey, Long> statisticsMap = new EnumMap<>(StatisticsKey.class);
     StateMap stateMap = new StateMap();
     Role role;
     List<String> availableRoles;
+    /**
+     * Все роли игрока, которые назначались ему за игру
+     */
+    List<String> allRoles = new ArrayList<>();
 
     int stamina;
     int revivalCount;
 
+    /**
+     * Результат, с которым игрок завершил игру
+     */
+    MatchResult result;
+
     public SCPSessionPlayer(UUID id) {
         super(id);
+
+        for (var key : StatisticsKey.values()) {
+            statisticsMap.put(key, 0L);
+        }
     }
 
     @Override
@@ -49,6 +64,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
     public void setRole(Role role) {
         this.role = role;
+        this.allRoles.add(role.getSubgroup());
     }
 
     @Override
@@ -83,13 +99,16 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
     @Override
     public CosmeticsData getCosmetics() {
-        var data = new CosmeticsData();
-        data.setSelected(cosmetics);
-        return data;
+        return cosmetics;
+    }
+
+    public void addStatistics(StatisticsKey key, long value) {
+        statisticsMap.merge(key, value, Long::sum);
     }
 
     public boolean isAlive() {
-        return getPlayer().getGameMode() != GameMode.SPECTATOR;
+        var player = getPlayer();
+        return GameUtil.isAlive(player);
     }
 
 }

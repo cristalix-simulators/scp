@@ -79,7 +79,45 @@
         {
           "pos": [82, 95, 16]
         }
-      ]
+      ],
+      "spawnPoints": {
+        "private": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "sergeant": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "captain": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "marauder": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "rifleman": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "repressor": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ]
+      }
     },
     "t-like-3": {
       "pos1": [62, 95, 17],
@@ -96,6 +134,80 @@
           "pos": [58, 95, 22]
         }
       ],
+      "spawnPoints": {
+        "complex-guard": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scientist": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "d-class": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "spy-chaos": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "time-traveller": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-173": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-939": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-049": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-096": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-106": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-035": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-343": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ]
+      },
       "items": [
         {
           "pos": [55, 96, 19],

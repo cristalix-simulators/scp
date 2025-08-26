@@ -65,10 +65,6 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
-    }
-
-    @Override
     public void stop(SCPArena arena) {
         for (var playerId : arena.getPlayersIds()) {
             players.remove(playerId);

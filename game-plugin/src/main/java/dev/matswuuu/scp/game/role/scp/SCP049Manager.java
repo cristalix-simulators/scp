@@ -83,16 +83,12 @@ public class SCP049Manager implements PlayerGameLifecycle {
         var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(corpse.getOwnerId());
         if (targetPlayer == null) return;
 
+        targetPlayer.getStateMap().clear();
         var revivalCount = targetPlayer.getRevivalCount();
         var role = roleService.getRole(SCP_049_2.formatted(revivalCount));
         targetPlayer.setRole(role);
         roleService.initializePlayerRole(targetPlayer);
         corpseService.reviveCorpse(corpse);
-    }
-
-    @Override
-    public void initialize(SCPArena arena) {
-
     }
 
     @Override

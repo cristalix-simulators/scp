@@ -41,91 +41,6 @@ public class LobbyRoleService extends RoleService {
                 .toList();
     }
 
-    /**
-     * @return Сортированный список ролей, состоящий из
-     * ключ - группа, значение - сортированный список субгрупп
-     */
-//    public Role getNextRoles(SCPGamePlayer gamePlayer) {
-//        var matches = gamePlayer.getMatches();
-//        var roleDataMap = gamePlayer.getRoleDataMap();
-//        var availableRoles = getAvailableRoles(gamePlayer);
-//
-//        /*
-//        В обоих случаях мы сохраняем субгруппу, чтобы
-//        потом выдать по ней роль
-//         */
-//
-//        /* #1
-//        Логика такая: смотрим дату по всем ролям,
-//        сохраняем разницу между числом сыгранных
-//        матчей и последним матчем на роли
-//        */
-//        var lastRoles = HashBasedTable.<String, String, Integer>create();
-//
-//        /* #2
-//        Логика такая: смотрим дату по всем ролям,
-//        сохраняем вин рейт каждой роли. Если в 1
-//        проверке количество игр не превышает число,
-//        указанное в MatchConfiguration#lastMatch, то
-//        выдаем роль на основе вин рейта
-//         */
-//        var rolesWinRate = HashBasedTable.<String, String, Double>create();
-//
-//        for (var role : availableRoles) {
-//            var name = role.getName();
-//            var group = role.getGroup();
-//            var subgroup = role.getSubgroup();
-//
-//            roleDataMap.putIfAbsent(name, new RoleData());
-//            var roleData = roleDataMap.get(name);
-//            var lastIndex = matches.indexOf(roleData.getLastMatchId());
-//            if (lastIndex == -1) lastIndex = 0;
-//
-//            // ((количество игр) - (последняя игра на роли)) = давность игры
-//            var diff = matches.size() - lastIndex;
-//            var winrate = roleData.getWinrate();
-//
-//            lastRoles.put(group, subgroup, diff);
-//            rolesWinRate.put(group, subgroup, winrate);
-//        }
-//
-//        var lastGroups = new HashMap<String, Integer>();
-//        for (var e : lastRoles.rowMap().entrySet()) {
-//            var key = e.getKey();
-//            for (var e2 : e.getValue().entrySet()) {
-//                lastGroups.merge(key, e2.getValue(), Integer::sum);
-//            }
-//        }
-//
-//        // Группа, на которой игрок играл давно
-//        var chosenGroup = filterLast(lastGroups);
-//        // Субгруппа, на которой игрок играл давно в этой группе
-//        var subgroup = chosenGroup == null ? null : filterLast(lastRoles.row(chosenGroup));
-//
-//        if (subgroup == null) {
-//            // Субгруппа с наименьшим вин рейтом
-//            var groupsWinRate = new HashMap<String, Double>();
-//            for (var e : rolesWinRate.rowMap().entrySet()) {
-//                var key = e.getKey();
-//                for (var e2 : e.getValue().entrySet()) {
-//                    groupsWinRate.merge(key, e2.getValue(), Double::sum);
-//                }
-//            }
-//
-//            chosenGroup = filterWinRate(groupsWinRate);
-//            subgroup = filterWinRate(rolesWinRate.row(chosenGroup));
-//        }
-//
-//        var finalSubgroup = subgroup;
-//        var roles = availableRoles.stream()
-//                .filter(role -> role.getSubgroup().equals(finalSubgroup))
-//                .toList();
-//
-//        System.out.println(gamePlayer.getId() + " " + roles);
-//
-//        return CollectionUtils.getRandomElement(roles);
-//    }
-
     public SequencedMap<String, Double> getSortedRoles(SCPGamePlayer gamePlayer) {
         var matches = gamePlayer.getMatches();
         var roleDataMap = gamePlayer.getRoleDataMap();
@@ -140,7 +55,7 @@ public class LobbyRoleService extends RoleService {
             var group = role.getGroup();
             var subgroup = role.getSubgroup();
 
-            var roleData = roleDataMap.computeIfAbsent(name, vv -> new RoleData());
+            var roleData = roleDataMap.computeIfAbsent(name, _ -> new RoleData());
 
             var lastIndex = matches.indexOf(roleData.getLastMatchId());
             if (lastIndex == -1) lastIndex = 0;

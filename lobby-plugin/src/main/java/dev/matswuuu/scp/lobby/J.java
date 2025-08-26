@@ -39,7 +39,6 @@ public class J {
         }
 
         player.sendMessage(ChatColor.RED + "Привет! На данный момент SCP находится на стадии переписывания и обновления");
-        player.sendMessage(ChatColor.RED + "На этом сервере переодически будут выходить переписанные или бета механики");
         player.sendMessage(ChatColor.YELLOW + "Следить на новостями можно в " + ChatColor.GREEN + "https://discord.gg/pMTgX5Sjur");
         player.sendMessage(ChatColor.YELLOW + "А также в " + ChatColor.GREEN + "https://t.me/cristalixscp");
     }

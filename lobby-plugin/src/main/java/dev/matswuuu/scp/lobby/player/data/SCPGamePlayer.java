@@ -3,6 +3,7 @@ package dev.matswuuu.scp.lobby.player.data;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
+import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.sprukkit.multiarena.player.SessionGamePlayer;
 import lombok.*;

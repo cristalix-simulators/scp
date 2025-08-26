@@ -2,6 +2,7 @@ package dev.matswuuu.scp.lobby.cosmetics.listener;
 
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.role.LobbyRoleService;
+import dev.matswuuu.scp.plugin.util.MetadataKey;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.queue.event.PlayerJoinQueueEvent;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
@@ -21,9 +22,9 @@ public class PlayerJoinQueueCosmeticsEventListener
         var gamePlayer = GamePlayerUtil.<SCPGamePlayer>getGamePlayer(player);
         var metadata = event.getTransferMetadata();
 
-        var selectedCosmetics = gamePlayer.getCosmetics().getSelected();
-        var json = GlobalSerializers.toJson(selectedCosmetics);
-        metadata.put("scp.cosmetics", json);
+        var cosmetics = gamePlayer.getCosmetics();
+        var json = GlobalSerializers.toJson(cosmetics);
+        metadata.put(MetadataKey.COSMETICS, json);
     }
 
 }

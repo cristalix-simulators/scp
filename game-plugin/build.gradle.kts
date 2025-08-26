@@ -8,6 +8,9 @@ plugins {
 java {
     targetCompatibility = JavaVersion.VERSION_21
     sourceCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 ext {
@@ -41,7 +44,7 @@ tasks {
     jar {
         dependsOn(":commons-plugin:jar")
 
-        from(configurations.getByName("runtimeClasspath").map {
+        from(configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         })
 

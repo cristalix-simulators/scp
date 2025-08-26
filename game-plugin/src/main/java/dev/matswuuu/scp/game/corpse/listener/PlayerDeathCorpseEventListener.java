@@ -1,6 +1,5 @@
-package dev.matswuuu.scp.game.player.listener;
+package dev.matswuuu.scp.game.corpse.listener;
 
-import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.game.corpse.CorpseService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -9,14 +8,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
-import org.bukkit.Material;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-import ru.cristalix.core.p13n.IP13nService;
-import ru.cristalix.core.permissions.IPermissionService;
-
-import java.util.UUID;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

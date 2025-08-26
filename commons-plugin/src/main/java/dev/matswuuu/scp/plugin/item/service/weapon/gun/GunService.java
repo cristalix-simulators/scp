@@ -9,6 +9,7 @@ import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.item.data.weapon.gun.ShotBullet;
 import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
+import dev.matswuuu.scp.plugin.util.EntityUtil;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.scp.util.Constant;
@@ -18,10 +19,14 @@ import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.Entity;
+import net.minecraft.server.v1_12_R1.Vec3D;
 import org.bukkit.*;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftLivingEntity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -68,7 +73,7 @@ public class GunService {
             var shooter = bullet.getShooter();
             var gun = bullet.getGun();
             var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
-            var maxDistance = NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE);
+            var maxDistance = Math.pow(NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE), 2);
             var direction = bullet.getDirection();
             var stepSize = direction.length() / 10;
 
@@ -76,12 +81,13 @@ public class GunService {
             var location = startLocation.clone();
 
             while (canPass(location) &&
-                    startLocation.distanceSquared(location) < maxDistance * maxDistance) {
+                    startLocation.distanceSquared(location) < maxDistance) {
                 location.add(direction.clone().normalize().multiply(stepSize));
 
                 try {
                     var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
                             .filter(p -> !p.getUniqueId().equals(shooter))
+                            .filter(p -> hasLineOfSight(((CraftLivingEntity) p).getHandle(), location))
                             .findFirst()
                             .orElse(null);
                     if (target != null) {
@@ -97,6 +103,16 @@ public class GunService {
         }
 
         shotBullets.clear();
+    }
+
+    private boolean hasLineOfSight(Entity entity, Location location) {
+        return entity.world.rayTrace(
+                new Vec3D(entity.locX, entity.locY + entity.getHeadHeight(), entity.locZ),
+                new Vec3D(location.getX(), location.getY(), location.getZ()),
+                false,
+                true,
+                false
+        ) == null;
     }
 
     public void instantShoot(SCPPlayer gamePlayer, ItemStack gun) {

@@ -1,7 +1,9 @@
-package dev.matswuuu.scp.hud;
+package dev.matswuuu.scp.hud.tab;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
+import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.network.NetworkPlayerInfo;
 import gg.cristalix.i18n.I18n;

@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.map.door.DoorState;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.damage.DamageService;
@@ -67,7 +68,6 @@ public class SCP106Manager implements GameLifecycle {
     DamageService damageService;
     SchedulerService schedulerService;
     CooldownService cooldownService;
-    SprukkitArenaController<SprukkitArena> arenaController;
     AbstractSpringPlugin plugin;
 
     @NonFinal
@@ -165,7 +165,7 @@ public class SCP106Manager implements GameLifecycle {
                 .filter(e -> e.getValue().isInZone(playerV3))
                 .map(Map.Entry::getKey)
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Zone for player %S not found".formatted(player.getUniqueId())));
+                .orElseThrow(() -> new IllegalStateException("Zone for player %s not found".formatted(player.getUniqueId())));
         NBTUtils.setString(player, LAST_ZONE_KEY, zone);
 
         GameUtil.hidePlayers(plugin, arena, player);
@@ -204,7 +204,7 @@ public class SCP106Manager implements GameLifecycle {
         var location = MCUtil.toLocation(MCUtil.getNMSWorld(player), blockPosition);
 
         // todo: check if it is door
-        if (location.getBlock().getType() == Material.IRON_BLOCK) {
+        if (location.getBlock().getType() == DoorState.CLOSED.getMaterial()) {
             packet.block = Block.getByCombinedId(0);
         }
     }

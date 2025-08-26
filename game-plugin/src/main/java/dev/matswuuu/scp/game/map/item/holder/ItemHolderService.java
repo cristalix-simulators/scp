@@ -51,6 +51,7 @@ public class ItemHolderService implements GameLifecycle {
                 .location(blockLocation)
                 .label(SCPi18n.SCP_GAME_ITEM_HOLDER_TAKE)
                 .centerLabelText(true)
+                .alignYawToPlayer(true)
                 .build();
         wada.getStructureManager().add(interactableStructure);
         structure.setInteractableStructure(interactableStructure);

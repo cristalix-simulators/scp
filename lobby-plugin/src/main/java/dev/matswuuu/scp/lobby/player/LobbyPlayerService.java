@@ -59,5 +59,17 @@ public class LobbyPlayerService implements SessionPlayerService {
                 .build();
         wada.getHudManager().enableHudElement(lobbyHud, gamePlayer.getPlayer());
     }
+    
+    public void addXp(SCPGamePlayer gamePlayer, int xp) {
+        var newXp = gamePlayer.getXp() + xp;
+        gamePlayer.setXp(newXp);
+        updateHud(gamePlayer);
+    }
+
+    public void addCoins(SCPGamePlayer gamePlayer, int coins) {
+        var newCoins = gamePlayer.getCoins() + coins;
+        gamePlayer.setCoins(newCoins);
+        updateHud(gamePlayer);
+    }
 
 }

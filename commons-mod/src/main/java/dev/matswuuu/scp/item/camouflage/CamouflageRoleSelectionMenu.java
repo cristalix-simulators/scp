@@ -66,8 +66,8 @@ public class CamouflageRoleSelectionMenu extends GuiScreenResize<CarvedRectangle
                 .setTooltip(String.format(I18nPattern.ROLE_NAME, name));
 
         roleElement.registerEvent(ButtonLeftActionEvent.class, event -> {
-            ModTransferManager.get().send(SCPChannel.CAMOUFLAGE_SELECTION_CHOOSE,
-                    JsonUtils.GSON.toJson(new CamouflageSelectionChoosePayload(name)));
+            val payload = new CamouflageSelectionChoosePayload(name);
+            MessageService.get().sendJson(SCPChannel.CAMOUFLAGE_SELECTION_CHOOSE, payload);
             close();
         });
 

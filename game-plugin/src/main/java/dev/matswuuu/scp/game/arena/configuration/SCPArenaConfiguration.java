@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game.arena.configuration;
 import com.google.common.reflect.TypeToken;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.map.GameMapService;
+import dev.matswuuu.scp.plugin.util.MetadataKey;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import jakarta.validation.constraints.NotBlank;
@@ -49,12 +50,12 @@ public class SCPArenaConfiguration {
             } else {
                 var playerMetadata = getPlayerMetadata(arenaData);
                 var playerMap = playerMetadata.entrySet().stream()
-                        .filter(e -> e.getValue().containsKey("scp.chosenMap"))
+                        .filter(e -> e.getValue().containsKey(MetadataKey.CHOSEN_MAP))
                         .findFirst()
                         .orElse(null);
                 if (playerMap != null) {
                     var playerId = playerMap.getKey();
-                    mapPath = playerMap.getValue().get("scp.chosenMap");
+                    mapPath = playerMap.getValue().get(MetadataKey.CHOSEN_MAP);
                     log.info("Using chosen map {} from {}", mapPath, playerId);
                 } else {
                     log.warn("Map path is not set, using default: {}", defaultMap);

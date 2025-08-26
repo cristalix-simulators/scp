@@ -1,0 +1,33 @@
+package dev.matswuuu.scp.game.role.reborn;
+
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.experimental.FieldDefaults;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class WaveRebornData {
+
+    final Map<String, Double> probabilityMap = new HashMap<>();
+
+    long nextWaveTime;
+
+    // MTF
+    int dealtSCPDamage;
+
+    // Chaos
+    Map<UUID, Long> officeStayTime;
+    boolean reachedOffice;
+    boolean reachedStreet;
+
+    public String getRebornGroup() {
+        var e = Collections.max(probabilityMap.entrySet(), Map.Entry.comparingByValue());
+        return e.getKey();
+    }
+
+}

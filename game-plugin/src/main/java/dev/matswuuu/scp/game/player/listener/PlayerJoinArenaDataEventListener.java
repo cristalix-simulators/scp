@@ -7,7 +7,9 @@ import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.cosmetics.CosmeticsService;
+import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.role.RoleService;
+import dev.matswuuu.scp.plugin.util.MetadataKey;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerJoinArenaEvent;
 import lombok.AccessLevel;
@@ -30,11 +32,11 @@ public class PlayerJoinArenaDataEventListener
     CosmeticsService cosmeticsService;
 
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
-        var chosenRole = ProfileUtil.getProperties(profile, "scp.chosenRole");
+        var chosenRole = ProfileUtil.getProperties(profile, MetadataKey.CHOSEN_ROLE);
         if (chosenRole == null) {
-            var jsonRoles = ProfileUtil.getProperties(profile, "scp.roles");
+            var jsonRoles = ProfileUtil.getProperties(profile, MetadataKey.ROLES);
             var roles = GlobalSerializers.<List<String>>fromJson(
-                    jsonRoles, new TypeReference<List<String >>() {}.getType());
+                    jsonRoles, new TypeReference<List<String>>(){}.getType());
             scpPlayer.setAvailableRoles(roles);
         } else {
             scpPlayer.setRole(roleService.getRole(chosenRole));
@@ -42,12 +44,11 @@ public class PlayerJoinArenaDataEventListener
     }
 
     private void setCosmetics(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
-        var json = ProfileUtil.getProperties(profile, "scp.cosmetics");
-        Map<CosmeticsType, String> cosmetics = GlobalSerializers.fromJson(json,
-                new TypeToken<Map<CosmeticsType, String>>() {}.getType());
+        var json = ProfileUtil.getProperties(profile, MetadataKey.COSMETICS);
+        var cosmetics = GlobalSerializers.fromJson(json, CosmeticsData.class);
         scpPlayer.setCosmetics(cosmetics);
 
-        for (var itemName : cosmetics.values()) {
+        for (var itemName : cosmetics.getSelected().values()) {
             cosmeticsService.equipItem(scpPlayer, itemName);
         }
     }

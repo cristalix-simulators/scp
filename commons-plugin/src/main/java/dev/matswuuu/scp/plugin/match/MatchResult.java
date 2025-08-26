@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.entity.match;
+package dev.matswuuu.scp.plugin.match;
 
 public enum MatchResult {
     WIN,

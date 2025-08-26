@@ -35,6 +35,10 @@ public class GameScpPlugin extends AbstractSpringPlugin {
         ((AttributeRanged) GenericAttributes.maxHealth).b = Double.MAX_VALUE;
         SpigotConfig.maxHealth = Double.MAX_VALUE;
         MinecraftServer.DISABLE_TIME_UPDATE = true;
+        var propertyManager = DedicatedServer.SERVER.getPropertyManager();
+        // Disabling spawn protection, so players without op could be able
+        // to call PlayerInteractEvent when right click block with no item
+        propertyManager.setProperty("spawn-protection", 0);
     }
 
 }

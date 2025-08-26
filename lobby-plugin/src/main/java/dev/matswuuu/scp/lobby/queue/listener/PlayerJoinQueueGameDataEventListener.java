@@ -2,6 +2,7 @@ package dev.matswuuu.scp.lobby.queue.listener;
 
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.role.LobbyRoleService;
+import dev.matswuuu.scp.plugin.util.MetadataKey;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.queue.event.PlayerJoinQueueEvent;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
@@ -28,14 +29,14 @@ public class PlayerJoinQueueGameDataEventListener
         var chosenRole = gamePlayer.getChosenRole();
         if (chosenRole == null) {
             var roles = roleService.getSortedRoles(gamePlayer).keySet();
-            metadata.put("scp.roles", GlobalSerializers.toJson(roles));
+            metadata.put(MetadataKey.ROLES, GlobalSerializers.toJson(roles));
         } else {
-            metadata.put("scp.chosenRole", chosenRole);
+            metadata.put(MetadataKey.CHOSEN_ROLE, chosenRole);
         }
 
         var chosenMap = gamePlayer.getChosenMap();
         if (chosenMap != null) {
-            metadata.put("scp.chosenMap", chosenMap);
+            metadata.put(MetadataKey.CHOSEN_MAP, chosenMap);
         }
     }
 

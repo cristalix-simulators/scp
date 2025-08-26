@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.game.util;
 
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
@@ -21,6 +23,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.function.Predicate;
 
 @UtilityClass
@@ -118,6 +121,30 @@ public class GameUtil {
             p.hidePlayer(plugin, player);
             player.hidePlayer(plugin, p);
         }
+    }
+
+    public List<SCPSessionPlayer> getAlive(SCPArena arena, String group) {
+        return arena.<SCPSessionPlayer>getArenaPlayers().stream()
+                .filter(p -> isAlive(p.getPlayer()))
+                .filter(p -> p.getRole().getGroup().equals(group))
+                .toList();
+    }
+
+    public Multimap<String, SCPSessionPlayer> getAlive(SCPArena arena) {
+        var multimap = HashMultimap.<String, SCPSessionPlayer>create();
+        for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+            if (!isAlive(player.getPlayer())) continue;
+            var group = player.getRole().getGroup();
+            multimap.put(group, player);
+        }
+        return multimap;
+    }
+
+    public List<SCPSessionPlayer> getDead(SCPArena arena, String group) {
+        return arena.<SCPSessionPlayer>getArenaPlayers().stream()
+                .filter(p -> !isAlive(p.getPlayer()))
+                .filter(p -> p.getRole().getGroup().equals(group))
+                .toList();
     }
 
 }

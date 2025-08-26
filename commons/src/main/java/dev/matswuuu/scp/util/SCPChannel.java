@@ -54,6 +54,9 @@ public class SCPChannel {
     public final String ITEM_SELECT_MENU_OPEN = registerChannel(DELIMITER + "item-sel-open");
     public final String ITEM_SELECT = registerChannel(DELIMITER + "item-select");
 
+    // Game
+    public final String UPDATE_TAB = registerChannel(DELIMITER + "tab");
+
     // ======= Cosmetics =======
     // Common
     public final String COSMETICS_PARTICLES_ADD = registerChannel(DELIMITER + "cms-part-add");

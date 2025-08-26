@@ -91,6 +91,22 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_HUD_SCP_049_REVIVAL = "scp.game.hud.scp-049-revival";
 
+    public static final String SCP_GAME_STATISTICS_KILLS = "scp.game.statistics.KILLS";
+
+    public static final String SCP_GAME_STATISTICS_DEATHS = "scp.game.statistics.DEATHS";
+
+    public static final String SCP_GAME_STATISTICS_DEALT_DAMAGE = "scp.game.statistics.DEALT_DAMAGE";
+
+    public static final String SCP_GAME_STATISTICS_RECEIVED_DAMAGE = "scp.game.statistics.RECEIVED_DAMAGE";
+
+    public static final String SCP_GAME_STATISTICS_PLAYTIME = "scp.game.statistics.PLAYTIME";
+
+    public static final String SCP_GAME_END_CHAOS = "scp.game.end.chaos";
+
+    public static final String SCP_GAME_END_MTF = "scp.game.end.mtf";
+
+    public static final String SCP_GAME_END_SCP = "scp.game.end.scp";
+
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 
     public static final String SCP_GAME_TIMER_PLAYER_JOIN = "scp.game.timer.player-join";

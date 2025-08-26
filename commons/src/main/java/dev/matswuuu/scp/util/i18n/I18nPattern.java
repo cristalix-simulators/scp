@@ -13,10 +13,13 @@ public class I18nPattern {
     public final String ROLE_GROUP = "scp.role.group.%s.localized-name";
     public final String ROLE_NAME = "scp.role.%s.localized-name";
 
+    // Game
+    public final String STATISTICS_NAME = "scp.game.statistics.%s";
+    public final String GAME_END_SCREEN = "scp.game.end.%s";
+
     // Lobby
     public final String COSMETICS_CATEGORY_NAME = "scp.lobby.cosmetics.category.%s.localized-name";
     public final String COSMETICS_CATEGORY_DESCRIPTION = "scp.lobby.cosmetics.category.%s.description";
     public final String COSMETICS_ITEM_NAME = "scp.lobby.cosmetics.item.%s";
-    public final String COSMETICS_ITEM_STATE = "scp.lobby.cosmetics.state.%s";
 
 }

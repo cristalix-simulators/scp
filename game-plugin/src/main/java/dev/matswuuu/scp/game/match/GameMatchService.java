@@ -1,31 +1,43 @@
 package dev.matswuuu.scp.game.match;
 
-import dev.matswuuu.scp.plugin.entity.match.MatchData;
+import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.plugin.match.MatchData;
+import dev.matswuuu.scp.plugin.match.MatchPlayerData;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GameMatchService {
 
-    Map<UUID, MatchData> currentMatches = new HashMap<>();
     IRealmService realmService;
 
-    public void startMatch(UUID arenaId) {
-        var matchData = new MatchData();
-        matchData.setRealm(realmService.getCurrentRealmInfo().getRealmId().getRealmName());
-        matchData.setStartTime(System.currentTimeMillis());
-        currentMatches.put(arenaId, matchData);
+    @Value("${scp.version}")
+    String version;
 
-//        Arena
+    public MatchData getMatchData(SCPArena arena) {
+        var players = arena.getAllPlayerMap().values().stream()
+                .map(v -> (SCPSessionPlayer) v)
+                .map(v -> new MatchPlayerData(v.getId(), v.getAllRoles(), v.getStatisticsMap(), v.getResult()))
+                .collect(Collectors.toMap(MatchPlayerData::id, v -> v));
+        return MatchData.builder()
+                .realm(realmService.getCurrentRealmInfo().getRealmId().getRealmName())
+                .version(version)
+                .players(players)
+                .startTime(arena.getInitializationTime())
+                .endTime(System.currentTimeMillis())
+                .build();
     }
 
 }

@@ -29,6 +29,7 @@ public class PlayerDeathGameModeEventListener
     public void onEvent(PlayerDeathEvent event) {
         var player = event.getEntity();
         player.setGameMode(GameMode.SPECTATOR);
+        player.setFlySpeed(0.2F);
 
         var world = player.getWorld();
         for (var stack : event.getDrops()) {

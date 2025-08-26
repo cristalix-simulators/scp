@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.map.configuration.scheme;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import dev.matswuuu.scp.game.map.WorldObject;
 import dev.matswuuu.scp.game.map.annotation.StructureType;
 import dev.matswuuu.scp.game.map.configuration.Anchor;
 import dev.matswuuu.scp.game.map.configuration.scheme.door.DoorScheme;
@@ -60,7 +61,7 @@ public class MapScheme {
     Set<Anchor> anchors;
     @Builder.Default
     @NotNull
-    Map<String, Set<Vector>> spawnPoints = Map.of();
+    Map<String, List<SpawnPoint>> spawnPoints = Map.of();
     @Builder.Default
     @NotNull
     Set<MapItem> items = Set.of();

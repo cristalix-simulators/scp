@@ -31,8 +31,6 @@ public class CancellablePlayerEventListener<T extends PlayerEvent & Cancellable>
             PlayerBucketFillEvent.class,
             PlayerEditBookEvent.class,
             PlayerFishEvent.class,
-            PlayerInteractEntityEvent.class,
-            PlayerInteractAtEntityEvent.class,
             PlayerItemConsumeEvent.class,
             PlayerItemDamageEvent.class,
             PlayerItemMendEvent.class,

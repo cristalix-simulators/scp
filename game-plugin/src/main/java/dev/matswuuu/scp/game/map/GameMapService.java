@@ -9,6 +9,7 @@ import dev.matswuuu.scp.game.map.configuration.scheme.GameScheme;
 import dev.matswuuu.scp.game.map.configuration.scheme.MapScheme;
 import dev.matswuuu.scp.game.map.configuration.structure.GameMap;
 import dev.matswuuu.scp.game.map.configuration.structure.MapStructure;
+import dev.matswuuu.scp.game.map.item.MapItemService;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.sprukkit.annotation.scheduling.UnsafeBukkitSync;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
@@ -20,13 +21,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.WorldChunkManager;
 import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -64,7 +68,7 @@ public class GameMapService {
     private static final String HTTPS = "https";
     private static final String HTTP = "http";
 
-    ItemService itemService;
+    MapItemService mapItemService;
     IMapService mapService;
     @Lazy
     SprukkitArenaController<SprukkitArena> arenaController;
@@ -144,24 +148,6 @@ public class GameMapService {
         return load(path, GameMap.class);
     }
 
-    private void spawnItems(MapStructure<?> structure) {
-        var scheme = structure.getScheme();
-        var face = structure.getFace();
-        var pivot = scheme.getPivot();
-        var location = structure.getLocation();
-
-        for (var mapItem : scheme.getItems()) {
-            var item = mapItem.getItem();
-            var probability = item.getProbability();
-            if (RandomUtils.nextDouble(0, 1) > probability) continue;
-
-            var pos = mapItem.getRotatedPos(pivot, face);
-            var itemLoc = location.toCenterLocation().add(pos);
-            var itemStack = itemService.getItemStack(item.getItemId());
-            itemLoc.getWorld().dropItem(itemLoc, itemStack);
-        }
-    }
-
     @UnsafeBukkitSync
     public CompletableFuture<GameMap> loadMap(SCPArena arena, GameMap gameMap, Location targetLocation) {
         var gameScheme = getGameScheme(gameMap.getSchemePath());
@@ -194,7 +180,7 @@ public class GameMapService {
                     var targetLoc = structure.getLocation();
                     var copiedBlocks = WorldUtil.copyBlocks(sourceLoc1, sourceLoc2, sourcePivot, targetLoc);
 
-                    spawnItems(structure);
+                    mapItemService.spawnItems(structure);
 
                     if (!scheme.isAllowIntersection()) {
                         if (!Collections.disjoint(allBlocks, copiedBlocks)) {

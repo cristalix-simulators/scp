@@ -1,0 +1,64 @@
+scp:
+  reborn:
+#    wave-time: 5m
+    wave-time: 10s
+    teleport-wait-time: 15s
+    invulnerability-time: 5s
+    visibility-wait-time: 15s
+    min-percent: 0.1
+    base-percent:
+      mtf: 0.5
+      chaos: 0.5
+    role-percent:
+      mtf:
+        spy-chaos: 0.1
+        time-traveller: 0.1
+        marauder: 0.05
+        rifleman: 0.05
+        repressor: 0.05
+
+        scp-173: 0.2
+        scp-939: 0.2
+        scp-049: 0.2
+        scp-049-2-0: 0.05
+        scp-049-2-1: 0.05
+        scp-049-2-2: 0.05
+        scp-096: 0.2
+        scp-106: 0.2
+        scp-035: 0.2
+      chaos:
+        complex-guard: 0.05
+        specialist: 0.05
+        private: 0.05
+        sergeant: 0.05
+        captain: 0.05
+    tied-percent:
+      mtf:
+        d-class: 0.05
+      chaos:
+        scientist: 0.05
+    tied-escaped-percent:
+      mtf:
+        d-class: 0.1
+      chaos:
+        scientist: 0.1
+
+    reborn-fee:
+      mtf: 0.05
+      chaos: 0.05
+
+    scp-damage: 1000
+    scp-damage-percent: 0.1
+
+    office-stay-time: 10s
+    office-reach-percent: 0.1
+    street-reach-percent: 0.1
+
+    mtf-reborn-wave:
+      captain: 1
+      private: 3
+      sergeant: -1
+    chaos-reborn-wave:
+      marauder: 2
+      rifleman: 2
+      repressor: 1
