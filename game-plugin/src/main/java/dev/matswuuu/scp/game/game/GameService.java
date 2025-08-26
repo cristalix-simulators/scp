@@ -89,7 +89,7 @@ public class GameService {
         arenaController.scheduleCloseArena(arena, 10 * 20);
 
         var matchData = matchService.getMatchData(arena);
-        System.out.println(matchData);
+        matchService.sendMatchData(matchData);
     }
 
     private void updatePlayers(SCPArena arena) {

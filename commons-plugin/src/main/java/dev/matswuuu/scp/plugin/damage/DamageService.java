@@ -15,6 +15,8 @@ import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.DamageSource;
 import net.minecraft.server.v1_12_R1.EntityLiving;
 import net.minecraft.server.v1_12_R1.PacketPlayOutAnimation;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftIronGolem;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftLivingEntity;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -58,10 +60,9 @@ public class DamageService {
             }
         }
 
-        if (knockback) {
+        if (knockback || !(target instanceof CraftPlayer craftPlayer)) {
             target.damage(damage, damager);
         } else {
-            var craftPlayer = (CraftPlayer) target;
             var nmsPlayer = craftPlayer.getHandle();
 
             var health = target.getHealth() - damage;

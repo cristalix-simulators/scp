@@ -4,11 +4,13 @@ import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.match.MatchData;
 import dev.matswuuu.scp.plugin.match.MatchPlayerData;
+import dev.matswuuu.scp.plugin.match.packet.SaveMatchDataPackage;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.HashMap;
@@ -22,6 +24,7 @@ import java.util.stream.Collectors;
 public class GameMatchService {
 
     IRealmService realmService;
+    ISocketClient socketClient;
 
     @Value("${scp.version}")
     String version;
@@ -38,6 +41,10 @@ public class GameMatchService {
                 .startTime(arena.getInitializationTime())
                 .endTime(System.currentTimeMillis())
                 .build();
+    }
+
+    public void sendMatchData(MatchData matchData) {
+        socketClient.write(new SaveMatchDataPackage(matchData));
     }
 
 }

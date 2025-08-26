@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.lobby;
 
+import dev.matswuuu.scp.lobby.player.repository.SCPGamePlayerMongoRepository;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;

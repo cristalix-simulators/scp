@@ -1,10 +1,8 @@
-package dev.matswuuu.scp.plugin.security.hardware.data;
+package dev.matswuuu.scp.lobby.twink.data;
 
 import dev.matswuuu.twindetector.ClientHardwareData;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;

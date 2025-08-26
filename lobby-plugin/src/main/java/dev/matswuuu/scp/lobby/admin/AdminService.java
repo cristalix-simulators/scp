@@ -51,7 +51,7 @@ public class AdminService {
                 var roleDataMap = gamePlayer.getRoleDataMap();
                 for (var roleName : availableRoles) {
                     var role = roleService.getRole(roleName);
-                    var roleData = roleDataMap.getOrDefault(roleName, new dev.matswuuu.scp.lobby.player.data.RoleData());
+                    var roleData = roleDataMap.computeIfAbsent(roleName, _ -> new dev.matswuuu.scp.lobby.player.data.RoleData());
                     var data = RoleData.builder()
                             .roleGroup(role.getGroup())
                             .roleName(role.getName())

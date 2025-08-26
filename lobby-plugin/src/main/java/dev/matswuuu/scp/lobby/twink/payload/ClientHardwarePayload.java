@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.security.hardware.payload;
+package dev.matswuuu.scp.lobby.twink.payload;
 
 import dev.matswuuu.sprukkit.message.annotations.JsonPayload;
 import dev.matswuuu.twindetector.ClientHardwareData;

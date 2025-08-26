@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.lobby.player;
 
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
-import dev.matswuuu.scp.lobby.player.data.TopDataKey;
+import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,7 @@ public class LobbyPlaytimeScheduled {
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.MINUTES)
     public void update() {
         for (var gamePlayer : gamePlayerService.<SCPGamePlayer>getOnlineGamePlayers()) {
-            playerService.addStatistics(gamePlayer, TopDataKey.LOBBY_PLAYTIME, MILLIS);
+            playerService.addStatistics(gamePlayer, StatisticsKey.LOBBY_PLAYTIME, MILLIS);
         }
     }
 

@@ -1,9 +1,9 @@
 package dev.matswuuu.scp.lobby.player;
 
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
-import dev.matswuuu.scp.lobby.player.data.TopDataKey;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
+import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.statistic.StatisticService;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.Wada;
@@ -26,7 +26,7 @@ public class LobbyPlayerService implements SessionPlayerService {
     StatisticService statisticService;
     Wada wada;
 
-    public void addStatistics(SCPGamePlayer gamePlayer, TopDataKey key, long value) {
+    public void addStatistics(SCPGamePlayer gamePlayer, StatisticsKey key, long value) {
         var topData = gamePlayer.getTopData();
         topData.merge(key, value, Long::sum);
         statisticService.addStatistic(gamePlayer.getId(), key.name(), value);

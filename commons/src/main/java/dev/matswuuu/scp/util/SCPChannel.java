@@ -12,7 +12,7 @@ public class SCPChannel {
     public static final String NAMESPACE = "scp";
     public static final String DELIMITER = NAMESPACE + ":";
 
-    public final String CLIENT_INFO = registerChannel(DELIMITER + "info");
+    public final String CLIENT_INFO = registerChannel("mtsw:info");
 
     public final String TIMER_UPDATE = registerChannel(DELIMITER + "timer-update");
 

@@ -25,7 +25,7 @@ public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer {
      */
     Map<String, RoleData> roleDataMap = new HashMap<>();
     Set<String> roles = new HashSet<>();
-    Map<TopDataKey, Long> topData = new EnumMap<>(TopDataKey.class);
+    Map<StatisticsKey, Long> topData = new EnumMap<>(StatisticsKey.class);
     CosmeticsData cosmetics = new CosmeticsData();
 
     int coins;

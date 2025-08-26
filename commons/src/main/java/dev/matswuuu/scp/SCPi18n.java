@@ -529,6 +529,12 @@ public final class SCPi18n {
 
     public static final String SCP_TOP_MENU_FIELDS_KILLS = "scp.top.menu.fields.kills";
 
+    public static final String SCP_TOP_MENU_FIELDS_DEATHS = "scp.top.menu.fields.deaths";
+
+    public static final String SCP_TOP_MENU_FIELDS_DEALT_DAMAGE = "scp.top.menu.fields.dealt-damage";
+
+    public static final String SCP_TOP_MENU_FIELDS_RECEIVED_DAMAGE = "scp.top.menu.fields.received-damage";
+
     public static final String SCP_TOP_MENU_FIELDS_PLAYTIME = "scp.top.menu.fields.playtime";
 
     public static final String SCP_TOP_MENU_FIELDS_LOBBY_PLAYTIME = "scp.top.menu.fields.lobby-playtime";

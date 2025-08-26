@@ -19,6 +19,9 @@
           "wins": "Побед",
           "loses": "Поражений",
           "kills": "Убийств",
+          "deaths": "Смертей",
+          "dealt-damage": "Нанесено урона",
+          "received-damage": "Получено урона",
           "playtime": "Времени в игре",
           "lobby-playtime": "Времени в лобби"
         },
