@@ -37,23 +37,6 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class J {
 
-    ClientHardwareService clientHardwareService;
-
-    public void update() {
-        var playersIds = Bukkit.getOnlinePlayers().stream()
-                .map(v -> v.getPlayer().getUniqueId())
-                .toArray(UUID[]::new);
-        if (playersIds.length < 2) return;
-
-        var options = ClientHardwareService.ComparingOptions.builder()
-                .cpu(true)
-                .gpu(true)
-                .platform(true)
-                .hardwareAddress(true)
-                .build();
-        System.out.println("Twink probability: " + clientHardwareService.getTwinkMatch(options, playersIds) * 100 + "%");;
-    }
-
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void on(PlayerPostJoinEvent event) {
         var player = event.getPlayer();
@@ -65,14 +48,6 @@ public class J {
         player.sendMessage(ChatColor.RED + "Привет! На данный момент SCP находится на стадии переписывания и обновления");
         player.sendMessage(ChatColor.YELLOW + "Следить на новостями можно в " + ChatColor.GREEN + "https://discord.gg/pMTgX5Sjur");
         player.sendMessage(ChatColor.YELLOW + "А также в " + ChatColor.GREEN + "https://t.me/cristalixscp");
-    }
-
-    @GenericEventHandler
-    public void o(AsyncPlayerChatEvent event) {
-        if (event.getMessage().equals("upd") && event.getPlayer().getName().equals("matswuuu")) {
-            update();
-            event.setCancelled(true);
-        }
     }
 
 }

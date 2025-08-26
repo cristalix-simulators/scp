@@ -51,7 +51,8 @@ public class ClientHardwareServiceImpl implements ClientHardwareService {
     @CachePut(value = "hardware", key = "#playerId")
     @Override
     public void saveClientData(UUID playerId, ClientHardwareData data) {
-        data.getResourcePacks().clear(); // not for now
+        // TODO: Add check logic for uniqueness
+        data.getResourcePacks().clear();
 
         var entity = mongoTemplate.findById(playerId, ClientHardwareEntity.class);
         if (entity == null) entity = new ClientHardwareEntity(playerId);
