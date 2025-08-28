@@ -27,6 +27,7 @@ public class LobbyPlayerService implements SessionPlayerService {
     Wada wada;
 
     public void addStatistics(SCPGamePlayer gamePlayer, StatisticsKey key, long value) {
+        if (value == 0) return;
         var topData = gamePlayer.getTopData();
         topData.merge(key, value, Long::sum);
         statisticService.addStatistic(gamePlayer.getId(), key.name(), value);

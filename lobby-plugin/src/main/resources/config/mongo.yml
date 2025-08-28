@@ -15,6 +15,7 @@ spring:
 
 mongodb:
   hardware:
+    enable: true
     host: "db2.hive.c7x.dev"
     port: 27017
     additional-hosts:

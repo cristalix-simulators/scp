@@ -1,0 +1,16 @@
+{
+  "scp": {
+    "lobby": {
+      "menu": {
+        "match": {
+          "title": "Активные игры",
+          "info-title": "Информация",
+          "spectate-tooltip": "Наблюдать за игрой",
+          "info-tooltip": "Посмотреть информацию о игре",
+          "no-matches": "Нет активных игр",
+          "player-role": "%s - %a"
+        }
+      }
+    }
+  }
+}

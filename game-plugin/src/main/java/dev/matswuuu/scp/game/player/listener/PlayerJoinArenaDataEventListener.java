@@ -59,6 +59,7 @@ public class PlayerJoinArenaDataEventListener
         var playerProfile = player.getPlayerProfile();
         var arena = event.getArena();
         var scpPlayer = arena.<SCPSessionPlayer>getArenaPlayer(player.getUniqueId());
+        if (scpPlayer == null) return; // If player is spectator
 
         setRole(scpPlayer, playerProfile);
         setCosmetics(scpPlayer, playerProfile);

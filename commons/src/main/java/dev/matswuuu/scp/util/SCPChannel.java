@@ -71,7 +71,10 @@ public class SCPChannel {
     public final String COSMETICS_EQUIP = registerChannel(DELIMITER + "cms-equ");
     public final String COSMETICS_REMOVE = registerChannel(DELIMITER + "cms-rem");
 
+    // ======= Match =======
+    public final String MATCH_MENU_OPEN = registerChannel(DELIMITER + "match-open");
 
+    // ======= Admin =======
     public final String ADMIN_PANEL_OPEN = registerChannel(DELIMITER + "adm-open");
     public final String ROLE_INVENTORY_OPEN = registerChannel(DELIMITER + "role-inv");
 

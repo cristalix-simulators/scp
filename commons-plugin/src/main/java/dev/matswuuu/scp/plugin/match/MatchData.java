@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.plugin.match;
 
+import dev.matswuuu.scp.plugin.map.GameMapData;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.Id;
@@ -22,14 +23,23 @@ public class MatchData {
     @Field("_id")
     @Id
     long id;
+    UUID arenaId;
     String realm;
     String version;
+    GameMapData mapData;
     Map<UUID, MatchPlayerData> players;
+    WarheadState warheadState;
     long startTime;
     long endTime;
 
     public long getDuration() {
         return endTime - startTime;
+    }
+
+    public enum WarheadState {
+        DISABLED,
+        ACTIVATED,
+        DETONATED
     }
 
 }

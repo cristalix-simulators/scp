@@ -97,7 +97,8 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         }
 
         var player = event.getPlayer();
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        var scpPlayer = GamePlayerUtil.findGamePlayer(player, SCPSessionPlayer.class);
+        if (scpPlayer == null) return;
         var data = players.get(scpPlayer.getId());
         if (data == null) return;
 

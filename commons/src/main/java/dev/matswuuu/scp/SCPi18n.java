@@ -395,6 +395,8 @@ public final class SCPi18n {
 
     public static final String SCP_MAP_ELEVATOR_CHOOSE_FLOOR = "scp.map.elevator.choose-floor";
 
+    public static final String SCP_MAP_TEST_LOCALIZED_NAME = "scp.map.test.localized-name";
+
     public static final String SCP_LOBBY_QUEUE_BANNER = "scp.lobby.queue.banner";
 
     public static final String SCP_LOBBY_QUEUE_TITLE = "scp.lobby.queue.title";
@@ -442,6 +444,18 @@ public final class SCPi18n {
     public static final String SCP_LOBBY_MENU_ADMIN_ROLE_LIST = "scp.lobby.menu.admin.role-list";
 
     public static final String SCP_LOBBY_MENU_ADMIN_ROLE_PRIORITY = "scp.lobby.menu.admin.role-priority";
+
+    public static final String SCP_LOBBY_MENU_MATCH_TITLE = "scp.lobby.menu.match.title";
+
+    public static final String SCP_LOBBY_MENU_MATCH_INFO_TITLE = "scp.lobby.menu.match.info-title";
+
+    public static final String SCP_LOBBY_MENU_MATCH_SPECTATE_TOOLTIP = "scp.lobby.menu.match.spectate-tooltip";
+
+    public static final String SCP_LOBBY_MENU_MATCH_INFO_TOOLTIP = "scp.lobby.menu.match.info-tooltip";
+
+    public static final String SCP_LOBBY_MENU_MATCH_NO_MATCHES = "scp.lobby.menu.match.no-matches";
+
+    public static final String SCP_LOBBY_MENU_MATCH_PLAYER_ROLE = "scp.lobby.menu.match.player-role";
 
     public static final String SCP_TUTORIAL_NPC_LOCALIZED_NAME = "scp.tutorial-npc.localized-name";
 

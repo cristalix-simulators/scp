@@ -1,5 +1,11 @@
 {
-  "schemePath": "classpath:///config/rooms/test-scheme.json",
+  "data": {
+    "schemeData": {
+      "name": "test",
+      "path": "classpath:///config/rooms/test-scheme.json",
+      "previewImagePath": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png"
+    }
+  },
   "layers": [
     {
       "value": "light-zone",

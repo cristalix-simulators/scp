@@ -6,12 +6,14 @@ import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.game.map.configuration.scheme.MapScheme;
 import dev.matswuuu.scp.game.map.configuration.scheme.warhead.WarheadActivationScheme;
 import dev.matswuuu.scp.game.util.HashUtil;
+import dev.matswuuu.scp.plugin.map.GameMapData;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectCollection;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Setter;
 import lombok.Value;
 import lombok.experimental.NonFinal;
 import org.bukkit.Location;
@@ -32,8 +34,8 @@ public class GameMap {
     @JsonIgnore
     Int2ObjectMap<MapStructure<?>> structureMap = new Int2ObjectOpenHashMap<>();
 
-    @NotBlank
-    String schemePath;
+    @NotNull
+    GameMapData data;
     @NotEmpty
     List<MapLayer> layers;
     @NotNull

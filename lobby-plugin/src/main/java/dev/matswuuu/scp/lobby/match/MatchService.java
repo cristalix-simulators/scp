@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.lobby.match.service;
+package dev.matswuuu.scp.lobby.match;
 
 import de.qaware.tools.collectioncacheableforspring.CollectionCacheable;
 import dev.matswuuu.scp.lobby.match.repository.MatchRepository;
@@ -7,22 +7,19 @@ import dev.matswuuu.scp.lobby.player.data.RoleData;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.plugin.match.MatchData;
 import dev.matswuuu.scp.plugin.match.MatchPlayerData;
+import dev.matswuuu.scp.plugin.match.packet.GetActiveMatchesPackage;
 import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
-import dev.matswuuu.sprukkit.statistic.StatisticService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CachePut;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.network.ISocketClient;
 
-import java.util.List;
-import java.util.concurrent.TimeUnit;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 @Service
 @Slf4j
@@ -30,9 +27,11 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class MatchService {
 
+    Map<UUID, MatchData> matchMap = new HashMap<>();
     GamePlayerService gamePlayerService;
     LobbyPlayerService playerService;
     MatchRepository matchRepository;
+    ISocketClient socketClient;
 
     private void updatePlayerData(SCPGamePlayer gamePlayer,
                                   long matchId,
@@ -76,6 +75,27 @@ public class MatchService {
 
     public long getNextId() {
         return matchRepository.count();
+    }
+
+    public MatchData getMatch(UUID arenaId) {
+        return matchMap.get(arenaId);
+    }
+
+    public CompletableFuture<Set<MatchData>> getActiveMatches() {
+        return socketClient.writeAndAwaitResponse(new GetActiveMatchesPackage())
+                .thenApply(pckg -> {
+                    var response = (GetActiveMatchesPackage) pckg;
+                    var matches = response.getMatches();
+                    matchMap.clear();
+                    for (var match : matches) {
+                        matchMap.put(match.getArenaId(), match);
+                    }
+                    return matches;
+                })
+                .exceptionally(e -> {
+                    log.error("Could not get active matches", e);
+                    return null;
+                });
     }
 
 }

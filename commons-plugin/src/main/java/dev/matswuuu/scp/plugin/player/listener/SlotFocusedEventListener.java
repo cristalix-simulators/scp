@@ -49,6 +49,8 @@ public class SlotFocusedEventListener<T extends Event & Cancellable>
 
         if (player != null) {
             var scpPlayer = playerService.getSessionPlayer(player);
+            if (scpPlayer == null) return;
+
             if (scpPlayer.getStateMap().containsKey(PlayerState.SLOT_FOCUSED)) {
                 event.setCancelled(true);
             }

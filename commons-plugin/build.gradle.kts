@@ -16,7 +16,6 @@ dependencies {
     api(project(":cosmetics-data"))
     api(libs.sprukkit.multiarena.commons)
     api(libs.sprukkit.plugin)
-    api("dev.matswuuu.twindetector:server:1.0.0")
     api("ru.cristalix.core:custom-blocks:1.4.8")
 
     api("org.jetbrains:annotations:26.0.2")

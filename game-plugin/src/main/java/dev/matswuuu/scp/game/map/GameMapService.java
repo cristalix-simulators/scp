@@ -145,12 +145,14 @@ public class GameMapService {
     }
 
     public GameMap getGameMap(String path) {
-        return load(path, GameMap.class);
+        var gameMap = load(path, GameMap.class);
+        gameMap.getData().setPath(path);
+        return gameMap;
     }
 
     @UnsafeBukkitSync
     public CompletableFuture<GameMap> loadMap(SCPArena arena, GameMap gameMap, Location targetLocation) {
-        var gameScheme = getGameScheme(gameMap.getSchemePath());
+        var gameScheme = getGameScheme(gameMap.getData().getSchemeData().getPath());
         var start = System.currentTimeMillis();
 
         var offset = targetLocation.toVector();

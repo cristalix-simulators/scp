@@ -69,6 +69,8 @@ sprukkit:
           2:
             type: "BOOK"
             displayName: "scp.lobby.item.active-games.localized-name"
+            nbt:
+              scp: "matches"
           3:
             type: "COMMAND"
             displayName: "scp.lobby.item.test-panel.localized-name"

@@ -13,6 +13,9 @@ public class I18nPattern {
     public final String ROLE_GROUP = "scp.role.group.%s.localized-name";
     public final String ROLE_NAME = "scp.role.%s.localized-name";
 
+    // Map
+    public final String MAP_NAME = "scp.map.%s.localized-name";
+
     // Game
     public final String STATISTICS_NAME = "scp.game.statistics.%s";
     public final String GAME_END_SCREEN = "scp.game.end.%s";
