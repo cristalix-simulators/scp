@@ -53,7 +53,7 @@ public class MatchService {
         for (var role : playerData.roles()) {
             var roleData = roleDataMap.computeIfAbsent(role, _ -> new RoleData());
             roleData.setLastMatchId(matchId);
-            roleData.addResult(result);
+            roleData.getGames().merge(result, 1, Integer::sum);
         }
     }
 

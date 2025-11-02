@@ -1,10 +1,12 @@
 package dev.matswuuu.scp.admin.listener;
 
+import com.google.gson.FieldNamingPolicy;
 import dev.matswuuu.scp.admin.AdminMenu;
 import dev.matswuuu.scp.admin.AdminPanelOpenPayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
+import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import gg.cristalix.enginex.Enginex;
 import lombok.val;
 

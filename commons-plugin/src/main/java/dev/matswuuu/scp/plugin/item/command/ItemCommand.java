@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 
 @Command(
         aliases = "item",
-        permissions = "admin",
+//        permissions = "admin",
         executable = false
 )
 @Component

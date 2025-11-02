@@ -1,0 +1,419 @@
+{
+  "mapGroup": "SCP",
+  "mapName": "map",
+  "schemes": {
+    "door-empty": {
+      "pos1": [51, 95, 8],
+      "pos2": [47, 98, 8],
+      "pivot": [49, 95, 8],
+      "anchors": [
+        {
+          "pos": [49, 95, 8]
+        }
+      ]
+    },
+    "door-wall": {
+      "pos1": [51, 95, 14],
+      "pos2": [47, 100, 14],
+      "pivot": [49, 95, 14],
+      "anchors": [
+        {
+          "pos": [49, 95, 14]
+        }
+      ]
+    },
+    "door": {
+      "type": "door",
+      "pos1": [51, 95, 20],
+      "pos2": [47, 100, 20],
+      "pivot": [49, 95, 20],
+      "anchors": [
+        {
+          "pos": [49, 95, 20]
+        }
+      ],
+      "doorPos1": [48, 96, 20],
+      "doorPos2": [50, 99, 20],
+      "banners": [
+        {
+          "pos": [49, 100, 20],
+          "face": "SOUTH"
+        },
+        {
+          "pos": [49, 100, 20],
+          "face": "NORTH"
+        }
+      ],
+      "buttons": [
+        {
+          "pos": [47, 97, 20],
+          "face": "SOUTH"
+        },
+        {
+          "pos": [51, 97, 20],
+          "face": "NORTH"
+        }
+      ]
+    },
+    "corridor-2": {
+      "pos1": [54, 95, 8],
+      "pos2": [66, 95, 10],
+      "pivot": [60, 95, 9],
+      "anchors": [
+        {
+          "pos": [54, 95, 9]
+        },
+        {
+          "pos": [66, 95, 9]
+        }
+      ]
+    },
+    "corner-2": {
+      "pos1": [74, 95, 8],
+      "pos2": [83, 95, 16],
+      "pivot": [82, 95, 9],
+      "anchors": [
+        {
+          "pos": [74, 95, 9]
+        },
+        {
+          "pos": [82, 95, 16]
+        }
+      ],
+      "spawnPoints": {
+        "private": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "sergeant": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "captain": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "marauder": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "rifleman": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ],
+        "repressor": [
+          {
+            "pos": [82, 96, 9],
+            "face": "NORTH"
+          }
+        ]
+      }
+    },
+    "t-like-3": {
+      "pos1": [62, 95, 17],
+      "pos2": [54, 95, 22],
+      "pivot": [58, 95, 18],
+      "anchors": [
+        {
+          "pos": [54, 95, 18]
+        },
+        {
+          "pos": [62, 95, 18]
+        },
+        {
+          "pos": [58, 95, 22]
+        }
+      ],
+      "spawnPoints": {
+        "complex-guard": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scientist": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "d-class": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "spy-chaos": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "time-traveller": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-173": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-939": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-049": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-096": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-106": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-035": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ],
+        "scp-343": [
+          {
+            "pos": [58, 96, 18],
+            "face": "NORTH"
+          }
+        ]
+      },
+      "items": [
+        {
+          "pos": [55, 96, 19],
+          "item": {
+            "itemId": "card-4",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    "room-1": {
+      "pos1": [60, 95, 28],
+      "pos2": [54, 95, 34],
+      "pivot": [57, 95, 31],
+      "anchors": [
+        {
+          "pos": [57, 95, 28]
+        }
+      ]
+    },
+    "room-2": {
+      "pos1": [60, 101, 28],
+      "pos2": [54, 101, 34],
+      "pivot": [57, 101, 31],
+      "anchors": [
+        {
+          "pos": [57, 101, 28]
+        },
+        {
+          "pos": [54, 101, 31]
+        }
+      ]
+    },
+    "room-3": {
+      "pos1": [60, 107, 28],
+      "pos2": [54, 107, 34],
+      "pivot": [57, 107, 31],
+      "anchors": [
+        {
+          "pos": [57, 107, 28]
+        },
+        {
+          "pos": [54, 107, 31]
+        },
+        {
+          "pos": [60, 107, 31]
+        }
+      ]
+    },
+    "room-4": {
+      "pos1": [60, 113, 28],
+      "pos2": [54, 113, 34],
+      "pivot": [57, 113, 31],
+      "anchors": [
+        {
+          "pos": [57, 113, 28]
+        },
+        {
+          "pos": [54, 113, 31]
+        },
+        {
+          "pos": [60, 113, 31]
+        },
+        {
+          "pos": [57, 113, 34]
+        }
+      ]
+    },
+    "elevator-1": {
+      "type": "elevator",
+      "pos1": [67, 95, 27],
+      "pos2": [73, 110, 33],
+      "pivot": [70, 95, 31],
+      "anchors": [
+        {
+          "pos": [70, 95, 27]
+        }
+      ],
+      "doorPos1": [69, 96, 28],
+      "doorPos2": [71, 98, 28],
+      "platformPos1": [69, 96, 29],
+      "platformPos2": [71, 96, 31],
+      "callButton": {
+        "pos": [72, 97, 28],
+        "face": "NORTH"
+      },
+      "controlButton": {
+        "pos": [68, 97, 30],
+        "face": "EAST"
+      }
+    },
+    "elevator-2": {
+      "type": "elevator",
+      "pos1": [75, 95, 27],
+      "pos2": [83, 110, 35],
+      "pivot": [79, 95, 31],
+      "anchors": [
+        {
+          "pos": [79, 95, 27]
+        }
+      ],
+      "doorPos1": [77, 96, 28],
+      "doorPos2": [81, 100, 28],
+      "platformPos1": [77, 96, 29],
+      "platformPos2": [81, 95, 33],
+      "callButton": {
+        "pos": [82, 97, 28],
+        "face": "NORTH"
+      },
+      "controlButton": {
+        "pos": [76, 97, 30],
+        "face": "EAST"
+      }
+    },
+    "container": {
+      "type": "container",
+      "pos1": [54, 95, 38],
+      "pos2": [54, 97, 38],
+      "pivot": [54, 95, 38],
+      "anchors": [
+        {
+          "pos": [54, 96, 38]
+        }
+      ],
+      "allowIntersection": true
+    },
+    "item-holder": {
+      "type": "item-holder",
+      "pos1": [54, 96, 40],
+      "pos2": [54, 96, 40],
+      "pivot": [54, 96, 40],
+      "anchors": [
+        {
+          "pos": [54, 96, 40]
+        }
+      ],
+      "allowIntersection": true
+    },
+    "scp-914-room": {
+      "type": "scp-914",
+      "pos1": [51, 95, 28],
+      "pos2": [27, 106, 47],
+      "pivot": [39, 95, 37],
+      "anchors": [
+        {
+          "pos": [39, 95, 28]
+        }
+      ],
+      "inputDoor": {
+        "pos1": [48, 99, 42],
+        "pos2": [47, 96, 42]
+      },
+      "inputArea": {
+        "pos1": [46, 95, 42],
+        "pos2": [49, 100, 45]
+      },
+      "inputLabel": {
+        "pos": [47.5, 101, 41.98],
+        "face": "NORTH"
+      },
+      "outputDoor": {
+        "pos1": [30, 96, 42],
+        "pos2": [31, 99, 42]
+      },
+      "outputArea": {
+        "pos1": [30, 96, 43],
+        "pos2": [31, 99, 44]
+      },
+      "outputLabel": {
+        "pos": [31.5, 101, 41.98],
+        "face": "NORTH"
+      },
+      "control": {
+        "pos": [39.5, 97, 41.98],
+        "face": "NORTH"
+      }
+    },
+    "warhead-activation": {
+      "type": "warhead-activation",
+      "pos1": [67, 95, 40],
+      "pos2": [77, 102, 51],
+      "pivot": [72, 95, 45],
+      "anchors": [
+        {
+          "pos": [67, 95, 45]
+        }
+      ],
+      "screen": {
+        "pos": [74.98, 98, 43.5],
+        "face": "WEST"
+      }
+    },
+    "warhead-detonation": {
+      "type": "warhead-detonation",
+      "pos1": [67, 95, 55],
+      "pos2": [77, 102, 65],
+      "pivot": [72, 95, 60],
+      "anchors": [
+        {
+          "pos": [67, 95, 60]
+        }
+      ],
+      "screen": {
+        "pos": [74.98, 98, 60.5],
+        "face": "WEST"
+      }
+    }
+  }
+}

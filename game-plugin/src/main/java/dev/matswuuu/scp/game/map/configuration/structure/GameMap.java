@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game.map.configuration.structure;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import dev.matswuuu.scp.game.map.configuration.scheme.GameScheme;
 import dev.matswuuu.scp.game.map.configuration.scheme.MapScheme;
 import dev.matswuuu.scp.game.map.configuration.scheme.warhead.WarheadActivationScheme;
 import dev.matswuuu.scp.game.util.HashUtil;
@@ -46,6 +47,10 @@ public class GameMap {
     );
 
     // Cache
+    @JsonIgnore
+    @Setter
+    @NonFinal
+    GameScheme scheme;
     @JsonIgnore
     @NonFinal
     Multimap<String, Location> spawnLocations;

@@ -8,6 +8,8 @@ import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
 import dev.matswuuu.sprukkit.command.annotations.SubCommand;
 import dev.matswuuu.sprukkit.command.annotations.validation.Range;
 import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.structureoutline.data.StructureOutline;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,8 +23,8 @@ import java.util.EnumSet;
 @SubCommand(
         parent = ItemCommand.class,
         value = @Command(
-                aliases = "menu",
-                permissions = "scp.item"
+                aliases = "menu"
+//                permissions = "scp.item"
         )
 )
 @Component

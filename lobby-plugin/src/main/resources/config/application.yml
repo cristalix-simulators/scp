@@ -8,6 +8,7 @@ spring:
       - classpath:config/worlds.yml
       - classpath:config/sprukkit/arena.yml
       - classpath:config/sprukkit/banner.yml
+      - classpath:config/sprukkit/guide.yml
       - classpath:config/sprukkit/core/permission.yml
       - classpath:config/sprukkit/core/realm.yml
       - classpath:config/sprukkit/core/spectate.yml

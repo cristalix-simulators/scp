@@ -12,7 +12,8 @@ public class PlayerJoinGameModeEventListener
     @Override
     public void onEvent(PlayerJoinEvent event) {
         var player = event.getPlayer();
-        player.setGameMode(GameMode.ADVENTURE);
+//        player.setGameMode(GameMode.ADVENTURE);
+        player.setGameMode(GameMode.CREATIVE);
     }
 
 }

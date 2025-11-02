@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
+import org.spigotmc.AsyncCatcher;
 import org.springframework.stereotype.Component;
 
 @SubCommand(

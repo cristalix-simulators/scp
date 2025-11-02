@@ -73,7 +73,7 @@ public class CorpseService {
                     var npc = npcBuilder.key("%s-corpse".formatted(playerId))
                             .location(location.add(0.5, 0.5, 0.5))
                             .customName(context.toDisplayName())
-                            .bodyRotation(player.getLocation().getY())
+                            .bodyRotation((float) player.getLocation().getY())
                             .playerProfile(player.getPlayerProfile())
                             .npcState(NpcState.SIT)
                             .shouldLookAtPlayer(false)

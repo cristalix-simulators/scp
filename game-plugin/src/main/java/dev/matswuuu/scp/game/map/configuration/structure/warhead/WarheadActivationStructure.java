@@ -31,6 +31,7 @@ public class WarheadActivationStructure extends MapStructure<WarheadActivationSc
 
     @Override
     protected void init() {
+        super.init();
         screenLocation = scheme.getScreen().getLocation(this);
     }
 

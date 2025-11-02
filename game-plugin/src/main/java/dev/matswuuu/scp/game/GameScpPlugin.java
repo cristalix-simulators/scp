@@ -30,6 +30,8 @@ public class GameScpPlugin extends AbstractSpringPlugin {
         Bukkit.getServer().clearRecipes();
         World.DISABLE_BLOCK_PHYSICS = true;
         DefaultChunkData.chunkLight = new FixedChunkLight((byte) -1);
+        Chunk.DISABLE_LIGHT_PROCESSING = true;
+        PaperConfig.disableChunkLight = true;
         DefaultChunkData.biome = new EmptyChunkBiome();
         PaperConfig.suggestPlayersWhenNullTabCompletions = false;
         ((AttributeRanged) GenericAttributes.maxHealth).b = Double.MAX_VALUE;

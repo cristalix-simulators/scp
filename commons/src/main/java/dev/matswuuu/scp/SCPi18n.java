@@ -387,6 +387,8 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_SCP_500_DESCRIPTION = "scp.item.scp-500.description";
 
+    public static final String SCP_GUIDE_INTRODUCTION_0 = "scp.guide.introduction.0";
+
     public static final String SCP_MAP_ELEVATOR_N_FLOOR = "scp.map.elevator.n-floor";
 
     public static final String SCP_MAP_ELEVATOR_CALL = "scp.map.elevator.call";

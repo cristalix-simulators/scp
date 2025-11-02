@@ -1,6 +1,9 @@
 package dev.matswuuu.scp.plugin.player;
 
 import dev.matswuuu.scp.util.i18n.I18nPattern;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
 
 public enum StatisticsKey {
     GAMES,

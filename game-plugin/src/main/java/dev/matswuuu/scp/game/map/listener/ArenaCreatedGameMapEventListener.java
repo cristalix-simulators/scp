@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StopWatch;
 
 @Component
 @Slf4j
@@ -31,6 +32,7 @@ public class ArenaCreatedGameMapEventListener
         var arena = (SCPArena) event.getArena();
         var mapConfig = arena.getGameMap();
         var location = new Location(arena.getGameWorld().getWorld(), 0, 100, 0);
+
         mapService.loadMap(arena, mapConfig, location).exceptionally(e -> {
             log.error("Failed to load map {}", mapConfig, e);
             arena.close();

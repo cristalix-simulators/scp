@@ -14,7 +14,8 @@ sprukkit:
           settings:
             maps:
               SCP:
-                - "test"
+#                - "map"
+                - "jungled-complex"
         TEST:
           minPlayers: 1
           initPlayers: 2
@@ -33,9 +34,9 @@ sprukkit:
               SCP:
                 - "map"
         GAME:
-          minPlayers: 16
-          initPlayers: 16
-          maxPlayers: 32
+          minPlayers: 1
+          initPlayers: 1
+          maxPlayers: 1
           bannerProperties:
             type: "BANNER"
             title: "GAME"

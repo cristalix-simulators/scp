@@ -60,6 +60,8 @@ public class SCP914Structure extends MapStructure<SCP914Scheme> {
 
     @Override
     protected void init() {
+        super.init();
+
         inputDoor = getArea(scheme.getInputDoor());
         outputDoor = getArea(scheme.getOutputDoor());
 

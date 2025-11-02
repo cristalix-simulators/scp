@@ -54,17 +54,22 @@ public class MapScheme {
     Vector pos2;
     @NotNull
     Vector pivot;
-    @Builder.Default
-    String color = "white";
     @NotEmpty
     @NotNull
     Set<Anchor> anchors;
+
+    @NotEmpty
+    String zone;
+
     @Builder.Default
     @NotNull
-    Map<String, List<SpawnPoint>> spawnPoints = Map.of();
+    Map<String, List<SpawnPoint>> spawnPoints = Collections.emptyMap();
     @Builder.Default
     @NotNull
     Set<MapItem> items = Set.of();
+    @Builder.Default
+    @NotNull
+    Set<MapStructure<?>> presetStructures = Collections.emptySet();
 
     boolean allowIntersection;
 

@@ -10,8 +10,6 @@ import dev.matswuuu.scp.game.map.configuration.scheme.MapScheme;
 import dev.matswuuu.scp.game.map.configuration.structure.GameMap;
 import dev.matswuuu.scp.game.map.configuration.structure.MapStructure;
 import dev.matswuuu.scp.game.map.item.MapItemService;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.sprukkit.annotation.scheduling.UnsafeBukkitSync;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import dev.matswuuu.sprukkit.util.BlockUtils;
@@ -21,20 +19,18 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import net.minecraft.server.v1_12_R1.WorldChunkManager;
-import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.craftbukkit.v1_12_R1.CraftWorld;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.spigotmc.AsyncCatcher;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import org.springframework.util.function.ThrowingFunction;
@@ -43,7 +39,6 @@ import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.map.LoadedMap;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.lang.reflect.Field;
@@ -68,6 +63,7 @@ public class GameMapService {
     private static final String HTTPS = "https";
     private static final String HTTP = "http";
 
+    Map<String, LoadedMap<World>> loadedMaps = new HashMap<>();
     MapItemService mapItemService;
     IMapService mapService;
     @Lazy
@@ -118,25 +114,27 @@ public class GameMapService {
                                                 ThrowingFunction<LoadedMap<World>, T> function) {
         log.info("Loading temporal map {}:{}", mapGroup, mapName);
 
-        var map = mapService.getAllMapsByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
-                new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
-        return mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {
-            T result;
-            try {
-                result = function.applyWithException(loadedMap);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            } finally {
-                try {
-                    var sourceWorld = loadedMap.getWorld();
-                    WorldUtil.unloadWorld(sourceWorld);
-                    log.info("Unloaded temporal map {}:{}", mapGroup, mapName);
-                } catch (IOException e) {
-                    log.error("Could not unload map", e);
-                }
-            }
+        var key = mapGroup + mapName;
+        CompletableFuture<LoadedMap<World>> future;
+        if (loadedMaps.containsKey(key)) {
+            future = CompletableFuture.completedFuture(loadedMaps.get(key));
+        } else {
+            var map = mapService.getAllMapsByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
+                    new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
 
-            return result;
+            future = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {
+                loadedMaps.put(key, loadedMap);
+                return loadedMap;
+            });
+        }
+
+        return future.thenApply(loadedMap -> {
+            try {
+                return function.applyWithException(loadedMap);
+            } catch (Exception e) {
+                log.error("Error while loading temporal map {}:{}", mapGroup, mapName, e);
+                throw new RuntimeException(e);
+            }
         });
     }
 
@@ -150,9 +148,12 @@ public class GameMapService {
         return gameMap;
     }
 
-    @UnsafeBukkitSync
+    @Async
     public CompletableFuture<GameMap> loadMap(SCPArena arena, GameMap gameMap, Location targetLocation) {
+        AsyncCatcher.enabled = false;
+
         var gameScheme = getGameScheme(gameMap.getData().getSchemeData().getPath());
+        gameMap.setScheme(gameScheme);
         var start = System.currentTimeMillis();
 
         var offset = targetLocation.toVector();
@@ -162,7 +163,6 @@ public class GameMapService {
         return loadTmpMap(mapGroup, mapName, loadedMap -> {
             var sourceWorld = loadedMap.getWorld();
             var schemeMap = gameScheme.getSchemes();
-
             var structureMap = gameMap.getStructureMap();
 
             var allBlocks = new HashSet<Block>();
@@ -186,7 +186,8 @@ public class GameMapService {
 
                     if (!scheme.isAllowIntersection()) {
                         if (!Collections.disjoint(allBlocks, copiedBlocks)) {
-                            throw new IllegalStateException("Structure intersects another one");
+//                            throw new IllegalStateException(
+//                                    "Structure intersects another one: %s (%s)".formatted(schemeId, structure.getPos()));
                         }
                         allBlocks.addAll(copiedBlocks);
                     }
@@ -197,6 +198,8 @@ public class GameMapService {
 
             var end = System.currentTimeMillis();
             log.info("Loaded map in {} ms", end - start);
+            AsyncCatcher.enabled = true;
+
             return gameMap;
         });
     }
@@ -211,7 +214,7 @@ public class GameMapService {
                 .toList();
     }
 
-    @UnsafeBukkitSync
+    @Async
     public CompletableFuture<String> exportScheme(String schemeConfig) {
         var start = System.currentTimeMillis();
 
@@ -231,11 +234,12 @@ public class GameMapService {
                 var pos1 = scheme.getPos1();
                 var pos2 = scheme.getPos2();
                 var minY = Math.min(pos1.getY(), pos2.getY());
+                var maxY = Math.max(pos1.getY(), pos2.getY());
 
                 var min = pos1.clone();
                 min.setY(minY);
                 var max = pos2.clone();
-                max.setY(minY);
+                max.setY(maxY);
 
                 var minLocation = new Location(world, min.getX(), min.getY(), min.getZ());
                 var maxLocation = new Location(world, max.getX(), max.getY(), max.getZ());
@@ -312,6 +316,43 @@ public class GameMapService {
     @Nullable
     public <T extends MapStructure<?>> T getStructure(Player player, Block block, BlockFace face) {
         return getGameMap(player).getStructure(block, face);
+    }
+
+    @Nullable
+    @SuppressWarnings("unchecked")
+    public <T extends MapStructure<?>> T getStructure(Player player) {
+        var gameMap = getGameMap(player);
+        var playerLoc = player.getLocation().toVector();
+
+        for (var structure : gameMap.getStructures()) {
+            var loc1 = structure.getMinLoc().toVector();
+            var loc2 = structure.getMaxLoc().toVector();
+            var isInside = playerLoc.isInAABB(loc1, loc2);
+            if (isInside) return (T) structure;
+        }
+
+        return null;
+    }
+
+    @Nullable
+    public String getScheme(Player player) {
+        var gameMap = getGameMap(player);
+        var playerLoc = player.getLocation().toVector();
+
+        var config = gameMap.getScheme();
+        for (var e : config.getSchemes().entrySet()) {
+            var key = e.getKey();
+            var value = e.getValue();
+            var p1 = value.getPos1();
+            var p2 = value.getPos2();
+
+            var loc1 = WorldUtil.getMin(p1, p2);
+            var loc2 = WorldUtil.getMax(p1, p2);
+            var isInside = playerLoc.isInAABB(loc1, loc2);
+            if (isInside) return key;
+        }
+
+        return null;
     }
 
 }

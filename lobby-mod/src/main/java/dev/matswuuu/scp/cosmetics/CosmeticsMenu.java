@@ -8,8 +8,10 @@ import dev.matswuuu.scp.cosmetics.element.item.CosmeticsItemElement;
 import dev.matswuuu.scp.cosmetics.element.item.DefaultCosmeticsItemElement;
 import dev.matswuuu.scp.cosmetics.element.modal.ConfirmationModal;
 import dev.matswuuu.scp.cosmetics.element.preview.CosmeticsPreviewElement;
+import dev.matswuuu.scp.cosmetics.payload.LoadCosmeticsCategoryRequestPayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
+import dev.matswuuu.sprukkit.mod.message.MessageService;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.C7xColor;
@@ -201,7 +203,8 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
             itemScroll.setEnabled(false);
 
             val categoryName = e.getKey();
-            ModTransferManager.get().send(SCPChannel.COSMETICS_CATEGORY_LOAD_REQUEST, categoryName);
+            val payload = new LoadCosmeticsCategoryRequestPayload(categoryName);
+            MessageService.get().sendJson(SCPChannel.COSMETICS_CATEGORY_LOAD_REQUEST, payload);
         } else {
             selectedCategory = category;
             pendingCategory = -1;

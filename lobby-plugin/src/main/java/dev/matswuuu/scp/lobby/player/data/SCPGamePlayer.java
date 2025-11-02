@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.lobby.player.data;
 
+import dev.matswuuu.guide.player.GuidePlayer;
+import dev.matswuuu.guide.GuideState;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
@@ -17,7 +19,7 @@ import java.util.*;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer {
+public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer, GuidePlayer {
 
     List<Long> matches = new ArrayList<>();
     /**
@@ -27,6 +29,7 @@ public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer {
     Set<String> roles = new HashSet<>();
     Map<StatisticsKey, Long> topData = new EnumMap<>(StatisticsKey.class);
     CosmeticsData cosmetics = new CosmeticsData();
+    GuideState guideState = new GuideState();
 
     int coins;
     int xp;
@@ -87,4 +90,15 @@ public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer {
     public Map<String, Long> getCooldownMap() {
         return Map.of();
     }
+
+    @Override
+    public GuideState getGuideState() {
+        return guideState;
+    }
+
+    @Override
+    public void setGuideState(GuideState guideState) {
+        this.guideState = guideState;
+    }
+
 }

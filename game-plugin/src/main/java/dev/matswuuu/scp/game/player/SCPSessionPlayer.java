@@ -42,9 +42,10 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     public SCPSessionPlayer(UUID id) {
         super(id);
 
-        for (var key : StatisticsKey.values()) {
-            statisticsMap.put(key, 0L);
-        }
+        statisticsMap.put(StatisticsKey.KILLS, 0L);
+        statisticsMap.put(StatisticsKey.DEATHS, 0L);
+        statisticsMap.put(StatisticsKey.DEALT_DAMAGE, 0L);
+        statisticsMap.put(StatisticsKey.RECEIVED_DAMAGE, 0L);
     }
 
     @Override

@@ -19,7 +19,7 @@ public class PlayerZoneCollisionTargetEventListener
 
     @Override
     public void onEvent(PlayerZoneCollisionEvent event) {
-        // todo: add metadata check
+        if (!event.getZone().hasMetadata("target-zone")) return;
 
         var player = event.getPlayer();
         var state = event.getState();

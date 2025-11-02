@@ -27,10 +27,16 @@ public class PlayerShootEntityEvent extends Event {
     @NonFinal
     private double damage = -1;
 
+    @SuppressWarnings("unchecked")
+    public <T extends SCPPlayer> T getGamePlayer() {
+        return (T) gamePlayer;
+    }
+
     public static HandlerList getHandlerList() {
         return handlers;
     }
 
+    @Override
     public HandlerList getHandlers() {
         return handlers;
     }

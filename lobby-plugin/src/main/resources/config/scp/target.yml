@@ -12,3 +12,5 @@ scp:
             size: 11
             color: RED
             height: 10
+            metadata:
+              target-zone: true

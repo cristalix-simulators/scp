@@ -47,7 +47,7 @@ public class SpectateCommand {
                 .build();
         for (var targetId : match.getPlayers().keySet()) {
             var probability = hardwareService.getTwinkMatch(options, playerId, targetId);
-            if (probability > 0.3) {
+            if (probability > 0.3 && !player.hasPermission("scp.spectate.twink")) {
                 log.warn("Twink spectate {} and {}", playerId, targetId);
                 return;
             }

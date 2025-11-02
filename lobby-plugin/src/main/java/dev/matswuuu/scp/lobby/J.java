@@ -1,10 +1,13 @@
 package dev.matswuuu.scp.lobby;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.matswuuu.sprukkit.guide.configuration.GuideConfiguration;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.mongodb.GamePlayerService;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.twindetector.ClientHardwareService;
 import gg.cristalix.wada.Wada;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -40,7 +43,9 @@ public class J {
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void on(PlayerPostJoinEvent event) {
         var player = event.getPlayer();
-        if (player.getName().toLowerCase().contains("matswuuu")) {
+        if (player.getName().toLowerCase().contains("matswuuu") ||
+                player.getUniqueId().equals(UUID.fromString("f1dc4d38-89bf-11eb-acca-1cb72caa35fd")) ||
+                player.getUniqueId().equals(UUID.fromString("2bb24ec6-fd72-11eb-acca-1cb72caa35fd"))) {
             NBTUtils.setString(player, "bedrockModel2", "bedrock/miyabi.model");
             player.updateProfile();
         }

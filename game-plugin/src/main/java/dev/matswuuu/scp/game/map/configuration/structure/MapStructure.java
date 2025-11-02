@@ -5,8 +5,6 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.scp.game.arena.SCPArena;
 import dev.matswuuu.scp.game.map.configuration.scheme.MapScheme;
-import dev.matswuuu.scp.game.map.configuration.scheme.warhead.WarheadActivationScheme;
-import dev.matswuuu.scp.game.map.configuration.scheme.warhead.WarheadDetonationScheme;
 import dev.matswuuu.scp.game.map.configuration.structure.door.DoorStructure;
 import dev.matswuuu.scp.game.map.configuration.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.game.map.configuration.structure.warhead.WarheadActivationStructure;
@@ -17,10 +15,8 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import jakarta.validation.constraints.*;
 import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
@@ -29,7 +25,6 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 
 import java.util.Objects;
-import java.util.Set;
 import java.util.UUID;
 
 @JsonTypeInfo(
@@ -50,29 +45,37 @@ import java.util.UUID;
 @Jacksonized
 @SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED)
 public class MapStructure<T extends MapScheme> {
 
     @JsonIgnore
-    UUID id = UUID.randomUUID();
+    final UUID id = UUID.randomUUID();
 
     @NotBlank
-    String schemeId;
+    final String schemeId;
     @NotNull
-    Vector pos;
+    final Vector pos;
     @Max(360)
     @Min(0)
-    int rotation;
+    final int rotation;
 
     @JsonIgnore
-    @NonFinal
     SCPArena arena;
     @JsonIgnore
-    @NonFinal
     T scheme;
+    @JsonIgnore
+    Location minLoc;
+    @JsonIgnore
+    Location maxLoc;
 
     protected void init() {
-
+        var location = getLocation();
+        var direction = WorldUtil.getYawDirection(location.getYaw());
+        var pivot = scheme.getPivot();
+        var loc1 = location.clone().add(WorldUtil.rotateXZ(scheme.getPos1(), pivot, direction));
+        var loc2 = location.clone().add(WorldUtil.rotateXZ(scheme.getPos2(), pivot, direction));
+        this.minLoc = WorldUtil.getMin(loc1, loc2);
+        this.maxLoc = WorldUtil.getMax(loc1, loc2);
     }
 
     @SuppressWarnings("unchecked")

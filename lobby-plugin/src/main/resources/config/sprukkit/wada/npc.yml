@@ -4,24 +4,24 @@ sprukkit:
       properties:
         # queue npc
         - key: "queue-npc-1"
-          pointLocation: "queue-old"
+          point-location: "queue-old"
           skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
-          lookAtPlayer: true
+          look-at-player: true
           metadata:
             arena-name: "SCP_NEW"
             arena-type: "TEST"
         - key: "queue-npc-2"
-          pointLocation: "queue-npc"
+          point-location: "queue-npc"
           skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
-          lookAtPlayer: true
+          look-at-player: true
           metadata:
             arena-name: "SCP_NEW"
             arena-type: "GAME"
         - key: "queue-npc-3"
-          pointLocation: "solo-queue"
+          point-location: "solo-queue"
           skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
-          lookAtPlayer: true
-          modelResourcePath: "bedrock/miyabi.model"
+          look-at-player: true
+          model-resource-path: "bedrock/miyabi.model"
           modelAnimationId: "fly"
           metadata:
             arena-name: "SCP_NEW"
@@ -29,107 +29,123 @@ sprukkit:
 
         # tutorial npc
         - key: "tutorial-npc"
-          pointLocation: "tutorial-npc"
+          point-location: "tutorial-npc"
           name: "scp.tutorial-npc.localized-name"
           skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
-          lookAtPlayer: true
+          look-at-player: true
           metadata:
             tutorial-menu: true
 
         # top npc
         - key: "top-npc"
-          pointLocation: "top-npc"
+          point-location: "top-npc"
           name: "scp.top-npc.localized-name"
           skin: "https://storage.c7x.dev/matswuuu/beeswarm/v3.1.1/resources/textures/npc/tutorial-npc.png"
-          lookAtPlayer: true
+          look-at-player: true
           personalization:
             - "1872be06-e3a0-4e30-9f11-38944c4389de"
           metadata:
             top-menu: true
 
+        # guide
+        - key: "guide-npc-default"
+          point-location: "top-kills"
+          skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          look-at-player: true
+          visible-when-empty: false
+          should-hide-instead-of-remove: true
+        - key: "guide-npc-introduction"
+          point-location: "lobby"
+          skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          look-at-player: true
+        - key: "guide-npc-last"
+          point-location: "top-wins"
+          skin: "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          look-at-player: true
+
         # roles
         - key: "complex-guard"
-          pointLocation: "complex-guard"
+          point-location: "complex-guard"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/complex-guard.png"
           metadata:
             role: "complex-guard"
         - key: "scientist"
-          pointLocation: "scientist"
+          point-location: "scientist"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scientist.png"
           metadata:
             role: "scientist"
         - key: "specialist"
-          pointLocation: "specialist"
+          point-location: "specialist"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/specialist.png"
           metadata:
             role: "specialist"
         - key: "private"
-          pointLocation: "private"
+          point-location: "private"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/private.png"
           metadata:
             role: "private"
         - key: "sergeant"
-          pointLocation: "sergeant"
+          point-location: "sergeant"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/sergeant.png"
           metadata:
             role: "sergeant"
         - key: "captain"
-          pointLocation: "captain"
+          point-location: "captain"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/captain.png"
           metadata:
             role: "captain"
         - key: "d-class"
-          pointLocation: "d-class"
+          point-location: "d-class"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/d-class.png"
           metadata:
             role: "d-class"
         - key: "spy-chaos"
-          pointLocation: "spy-chaos"
+          point-location: "spy-chaos"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/spy-chaos.png"
           metadata:
             role: "spy-chaos"
         - key: "time-traveller"
-          pointLocation: "time-traveller"
+          point-location: "time-traveller"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/time-traveller.png"
           metadata:
             role: "time-traveller"
         - key: "marauder"
-          pointLocation: "marauder"
+          point-location: "marauder"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/marauder.png"
           metadata:
             role: "marauder"
         - key: "rifleman"
-          pointLocation: "rifleman"
+          point-location: "rifleman"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/rifleman.png"
           metadata:
             role: "rifleman"
         - key: "repressor"
-          pointLocation: "repressor"
+          point-location: "repressor"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/repressor.png"
           metadata:
             role: "repressor"
         - key: "scp-173"
-          pointLocation: "scp-173"
+          point-location: "scp-173"
           name: "scp.util.press-rmb"
-          modelResourcePath: "bedrock/scp-173/scp-173.model"
+          model-resource-path: "bedrock/scp-173/scp-173.model"
           metadata:
             role: "scp-173"
         - key: "scp-939"
-          pointLocation: "scp-939"
+          point-location: "scp-939"
           name: "scp.util.press-rmb"
-          modelResourcePath: "bedrock/scp-939/scp-939.model"
+          model-resource-path: "bedrock/scp-939/scp-939.model"
           entityScale:
             x: 1
             y: 0.5
@@ -137,9 +153,9 @@ sprukkit:
           metadata:
             role: "scp-939"
         - key: "scp-049"
-          pointLocation: "scp-049"
+          point-location: "scp-049"
           name: "scp.util.press-rmb"
-          modelResourcePath: "bedrock/scp-049/scp-049.model"
+          model-resource-path: "bedrock/scp-049/scp-049.model"
           entityScale:
             x: 1
             y: 1.3
@@ -147,9 +163,9 @@ sprukkit:
           metadata:
             role: "scp-049"
         - key: "scp-096"
-          pointLocation: "scp-096"
+          point-location: "scp-096"
           name: "scp.util.press-rmb"
-          modelResourcePath: "bedrock/scp-096/scp-096.model"
+          model-resource-path: "bedrock/scp-096/scp-096.model"
           entityScale:
             x: 1
             y: 1.8
@@ -157,19 +173,19 @@ sprukkit:
           metadata:
             role: "scp-096"
         - key: "scp-106"
-          pointLocation: "scp-106"
+          point-location: "scp-106"
           name: "scp.util.press-rmb"
-          modelResourcePath: "bedrock/scp-106/scp-106.model"
+          model-resource-path: "bedrock/scp-106/scp-106.model"
           metadata:
             role: "scp-106"
         - key: "scp-035"
-          pointLocation: "scp-035"
+          point-location: "scp-035"
           name: "scp.util.press-rmb"
           skin: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-035.png"
           metadata:
             role: "scp-035"
         - key: "scp-343"
-          pointLocation: "scp-343"
+          point-location: "scp-343"
           name: "scp.util.press-rmb"
           metadata:
             role: "scp-343"

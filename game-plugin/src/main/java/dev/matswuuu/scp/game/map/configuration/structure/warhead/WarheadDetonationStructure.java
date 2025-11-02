@@ -32,6 +32,7 @@ public class WarheadDetonationStructure extends MapStructure<WarheadDetonationSc
 
     @Override
     protected void init() {
+        super.init();
         screenLocation = scheme.getScreen().getLocation(this);
     }
 

@@ -8,19 +8,12 @@ import lombok.experimental.NonFinal;
 import java.util.EnumMap;
 import java.util.Map;
 
-@Setter
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class RoleData {
 
     Map<MatchResult, Integer> games = new EnumMap<>(MatchResult.class);
-
-    @NonFinal
     long lastMatchId = -1;
-
-    public void addResult(MatchResult matchResult) {
-        games.merge(matchResult, 1, Integer::sum);
-    }
 
     public int getTotalGames() {
         return games.size();

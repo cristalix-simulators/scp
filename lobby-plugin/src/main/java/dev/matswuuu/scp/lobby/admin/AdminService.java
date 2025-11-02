@@ -1,13 +1,14 @@
 package dev.matswuuu.scp.lobby.admin;
 
+import dev.matswuuu.scp.admin.AdminPanelOpenPayload;
 import dev.matswuuu.scp.admin.RoleData;
 import dev.matswuuu.scp.admin.PlayerGameData;
-import dev.matswuuu.scp.lobby.admin.payload.JsonAdminPanelOpenPayload;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.lobby.role.LobbyRoleService;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -75,8 +76,8 @@ public class AdminService {
                 dataList.add(playerData);
             }
 
-            var payload = new JsonAdminPanelOpenPayload(dataList);
-            messageService.send(player, SCPChannel.ADMIN_PANEL_OPEN, payload);
+            var payload = new AdminPanelOpenPayload(dataList);
+            messageService.send(player, SCPChannel.ADMIN_PANEL_OPEN, payload, JsonMessageSerializer.class);
         }).exceptionally(e -> {
             log.error("Failed to open panel", e);
             return null;

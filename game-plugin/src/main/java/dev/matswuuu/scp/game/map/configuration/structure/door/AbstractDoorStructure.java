@@ -42,6 +42,8 @@ public abstract class AbstractDoorStructure<T extends AbstractDoorScheme> extend
 
     @Override
     public void init() {
+        super.init();
+
         var pivot = scheme.getPivot();
         var face = getFace();
         var pos1 = WorldUtil.rotateXZ(scheme.getDoorPos1(), pivot, face);

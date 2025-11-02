@@ -6,6 +6,7 @@ import dev.matswuuu.scp.match.payload.OpenActiveMatchMenuPayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
+import gg.cristalix.enginex.Enginex;
 import lombok.val;
 
 import java.util.Comparator;
@@ -26,6 +27,7 @@ public class OpenActiveMatchMenuPayloadListener
 
     @Override
     public void onMessageReceived(OpenActiveMatchMenuPayload payload) {
+        if (Enginex.getCurrentScreen() instanceof ActiveMatchMenu) return;
         val matches = payload.getMatches();
         matches.sort(Comparator.comparingLong(MatchData::getStartTime));
         new ActiveMatchMenu(matches).open();

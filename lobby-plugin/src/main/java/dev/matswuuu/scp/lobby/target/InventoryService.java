@@ -28,8 +28,4 @@ public class InventoryService {
         player.getInventory().setContents(contents);
     }
 
-    public void invalidate(Player player) {
-        items.remove(player.getUniqueId());
-    }
-
 }
