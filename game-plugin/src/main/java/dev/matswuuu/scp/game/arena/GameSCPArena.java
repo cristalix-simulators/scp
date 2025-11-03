@@ -4,6 +4,7 @@ import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.reborn.WaveRebornData;
+import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import lombok.AccessLevel;

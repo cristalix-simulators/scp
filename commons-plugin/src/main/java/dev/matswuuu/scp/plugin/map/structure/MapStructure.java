@@ -86,7 +86,7 @@ public class MapStructure<T extends MapScheme> {
     }
 
     @SuppressWarnings("unchecked")
-    public void init(MapScheme scheme, SCPArena arena) {
+    public final void init(MapScheme scheme, SCPArena arena) {
         this.scheme = (T) scheme;
         this.arena = arena;
         init();

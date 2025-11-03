@@ -99,6 +99,9 @@
         },
         "road": {
           "localized-name": "Дорога %s"
+        },
+        "street": {
+          "localized-name": "Улица"
         }
       }
     }

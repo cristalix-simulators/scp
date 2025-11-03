@@ -17,7 +17,6 @@ import org.spigotmc.SpigotConfig;
 @SprukkitApplication(GameScpApplication.class)
 public class GameScpPlugin extends AbstractSpringPlugin {
 
-    @SneakyThrows
     @Override
     public void onLoad() {
         super.onLoad();

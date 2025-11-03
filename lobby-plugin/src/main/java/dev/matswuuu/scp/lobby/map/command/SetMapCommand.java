@@ -69,7 +69,7 @@ public class SetMapCommand {
 
         mapPath = mapPath.equals("null") ? null : mapPath;
         if (mapPath != null && !isValidPath(mapPath)) {
-            sender.sendMessage("Invalid map path");
+            sender.sendMessage("Invalid map.yml path");
             return;
         }
 

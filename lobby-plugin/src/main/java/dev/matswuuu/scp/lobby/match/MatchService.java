@@ -82,9 +82,8 @@ public class MatchService {
     }
 
     public CompletableFuture<Set<MatchData>> getActiveMatches() {
-        return socketClient.writeAndAwaitResponse(new GetActiveMatchesPackage())
-                .thenApply(pckg -> {
-                    var response = (GetActiveMatchesPackage) pckg;
+        return socketClient.<GetActiveMatchesPackage>writeAndAwaitResponse(new GetActiveMatchesPackage())
+                .thenApply(response -> {
                     var matches = response.getMatches();
                     matchMap.clear();
                     for (var match : matches) {

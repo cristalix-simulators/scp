@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.multiarena.ArenaCreator;
 import ru.cristalix.core.multiarena.ArenaData;
@@ -40,7 +41,7 @@ public class SCPArenaConfiguration {
 
     @Bean
     public ArenaCreator<SprukkitArena> arenaCreator(AbstractSpringPlugin plugin,
-                                                    GameSCPMapService mapService) {
+                                                    @Lazy GameSCPMapService mapService) {
         return arenaData -> {
             var metadata = arenaData.getMetadata();
 

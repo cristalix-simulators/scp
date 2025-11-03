@@ -9,24 +9,20 @@ import dev.matswuuu.scp.plugin.map.GameMapData;
 import dev.matswuuu.scp.plugin.util.HashUtil;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectCollection;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Setter;
-import lombok.Value;
+import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.jetbrains.annotations.Nullable;
 import org.springframework.data.annotation.Transient;
 
-import java.util.Collection;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -42,7 +38,7 @@ public class GameMap {
     @NotNull
     GameMapData data;
     @NotEmpty
-    Collection<MapStructure<?>> structures;
+    Set<MapStructure<?>> structures;
     @NotNull
     Map<String, Integer> containers = Map.of(
             "scp-500", 3,
@@ -53,7 +49,6 @@ public class GameMap {
     // Cache
     @Transient
     @JsonIgnore
-    @Setter
     GameScheme scheme;
     @Transient
     @JsonIgnore
@@ -75,10 +70,6 @@ public class GameMap {
     public <T extends MapStructure<?>> T getStructure(Block block) {
         var hash = HashUtil.getHash(block);
         return getStructure(hash);
-    }
-
-    public ObjectCollection<MapStructure<?>> getStructures() {
-        return structureMap.values();
     }
 
     @SuppressWarnings("unchecked")
@@ -107,6 +98,11 @@ public class GameMap {
             }
         }
         return spawnLocations;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(data, structures, containers, scheme);
     }
 
 }

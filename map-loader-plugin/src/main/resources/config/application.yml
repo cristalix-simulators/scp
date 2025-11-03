@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: "scp-map-loader"
+
+server:
+  port: ${SPRING_PORT}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      jvm: true
+      process: true
+      system: true
+    tags:
+      application: "scp"

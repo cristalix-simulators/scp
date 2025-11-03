@@ -1,0 +1,5 @@
+scp:
+  map:
+    build:
+      restricted-schemes:
+        - street

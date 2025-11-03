@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.command.arena;
+package dev.matswuuu.scp.game.arena.command;
 
 import dev.matswuuu.sprukkit.command.annotations.Command;
 import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
@@ -8,7 +8,6 @@ import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import net.minecraft.server.v1_12_R1.CommandTp;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Component;
 

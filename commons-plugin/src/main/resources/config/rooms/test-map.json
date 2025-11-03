@@ -7,6 +7,17 @@
     }
   },
   "structures": [
-
+    {
+      "schemeId": "hard-warhead-activation",
+      "type": "warhead-activation",
+      "pos": [0, 100, 0],
+      "rotation": 0
+    },
+    {
+      "schemeId": "street",
+      "type": "default",
+      "pos": [500, 100, 500],
+      "rotation": 0
+    }
   ]
 }

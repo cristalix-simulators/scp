@@ -2713,6 +2713,14 @@
         ]
       },
       "zone": "office"
+    },
+    "street": {
+      "anchors": [],
+      "pivot": [259, 92, -112],
+      "pos1": [142, 58, 157],
+      "pos2": [461, 245, -296],
+      "spawnPoints": {},
+      "zone": "street"
     }
   }
 }

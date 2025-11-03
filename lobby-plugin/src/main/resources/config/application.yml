@@ -21,6 +21,7 @@ spring:
       - classpath:config/sprukkit/wada/menu/top-menu.yml
       - classpath:config/sprukkit/wada/menu/tutorial-menu.yml
       - classpath:config/scp/case.yml
+      - classpath:config/scp/map.yml
       - classpath:config/scp/role.yml
       - classpath:config/scp/target.yml
       - classpath:config/scp/cosmetics/cosmetics.yml

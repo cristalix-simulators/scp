@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.lobby.map.build.selection;
 
+import dev.matswuuu.scp.lobby.map.build.BuildMapProperties;
 import dev.matswuuu.scp.lobby.map.build.PlayerBuildData;
 import dev.matswuuu.scp.map.build.payload.OpenBuildSchemeSelectionPayload;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -23,6 +24,7 @@ import java.util.Arrays;
 public class SchemeSelectionMenu {
 
     MessageService messageService;
+    BuildMapProperties buildMapProperties;
 
     private String getParentName(String schemeId) {
         var parts = schemeId.split("-");
@@ -48,9 +50,13 @@ public class SchemeSelectionMenu {
     }
 
     public void open(Player player, PlayerBuildData playerData) {
+        var restrictedSchemes = buildMapProperties.getRestrictedSchemes();
+
         var schemes = new ArrayList<OpenBuildSchemeSelectionPayload.SchemeData>();
         for (var e : playerData.getScheme().getSchemes().entrySet()) {
             var schemeId = e.getKey();
+            if (restrictedSchemes.contains(schemeId)) continue;
+
             var parentName = getParentName(schemeId);
             var index = getIndex(schemeId);
             var scheme = e.getValue();

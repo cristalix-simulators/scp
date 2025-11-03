@@ -74,7 +74,7 @@ public class MapScheme {
     Map<String, List<SpawnPoint>> spawnPoints = Collections.emptyMap();
     @Builder.Default
     @NotNull
-    Set<MapItem> items = Set.of();
+    Set<MapItem> items = Collections.emptySet();
     @Builder.Default
     @NotNull
     Set<MapStructure<?>> presetStructures = Collections.emptySet();

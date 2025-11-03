@@ -36,7 +36,7 @@ public class ArenaCreatedGameMapEventListener
             log.error("Failed to load map {}", mapConfig, e);
             arena.close();
             return null;
-        }).join();
+        });
     }
 
 }

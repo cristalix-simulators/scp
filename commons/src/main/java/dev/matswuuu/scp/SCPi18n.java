@@ -461,6 +461,8 @@ public final class SCPi18n {
 
     public static final String SCP_MAP_SCHEME_ROAD_LOCALIZED_NAME = "scp.map.scheme.road.localized-name";
 
+    public static final String SCP_MAP_SCHEME_STREET_LOCALIZED_NAME = "scp.map.scheme.street.localized-name";
+
     public static final String SCP_LOBBY_QUEUE_BANNER = "scp.lobby.queue.banner";
 
     public static final String SCP_LOBBY_QUEUE_TITLE = "scp.lobby.queue.title";
