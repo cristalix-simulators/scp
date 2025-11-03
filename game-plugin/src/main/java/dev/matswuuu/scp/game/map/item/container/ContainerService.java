@@ -1,13 +1,12 @@
 package dev.matswuuu.scp.game.map.item.container;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.GameMapService;
-import dev.matswuuu.scp.game.map.configuration.structure.ContainerStructure;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.plugin.map.structure.ContainerStructure;
 import dev.matswuuu.scp.game.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.game.util.HashUtil;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.scp.plugin.utils.collection.CollectionUtils;
@@ -32,7 +31,7 @@ public class ContainerService implements GameLifecycle {
             .nbt("scp", "container")
             .build();
 
-    GameMapService gameMapService;
+    GameSCPMapService gameMapService;
     ItemService itemService;
     ObjectPermissionService permissionService;
 
@@ -64,7 +63,7 @@ public class ContainerService implements GameLifecycle {
     }
 
     @Override
-    public void preinitialize(SCPArena arena) {
+    public void preinitialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var containers = map.getStructures(ContainerStructure.class);
 

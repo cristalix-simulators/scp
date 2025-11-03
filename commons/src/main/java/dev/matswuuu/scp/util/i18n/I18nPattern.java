@@ -15,6 +15,8 @@ public class I18nPattern {
 
     // Map
     public final String MAP_NAME = "scp.map.%s.localized-name";
+    public final String ZONE_NAME = "scp.map.zone.%s.localized-name";
+    public final String SCHEME_NAME = "scp.map.scheme.%s.localized-name";
 
     // Game
     public final String STATISTICS_NAME = "scp.game.statistics.%s";

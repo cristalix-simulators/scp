@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.match;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.match.MatchData;
 import dev.matswuuu.scp.plugin.match.MatchPlayerData;
@@ -15,10 +15,7 @@ import org.springframework.stereotype.Service;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.IRealmService;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,7 +30,7 @@ public class GameMatchService {
     @Value("${scp.version}")
     String version;
 
-    public MatchData getMatchData(SCPArena arena) {
+    public MatchData getMatchData(GameSCPArena arena) {
         var current = System.currentTimeMillis();
         var players = arena.getAllPlayerMap().values().stream()
                 .map(v -> (SCPSessionPlayer) v)
@@ -63,7 +60,7 @@ public class GameMatchService {
 
     public Set<MatchData> getActiveMatches() {
         return arenaController.getActiveArenas().stream()
-                .map(a -> (SCPArena) a)
+                .map(a -> (GameSCPArena) a)
                 .map(this::getMatchData)
                 .collect(Collectors.toSet());
     }

@@ -3,7 +3,7 @@ package dev.matswuuu.scp.game.util;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.GameClass;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
@@ -81,7 +81,7 @@ public class GameUtil {
         return getNearbyHumans(location, radius, _ -> true);
     }
 
-    public Collection<SCPSessionPlayer> getPlayersInCone(SCPArena arena, Player source, double radius) {
+    public Collection<SCPSessionPlayer> getPlayersInCone(GameSCPArena arena, Player source, double radius) {
         var angle = 60;
         var sourceId = source.getUniqueId();
         var sourceLocation = source.getLocation();
@@ -123,14 +123,14 @@ public class GameUtil {
         }
     }
 
-    public List<SCPSessionPlayer> getAlive(SCPArena arena, String group) {
+    public List<SCPSessionPlayer> getAlive(GameSCPArena arena, String group) {
         return arena.<SCPSessionPlayer>getArenaPlayers().stream()
                 .filter(p -> isAlive(p.getPlayer()))
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();
     }
 
-    public Multimap<String, SCPSessionPlayer> getAlive(SCPArena arena) {
+    public Multimap<String, SCPSessionPlayer> getAlive(GameSCPArena arena) {
         var multimap = HashMultimap.<String, SCPSessionPlayer>create();
         for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
             if (!isAlive(player.getPlayer())) continue;
@@ -140,7 +140,7 @@ public class GameUtil {
         return multimap;
     }
 
-    public List<SCPSessionPlayer> getDead(SCPArena arena, String group) {
+    public List<SCPSessionPlayer> getDead(GameSCPArena arena, String group) {
         return arena.<SCPSessionPlayer>getArenaPlayers().stream()
                 .filter(p -> !isAlive(p.getPlayer()))
                 .filter(p -> p.getRole().getGroup().equals(group))

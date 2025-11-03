@@ -2,8 +2,6 @@ package dev.matswuuu.scp.game.map;
 
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import gg.cristalix.wada.Wada;
-import gg.cristalix.wada.component.sidetextview.data.SideText;
-import gg.cristalix.wada.math.Relative;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class TestForSpawn {
 
-    GameMapService gameMapService;
+    GameSCPMapService gameMapService;
     Wada wada;
 
     @BukkitSync

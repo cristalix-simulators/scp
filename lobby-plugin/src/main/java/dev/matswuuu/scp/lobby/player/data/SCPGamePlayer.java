@@ -2,6 +2,7 @@ package dev.matswuuu.scp.lobby.player.data;
 
 import dev.matswuuu.guide.player.GuidePlayer;
 import dev.matswuuu.guide.GuideState;
+import dev.matswuuu.scp.lobby.map.build.data.BuildProfile;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
@@ -29,6 +30,7 @@ public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer, Guide
     Set<String> roles = new HashSet<>();
     Map<StatisticsKey, Long> topData = new EnumMap<>(StatisticsKey.class);
     CosmeticsData cosmetics = new CosmeticsData();
+    BuildProfile buildProfile = new BuildProfile();
     GuideState guideState = new GuideState();
 
     int coins;

@@ -6,6 +6,9 @@
     "top-npc": {
       "localized-name": "Юдзуха\n¨498ae9<Статистика>"
     },
+    "map-builder": {
+      "localized-name": "Йидхари?\n¨498ae9<Стройка карты>"
+    },
     "target": {
       "localized-name": "Мишень\n%a"
     }

@@ -1,14 +1,10 @@
 package dev.matswuuu.scp.game.game;
 
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.HashMultimap;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.event.GameEndEvent;
 import dev.matswuuu.scp.game.game.event.GameStartEvent;
-import dev.matswuuu.scp.game.map.configuration.structure.GameMap;
+import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.game.match.GameMatchService;
-import dev.matswuuu.scp.game.role.reborn.RebornService;
-import dev.matswuuu.scp.plugin.match.MatchData;
 import dev.matswuuu.scp.plugin.match.MatchResult;
 import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.game.role.GameRoleService;
@@ -18,10 +14,8 @@ import dev.matswuuu.scp.plugin.utils.collection.CollectionUtils;
 import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import dev.matswuuu.sprukkit.util.TimeFormatter;
@@ -31,23 +25,13 @@ import gg.cristalix.wada.component.endscreen.data.EndStatus;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Location;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.mongodb.core.mapping.event.AbstractMongoEventListener;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
-import ru.cristalix.core.realm.IRealmService;
-import ru.cristalix.core.realm.RealmService;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 @Service
  @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -72,7 +56,7 @@ public class GameService {
         }
     }
 
-    public void startGame(SCPArena arena) {
+    public void startGame(GameSCPArena arena) {
         arena.setStatus(ArenaStatus.STARTED);
 
         var players = arena.<SCPSessionPlayer>getArenaPlayers();
@@ -84,7 +68,7 @@ public class GameService {
         updatePlayers(arena);
     }
 
-    public void endGame(SCPArena arena) {
+    public void endGame(GameSCPArena arena) {
         arena.setEnded(true);
         new GameEndEvent(arena).callEvent();
         arenaController.scheduleCloseArena(arena, 10 * 20);
@@ -93,7 +77,7 @@ public class GameService {
         matchService.sendMatchData(matchData);
     }
 
-    private void updatePlayers(SCPArena arena) {
+    private void updatePlayers(GameSCPArena arena) {
         var groups = new HashMap<String, Integer>();
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             if (!scpPlayer.isAlive()) continue;
@@ -104,7 +88,7 @@ public class GameService {
         messageService.send(arena.getPlayers(), SCPChannel.UPDATE_TAB, payload, JsonMessageSerializer.class);
     }
 
-    public void removePlayer(SCPArena arena,
+    public void removePlayer(GameSCPArena arena,
                              SCPSessionPlayer scpPlayer,
                              MatchResult result,
                              String winnerGroup) {
@@ -146,7 +130,7 @@ public class GameService {
         }
     }
 
-    public void updateState(SCPArena arena) {
+    public void updateState(GameSCPArena arena) {
         if (arena.getStatus() != ArenaStatus.STARTED) return;
         updatePlayers(arena);
         if (arena.isEnded()) return;

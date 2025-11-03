@@ -2,9 +2,9 @@ package dev.matswuuu.scp.game.role.scp;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.door.DoorState;
+import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.damage.DamageService;
@@ -20,8 +20,6 @@ import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -35,7 +33,6 @@ import lombok.experimental.NonFinal;
 import net.minecraft.server.v1_12_R1.*;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -62,7 +59,7 @@ public class SCP106Manager implements GameLifecycle {
     private static final int DAMAGE = 5;
     private static final double ESCAPE_PLACES = 0.375;
 
-    Map<SCPSessionPlayer, SCPArena> players = new HashMap<>();
+    Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
     Multimap<SCPSessionPlayer, SCPSessionPlayer> playersInDimension = HashMultimap.create();
     GameWorldService gameWorldService;
     DamageService damageService;
@@ -132,7 +129,7 @@ public class SCP106Manager implements GameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (!playerRole.equals(SCP_106)) continue;
@@ -145,7 +142,7 @@ public class SCP106Manager implements GameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             players.remove(scpPlayer);
             playersInDimension.removeAll(scpPlayer);

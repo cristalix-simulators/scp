@@ -1,8 +1,8 @@
 package dev.matswuuu.scp.game.arena.configuration;
 
 import com.google.common.reflect.TypeToken;
-import dev.matswuuu.scp.game.arena.SCPArena;
-import dev.matswuuu.scp.game.map.GameMapService;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
 import dev.matswuuu.scp.plugin.util.MetadataKey;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
@@ -40,7 +40,7 @@ public class SCPArenaConfiguration {
 
     @Bean
     public ArenaCreator<SprukkitArena> arenaCreator(AbstractSpringPlugin plugin,
-                                                    GameMapService mapService) {
+                                                    GameSCPMapService mapService) {
         return arenaData -> {
             var metadata = arenaData.getMetadata();
 
@@ -64,7 +64,7 @@ public class SCPArenaConfiguration {
             }
 
             var mapConfig = mapService.getGameMap(mapPath);
-            return new SCPArena(arenaData, plugin, mapConfig);
+            return new GameSCPArena(arenaData, plugin, mapConfig);
         };
     }
 

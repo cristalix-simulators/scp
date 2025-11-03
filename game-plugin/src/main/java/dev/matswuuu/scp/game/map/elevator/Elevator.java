@@ -1,10 +1,9 @@
 package dev.matswuuu.scp.game.map.elevator;
 
-import dev.matswuuu.scp.game.map.configuration.structure.door.ElevatorStructure;
+import dev.matswuuu.scp.plugin.map.structure.door.ElevatorStructure;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 

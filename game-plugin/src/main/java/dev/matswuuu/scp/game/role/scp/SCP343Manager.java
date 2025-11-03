@@ -1,7 +1,6 @@
 package dev.matswuuu.scp.game.role.scp;
 
-import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -41,7 +40,7 @@ public class SCP343Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_343)) {
@@ -51,12 +50,12 @@ public class SCP343Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         players.removeAll(arena.getPlayersIds());
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         players.remove(player.getId());
     }
 

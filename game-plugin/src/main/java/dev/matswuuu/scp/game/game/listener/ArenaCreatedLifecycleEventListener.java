@@ -1,8 +1,7 @@
 package dev.matswuuu.scp.game.game.listener;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.game.event.GameStartEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.event.ArenaCreatedEvent;
 import lombok.AccessLevel;
@@ -28,7 +27,7 @@ public class ArenaCreatedLifecycleEventListener
 
     @Override
     public void onEvent(ArenaCreatedEvent event) {
-        var arena = (SCPArena) event.getArena();
+        var arena = (GameSCPArena) event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             gameLifecycle.preinitialize(arena);
         }

@@ -1,17 +1,16 @@
 package dev.matswuuu.scp.game.map.elevator;
 
 import com.google.common.collect.ArrayListMultimap;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.GameMapService;
-import dev.matswuuu.scp.game.map.configuration.structure.door.ElevatorStructure;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.plugin.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.game.map.door.DoorService;
-import dev.matswuuu.scp.game.map.door.DoorState;
+import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
 import dev.matswuuu.scp.game.map.elevator.payload.ElevatorControlMenuOpenPayload;
 import dev.matswuuu.scp.game.map.elevator.payload.ElevatorUpdatePayload;
 import dev.matswuuu.scp.game.map.elevator.payload.ElevatorsSpawnPayload;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.game.util.HashUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.util.WorldUtil;
@@ -52,12 +51,12 @@ public class ElevatorService implements GameLifecycle {
 
     // LinkID + world name
     Object2ObjectMap<String, Elevator> elevatorMap = new Object2ObjectOpenHashMap<>();
-    GameMapService gameMapService;
+    GameSCPMapService gameMapService;
     DoorService doorService;
     MessageService messageService;
     Wada wada;
 
-    private void spawnElevators(SCPArena arena, Collection<Elevator> elevators) {
+    private void spawnElevators(GameSCPArena arena, Collection<Elevator> elevators) {
         var payloadElevators = new HashSet<ElevatorsSpawnPayload.ElevatorDTO>();
 
         for (var elevator : elevators) {
@@ -152,7 +151,8 @@ public class ElevatorService implements GameLifecycle {
             player.teleport(location);
         }
 
-        var players = elevator.getStructures().getFirst().getArena().getPlayers();
+        var arena = (GameSCPArena) elevator.getStructures().getFirst().getArena();
+        var players = arena.getPlayers();
         var payload = new ElevatorUpdatePayload(elevator.getId(), floor);
         messageService.send(players, SCPChannel.ELEVATOR_UPDATE, payload);
     }
@@ -249,7 +249,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     @Override
-    public void preinitialize(SCPArena arena) {
+    public void preinitialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var world = arena.getGameWorld().getWorld();
         var structures = map.getStructures(ElevatorStructure.class);
@@ -275,7 +275,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         var worldName = arena.getGameWorld().getWorld().getName();
         var map = arena.getGameMap();
         var structures = map.getStructures(ElevatorStructure.class);
@@ -287,7 +287,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         var world = arena.getGameWorld().getWorld();
         elevatorMap.object2ObjectEntrySet().removeIf(e ->
                 e.getValue().getWorld().equals(world));

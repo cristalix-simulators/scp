@@ -1,17 +1,16 @@
 package dev.matswuuu.scp.game.map.item.holder;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.GameMapService;
-import dev.matswuuu.scp.game.map.configuration.structure.ItemHolderStructure;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.plugin.map.structure.ItemHolderStructure;
 import dev.matswuuu.scp.game.map.item.holder.configuration.ItemHolderConfiguration;
 import dev.matswuuu.scp.game.map.item.holder.payload.ItemHolderRemovePayload;
 import dev.matswuuu.scp.game.map.item.holder.payload.ItemHolderSpawnPayload;
 import dev.matswuuu.scp.game.map.item.holder.payload.ItemHolderUpdatePayload;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.game.util.HashUtil;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -35,7 +34,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class ItemHolderService implements GameLifecycle {
 
-    GameMapService gameMapService;
+    GameSCPMapService gameMapService;
     ItemService itemService;
     MessageService messageService;
     CooldownService cooldownService;
@@ -62,7 +61,8 @@ public class ItemHolderService implements GameLifecycle {
     }
 
     private void updateHolderEntity(ItemHolderStructure structure) {
-        var players = structure.getArena().getPlayers();
+        var arena = (GameSCPArena) structure.getArena();
+        var players = arena.getPlayers();
         var pos = structure.getLocation().toVector();
         var amount = structure.getAmount();
 
@@ -109,7 +109,7 @@ public class ItemHolderService implements GameLifecycle {
 
     @BukkitSync
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var holders = map.getStructures(ItemHolderStructure.class);
 

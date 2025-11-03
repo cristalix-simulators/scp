@@ -1,0 +1,229 @@
+package dev.matswuuu.scp.plugin.map;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import dev.matswuuu.scp.plugin.map.annotation.MetadataValue;
+import dev.matswuuu.scp.plugin.map.annotation.StructureType;
+import dev.matswuuu.scp.plugin.map.scheme.GameScheme;
+import dev.matswuuu.scp.plugin.map.scheme.MapScheme;
+import dev.matswuuu.scp.plugin.map.structure.GameMap;
+import dev.matswuuu.scp.util.Pos;
+import dev.matswuuu.sprukkit.util.BlockUtils;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
+import org.springframework.util.function.ThrowingFunction;
+import ru.cristalix.core.map.BukkitWorldLoader;
+import ru.cristalix.core.map.IMapService;
+import ru.cristalix.core.map.LoadedMap;
+
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.lang.reflect.Field;
+import java.net.InetAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+
+@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class SCPMapService {
+
+    private static final String CLASSPATH = "classpath";
+    private static final String HTTPS = "https";
+    private static final String HTTP = "http";
+
+    Map<String, LoadedMap<World>> loadedMaps = new HashMap<>();
+    ObjectMapper objectMapper;
+    IMapService mapService;
+
+    public GameScheme getGameScheme(String path) {
+        return load(path, GameScheme.class);
+    }
+
+    public GameMap getGameMap(String path) {
+        var gameMap = load(path, GameMap.class);
+        gameMap.getData().setPath(path);
+        return gameMap;
+    }
+
+    @SneakyThrows
+    private <T> T load(String path, Class<T> type) {
+        var protocol = path.substring(0, path.indexOf(":"));
+        switch (protocol) {
+            case HTTPS, HTTP -> {
+                // Change http to https
+                path = path.replaceAll("(?i)\\bhttp://", "https://");
+                var uri = URI.create(path).normalize();
+                var host = uri.getHost();
+
+                if (!host.equals("tmpfiles.org")) {
+                    throw new SecurityException("Access to this host is not allowed");
+                }
+
+                var addresses = InetAddress.getAllByName(host);
+                for (var address : addresses) {
+                    if (address.isAnyLocalAddress() ||
+                            address.isLoopbackAddress() ||
+                            address.isSiteLocalAddress() ||
+                            address.isLinkLocalAddress() ||
+                            address.isMulticastAddress()) {
+                        throw new SecurityException("SSRF protection: internal or unsafe IPs not allowed");
+                    }
+                }
+                return objectMapper.readValue(uri.toURL(), type);
+            }
+            case CLASSPATH -> {
+                path = path.replace(CLASSPATH, "").substring(3);
+                if (!path.startsWith("/")) path = "/" + path;
+
+                var is = SCPMapService.class.getResourceAsStream(path);
+                Assert.notNull(is, "no resource with path '%s'".formatted(path));
+
+                return objectMapper.readValue(is, type);
+            }
+        }
+
+        throw new IllegalArgumentException("%s is not a valid path".formatted(path));
+    }
+
+    protected <T> CompletableFuture<T> loadTmpMap(String mapGroup, String mapName,
+                                                  ThrowingFunction<LoadedMap<World>, T> function) {
+        log.info("Loading temporal map {}:{}", mapGroup, mapName);
+
+        var key = mapGroup + mapName;
+        CompletableFuture<LoadedMap<World>> future;
+        if (loadedMaps.containsKey(key)) {
+            future = CompletableFuture.completedFuture(loadedMaps.get(key));
+        } else {
+            var map = mapService.getAllMapsByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
+                    new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
+
+            future = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {
+                loadedMaps.put(key, loadedMap);
+                return loadedMap;
+            });
+        }
+
+        return future.thenApply(loadedMap -> {
+            try {
+                return function.applyWithException(loadedMap);
+            } catch (Exception e) {
+                log.error("Error while loading temporal map {}:{}", mapGroup, mapName, e);
+                throw new RuntimeException(e);
+            }
+        });
+    }
+
+    private List<String> getMetadataFields(Class<? extends MapScheme> schemeClass) {
+        var annotation = schemeClass.getAnnotation(StructureType.class);
+        Assert.notNull(annotation, "@StructureType is not present on %s".formatted(schemeClass));
+
+        var targetStructureType = annotation.value();
+        return Arrays.stream(FieldUtils.getFieldsWithAnnotation(targetStructureType, MetadataValue.class))
+                .map(Field::getName)
+                .toList();
+    }
+
+    @Async
+    public CompletableFuture<String> exportScheme(String schemeConfig) {
+        var start = System.currentTimeMillis();
+
+        var config = getGameScheme(schemeConfig);
+        var mapGroup = config.getMapGroup();
+        var mapName = config.getMapName();
+
+        return loadTmpMap(mapGroup, mapName, loadedMap -> {
+            var world = loadedMap.getWorld();
+            var map = new HashMap<String, MapScheme>();
+
+            for (var e : config.getSchemes().entrySet()) {
+                var id = e.getKey();
+                var scheme = e.getValue();
+                var pivot = scheme.getPivot();
+
+                var pos1 = scheme.getPos1();
+                var pos2 = scheme.getPos2();
+                var minY = Math.min(pos1.getY(), pos2.getY());
+                var maxY = Math.max(pos1.getY(), pos2.getY());
+
+                var min = pos1.clone();
+                min.setY(minY);
+                var max = pos2.clone();
+                max.setY(maxY);
+
+                var minLocation = new Location(world, min.getX(), min.getY(), min.getZ());
+                var maxLocation = new Location(world, max.getX(), max.getY(), max.getZ());
+
+                var occupiedBlocks = BlockUtils.getVolume(minLocation, maxLocation).stream()
+                        .filter(location -> location.getBlock().getType() != Material.AIR)
+                        .map(location -> location.subtract(pivot).toVector())
+                        .map(vector -> new Pos(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ()))
+                        .collect(Collectors.toSet());
+                Assert.notEmpty(occupiedBlocks, "No occupied blocks for scheme with id '%s'".formatted(id));
+
+                var metadataFields = getMetadataFields(scheme.getClass());
+                scheme.setOccupiedBlocks(occupiedBlocks);
+                scheme.setMetadataFields(metadataFields);
+
+                map.put(id, scheme);
+            }
+
+            // Use writer with specified type to include 'type' property in json
+            var writer = objectMapper.writerFor(new TypeReference<Map<String, MapScheme>>() {});
+            var tmpFile = Files.createTempFile("scp-scheme", ".json");
+            writer.writeValue(tmpFile.toFile(), map);
+
+            var boundary = "-----011000010111000001101001";
+            var byteArrayOutputStream = new ByteArrayOutputStream();
+            var writerStream = new PrintWriter(new OutputStreamWriter(byteArrayOutputStream, StandardCharsets.UTF_8), true);
+
+            writerStream.printf("--%s\r\n", boundary);
+            writerStream.printf("Content-Disposition: form-data; name=\"file\"; filename=\"%s\"\r\n", tmpFile.getFileName());
+            writerStream.print("Content-Type: application/json\r\n\r\n");
+            writerStream.flush();
+
+            Files.copy(tmpFile, byteArrayOutputStream);
+
+            writerStream.printf("\r\n--%s--\r\n", boundary);
+            writerStream.flush();
+
+            var request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://tmpfiles.org/api/v1/upload"))
+                    .header("Content-Type", "multipart/form-data; boundary=%s".formatted(boundary))
+                    .POST(HttpRequest.BodyPublishers.ofByteArray(byteArrayOutputStream.toByteArray()))
+                    .build();
+
+            try (var client = HttpClient.newHttpClient()) {
+                var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+                var end = System.currentTimeMillis();
+                log.info("Exported map {} in {} ms", schemeConfig, end - start);
+
+                var json = objectMapper.readTree(response.body());
+                return json.get("data").get("url").asText().replace(".org/", ".org/dl/");
+            }
+        });
+    }
+
+}

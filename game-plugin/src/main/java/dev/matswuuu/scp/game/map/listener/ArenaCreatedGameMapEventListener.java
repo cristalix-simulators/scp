@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.game.map.listener;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
-import dev.matswuuu.scp.game.map.GameMapService;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.event.ArenaCreatedEvent;
 import lombok.AccessLevel;
@@ -11,7 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.event.EventPriority;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StopWatch;
 
 @Component
 @Slf4j
@@ -20,7 +19,7 @@ import org.springframework.util.StopWatch;
 public class ArenaCreatedGameMapEventListener
         implements BukkitEventListener<ArenaCreatedEvent> {
 
-    GameMapService mapService;
+    GameSCPMapService mapService;
 
     @Override
     public EventPriority getPriority() {
@@ -29,7 +28,7 @@ public class ArenaCreatedGameMapEventListener
 
     @Override
     public void onEvent(ArenaCreatedEvent event) {
-        var arena = (SCPArena) event.getArena();
+        var arena = (GameSCPArena) event.getArena();
         var mapConfig = arena.getGameMap();
         var location = new Location(arena.getGameWorld().getWorld(), 0, 100, 0);
 

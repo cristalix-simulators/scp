@@ -399,6 +399,68 @@ public final class SCPi18n {
 
     public static final String SCP_MAP_TEST_LOCALIZED_NAME = "scp.map.test.localized-name";
 
+    public static final String SCP_MAP_ZONE_LIGHT_LOCALIZED_NAME = "scp.map.zone.light.localized-name";
+
+    public static final String SCP_MAP_ZONE_HARD_LOCALIZED_NAME = "scp.map.zone.hard.localized-name";
+
+    public static final String SCP_MAP_ZONE_OFFICE_LOCALIZED_NAME = "scp.map.zone.office.localized-name";
+
+    public static final String SCP_MAP_ZONE_STREET_LOCALIZED_NAME = "scp.map.zone.street.localized-name";
+
+    public static final String SCP_MAP_SCHEME_ARMORY_LOCALIZED_NAME = "scp.map.scheme.armory.localized-name";
+
+    public static final String SCP_MAP_SCHEME_CHECKPOINT_LOCALIZED_NAME = "scp.map.scheme.checkpoint.localized-name";
+
+    public static final String SCP_MAP_SCHEME_CORNER_LOCALIZED_NAME = "scp.map.scheme.corner.localized-name";
+
+    public static final String SCP_MAP_SCHEME_CROSSROADS_LOCALIZED_NAME = "scp.map.scheme.crossroads.localized-name";
+
+    public static final String SCP_MAP_SCHEME_DOOR_LOCALIZED_NAME = "scp.map.scheme.door.localized-name";
+
+    public static final String SCP_MAP_SCHEME_DOOR_EMPTY_LOCALIZED_NAME = "scp.map.scheme.door-empty.localized-name";
+
+    public static final String SCP_MAP_SCHEME_DOOR_WALL_LOCALIZED_NAME = "scp.map.scheme.door-wall.localized-name";
+
+    public static final String SCP_MAP_SCHEME_ELEVATOR_LOCALIZED_NAME = "scp.map.scheme.elevator.localized-name";
+
+    public static final String SCP_MAP_SCHEME_ELEVATOR_ZONE_LOCALIZED_NAME = "scp.map.scheme.elevator-zone.localized-name";
+
+    public static final String SCP_MAP_SCHEME_MICRO_HID_LOCALIZED_NAME = "scp.map.scheme.micro-hid.localized-name";
+
+    public static final String SCP_MAP_SCHEME_SCP096_LOCALIZED_NAME = "scp.map.scheme.scp096.localized-name";
+
+    public static final String SCP_MAP_SCHEME_SCP106_LOCALIZED_NAME = "scp.map.scheme.scp106.localized-name";
+
+    public static final String SCP_MAP_SCHEME_SCP939_LOCALIZED_NAME = "scp.map.scheme.scp939.localized-name";
+
+    public static final String SCP_MAP_SCHEME_T_LIKE_LOCALIZED_NAME = "scp.map.scheme.t-like.localized-name";
+
+    public static final String SCP_MAP_SCHEME_WARHEAD_ACTIVATION_LOCALIZED_NAME = "scp.map.scheme.warhead-activation.localized-name";
+
+    public static final String SCP_MAP_SCHEME_CANTEEN_LOCALIZED_NAME = "scp.map.scheme.canteen.localized-name";
+
+    public static final String SCP_MAP_SCHEME_DORMITORY_LOCALIZED_NAME = "scp.map.scheme.dormitory.localized-name";
+
+    public static final String SCP_MAP_SCHEME_GLASS_BOX_LOCALIZED_NAME = "scp.map.scheme.glass-box.localized-name";
+
+    public static final String SCP_MAP_SCHEME_SCP173_LOCALIZED_NAME = "scp.map.scheme.scp173.localized-name";
+
+    public static final String SCP_MAP_SCHEME_SCP914_LOCALIZED_NAME = "scp.map.scheme.scp914.localized-name";
+
+    public static final String SCP_MAP_SCHEME_WAREHOUSE_LOCALIZED_NAME = "scp.map.scheme.warehouse.localized-name";
+
+    public static final String SCP_MAP_SCHEME_TOILET_LOCALIZED_NAME = "scp.map.scheme.toilet.localized-name";
+
+    public static final String SCP_MAP_SCHEME_GATE_A_LOCALIZED_NAME = "scp.map.scheme.gate-a.localized-name";
+
+    public static final String SCP_MAP_SCHEME_GATE_B_LOCALIZED_NAME = "scp.map.scheme.gate-b.localized-name";
+
+    public static final String SCP_MAP_SCHEME_GATE_ELEVATOR_LOCALIZED_NAME = "scp.map.scheme.gate-elevator.localized-name";
+
+    public static final String SCP_MAP_SCHEME_ROOM_LOCALIZED_NAME = "scp.map.scheme.room.localized-name";
+
+    public static final String SCP_MAP_SCHEME_ROAD_LOCALIZED_NAME = "scp.map.scheme.road.localized-name";
+
     public static final String SCP_LOBBY_QUEUE_BANNER = "scp.lobby.queue.banner";
 
     public static final String SCP_LOBBY_QUEUE_TITLE = "scp.lobby.queue.title";
@@ -463,6 +525,8 @@ public final class SCPi18n {
 
     public static final String SCP_TOP_NPC_LOCALIZED_NAME = "scp.top-npc.localized-name";
 
+    public static final String SCP_MAP_BUILDER_LOCALIZED_NAME = "scp.map-builder.localized-name";
+
     public static final String SCP_TARGET_LOCALIZED_NAME = "scp.target.localized-name";
 
     public static final String SCP_LOBBY_COSMETICS_SEARCH = "scp.lobby.cosmetics.search";
@@ -524,6 +588,34 @@ public final class SCPi18n {
     public static final String SCP_LOBBY_COSMETICS_CATEGORY_SOUNDS_LOCALIZED_NAME = "scp.lobby.cosmetics.category.sounds.localized-name";
 
     public static final String SCP_LOBBY_COSMETICS_CATEGORY_SOUNDS_DESCRIPTION = "scp.lobby.cosmetics.category.sounds.description";
+
+    public static final String SCP_MAP_BUILD_MESSAGE_NO_SCHEME = "scp.map.build.message.no-scheme";
+
+    public static final String SCP_MAP_BUILD_MESSAGE_CAN_NOT_PLACE = "scp.map.build.message.can-not-place";
+
+    public static final String SCP_MAP_BUILD_MESSAGE_SELECTION_ENABLED = "scp.map.build.message.selection-enabled";
+
+    public static final String SCP_MAP_BUILD_MESSAGE_SELECTION_DISABLED = "scp.map.build.message.selection-disabled";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_ROTATE = "scp.map.build.keybinding.rotate";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_FREEZE = "scp.map.build.keybinding.freeze";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_UNFREEZE = "scp.map.build.keybinding.unfreeze";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_PLACE = "scp.map.build.keybinding.place";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_SELECTION_MODE = "scp.map.build.keybinding.selection-mode";
+
+    public static final String SCP_MAP_BUILD_KEYBINDING_MENU = "scp.map.build.keybinding.menu";
+
+    public static final String SCP_MAP_BUILD_SELECTION_TITLE = "scp.map.build.selection.title";
+
+    public static final String SCP_MAP_BUILD_SELECTION_ID = "scp.map.build.selection.id";
+
+    public static final String SCP_MAP_BUILD_SELECTION_TYPE = "scp.map.build.selection.type";
+
+    public static final String SCP_MAP_BUILD_SELECTION_ENTRY = "scp.map.build.selection.entry";
 
     public static final String SCP_TOP_PLAYER = "scp.top.player";
 

@@ -1,6 +1,5 @@
 package dev.matswuuu.scp.game.map.item.listener;
 
-import dev.matswuuu.scp.game.map.configuration.structure.MapStructure;
 import dev.matswuuu.scp.game.map.item.MapItemService;
 import dev.matswuuu.scp.game.role.reborn.event.RebornEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;

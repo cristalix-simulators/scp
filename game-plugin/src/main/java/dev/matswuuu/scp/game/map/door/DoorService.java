@@ -1,16 +1,15 @@
 package dev.matswuuu.scp.game.map.door;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.GameMapService;
-import dev.matswuuu.scp.game.map.configuration.structure.ContainerStructure;
-import dev.matswuuu.scp.game.map.configuration.structure.door.AbstractDoorStructure;
-import dev.matswuuu.scp.game.map.configuration.structure.door.DoorStructure;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.plugin.map.structure.door.AbstractDoorStructure;
+import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
+import dev.matswuuu.scp.plugin.map.structure.door.DoorStructure;
 import dev.matswuuu.scp.game.map.door.payload.DoorUpdatePayload;
 import dev.matswuuu.scp.game.map.door.payload.DoorsSpawnPayload;
 import dev.matswuuu.scp.game.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
-import dev.matswuuu.scp.game.util.HashUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
@@ -33,7 +32,7 @@ import java.util.stream.Collectors;
 public class DoorService implements GameLifecycle {
 
     Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
-    GameMapService gameMapService;
+    GameSCPMapService gameMapService;
     MessageService messageService;
     ObjectPermissionService permissionService;
 
@@ -69,7 +68,8 @@ public class DoorService implements GameLifecycle {
 
             structure.setProgress(progress + 1);
             if (progress == maxProgress) {
-                var players = structure.getArena().getPlayers();
+                var arena = (GameSCPArena) structure.getArena();
+                var players = arena.getPlayers();
                 var payload = new DoorUpdatePayload(structure.getId(), state.getText());
                 messageService.send(players, SCPChannel.UPDATE_DOOR, payload);
                 return true;
@@ -79,7 +79,7 @@ public class DoorService implements GameLifecycle {
         });
     }
 
-    private void spawnDoors(SCPArena arena, Collection<DoorStructure> structures) {
+    private void spawnDoors(GameSCPArena arena, Collection<DoorStructure> structures) {
         var payloadDoors = new HashSet<DoorsSpawnPayload.DoorDTO>();
 
         for (var structure : structures) {
@@ -152,7 +152,7 @@ public class DoorService implements GameLifecycle {
     }
 
     @Override
-    public void preinitialize(SCPArena arena) {
+    public void preinitialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         for (var structure : structures) {
@@ -161,7 +161,7 @@ public class DoorService implements GameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         spawnDoors(arena, structures);

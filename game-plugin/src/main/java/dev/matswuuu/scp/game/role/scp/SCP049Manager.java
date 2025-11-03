@@ -1,38 +1,29 @@
 package dev.matswuuu.scp.game.role.scp;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.corpse.CorpseData;
 import dev.matswuuu.scp.game.corpse.CorpseService;
-import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.GameRoleService;
-import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.role.RoleService;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.entity.Player;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import gg.cristalix.wada.Wada;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -92,14 +83,14 @@ public class SCP049Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var playerId : arena.getPlayersIds()) {
             revivingCorpses.remove(playerId);
         }
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         var playerId = player.getPlayer().getUniqueId();
         revivingCorpses.remove(playerId);
     }

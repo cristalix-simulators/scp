@@ -1,9 +1,7 @@
 package dev.matswuuu.scp.game.map.scp914.payload;
 
-import dev.matswuuu.scp.game.map.WorldObject;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
 import dev.matswuuu.sprukkit.message.annotations.JsonPayload;
-import org.bukkit.util.Vector;
 
 import java.util.UUID;
 

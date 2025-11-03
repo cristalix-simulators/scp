@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.player;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
@@ -53,7 +53,7 @@ public class StaminaService implements PlayerGameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
             player.setStamina(SCPPlayer.MAX_STAMINA);
             players.add(player);
@@ -61,14 +61,14 @@ public class StaminaService implements PlayerGameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
             players.remove(player);
         }
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         players.remove(player);
     }
 

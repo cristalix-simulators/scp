@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.arena.timer.listener;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.arena.timer.TimerService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerJoinArenaEvent;
@@ -13,12 +13,12 @@ import org.springframework.stereotype.Component;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerJoinArenaTimerEventListener
-        implements BukkitEventListener<PlayerJoinArenaEvent<SCPArena>> {
+        implements BukkitEventListener<PlayerJoinArenaEvent<GameSCPArena>> {
 
     TimerService timerService;
 
     @Override
-    public void onEvent(PlayerJoinArenaEvent<SCPArena> event) {
+    public void onEvent(PlayerJoinArenaEvent<GameSCPArena> event) {
         var arena = event.getArena();
         timerService.updateTimer(arena);
     }

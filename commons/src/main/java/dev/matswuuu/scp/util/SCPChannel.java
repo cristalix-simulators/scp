@@ -74,6 +74,12 @@ public class SCPChannel {
     // ======= Match =======
     public final String MATCH_MENU_OPEN = registerChannel(DELIMITER + "match-open");
 
+    // ======= Map build =======
+    public final String BUILD_STRUCTURE_PREVIEW = registerChannel(DELIMITER + "bld:prvw");
+    public final String BUILD_STRUCTURE_PLACE = registerChannel(DELIMITER + "bld:plc");
+    public final String OPEN_SCHEME_SELECTION_MENU = registerChannel(DELIMITER + "bld:ossm");
+    public final String SELECT_SCHEME = registerChannel(DELIMITER + "bld:slsc");
+
     // ======= Admin =======
     public final String ADMIN_PANEL_OPEN = registerChannel(DELIMITER + "adm-open");
     public final String ROLE_INVENTORY_OPEN = registerChannel(DELIMITER + "role-inv");

@@ -1,8 +1,7 @@
 package dev.matswuuu.scp.game.role.reborn.event;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import lombok.AccessLevel;
-import lombok.Data;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,7 +15,7 @@ public class RebornEvent extends Event {
 
     private static final HandlerList handlers = new HandlerList();
 
-    SCPArena arena;
+    GameSCPArena arena;
 
     public static HandlerList getHandlerList() {
         return handlers;

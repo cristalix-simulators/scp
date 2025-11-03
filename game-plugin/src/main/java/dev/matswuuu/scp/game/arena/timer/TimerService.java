@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.game.arena.timer;
 
 import dev.matswuuu.scp.game.game.GameService;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.arena.timer.configuration.TimerProperties;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
@@ -28,11 +28,11 @@ public class TimerService {
     @Scheduled(fixedRate = 50)
     public void updateArenaStatus() {
         for (var arena : arenaController.getActiveArenas()) {
-            updateArenaStatus((SCPArena) arena);
+            updateArenaStatus((GameSCPArena) arena);
         }
     }
 
-    private void updateArenaStatus(SCPArena arena) {
+    private void updateArenaStatus(GameSCPArena arena) {
         if (arena.getStatus() == ArenaStatus.WAITING_PLAYERS) {
             var timerStart = arena.getTimerStart();
             if (timerStart == 0) return;
@@ -43,7 +43,7 @@ public class TimerService {
         }
     }
 
-    private long getWaitingTime(SCPArena arena) {
+    private long getWaitingTime(GameSCPArena arena) {
         var arenaData = arena.getData();
         var arenaInfo = arenaData.getInfo();
         var max = arenaInfo.getMaxPlayers();
@@ -55,7 +55,7 @@ public class TimerService {
                 waitingTime * (max - waiting) * speedMultiplier);
     }
 
-    public void updateTimer(SCPArena arena) {
+    public void updateTimer(GameSCPArena arena) {
         var players = arena.getPlayers();
         var arenaInfo = arena.getData().getInfo();
 

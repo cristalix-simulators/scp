@@ -2,9 +2,7 @@ package dev.matswuuu.scp.game.player.listener;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.google.gson.reflect.TypeToken;
-import dev.matswuuu.scp.cosmetics.CosmeticsType;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
@@ -20,13 +18,12 @@ import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.util.ProfileUtil;
 
 import java.util.List;
-import java.util.Map;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerJoinArenaDataEventListener
-        implements BukkitEventListener<PlayerJoinArenaEvent<SCPArena>> {
+        implements BukkitEventListener<PlayerJoinArenaEvent<GameSCPArena>> {
 
     RoleService roleService;
     CosmeticsService cosmeticsService;
@@ -54,7 +51,7 @@ public class PlayerJoinArenaDataEventListener
     }
 
     @Override
-    public void onEvent(PlayerJoinArenaEvent<SCPArena> event) {
+    public void onEvent(PlayerJoinArenaEvent<GameSCPArena> event) {
         var player = event.getPlayer();
         var playerProfile = player.getPlayerProfile();
         var arena = event.getArena();

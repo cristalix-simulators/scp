@@ -27,7 +27,6 @@ sprukkitManagement {
 
 dependencies {
     implementation(project(":commons-plugin"))
-    implementation(project(":commons-game"))
     implementation(libs.sprukkit.multiarena.game)
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
 }

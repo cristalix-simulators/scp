@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.role.scp;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -38,7 +38,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
     private static final double DAMAGE_RADIUS = 0.2;
 
-    Map<UUID, SCPArena> players = new HashMap<>();
+    Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
     Wada wada;
 
@@ -100,7 +100,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_173)) {
@@ -110,14 +110,14 @@ public class SCP173Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var playerId : arena.getPlayersIds()) {
             players.remove(playerId);
         }
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         players.remove(player.getId());
     }
 

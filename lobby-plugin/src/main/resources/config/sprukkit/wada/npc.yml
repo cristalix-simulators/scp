@@ -47,6 +47,17 @@ sprukkit:
           metadata:
             top-menu: true
 
+        # build server
+        - key: "map-builder"
+          point-location: "map-builder"
+          name: "scp.map-builder.localized-name"
+          skin: "https://storage.c7x.dev/matswuuu/beeswarm/v3.1.1/resources/textures/npc/tutorial-npc.png"
+          look-at-player: true
+          personalization:
+            - "1872be06-e3a0-4e30-9f11-38944c4389de"
+          metadata:
+            build-server: true
+
         # guide
         - key: "guide-npc-default"
           point-location: "top-kills"

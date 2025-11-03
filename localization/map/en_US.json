@@ -3,6 +3,103 @@
     "map": {
       "test": {
         "localized-name": "Тестовый комплекс"
+      },
+      "zone": {
+        "light": {
+          "localized-name": "Легкая зона"
+        },
+        "hard": {
+          "localized-name": "Тяжелая зона"
+        },
+        "office": {
+          "localized-name": "Офисы"
+        },
+        "street": {
+          "localized-name": "Улица"
+        }
+      },
+      "scheme": {
+        "armory": {
+          "localized-name": "Оружейная %s"
+        },
+        "checkpoint": {
+          "localized-name": "КПП"
+        },
+        "corner": {
+          "localized-name": "Угол %s"
+        },
+        "crossroads": {
+          "localized-name": "Перекресток %s"
+        },
+        "door": {
+          "localized-name": "Дверь"
+        },
+        "door-empty": {
+          "localized-name": "Проход"
+        },
+        "door-wall": {
+          "localized-name": "Стена"
+        },
+        "elevator": {
+          "localized-name": "Лифт %s"
+        },
+        "elevator-zone": {
+          "localized-name": "Лифтовая зона %s"
+        },
+        "micro-hid": {
+          "localized-name": "Комната Micro H.I.D"
+        },
+        "scp096": {
+          "localized-name": "Комната содержания SCP-096"
+        },
+        "scp106": {
+          "localized-name": "Комната содержания SCP-106"
+        },
+        "scp939": {
+          "localized-name": "Комната содержания SCP-939"
+        },
+        "t-like": {
+          "localized-name": "Т-образный перекресток %s"
+        },
+        "warhead-activation": {
+          "localized-name": "Комната активации боеголовки"
+        },
+        "canteen": {
+          "localized-name": "Столовая"
+        },
+        "dormitory": {
+          "localized-name": "Общежитие D класса"
+        },
+        "glass-box": {
+          "localized-name": "Комната со стеклянным боксом"
+        },
+        "scp173": {
+          "localized-name": "Комната содержания SCP-173"
+        },
+        "scp914": {
+          "localized-name": "Комната содержания SCP-914"
+        },
+        "warehouse": {
+          "localized-name": "Складское помещение"
+        },
+        "toilet": {
+          "localized-name": "Туалеты"
+        },
+        "gate-a": {
+          "localized-name": "Гейт A"
+        },
+        "gate-b": {
+          "localized-name": "Гейт B"
+        },
+        "gate-elevator": {
+          "localized-name": "Гейтовый лифт"
+        },
+        "room": {
+          "localized-name": "Комната-пустышка %s"
+        },
+        "road": {
+          "localized-name": "Дорога %s"
+        }
       }
     }
   }

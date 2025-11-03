@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.map.permission;
 
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.plugin.map.PermissionedObject;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;

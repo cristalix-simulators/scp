@@ -1,10 +1,10 @@
 package dev.matswuuu.scp.game.map.warhead;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.map.configuration.structure.warhead.WarheadActivationStructure;
-import dev.matswuuu.scp.game.map.configuration.structure.warhead.WarheadDetonationStructure;
+import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadActivationStructure;
+import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadDetonationStructure;
 import dev.matswuuu.scp.game.map.warhead.configuration.WarheadConfiguration;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -32,7 +32,7 @@ public class WarheadService implements GameLifecycle {
         return GameUtil.isHumanOr(scpPlayer, "scp-035", "scp-343");
     }
 
-    private void activateWarhead(SCPSessionPlayer scpPlayer, SCPArena arena) {
+    private void activateWarhead(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
         if (!canInteract(scpPlayer)) return;
 
         if (arena.isActivatedWarhead()) return;
@@ -49,11 +49,11 @@ public class WarheadService implements GameLifecycle {
         }
     }
 
-    private void detonateWarhead(SCPArena arena) {
+    private void detonateWarhead(GameSCPArena arena) {
 
     }
 
-    private void prepareDetonation(SCPSessionPlayer scpPlayer, SCPArena arena) {
+    private void prepareDetonation(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
         if (!canInteract(scpPlayer)) return;
 
         if (!arena.isActivatedWarhead()) return;
@@ -84,7 +84,7 @@ public class WarheadService implements GameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         var gameMap = arena.getGameMap();
         var worldTextManger = wada.getWorldTextManager();
 
@@ -98,7 +98,7 @@ public class WarheadService implements GameLifecycle {
                     .renderDistance(32)
                     .scale(2)
                     .onPlayerInteract((player, _, _) ->
-                            activateWarhead(GamePlayerUtil.getGamePlayer(player), structure.getArena()))
+                            activateWarhead(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
                     .build();
             structure.setWorldText(worldText);
             worldTextManger.add(worldText);
@@ -114,7 +114,7 @@ public class WarheadService implements GameLifecycle {
                     .renderDistance(32)
                     .scale(2)
                     .onPlayerInteract((player, _, _) ->
-                            prepareDetonation(GamePlayerUtil.getGamePlayer(player), structure.getArena()))
+                            prepareDetonation(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
                     .build();
             structure.setWorldText(worldText);
             worldTextManger.add(worldText);

@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.game.game.listener;
 
 import dev.matswuuu.scp.game.game.GameLifecycle;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -18,12 +18,12 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerQuitArenaLifecycleEventListener
-        implements BukkitEventListener<PlayerQuitArenaEvent<SCPArena>> {
+        implements BukkitEventListener<PlayerQuitArenaEvent<GameSCPArena>> {
 
     Set<GameLifecycle> gameLifecycles;
 
     @Override
-    public void onEvent(PlayerQuitArenaEvent<SCPArena> event) {
+    public void onEvent(PlayerQuitArenaEvent<GameSCPArena> event) {
         var player = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
         var arena = event.getArena();
 

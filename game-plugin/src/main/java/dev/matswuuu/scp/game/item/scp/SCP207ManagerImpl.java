@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.item.scp;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
@@ -65,14 +65,14 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var playerId : arena.getPlayersIds()) {
             players.remove(playerId);
         }
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         players.remove(player.getId());
     }
 

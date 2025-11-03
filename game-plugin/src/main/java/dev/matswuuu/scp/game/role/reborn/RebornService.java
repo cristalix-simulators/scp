@@ -1,11 +1,10 @@
 package dev.matswuuu.scp.game.role.reborn;
 
 import dev.matswuuu.scp.GameClass;
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.corpse.CorpseService;
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.game.GameService;
-import dev.matswuuu.scp.game.map.GameMapService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.game.role.reborn.configuration.RebornConfiguration;
@@ -26,9 +25,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -48,7 +45,7 @@ public class RebornService implements GameLifecycle {
     @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         for (var a : arenaController.getActiveArenas()) {
-            var arena = (SCPArena) a;
+            var arena = (GameSCPArena) a;
             if (arena.getStatus() != ArenaStatus.STARTED) continue;
             checkPlayers(arena);
             checkReborn(arena);
@@ -56,7 +53,7 @@ public class RebornService implements GameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         var probabilityMap = arena.getRebornData().getProbabilityMap();
         probabilityMap.putAll(rebornConfiguration.getBasePercent());
 
@@ -65,7 +62,7 @@ public class RebornService implements GameLifecycle {
         arena.getRebornData().setNextWaveTime(wave);
     }
 
-    private void checkPlayers(SCPArena arena) {
+    private void checkPlayers(GameSCPArena arena) {
         // Check if player is dead and can not reborn
         for (var scpPlayer : arena.<SCPSessionPlayer>getAllPlayerMap().values()) {
             if (scpPlayer.isAlive()) continue;
@@ -75,7 +72,7 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    private void checkReborn(SCPArena arena) {
+    private void checkReborn(GameSCPArena arena) {
         var rebornData = arena.getRebornData();
 
         var waveCount = arena.getWaveCount() + 1;
@@ -91,7 +88,7 @@ public class RebornService implements GameLifecycle {
         reborn(arena);
     }
 
-    private void reborn(SCPArena arena) {
+    private void reborn(GameSCPArena arena) {
         new RebornEvent(arena).callEvent();
 
         var rebornData = arena.getRebornData();
@@ -154,7 +151,7 @@ public class RebornService implements GameLifecycle {
         }, rebornConfiguration.getTeleportWaitTime().getSeconds() * 20);
     }
 
-    private void addProbability(SCPArena arena, String group, double probability) {
+    private void addProbability(GameSCPArena arena, String group, double probability) {
         var probabilityMap = arena.getRebornData().getProbabilityMap();
 
         var dead = GameUtil.getAlive(arena, group).isEmpty();
@@ -167,7 +164,7 @@ public class RebornService implements GameLifecycle {
 
     private boolean increaseProbability(Map<String, Map<String, Double>> map,
                                         String roleName,
-                                        SCPArena arena) {
+                                        GameSCPArena arena) {
         // Находим группировки, в списках которых есть та же роль и
         // повышаем шансы на возрождение этих группировок
         var increased = false;
@@ -184,7 +181,7 @@ public class RebornService implements GameLifecycle {
         return increased;
     }
 
-    public void increaseDeathProbability(SCPArena arena, SCPSessionPlayer deadPlayer) {
+    public void increaseDeathProbability(GameSCPArena arena, SCPSessionPlayer deadPlayer) {
         var roleName = deadPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfiguration.getRolePercent();
         if (increaseProbability(rolePercent, roleName, arena)) {
@@ -193,7 +190,7 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    public void increaseTiedProbability(SCPArena arena, SCPSessionPlayer tiedPlayer) {
+    public void increaseTiedProbability(GameSCPArena arena, SCPSessionPlayer tiedPlayer) {
         var roleName = tiedPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfiguration.getTiedPercent();
         if (increaseProbability(rolePercent, roleName, arena)) {
@@ -202,7 +199,7 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    public void increaseTiedEscapedProbability(SCPArena arena, SCPSessionPlayer escapedPlayer) {
+    public void increaseTiedEscapedProbability(GameSCPArena arena, SCPSessionPlayer escapedPlayer) {
         var roleName = escapedPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfiguration.getTiedEscapedPercent();
         if (increaseProbability(rolePercent, roleName, arena)) {
@@ -211,7 +208,7 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    public void increaseSCPDamageProbability(SCPArena arena, int damage) {
+    public void increaseSCPDamageProbability(GameSCPArena arena, int damage) {
         var rebornData = arena.getRebornData();
         var totalDealtDamage = rebornData.getDealtSCPDamage() + damage;
         var required = rebornConfiguration.getScpDamage();
@@ -225,7 +222,7 @@ public class RebornService implements GameLifecycle {
         rebornData.setDealtSCPDamage(totalDealtDamage);
     }
 
-    public void increaseOfficeReachPercent(SCPArena arena, SCPSessionPlayer player) {
+    public void increaseOfficeReachPercent(GameSCPArena arena, SCPSessionPlayer player) {
         var rebornData = arena.getRebornData();
         if (rebornData.isReachedOffice()) return;
 
@@ -239,7 +236,7 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    public void increaseStreetReachPercent(SCPArena arena) {
+    public void increaseStreetReachPercent(GameSCPArena arena) {
         var rebornData = arena.getRebornData();
         if (rebornData.isReachedStreet()) return;
 
@@ -249,7 +246,7 @@ public class RebornService implements GameLifecycle {
         log.info("Increase street reach probability for arena {}", arena.getData().getId());
     }
 
-    public boolean canReborn(SCPArena arena, SCPSessionPlayer scpPlayer) {
+    public boolean canReborn(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
         var corpse = corpseService.getCorpse(scpPlayer.getId());
         if (corpse != null) return true;
 

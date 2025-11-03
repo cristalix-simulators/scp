@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.game.event;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ public class GameStartEvent extends Event {
 
     public static final HandlerList handlers = new HandlerList();
 
-    SCPArena arena;
+    GameSCPArena arena;
 
     public HandlerList getHandlers() {
         return handlers;

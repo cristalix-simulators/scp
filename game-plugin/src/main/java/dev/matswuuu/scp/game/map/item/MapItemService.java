@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.game.map.item;
 
-import dev.matswuuu.scp.game.map.configuration.structure.MapStructure;
+import dev.matswuuu.scp.plugin.map.structure.MapStructure;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

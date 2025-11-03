@@ -1,7 +1,6 @@
 package dev.matswuuu.scp.game.role.scp;
 
-import dev.matswuuu.scp.game.arena.SCPArena;
-import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -41,7 +40,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private static final Duration RAGE_COOLDOWN = Duration.ofSeconds(20);
     private static final float RAGE_SPEED = 0.4F;
 
-    Map<SCPSessionPlayer, SCPArena> players = new HashMap<>();
+    Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
     CooldownService cooldownService;
     SchedulerService schedulerService;
 
@@ -103,7 +102,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void initialize(SCPArena arena) {
+    public void initialize(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_096)) {
@@ -113,14 +112,14 @@ public class SCP096Manager implements PlayerGameLifecycle {
     }
 
     @Override
-    public void stop(SCPArena arena) {
+    public void stop(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             players.remove(scpPlayer);
         }
     }
 
     @Override
-    public void onPlayerQuit(SCPSessionPlayer player, SCPArena arena) {
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         players.remove(player);
     }
 
