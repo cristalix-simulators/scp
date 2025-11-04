@@ -2719,8 +2719,27 @@
       "pivot": [259, 92, -112],
       "pos1": [142, 58, 157],
       "pos2": [461, 245, -296],
-      "spawnPoints": {},
-      "zone": "street"
+      "zone": "street",
+      "presetStructures": [
+        {
+          "schemeId": "street-warhead-detonation",
+          "type": "warhead-detonation",
+          "pos": [-30, 1, -20],
+          "rotation": 0
+        }
+      ]
+    },
+    "street-warhead-detonation": {
+      "type": "warhead-detonation",
+      "anchors": [],
+      "pivot": [289, 93, -92],
+      "pos1": [289, 93, -94],
+      "pos2": [290, 96, -90],
+      "zone": "street",
+      "screen": {
+        "pos": [289, 95, -92],
+        "face": "WEST"
+      }
     }
   }
 }

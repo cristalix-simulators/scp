@@ -19,8 +19,9 @@ public interface Directional {
         var pivot = structure.getScheme().getPivot();
         var structurePos = structure.getPos();
         var structureFace = structure.getFace();
-        var pos = getRotatedPos(pivot, structureFace).add(structurePos.clone());
-        return WorldUtil.getLocation(structure.getWorld(), pos);
+        var pos = getRotatedPos(pivot, structureFace).add(structurePos);
+        var face = WorldUtil.yawToBlockFace(getYaw() + structure.getYaw());
+        return WorldUtil.getLocation(structure.getWorld(), pos, face);
     }
 
     default int getHash(MapStructure<?> structure) {

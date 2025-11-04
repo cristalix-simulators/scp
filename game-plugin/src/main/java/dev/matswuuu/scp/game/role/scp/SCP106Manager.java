@@ -59,7 +59,7 @@ public class SCP106Manager implements GameLifecycle {
     private static final int DAMAGE = 5;
     private static final double ESCAPE_PLACES = 0.375;
 
-    Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
+    Map<UUID, GameSCPArena> players = new HashMap<>();
     Multimap<SCPSessionPlayer, SCPSessionPlayer> playersInDimension = HashMultimap.create();
     GameWorldService gameWorldService;
     DamageService damageService;
@@ -114,7 +114,7 @@ public class SCP106Manager implements GameLifecycle {
 
             var scp106 = e.getKey();
             schedulerService.runTask(() -> {
-                var arena = players.get(scp106);
+                var arena = players.get(scp106.getId());
                 GameUtil.showPlayers(plugin, arena, player);
 
                 if (escaped) {
@@ -137,14 +137,14 @@ public class SCP106Manager implements GameLifecycle {
             var player = scpPlayer.getPlayer();
             player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(1);
             PlayerUtil.getEntity(player).checkMove = false;
-            players.put(scpPlayer, arena);
+            players.put(scpPlayer.getId(), arena);
         }
     }
 
     @Override
     public void stop(GameSCPArena arena) {
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
-            players.remove(scpPlayer);
+            players.remove(scpPlayer.getId());
             playersInDimension.removeAll(scpPlayer);
         }
     }
@@ -152,7 +152,7 @@ public class SCP106Manager implements GameLifecycle {
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
         playersInDimension.put(scp106, scpPlayer);
 
-        var arena = players.get(scp106);
+        var arena = players.get(scp106.getId());
         var player = scpPlayer.getPlayer();
 
         var playerLocation = player.getLocation();
@@ -176,7 +176,7 @@ public class SCP106Manager implements GameLifecycle {
 
         var player = scpPlayer.getPlayer();
         var lastZone = NBTUtils.getString(player, LAST_ZONE_KEY);
-        var gameWorld = players.get(scp106).getGameWorld();
+        var gameWorld = players.get(scp106.getId()).getGameWorld();
         var locations = gameWorldService.getPoints(gameWorld, "escape_106").stream()
                 .filter(point -> point.getTag().equals(lastZone) ||
                         point.getTag().equals(lastZone.replace("zone-", ""))) // todo: Maybe change to filter via IZone#isInZone
@@ -193,8 +193,7 @@ public class SCP106Manager implements GameLifecycle {
     @GenericEventHandler
     public void onPacketBlockChange(AsyncGamePlayerSendPacketEvent<PacketPlayOutBlockChange> event) {
         var player = event.getPlayer();
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
-        if (!players.containsKey(scpPlayer)) return;
+        if (!players.containsKey(player.getUniqueId())) return;
 
         var packet = event.getPacket();
         var blockPosition = BlockPosition.fromLong(packet.positionKey);
@@ -209,8 +208,7 @@ public class SCP106Manager implements GameLifecycle {
     @GenericEventHandler(priority = EventPriority.LOWEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player damagerPlayer)) return;
-        var damager = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(damagerPlayer);
-        if (!players.containsKey(damager)) return;
+        if (!players.containsKey(damagerPlayer.getUniqueId())) return;
 
         if (!(event.getEntity() instanceof Player targetPlayer)) return;
         if (NBTUtils.hasKey(targetPlayer, LAST_ZONE_KEY)) return; // Prevent StackOverflowException
@@ -218,6 +216,7 @@ public class SCP106Manager implements GameLifecycle {
         var target = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(targetPlayer);
         if (!GameUtil.isHuman(target)) return;
 
+        var damager = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(damagerPlayer);
         var id = "attack";
         if (cooldownService.hasCooldown(damager, id)) {
             event.setCancelled(true);
@@ -248,7 +247,7 @@ public class SCP106Manager implements GameLifecycle {
     private void removePlayer(SCPSessionPlayer scpPlayer) {
         playersInDimension.entries().removeIf(e -> {
             if (!(e.getValue().getPlayer().equals(scpPlayer))) return false;
-            var arena = players.get(e.getKey());
+            var arena = players.get(e.getKey().getId());
 
             var player = scpPlayer.getPlayer();
             GameUtil.showPlayers(plugin, arena, player);

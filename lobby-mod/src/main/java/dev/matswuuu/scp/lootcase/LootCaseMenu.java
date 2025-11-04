@@ -99,7 +99,6 @@ public class LootCaseMenu extends GuiScreenResize<VerticalLayout> {
                 val original = element.getItemScale();
                 Animation.play(element, "scale", 0.6, EasingFunc.EASE_OUT_EXPO, (___, progress) -> {
                     if (progress >= 0.9 && !Animation.hasAnimation(element, "s")) {
-                        System.out.println(123);
                         go(element);
                     } else {
                         val scale = MathUtil.calculateDifference(original, new V3(1024, 1024, 1024));

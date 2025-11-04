@@ -22,7 +22,9 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import jakarta.validation.constraints.*;
 import lombok.AccessLevel;
+import lombok.Data;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
@@ -51,6 +53,7 @@ import java.util.UUID;
 })
 @Jacksonized
 @SuperBuilder
+@Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PROTECTED)
 public class MapStructure<T extends MapScheme> {
@@ -59,12 +62,11 @@ public class MapStructure<T extends MapScheme> {
     final UUID id = UUID.randomUUID();
 
     @NotBlank
-    final String schemeId;
+    String schemeId;
     @NotNull
-    final Vector pos;
-    @Max(360)
-    @Min(0)
-    final int rotation;
+    Vector pos;
+
+    int rotation;
 
     @JsonIgnore
     SCPArena arena;

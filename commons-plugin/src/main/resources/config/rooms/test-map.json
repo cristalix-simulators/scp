@@ -6,17 +6,17 @@
       "previewImagePath": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/map/test-map-preview.png"
     }
   },
-  "structures": [
+  "sourceStructures": [
     {
       "schemeId": "hard-warhead-activation",
       "type": "warhead-activation",
-      "pos": [0, 100, 0],
+      "pos": [0, 0, 0],
       "rotation": 0
     },
     {
       "schemeId": "street",
       "type": "default",
-      "pos": [500, 100, 500],
+      "pos": [500, 0, 500],
       "rotation": 0
     }
   ]

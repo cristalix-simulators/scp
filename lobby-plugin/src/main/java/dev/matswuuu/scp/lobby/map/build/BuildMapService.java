@@ -249,14 +249,10 @@ public class BuildMapService extends SCPMapService {
                                 Pos pos,
                                 int rotation,
                                 MapScheme scheme) {
-        var sourcePivot = WorldUtil.getLocation(sourceWorld, scheme.getPivot());
-        var sourceLoc1 = WorldUtil.getLocation(sourceWorld, scheme.getPos1());
-        var sourceLoc2 = WorldUtil.getLocation(sourceWorld, scheme.getPos2());
-
         var vector = new Vector(pos.getX(), pos.getY(), pos.getZ());
         var targetLoc = WorldUtil.getLocation(targetWorld, vector,
                 WorldUtil.getYawDirection(WorldUtil.normalizeYaw(rotation)));
-        WorldUtil.copyBlocks(sourceLoc1, sourceLoc2, sourcePivot, targetLoc);
+        placeStructure(sourceWorld, scheme, targetLoc);
     }
 
     @Cooldown(id = "place-structure", value = 2)

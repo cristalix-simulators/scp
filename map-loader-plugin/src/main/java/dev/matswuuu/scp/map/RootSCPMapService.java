@@ -1,10 +1,8 @@
 package dev.matswuuu.scp.map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.scp.plugin.map.SCPMapService;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
-import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;

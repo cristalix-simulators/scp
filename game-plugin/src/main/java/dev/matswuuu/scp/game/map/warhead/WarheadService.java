@@ -3,11 +3,14 @@ package dev.matswuuu.scp.game.map.warhead;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.plugin.damage.DamageService;
 import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadActivationStructure;
 import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadDetonationStructure;
 import dev.matswuuu.scp.game.map.warhead.configuration.WarheadConfiguration;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
+import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import dev.matswuuu.sprukkit.util.I18n;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.Wada;
@@ -25,6 +28,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WarheadService implements GameLifecycle {
 
+    private static final String ESCAPE_POINT = "scp-343-escape";
+
+    GameSCPMapService gameMapService;
+    DamageService damageService;
+    GameWorldService gameWorldService;
     WarheadConfiguration warheadConfiguration;
     Wada wada;
 
@@ -50,7 +58,25 @@ public class WarheadService implements GameLifecycle {
     }
 
     private void detonateWarhead(GameSCPArena arena) {
+        // TODO: Block doors
 
+        log.info("Detonating warhead for arena {}", arena.getData().getId());
+
+        var killingZones = warheadConfiguration.getKillingZones();
+        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+            var player = scpPlayer.getPlayer();
+            var structure = gameMapService.getStructure(player);
+            assert structure != null;
+            if (!killingZones.contains(structure.getScheme().getZone())) continue;
+
+            if (scpPlayer.getRole().getName().equals("scp-343")) {
+                var escapeLoc = gameWorldService.getUniquePointLocation(ESCAPE_POINT);
+                player.teleport(escapeLoc);
+                continue;
+            }
+
+            damageService.damage(player, null, 100_000, true);
+        }
     }
 
     private void prepareDetonation(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
@@ -96,7 +122,7 @@ public class WarheadService implements GameLifecycle {
                     .lookAtPlayer(false, false)
                     .backgroundColor(Palette.WHITE_0)
                     .renderDistance(32)
-                    .scale(2)
+                    .scale(1.4)
                     .onPlayerInteract((player, _, _) ->
                             activateWarhead(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
                     .build();
@@ -112,7 +138,7 @@ public class WarheadService implements GameLifecycle {
                     .lookAtPlayer(false, false)
                     .backgroundColor(Palette.WHITE_0)
                     .renderDistance(32)
-                    .scale(2)
+                    .scale(1.4)
                     .onPlayerInteract((player, _, _) ->
                             prepareDetonation(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
                     .build();

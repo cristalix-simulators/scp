@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import java.time.Duration;
+import java.util.Set;
 
 @ConfigurationProperties("scp.warhead")
 @Configuration
@@ -16,5 +17,6 @@ public class WarheadConfiguration {
 
     Duration autoStartTime;
     Duration detonationDuration;
+    Set<String> killingZones;
 
 }

@@ -9,6 +9,7 @@ import dev.matswuuu.scp.plugin.map.scheme.MapScheme;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.util.Pos;
 import dev.matswuuu.sprukkit.util.BlockUtils;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -143,6 +144,13 @@ public class SCPMapService {
         return Arrays.stream(FieldUtils.getFieldsWithAnnotation(targetStructureType, MetadataValue.class))
                 .map(Field::getName)
                 .toList();
+    }
+
+    protected void placeStructure(World sourceWorld, MapScheme scheme, Location targetLoc) {
+        var sourcePivot = WorldUtil.getLocation(sourceWorld, scheme.getPivot());
+        var sourceLoc1 = WorldUtil.getLocation(sourceWorld, scheme.getPos1());
+        var sourceLoc2 = WorldUtil.getLocation(sourceWorld, scheme.getPos2());
+        WorldUtil.copyBlocks(sourceLoc1, sourceLoc2, sourcePivot, targetLoc);
     }
 
     @Async

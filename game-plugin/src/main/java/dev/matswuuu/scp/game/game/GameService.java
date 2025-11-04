@@ -49,6 +49,8 @@ public class GameService {
         for (var scpPlayer : players) {
             var roleName = scpPlayer.getRole().getSubgroup();
             var locations = locationMap.get(roleName);
+
+            if (locations.isEmpty()) continue;
             Assert.notEmpty(locations, "no locations for %s".formatted(roleName));
 
             var location = CollectionUtils.getRandomElement(locations);
