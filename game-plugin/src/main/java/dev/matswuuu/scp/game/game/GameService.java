@@ -26,6 +26,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
@@ -80,7 +81,7 @@ public class GameService {
         teleportToSpawn(arena.getGameMap(), players);
 
         new GameStartEvent(arena).callEvent();
-        updatePlayers(arena);
+        updatePlayers(arena, arena.getPlayers());
     }
 
     public void endGame(GameSCPArena arena) {
@@ -92,7 +93,7 @@ public class GameService {
         matchService.sendMatchData(matchData);
     }
 
-    private void updatePlayers(GameSCPArena arena) {
+    public void updatePlayers(GameSCPArena arena, Collection<? extends Player> players) {
         var groups = new HashMap<String, Integer>();
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
             if (!scpPlayer.isAlive()) continue;
@@ -100,7 +101,7 @@ public class GameService {
             groups.merge(group, 1, Integer::sum);
         }
         var payload = new TabUpdatePayload(groups);
-        messageService.send(arena.getPlayers(), SCPChannel.UPDATE_TAB, payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.UPDATE_TAB, payload, JsonMessageSerializer.class);
     }
 
     public void removePlayer(GameSCPArena arena,

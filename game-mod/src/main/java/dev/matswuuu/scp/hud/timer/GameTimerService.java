@@ -20,6 +20,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.checkerframework.framework.qual.Covariant;
 import org.lwjgl.input.Keyboard;
 
 import java.time.Instant;
@@ -76,6 +77,11 @@ public class GameTimerService implements Manager {
         });
 
         Overlay.add(playerProgressBar, timerProgressBar);
+
+        val playerId = Enginex.getPlayer().getUniqueID();
+        val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
+        val spectate = playerInfo.getGameProfile().getProperties().containsKey("spectate");
+        setTimerState(!spectate);
     }
 
     @Override

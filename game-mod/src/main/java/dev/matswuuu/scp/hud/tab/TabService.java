@@ -63,6 +63,7 @@ public class TabService implements Manager {
         playerListLayout.registerEvent(PreTickEvent.class, event -> {
             val playerInfos = Enginex.getClientConnection().getPlayerInfos();
             val sorted = playerInfos.stream()
+                    .filter(playerInfo -> !playerInfo.getGameProfile().getProperties().containsKey("spectate"))
                     .sorted(Comparator.comparingInt(this::getPriority).reversed())
                     .collect(Collectors.toList());
 
