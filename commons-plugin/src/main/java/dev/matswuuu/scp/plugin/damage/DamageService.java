@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.plugin.damage;
 
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.damage.event.PlayerDamageTargetEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
@@ -9,6 +10,7 @@ import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.sprukkit.util.PlayerUtil;
+import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -42,7 +44,10 @@ public class DamageService {
 
         var targetGroup = target.getRole().getGroup();
         var damagerGroup = damager.getRole().getGroup();
-        return !damagerGroup.equals(targetGroup);
+        if (targetGroup.equals(damagerGroup)) return false;
+
+        var tied = target.getStateMap().containsKey(PlayerState.TIED);
+        return damagerGroup.equals(GameClass.SCP) || !tied;
     }
 
     @BukkitSync

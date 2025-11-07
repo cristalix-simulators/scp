@@ -27,6 +27,11 @@ public class HudUtil {
         ModTransferManager.get().send(SCPChannel.ITEM_USE, player, nbt, text, usageDuration);
     }
 
+    public void remove(Player player, ItemStack itemStack) {
+        var itemNbt = NBTUtils.getString(itemStack, "scp");
+        remove(player, itemNbt);
+    }
+
     public void remove(Player player, String nbt) {
         ModTransferManager.get().send(SCPChannel.ITEM_REMOVE, player, nbt);
     }

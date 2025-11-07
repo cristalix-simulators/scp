@@ -15,7 +15,7 @@
     },
     {
       "schemeId": "street",
-      "type": "default",
+      "type": "street",
       "pos": [500, 0, 500],
       "rotation": 0
     }

@@ -25,6 +25,7 @@ import gg.cristalix.wada.component.endscreen.data.EndStatus;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
@@ -34,7 +35,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 
 @Service
- @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GameService {
 
@@ -44,17 +46,28 @@ public class GameService {
     SprukkitArenaController<SprukkitArena> arenaController;
     Wada wada;
 
-    public void teleportToSpawn(GameMap gameMap, Collection<SCPSessionPlayer> players) {
+    public void teleportToSpawn(GameMap gameMap, SCPSessionPlayer scpPlayer) {
         var locationMap = gameMap.getSpawnLocations();
+        var roleName = scpPlayer.getRole().getSubgroup();
+        var locations = locationMap.get(roleName);
+        if (locations.isEmpty()) {
+            log.warn("No spawn locations found for role {}", roleName);
+            return;
+        }
+
+        var location = CollectionUtils.getRandomElement(locations);
+        scpPlayer.getPlayer().teleport(location);
+    }
+
+    public void teleportToSpawn(SCPSessionPlayer scpPlayer) {
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
+        Assert.notNull(arena, "Arena not found");
+        teleportToSpawn(arena.getGameMap(), scpPlayer);
+    }
+
+    public void teleportToSpawn(GameMap gameMap, Collection<SCPSessionPlayer> players) {
         for (var scpPlayer : players) {
-            var roleName = scpPlayer.getRole().getSubgroup();
-            var locations = locationMap.get(roleName);
-
-            if (locations.isEmpty()) continue;
-            Assert.notEmpty(locations, "no locations for %s".formatted(roleName));
-
-            var location = CollectionUtils.getRandomElement(locations);
-            scpPlayer.getPlayer().teleport(location);
+            teleportToSpawn(gameMap, scpPlayer);
         }
     }
 

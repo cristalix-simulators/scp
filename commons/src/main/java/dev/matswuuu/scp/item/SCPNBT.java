@@ -25,9 +25,10 @@ public class SCPNBT {
     public final String CARD_TYPE = registerNbt("card");
     public final String CARD_ACCESS_LEVEL = registerNbt("access-level");
 
-    public final String LINKING_DEVICE_TYPE = registerNbt("linking-device");
-    public final String LINKING_DURATION = registerNbt("ld-duration");
-    public final String LINKING_TARGET_SLOWNESS = registerNbt("ld-target-slowness");
+    public final String TYING_DEVICE_TYPE = registerNbt("tying-device");
+    public final String TYING_DURATION = registerNbt("td-duration");
+    public final String TIED_SLOWNESS = registerNbt("td-slowness");
+    public final String TYABLE_ROLES = registerNbt("td-roles");
 
     public final String CAMOUFLAGE_TYPE = registerNbt("camouflage");
     public final String CAMOUFLAGE_ROLES = registerNbt("camouflage-roles");

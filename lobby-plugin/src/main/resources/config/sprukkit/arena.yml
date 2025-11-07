@@ -14,7 +14,7 @@ sprukkit:
           settings:
             maps:
               SCP:
-#                - "map.yml"
+#                - "map"
                 - "jungled-complex"
         TEST:
           minPlayers: 1
@@ -32,7 +32,7 @@ sprukkit:
           settings:
             maps:
               SCP:
-                - "map.yml"
+                - "map"
         GAME:
           minPlayers: 1
           initPlayers: 1
@@ -49,7 +49,7 @@ sprukkit:
           settings:
             maps:
               SCP:
-                - "map.yml"
+                - "map"
     lobby:
       world: "old-lobby"
       inventory:

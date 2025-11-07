@@ -10,6 +10,7 @@ import dev.matswuuu.scp.game.map.door.payload.DoorUpdatePayload;
 import dev.matswuuu.scp.game.map.door.payload.DoorsSpawnPayload;
 import dev.matswuuu.scp.game.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
@@ -141,6 +142,8 @@ public class DoorService implements GameLifecycle {
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
+        if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) return;
+
         var player = scpPlayer.getPlayer();
         var structure = gameMapService.<DoorStructure>getStructure(player, block, face);
         if (structure == null) return;

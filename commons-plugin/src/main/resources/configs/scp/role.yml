@@ -40,7 +40,7 @@ scp:
             amount: 1
           - itemId: "card-3"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
       - name: "scientist"
         group: "mtf"
@@ -67,7 +67,7 @@ scp:
             amount: 150
           - itemId: "adrenaline-syringe"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "card-5"
             amount: 1
@@ -87,7 +87,7 @@ scp:
             amount: 1
           - itemId: "flash-grenade"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "card-4"
             amount: 1
@@ -104,7 +104,7 @@ scp:
             amount: 120
           - itemId: "first-aid"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "card-4"
             amount: 1
@@ -123,7 +123,7 @@ scp:
             amount: 1
           - itemId: "adrenaline-syringe"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "card-5"
             amount: 1
@@ -155,7 +155,7 @@ scp:
             amount: 1
           - itemId: "camouflage"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "hacking-device"
             amount: 1
@@ -192,7 +192,7 @@ scp:
             amount: 1
           - itemId: "frag-grenade"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "hacking-device"
             amount: 1
@@ -211,7 +211,7 @@ scp:
             amount: 1
           - itemId: "painkiller"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
             amount: 1
           - itemId: "hacking-device"
             amount: 1
@@ -230,7 +230,26 @@ scp:
             amount: 1
           - itemId: "painkiller"
             amount: 1
-          - itemId: "linking-device"
+          - itemId: "tying-device"
+            amount: 1
+          - itemId: "hacking-device"
+            amount: 1
+      - name: "conscript"
+        group: "chaos"
+        subgroup: "conscript"
+        health: 120
+        model:
+          path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/conscript.png"
+        inventory:
+          - itemId: "ak"
+            amount: 1
+          - itemId: "762x39mm"
+            amount: 90
+          - itemId: "first-aid"
+            amount: 1
+          - itemId: "painkiller"
+            amount: 1
+          - itemId: "tying-device"
             amount: 1
           - itemId: "hacking-device"
             amount: 1

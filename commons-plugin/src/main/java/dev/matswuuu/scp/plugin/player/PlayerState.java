@@ -11,6 +11,8 @@ public enum PlayerState {
     FLASHED,
     HEALING,
 
+    TIED,
+
     GUN_RECHARGING,
     SHOT_RECENTLY,
 

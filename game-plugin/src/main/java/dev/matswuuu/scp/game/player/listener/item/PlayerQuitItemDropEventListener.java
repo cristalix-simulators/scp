@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.game.player.listener.item;
 
+import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import net.minecraft.server.v1_12_R1.EntityItem;
@@ -16,33 +17,10 @@ import org.springframework.stereotype.Component;
 public class PlayerQuitItemDropEventListener
         implements BukkitEventListener<PlayerQuitEvent> {
 
-    private void dropItem(Player player, ItemStack itemStack) {
-        var location = player.getLocation();
-        var world = WorldUtil.getNMSWorld(location);
-        var entity = new EntityItem(world,
-                location.getX(), location.getY(), location.getZ(), CraftItemStack.asNMSCopy(itemStack));
-        entity.pickupDelay = 10;
-        var drop = new CraftItem(world.getServer(), entity);
-
-        var dropEvent = new PlayerDropItemEvent(player, drop);
-        dropEvent.callEvent();
-
-        if (!dropEvent.isCancelled()) {
-            world.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
-        }
-    }
-
     @Override
     public void onEvent(PlayerQuitEvent event) {
         var player = event.getPlayer();
-        var playerInventory = player.getInventory();
-
-        for (var armor : playerInventory.getArmorContents()) {
-            dropItem(player, armor);
-        }
-        for (var item : playerInventory.getContents()) {
-            dropItem(player, item);
-        }
+        GameUtil.dropItems(player);
     }
 
 }

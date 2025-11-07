@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.item.configuration.linkingdevice;
+package dev.matswuuu.scp.plugin.item.configuration.tyingdevice;
 
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import lombok.AccessLevel;
@@ -8,15 +8,18 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 
 import java.time.Duration;
+import java.util.List;
+import java.util.Set;
 
 @Jacksonized
 @SuperBuilder
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class LinkingDeviceDefinition extends ItemDefinition {
+public class TyingDeviceDefinition extends ItemDefinition {
 
     Duration linkDuration;
     int maxDistance;
-    double targetSlowness;
+    float slowness;
+    List<String> tieableRoles;
 
 }

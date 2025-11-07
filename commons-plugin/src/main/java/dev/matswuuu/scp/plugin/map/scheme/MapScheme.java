@@ -9,7 +9,9 @@ import dev.matswuuu.scp.plugin.map.scheme.door.ElevatorScheme;
 import dev.matswuuu.scp.plugin.map.scheme.warhead.WarheadActivationScheme;
 import dev.matswuuu.scp.plugin.map.scheme.warhead.WarheadDetonationScheme;
 import dev.matswuuu.scp.plugin.map.structure.MapStructure;
+import dev.matswuuu.scp.plugin.map.structure.StreetStructure;
 import dev.matswuuu.scp.util.Pos;
+import dev.matswuuu.sprukkit.util.boundingbox.BoundingBox;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
@@ -40,7 +42,8 @@ import java.util.*;
         @JsonSubTypes.Type(value = ItemHolderScheme.class, name = ItemHolderScheme.TYPE),
         @JsonSubTypes.Type(value = SCP914Scheme.class, name = SCP914Scheme.TYPE),
         @JsonSubTypes.Type(value = WarheadActivationScheme.class, name = WarheadActivationScheme.TYPE),
-        @JsonSubTypes.Type(value = WarheadDetonationScheme.class, name = WarheadDetonationScheme.TYPE)
+        @JsonSubTypes.Type(value = WarheadDetonationScheme.class, name = WarheadDetonationScheme.TYPE),
+        @JsonSubTypes.Type(value = StreetScheme.class, name = StreetScheme.TYPE)
 })
 @Jacksonized
 @Validated

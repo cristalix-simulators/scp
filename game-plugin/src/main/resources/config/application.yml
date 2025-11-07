@@ -15,6 +15,7 @@ spring:
       - classpath:config/scp/map/map.yml
       - classpath:config/scp/map/item-holder.yml
       - classpath:config/scp/map/scp914.yml
+      - classpath:config/scp/map/tunnel.yml
       - classpath:config/scp/timer.yml
       - classpath:config/scp/warhead.yml
       - classpath:config/scp/reborn.yml

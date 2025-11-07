@@ -44,8 +44,8 @@
         "max-damage": "Максимальный урон §a%a",
         "flash-duration": "Время оглушения §a%a",
 
-        "ld-duration": "Время связывания §a%a",
-        "ld-target-slowness": "Замедление цели §a%a\\%",
+        "td-duration": "Время связывания §a%a",
+        "td-slowness": "Замедление цели §a%a\\%",
 
         "scp-207-sprinting-damage": "Урон при беге §a%a",
         "scp-207-walking-damage": "Урон при ходьбе §a%a",

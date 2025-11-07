@@ -1,0 +1,11 @@
+scp:
+  item:
+    - class: "dev.matswuuu.scp.plugin.item.configuration.tyingdevice.TyingDeviceDefinition"
+      name: "tying-device"
+      group: OTHER
+      linkDuration: "pt5s"
+      maxDistance: 5
+      slowness: 0.75
+      tieableRoles:
+        - d-class
+        - scientist

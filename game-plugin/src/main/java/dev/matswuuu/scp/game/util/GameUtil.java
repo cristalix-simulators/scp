@@ -10,12 +10,19 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.experimental.UtilityClass;
+import net.minecraft.server.v1_12_R1.EntityItem;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftItem;
+import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.display.messages.MovementInput;
 
@@ -145,6 +152,32 @@ public class GameUtil {
                 .filter(p -> !isAlive(p.getPlayer()))
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();
+    }
+
+    public void dropItem(Player player, ItemStack itemStack) {
+        var location = player.getLocation();
+        var world = WorldUtil.getNMSWorld(location);
+        var entity = new EntityItem(world,
+                location.getX(), location.getY(), location.getZ(), CraftItemStack.asNMSCopy(itemStack));
+        entity.pickupDelay = 10;
+        var drop = new CraftItem(world.getServer(), entity);
+
+        var dropEvent = new PlayerDropItemEvent(player, drop);
+        dropEvent.callEvent();
+
+        if (!dropEvent.isCancelled()) {
+            world.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
+        }
+    }
+
+    public void dropItems(Player player) {
+        var playerInventory = player.getInventory();
+        for (var armor : playerInventory.getArmorContents()) {
+            dropItem(player, armor);
+        }
+        for (var item : playerInventory.getContents()) {
+            dropItem(player, item);
+        }
     }
 
 }

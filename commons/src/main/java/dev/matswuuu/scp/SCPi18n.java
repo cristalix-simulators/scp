@@ -41,6 +41,8 @@ public final class SCPi18n {
 
     public static final String SCP_ROLE_REPRESSOR_LOCALIZED_NAME = "scp.role.repressor.localized-name";
 
+    public static final String SCP_ROLE_CONSCRIPT_LOCALIZED_NAME = "scp.role.conscript.localized-name";
+
     public static final String SCP_ROLE_SCP_173_LOCALIZED_NAME = "scp.role.scp-173.localized-name";
 
     public static final String SCP_ROLE_SCP_939_LOCALIZED_NAME = "scp.role.scp-939.localized-name";
@@ -263,10 +265,6 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_FLASH_GRENADE_DESCRIPTION = "scp.item.flash-grenade.description";
 
-    public static final String SCP_ITEM_LINKING_DEVICE_LOCALIZED_NAME = "scp.item.linking-device.localized-name";
-
-    public static final String SCP_ITEM_LINKING_DEVICE_DESCRIPTION = "scp.item.linking-device.description";
-
     public static final String SCP_ITEM_GROUP_ALL = "scp.item.group.ALL";
 
     public static final String SCP_ITEM_GROUP_CARD = "scp.item.group.CARD";
@@ -335,9 +333,9 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_LORE_FLASH_DURATION = "scp.item.lore.flash-duration";
 
-    public static final String SCP_ITEM_LORE_LD_DURATION = "scp.item.lore.ld-duration";
+    public static final String SCP_ITEM_LORE_TD_DURATION = "scp.item.lore.td-duration";
 
-    public static final String SCP_ITEM_LORE_LD_TARGET_SLOWNESS = "scp.item.lore.ld-target-slowness";
+    public static final String SCP_ITEM_LORE_TD_SLOWNESS = "scp.item.lore.td-slowness";
 
     public static final String SCP_ITEM_LORE_SCP_207_SPRINTING_DAMAGE = "scp.item.lore.scp-207-sprinting-damage";
 
@@ -386,6 +384,10 @@ public final class SCPi18n {
     public static final String SCP_ITEM_SCP_500_LOCALIZED_NAME = "scp.item.scp-500.localized-name";
 
     public static final String SCP_ITEM_SCP_500_DESCRIPTION = "scp.item.scp-500.description";
+
+    public static final String SCP_ITEM_TYING_DEVICE_LOCALIZED_NAME = "scp.item.tying-device.localized-name";
+
+    public static final String SCP_ITEM_TYING_DEVICE_DESCRIPTION = "scp.item.tying-device.description";
 
     public static final String SCP_GUIDE_INTRODUCTION_0 = "scp.guide.introduction.0";
 

@@ -4,10 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.scp.plugin.arena.SCPArena;
-import dev.matswuuu.scp.plugin.map.scheme.ContainerScheme;
-import dev.matswuuu.scp.plugin.map.scheme.ItemHolderScheme;
-import dev.matswuuu.scp.plugin.map.scheme.MapScheme;
-import dev.matswuuu.scp.plugin.map.scheme.SCP914Scheme;
+import dev.matswuuu.scp.plugin.map.scheme.*;
 import dev.matswuuu.scp.plugin.map.scheme.door.DoorScheme;
 import dev.matswuuu.scp.plugin.map.scheme.door.ElevatorScheme;
 import dev.matswuuu.scp.plugin.map.scheme.warhead.WarheadActivationScheme;
@@ -49,7 +46,8 @@ import java.util.UUID;
         @JsonSubTypes.Type(value = ItemHolderStructure.class, name = ItemHolderScheme.TYPE),
         @JsonSubTypes.Type(value = SCP914Structure.class, name = SCP914Scheme.TYPE),
         @JsonSubTypes.Type(value = WarheadActivationStructure.class, name = WarheadActivationScheme.TYPE),
-        @JsonSubTypes.Type(value = WarheadDetonationStructure.class, name = WarheadDetonationScheme.TYPE)
+        @JsonSubTypes.Type(value = WarheadDetonationStructure.class, name = WarheadDetonationScheme.TYPE),
+        @JsonSubTypes.Type(value = StreetStructure.class, name = StreetScheme.TYPE)
 })
 @Jacksonized
 @SuperBuilder
