@@ -20,6 +20,5 @@ public class TyingDeviceDefinition extends ItemDefinition {
     Duration linkDuration;
     int maxDistance;
     float slowness;
-    List<String> tieableRoles;
 
 }

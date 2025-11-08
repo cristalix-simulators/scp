@@ -6,6 +6,3 @@ scp:
       linkDuration: "pt5s"
       maxDistance: 5
       slowness: 0.75
-      tieableRoles:
-        - d-class
-        - scientist

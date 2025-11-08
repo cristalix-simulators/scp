@@ -40,7 +40,7 @@ public class PlayerInteractAtEntityTyingDeviceEventListener
             if (!(rightClicked instanceof Player target)) return;
 
             var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(target);
-            if (!tyingDeviceService.isTieable(scpPlayer, targetPlayer, itemStack)) return;
+            if (!tyingDeviceService.isTieable(scpPlayer, targetPlayer)) return;
 
             tyingDeviceService.startTying(scpPlayer, targetPlayer, itemStack);
         }

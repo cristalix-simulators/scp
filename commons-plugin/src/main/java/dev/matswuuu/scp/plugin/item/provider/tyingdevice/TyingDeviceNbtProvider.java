@@ -38,7 +38,6 @@ public class TyingDeviceNbtProvider extends ItemNbtProvider<TyingDeviceDefinitio
         nbtMap.put(SCPNBT.TYING_DURATION, new NBTTagLong(itemDefinition.getLinkDuration().toMillis()));
         nbtMap.put(SCPNBT.MAX_DISTANCE, new NBTTagInt(itemDefinition.getMaxDistance()));
         nbtMap.put(SCPNBT.TIED_SLOWNESS, new NBTTagFloat(itemDefinition.getSlowness()));
-        nbtMap.put(SCPNBT.TYABLE_ROLES, new NBTTagList(itemDefinition.getTieableRoles()));
         return nbtMap;
     }
 

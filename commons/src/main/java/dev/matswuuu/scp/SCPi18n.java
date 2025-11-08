@@ -93,6 +93,12 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_HUD_SCP_049_REVIVAL = "scp.game.hud.scp-049-revival";
 
+    public static final String SCP_GAME_PLAYER_NAME_FRIEND = "scp.game.player.name.friend";
+
+    public static final String SCP_GAME_PLAYER_NAME_ENEMY = "scp.game.player.name.enemy";
+
+    public static final String SCP_GAME_PLAYER_NAME_TIED = "scp.game.player.name.tied";
+
     public static final String SCP_GAME_STATISTICS_KILLS = "scp.game.statistics.KILLS";
 
     public static final String SCP_GAME_STATISTICS_DEATHS = "scp.game.statistics.DEATHS";
@@ -388,6 +394,14 @@ public final class SCPi18n {
     public static final String SCP_ITEM_TYING_DEVICE_LOCALIZED_NAME = "scp.item.tying-device.localized-name";
 
     public static final String SCP_ITEM_TYING_DEVICE_DESCRIPTION = "scp.item.tying-device.description";
+
+    public static final String SCP_ITEM_TYING_DEVICE_STATE_TYING = "scp.item.tying-device.state.tying";
+
+    public static final String SCP_ITEM_TYING_DEVICE_STATE_BEING_TIED = "scp.item.tying-device.state.being-tied";
+
+    public static final String SCP_ITEM_TYING_DEVICE_STATE_UNTYING = "scp.item.tying-device.state.untying";
+
+    public static final String SCP_ITEM_TYING_DEVICE_STATE_BEING_UNTIED = "scp.item.tying-device.state.being-untied";
 
     public static final String SCP_GUIDE_INTRODUCTION_0 = "scp.guide.introduction.0";
 

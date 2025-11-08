@@ -10,6 +10,7 @@ spring:
       - classpath:config/sprukkit/core/realm.yml
       - classpath:config/sprukkit/wada/health.yml
       - classpath:config/sprukkit/wada/indicator.yml
+      - classpath:config/sprukkit/wada/nametag.yml
       - classpath:config/sprukkit/wada/screen-dimmer.yml
       - classpath:config/sprukkit/wada/wada-addons.yml
       - classpath:config/scp/map/map.yml

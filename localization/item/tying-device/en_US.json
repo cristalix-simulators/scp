@@ -3,7 +3,13 @@
     "item": {
       "tying-device": {
         "localized-name": "Связывающее устройство",
-        "description": ""
+        "description": "",
+        "state": {
+          "tying": "Связываете",
+          "being-tied": "Вас связывают",
+          "untying": "Развязываете",
+          "being-untied": "Вас развязывают"
+        }
       }
     }
   }
