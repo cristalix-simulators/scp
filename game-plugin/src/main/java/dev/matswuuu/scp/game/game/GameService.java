@@ -148,7 +148,7 @@ public class GameService {
 
     public void updateState(GameSCPArena arena) {
         if (arena.getStatus() != ArenaStatus.STARTED) return;
-        updatePlayers(arena);
+        updatePlayers(arena, arena.getPlayers());
         if (arena.isEnded()) return;
 
         var alive = GameUtil.getAlive(arena);

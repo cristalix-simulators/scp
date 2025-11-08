@@ -45,6 +45,17 @@ public class TabService implements Manager {
         return Integer.parseInt(property.getValue());
     }
 
+    private boolean isSpectator(NetworkPlayerInfo playerInfo) {
+        val profile = playerInfo.getGameProfile();
+        return profile.getProperties().containsKey("spectate");
+    }
+
+    private boolean canSeeSpectators() {
+        val playerId = Enginex.getPlayer().getUniqueID();
+        val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
+        return isSpectator(playerInfo);
+    }
+
     @Override
     public void initialize() {
         groupsText = new Text()
@@ -61,9 +72,10 @@ public class TabService implements Manager {
                 .setCarveSize(0)
                 .setColor(Palette.BLACK_62);
         playerListLayout.registerEvent(PreTickEvent.class, event -> {
+            val canSeeSpectators = canSeeSpectators();
             val playerInfos = Enginex.getClientConnection().getPlayerInfos();
             val sorted = playerInfos.stream()
-                    .filter(playerInfo -> !playerInfo.getGameProfile().getProperties().containsKey("spectate"))
+                    .filter(playerInfo -> canSeeSpectators || !isSpectator(playerInfo))
                     .sorted(Comparator.comparingInt(this::getPriority).reversed())
                     .collect(Collectors.toList());
 
@@ -108,9 +120,16 @@ public class TabService implements Manager {
         val displayName = playerInfo.getDisplayName();
         if (displayName == null) return null; // When player just joined
 
-        val nameText = new Text(displayName.getFormattedText())
+        val nameText = new Text()
                 .setPos(new V3(34, 0))
                 .setOriginAndAlign(Relative.LEFT);
+        if (isSpectator(playerInfo)) {
+            nameText.setValue("\uE0F2 " + displayName.getFormattedText())
+                    .setAlpha(0.8);
+        } else {
+            nameText.setValue(displayName.getFormattedText());
+        }
+
         val pingText = new Text(String.valueOf(playerInfo.getResponseTime()))
                 .setColor(MinecraftColor.MINECRAFT_7)
                 .setPos(new V3(-10, 0))
