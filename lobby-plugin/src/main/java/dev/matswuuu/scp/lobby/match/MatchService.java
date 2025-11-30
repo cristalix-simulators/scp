@@ -16,6 +16,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import ru.cristalix.core.network.ISocketClient;
 
 import java.util.*;
@@ -58,22 +60,23 @@ public class MatchService {
     }
 
     @CollectionCacheable(cacheNames = "matches")
-    public List<MatchData> getMatchesById(Iterable<Long> ids) {
+    public Flux<MatchData> getMatchesById(Iterable<Long> ids) {
         return matchRepository.findAllById(ids);
     }
 
     @CachePut(cacheNames = "matches", key = "#matchData.id")
-    public MatchData save(MatchData matchData) {
+    public Mono<MatchData> save(MatchData matchData) {
         var matchId = matchData.getId();
-        for (var playerData : matchData.getPlayers().values()) {
-            gamePlayerService.<SCPGamePlayer>updatePlayer(playerData.id(),
-                    gamePlayer -> updatePlayerData(gamePlayer, matchId, playerData));
-        }
-
-        return matchRepository.save(matchData);
+        return Flux.fromIterable(matchData.getPlayers().values())
+                .flatMap(playerData ->
+                        gamePlayerService
+                                .<SCPGamePlayer>updatePlayer(playerData.id(),
+                                        gamePlayer -> updatePlayerData(gamePlayer, matchId, playerData))
+                )
+                .then(matchRepository.save(matchData));
     }
 
-    public long getNextId() {
+    public Mono<Long> getNextId() {
         return matchRepository.count();
     }
 

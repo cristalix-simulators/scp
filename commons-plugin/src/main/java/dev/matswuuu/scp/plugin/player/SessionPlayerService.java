@@ -1,13 +1,9 @@
 package dev.matswuuu.scp.plugin.player;
 
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import org.springframework.stereotype.Component;
 
-import java.util.Map;
+import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public interface SessionPlayerService {
 
@@ -16,5 +12,11 @@ public interface SessionPlayerService {
     default SCPPlayer getSessionPlayer(Player player) {
         return getSessionPlayer(player.getUniqueId());
     }
+
+    void updateTagsFor(SCPPlayer viewer);
+
+    void updateTagsOf(SCPPlayer target);
+
+    void setNameTags(SCPPlayer scpPlayer, List<String> tags);
 
 }

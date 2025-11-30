@@ -4,6 +4,7 @@ import dev.matswuuu.scp.game.item.ItemCooldownService;
 import dev.matswuuu.scp.game.item.camouflage.payload.CamouflageSelectionMenuOpenPayload;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -25,6 +26,7 @@ public class CamouflageManager {
     private static final String CAMOUFLAGE_ENABLED = "camouflage-enabled";
 
     GameRoleService roleService;
+    SessionPlayerService playerService;
     ItemCooldownService itemCooldownService;
     MessageService messageService;
     SchedulerService schedulerService;
@@ -45,22 +47,26 @@ public class CamouflageManager {
     public void enable(SCPPlayer scpPlayer, Role role) {
         var player = scpPlayer.getPlayer();
         var itemStack = player.getInventory().getItemInMainHand();
-        if (itemCooldownService.handle(scpPlayer, itemStack)) {
-            NBTUtils.setBoolean(player, CAMOUFLAGE_ENABLED, true);
-            roleService.setModel(player, role.getModel());
-            var actionDuration = NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
-            schedulerService.runTaskLater(() -> disable(scpPlayer), actionDuration / 50);
-        }
+        if (!itemCooldownService.handle(scpPlayer, itemStack)) return;
+
+        scpPlayer.putMetadata(CAMOUFLAGE_ENABLED, true);
+        scpPlayer.putMetadata(SCPNBT.CAMOUFLAGE_ROLE, role);
+        roleService.setModel(player, role.getModel());
+        playerService.updateTagsOf(scpPlayer);
+
+        var actionDuration = NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
+        schedulerService.runTaskLater(() -> disable(scpPlayer), actionDuration / 50);
     }
 
     public void disable(SCPPlayer scpPlayer) {
         var player = scpPlayer.getPlayer();
-        if (!NBTUtils.getBoolean(player, CAMOUFLAGE_ENABLED)) return;
+        if (!scpPlayer.getBoolean(CAMOUFLAGE_ENABLED)) return;
 
-        NBTUtils.setBoolean(player, CAMOUFLAGE_ENABLED, false);
-
+        scpPlayer.removeMetadata(CAMOUFLAGE_ENABLED);
+        scpPlayer.removeMetadata(SCPNBT.CAMOUFLAGE_ROLE);
         var role = scpPlayer.getRole();
         roleService.setModel(player, role.getModel());
+        playerService.updateTagsOf(scpPlayer);
     }
 
 }

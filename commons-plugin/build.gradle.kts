@@ -1,5 +1,3 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
-
 plugins {
     `java-library`
     alias(libs.plugins.spring.boot)
@@ -21,14 +19,23 @@ dependencies {
     api("ru.cristalix.core:custom-blocks:1.4.8")
 
     api("org.jetbrains:annotations:26.0.2")
+//    compileOnlyApi("io.projectreactor:reactor-core:3.8.0")
+//    compileOnlyApi("org.reactivestreams:reactive-streams:1.0.4")
+//    api("org.mongodb:mongodb-driver-reactivestreams:5.5.0")
+//    compileOnlyApi("org.mongodb:mongodb-driver-core:5.5.0")
+//    compileOnlyApi("org.mongodb:bson:5.5.0")
 }
 
 tasks {
-    compileJava {
-        options.compilerArgs.add("--enable-preview")
-    }
-
     bootJar {
         enabled = false
+    }
+
+    compileJava {
+        options.compilerArgs.apply {
+            add("--enable-preview")
+            add("-Xlint:-options")
+            add("-parameters")
+        }
     }
 }

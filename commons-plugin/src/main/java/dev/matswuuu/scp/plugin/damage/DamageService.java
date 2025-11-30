@@ -47,7 +47,9 @@ public class DamageService {
         if (targetGroup.equals(damagerGroup)) return false;
 
         var tied = target.getStateMap().containsKey(PlayerState.TIED);
-        return damagerGroup.equals(GameClass.SCP) || !tied;
+        var owner = target.<UUID>getMetadata(SCPNBT.TIED_PLAYER_OWNER);
+        return damagerGroup.equals(GameClass.SCP) ||
+                (!tied || owner.equals(damager.getId()));
     }
 
     @BukkitSync

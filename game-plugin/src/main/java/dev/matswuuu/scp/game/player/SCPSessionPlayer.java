@@ -9,6 +9,7 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.util.NBTUtils;
+import gg.cristalix.wada.common.world.holder.MetadataHolder;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.attribute.Attribute;
@@ -30,9 +31,11 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
      * Все роли игрока, которые назначались ему за игру
      */
     List<String> allRoles = new ArrayList<>();
+    Map<String, Object> metadata = new HashMap<>();
 
     int stamina;
     int revivalCount;
+    List<String> tags = Collections.emptyList();
 
     /**
      * Результат, с которым игрок завершил игру
@@ -96,6 +99,21 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
         }
 
         this.stamina = stamina;
+    }
+
+    @Override
+    public List<String> getTags() {
+        return tags;
+    }
+
+    @Override
+    public void setTags(List<String> tags) {
+        this.tags = tags;
+    }
+
+    @Override
+    public Map<String, Object> getMetadata() {
+        return metadata;
     }
 
     @Override

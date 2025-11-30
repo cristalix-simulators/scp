@@ -9,6 +9,7 @@ import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.util.HudUtil;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
@@ -31,7 +32,7 @@ public class TyingDeviceService {
     Map<UUID, TyingData> tyingPlayers = new HashMap<>();
     GameSessionPlayerService playerService;
 
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         var current = System.currentTimeMillis();
         tyingPlayers.values().removeIf(tyingData -> {
@@ -70,9 +71,11 @@ public class TyingDeviceService {
 
         // If target can be untied by teammate
         var tied = targetPlayer.getStateMap().containsKey(PlayerState.TIED);
-        if (playerGroup.equals(targetGroup) && tied) return true;
+        var owner = targetPlayer.<UUID>getMetadata(SCPNBT.TIED_PLAYER_OWNER);
+        if (playerGroup.equals(targetGroup) &&
+                (tied || owner.equals(scpPlayer.getId()))) return true;
 
-        return !playerGroup.equals(targetGroup) && !tied;
+        return !playerGroup.equals(targetGroup) && (!tied || owner.equals(scpPlayer.getId()));
     }
 
     public Player getTargetPlayer(SCPSessionPlayer scpPlayer, ItemStack itemStack) {
@@ -98,8 +101,8 @@ public class TyingDeviceService {
         return null;
     }
 
-    public void startTying(SCPPlayer scpPlayer,
-                           SCPPlayer targetPlayer,
+    public void startTying(SCPSessionPlayer scpPlayer,
+                           SCPSessionPlayer targetPlayer,
                            ItemStack itemStack) {
         if (tyingPlayers.containsKey(targetPlayer.getId())) return;
 
@@ -119,18 +122,18 @@ public class TyingDeviceService {
             HudUtil.useItem(target, itemStack, SCPi18n.SCP_ITEM_TYING_DEVICE_STATE_BEING_TIED, duration);
         }
 
-        var slowness = NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
+        var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
         player.setWalkSpeed(player.getWalkSpeed() * slowness);
         target.setWalkSpeed(target.getWalkSpeed() * slowness);
     }
 
-    private void stopTying(SCPPlayer scpPlayer,
-                           SCPPlayer targetPlayer,
+    private void stopTying(SCPSessionPlayer scpPlayer,
+                           SCPSessionPlayer targetPlayer,
                            ItemStack itemStack) {
         var player = scpPlayer.getPlayer();
         var target = targetPlayer.getPlayer();
 
-        var slowness = NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
+        var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
         if (player != null) {
             player.setWalkSpeed(player.getWalkSpeed() / slowness);
         }
@@ -139,10 +142,11 @@ public class TyingDeviceService {
         }
 
         HudUtil.remove(player, itemStack);
+        HudUtil.remove(target, itemStack);
     }
 
-    private void finishTying(SCPPlayer scpPlayer,
-                             SCPPlayer targetPlayer,
+    private void finishTying(SCPSessionPlayer scpPlayer,
+                             SCPSessionPlayer targetPlayer,
                              ItemStack itemStack) {
         stopTying(scpPlayer, targetPlayer, itemStack);
 
@@ -151,6 +155,7 @@ public class TyingDeviceService {
             stateMap.remove(PlayerState.TIED);
             playerService.setNameTags(targetPlayer, Collections.emptyList());
         } else {
+            targetPlayer.putMetadata(SCPNBT.TIED_PLAYER_OWNER, scpPlayer.getId());
             stateMap.put(PlayerState.TIED, Long.MAX_VALUE);
             GameUtil.dropItems(targetPlayer.getPlayer());
             playerService.setNameTags(targetPlayer, List.of(SCPi18n.SCP_GAME_PLAYER_NAME_TIED));

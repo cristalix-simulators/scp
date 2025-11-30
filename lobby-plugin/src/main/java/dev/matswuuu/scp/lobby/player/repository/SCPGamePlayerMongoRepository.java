@@ -1,8 +1,12 @@
 package dev.matswuuu.scp.lobby.player.repository;
 
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
-import dev.matswuuu.sprukkit.database.mongo.repository.GamePlayerMongoRepository;
+import dev.matswuuu.sprukkit.database.GamePlayerRepository;
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
 
-public interface SCPGamePlayerMongoRepository extends GamePlayerMongoRepository<SCPGamePlayer> {
+import java.util.UUID;
+
+public interface SCPGamePlayerMongoRepository extends
+        ReactiveMongoRepository<SCPGamePlayer, UUID>, GamePlayerRepository<SCPGamePlayer> {
 
 }

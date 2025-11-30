@@ -178,6 +178,9 @@ public class GameUtil {
         for (var item : playerInventory.getContents()) {
             dropItem(player, item);
         }
+
+        playerInventory.clear();
+        playerInventory.setArmorContents(new ItemStack[4]);
     }
 
 }

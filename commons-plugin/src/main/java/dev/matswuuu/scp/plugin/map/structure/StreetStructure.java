@@ -19,7 +19,9 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.springframework.validation.annotation.Validated;
 
 @Validated

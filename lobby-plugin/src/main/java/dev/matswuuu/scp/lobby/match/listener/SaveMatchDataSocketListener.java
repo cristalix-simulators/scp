@@ -26,10 +26,12 @@ public class SaveMatchDataSocketListener implements SocketListener<SaveMatchData
     @Override
     public void onReceived(RealmId realmId, SaveMatchDataPackage packet) {
         var matchData = packet.getMatchData();
-        var id = matchService.getNextId();
-        matchData.setId(id);
-        matchData = matchService.save(matchData);
-        log.info("Save match data '{}' from {}", matchData.getId(), realmId.getRealmName());
+        matchService.getNextId()
+                .flatMap(id -> {
+                    matchData.setId(id);
+                    return matchService.save(matchData);
+                })
+                .subscribe(_ -> log.info("Save match data '{}' from {}", matchData.getId(), realmId.getRealmName()));
     }
 
 }

@@ -185,10 +185,6 @@ allprojects {
         }
     }
 
-    configurations.all {
-//        exclude(group = "org.mongodb", module = "mongodb-driver-reactivestreams")
-    }
-
     dependencies {
         compileOnly(rootProject.libs.lombok)
         annotationProcessor(rootProject.libs.lombok)
@@ -209,6 +205,12 @@ allprojects {
             withType(UploadDependenciesTask::class.java).configureEach {
                 remotePath = "${ext.get("${remoteName.get()}-path")}/${ext.get("project-path")}/libs"
                 exclude = setOf("log4j-to-slf4j", "logback")
+                include = setOf(
+                    "reactive-streams",
+                    "reactor-core",
+                    "mongodb-driver-reactivestreams",
+                    "mongodb-driver-core"
+                )
             }
         }
     }

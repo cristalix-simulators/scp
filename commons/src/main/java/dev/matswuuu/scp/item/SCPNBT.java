@@ -83,8 +83,11 @@ public class SCPNBT {
     public final String SCP_428_V = registerNbt("scp-428-v");
     public final String SCP_428_V_TIME = registerNbt("scp-428-v-time");
 
+    // Metadata
+    public final String CAMOUFLAGE_ROLE = registerNbt("camouflage-role");
 
     public final String SCP_914_PLAYER = registerNbt("scp-914-player");
+    public final String TIED_PLAYER_OWNER = registerNbt("tied-player-owner");
 
     private String registerNbt(String nbt) {
         assert !TAGS.contains(nbt);
