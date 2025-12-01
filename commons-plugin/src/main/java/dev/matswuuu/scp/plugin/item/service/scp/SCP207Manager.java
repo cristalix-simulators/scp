@@ -7,4 +7,6 @@ public interface SCP207Manager {
 
     void addEffect(SCPPlayer scpPlayer, ItemStack itemStack);
 
+    void removeEffect(SCPPlayer scpPlayer);
+
 }

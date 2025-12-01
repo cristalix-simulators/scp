@@ -45,7 +45,6 @@ public class GameSessionPlayerService implements SessionPlayerService {
         var playerId = target.getId();
         tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component -> {
             var nameProvider = wada.getNameTagManager().getEntityNameProvider();
-            System.out.println(isEnemy(viewer, target));
             var teammateName = isEnemy(viewer, target) ?
                     SCPi18n.SCP_GAME_PLAYER_NAME_ENEMY : SCPi18n.SCP_GAME_PLAYER_NAME_FRIEND;
 

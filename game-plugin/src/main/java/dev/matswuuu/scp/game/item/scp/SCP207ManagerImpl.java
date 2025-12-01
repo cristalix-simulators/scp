@@ -54,7 +54,8 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         itemStack.setAmount(itemStack.getAmount() - 1);
     }
 
-    private void removeEffect(SCPPlayer scpPlayer) {
+    @Override
+    public void removeEffect(SCPPlayer scpPlayer) {
         var data = players.remove(scpPlayer.getId());
         var player = scpPlayer.getPlayer();
         var basicSpeed = scpPlayer.getRole().getWalkSpeed();

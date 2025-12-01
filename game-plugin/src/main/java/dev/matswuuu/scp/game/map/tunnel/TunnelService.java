@@ -5,6 +5,7 @@ import dev.matswuuu.scp.game.map.tunnel.configuration.TunnelConfiguration;
 import dev.matswuuu.scp.game.player.GameSessionPlayerService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.GameRoleService;
+import dev.matswuuu.scp.plugin.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import lombok.AccessLevel;
@@ -24,6 +25,7 @@ public class TunnelService {
     GameRoleService roleService;
     GameService gameService;
     GameSessionPlayerService playerService;
+    SCP207Manager scp207Manager;
     TunnelConfiguration tunnelConfiguration;
 
     private Role getRebornRole(SCPSessionPlayer scpPlayer) {
@@ -43,13 +45,9 @@ public class TunnelService {
         var rebornRole = getRebornRole(scpPlayer);
         if (rebornRole == null) return;
 
-        var player = scpPlayer.getPlayer();
-
-//        var lastSpeed = player.getWalkSpeed();
+        scp207Manager.removeEffect(scpPlayer);
         scpPlayer.setRole(rebornRole);
         roleService.initializePlayerRole(scpPlayer);
-//        player.setWalkSpeed(lastSpeed); // Save modified speed
-
         gameService.teleportToSpawn(scpPlayer);
         playerService.setNameTags(scpPlayer, Collections.emptyList());
         playerService.updateTagsFor(scpPlayer);
