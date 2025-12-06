@@ -7,6 +7,7 @@ import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,22 +25,23 @@ public class TimerService {
     GameService gameService;
     TimerProperties timerProperties;
 
-    @Async
-    @Scheduled(fixedRate = 50)
+    @BukkitScheduled(fixedRate = 1)
     public void updateArenaStatus() {
-        for (var arena : arenaController.getActiveArenas()) {
-            updateArenaStatus((GameSCPArena) arena);
+        for (var a : arenaController.getActiveArenas()) {
+            var arena = (GameSCPArena) a;
+            updateTimer(arena);
+            updateArenaStatus(arena);
         }
     }
 
     private void updateArenaStatus(GameSCPArena arena) {
-        if (arena.getStatus() == ArenaStatus.WAITING_PLAYERS) {
-            var timerStart = arena.getTimerStart();
-            if (timerStart == 0) return;
+        if (arena.getStatus() != ArenaStatus.WAITING_PLAYERS) return;
 
-            if (timerStart + getWaitingTime(arena) < System.currentTimeMillis()) {
-                gameService.startGame(arena);
-            }
+        var timerStart = arena.getTimerStart();
+        if (timerStart == 0) return;
+
+        if (timerStart + getWaitingTime(arena) < System.currentTimeMillis()) {
+            gameService.startGame(arena);
         }
     }
 
@@ -58,6 +60,9 @@ public class TimerService {
     public void updateTimer(GameSCPArena arena) {
         var players = arena.getPlayers();
         var arenaInfo = arena.getData().getInfo();
+
+        // If map is not yet loaded
+        if (arena.getGameWorld() == null) return;
 
         var waiting = players.size();
         var required = arenaInfo.getMinPlayers();

@@ -16,6 +16,7 @@ import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -66,8 +67,9 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
-    @Async
-    @Scheduled(fixedRate = 20)
+//    @Async
+//    @Scheduled(fixedRate = 20)
+    @BukkitScheduled(fixedRate = 1, async = true)
     public void tick() {
         for (var bullet : shotBullets) {
             var shooter = bullet.getShooter();

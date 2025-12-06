@@ -25,6 +25,11 @@ sprukkitManagement {
     type = SprukkitExtension.Type.PLUGIN
 }
 
+repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://maven.enginehub.org/repo/")
+}
+
 dependencies {
     implementation(project(":commons-plugin"))
     implementation(libs.sprukkit.multiarena.game)

@@ -1,6 +1,9 @@
 {
   "scp": {
     "game": {
+      "loading-state": {
+        "map": "Загрузка карты"
+      },
       "statistics": {
         "KILLS": "Убийств",
         "DEATHS": "Смертей",

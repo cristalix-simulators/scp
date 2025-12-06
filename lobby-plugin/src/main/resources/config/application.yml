@@ -20,6 +20,7 @@ spring:
       - classpath:config/sprukkit/wada/nametag.yml
       - classpath:config/sprukkit/wada/menu/top-menu.yml
       - classpath:config/sprukkit/wada/menu/tutorial-menu.yml
+      - classpath:config/scp/scp.yml
       - classpath:config/scp/case.yml
       - classpath:config/scp/map.yml
       - classpath:config/scp/role.yml

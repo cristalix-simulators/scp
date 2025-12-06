@@ -1,6 +1,8 @@
 package dev.matswuuu.scp.game.player.listener.toast;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.game.GameService;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerJoinArenaEvent;
@@ -13,12 +15,15 @@ import org.springframework.stereotype.Component;
 import ru.cristalix.core.tab.ITabService;
 import gg.cristalix.wada.Wada;
 
+import java.util.Set;
+
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerJoinArenaToastMessageEventListener
         implements BukkitEventListener<PlayerJoinArenaEvent<SprukkitArena>> {
 
+    GameService gameService;
     ITabService tabService;
     Wada wada;
 
@@ -27,8 +32,10 @@ public class PlayerJoinArenaToastMessageEventListener
     public void onEvent(PlayerJoinArenaEvent<SprukkitArena> event) {
         var player = event.getPlayer();
         var playerId = player.getUniqueId();
-        var arena = event.getArena();
+        var arena = (GameSCPArena) event.getArena();
         var arenaPlayers = arena.getPlayers();
+
+        gameService.updateLoadingState(arena, Set.of(player));
 
         tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component -> {
             var current = arenaPlayers.size();

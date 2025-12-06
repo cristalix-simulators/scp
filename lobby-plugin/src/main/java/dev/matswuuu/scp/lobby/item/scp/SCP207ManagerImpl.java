@@ -13,4 +13,9 @@ public class SCP207ManagerImpl implements SCP207Manager {
 
     }
 
+    @Override
+    public void removeEffect(SCPPlayer scpPlayer) {
+
+    }
+
 }

@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.game.game;
 
 import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.game.configuration.GameProperties;
 import dev.matswuuu.scp.game.game.event.GameEndEvent;
 import dev.matswuuu.scp.game.game.event.GameStartEvent;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
@@ -26,7 +27,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.entity.Player;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
@@ -35,6 +38,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
+@EnableConfigurationProperties(GameProperties.class)
 @Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -46,6 +50,25 @@ public class GameService {
     GameMatchService matchService;
     SprukkitArenaController<SprukkitArena> arenaController;
     Wada wada;
+    GameProperties gameProperties;
+
+    public void setLoadingState(GameSCPArena arena, LoadingState loadingState) {
+        arena.setLoadingState(loadingState);
+        updateLoadingState(arena, arena.getPlayers());
+    }
+
+    public void updateLoadingState(GameSCPArena arena, Collection<? extends Player> players) {
+        var loadingState = arena.getLoadingState();
+        var loadingManager = wada.getLoadingScreenManager();
+
+        if (loadingState == null) {
+            loadingManager.remove(players);
+        } else {
+            var progress = RandomUtils.nextDouble(0.2, 0.8);
+            loadingManager.show(players, gameProperties.getLoadingImageUrl());
+            loadingManager.updateProgress(loadingState.getLocalizedText(), progress, players);
+        }
+    }
 
     public void teleportToSpawn(GameMap gameMap, SCPSessionPlayer scpPlayer) {
         var locationMap = gameMap.getSpawnLocations();

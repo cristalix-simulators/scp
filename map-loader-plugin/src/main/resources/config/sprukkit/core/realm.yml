@@ -1,0 +1,10 @@
+sprukkit:
+  core:
+    realm:
+      id:
+        type: "${REALM_TYPE}"
+        id: "${REALM_ID}"
+      status: "GAME_STARTED_RESTRICTED"
+      readableName: "SCP"
+      groupName: "SCP"
+      maxPlayers: 0

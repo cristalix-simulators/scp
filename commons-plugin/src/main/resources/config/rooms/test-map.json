@@ -8,16 +8,428 @@
   },
   "sourceStructures": [
     {
+      "schemeId": "hard-armory-0",
+      "pos": [0, 50, 0],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-armory-1",
+      "pos": [100, 50, 100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-checkpoint",
+      "pos": [200, 50, 200],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-corner-0",
+      "pos": [300, 50, 300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-corner-1",
+      "pos": [400, 50, 400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-corner-2",
+      "pos": [500, 50, 500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-crossroads-0",
+      "pos": [600, 50, 600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-crossroads-1",
+      "pos": [700, 50, 700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-crossroads-2",
+      "pos": [800, 50, 800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "pos": [900, 50, 900],
+      "rotation": 90,
+      "type": "door"
+    },
+    {
+      "schemeId": "hard-door-empty",
+      "pos": [1000, 50, 1000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door-wall",
+      "pos": [1100, 50, 1100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-elevator-0",
+      "pos": [1200, 50, 1200],
+      "rotation": 90,
+      "type": "elevator"
+    },
+    {
+      "schemeId": "hard-elevator-1",
+      "pos": [1300, 50, 1300],
+      "rotation": 90,
+      "type": "elevator"
+    },
+    {
+      "schemeId": "hard-elevator-zone-0",
+      "pos": [1400, 50, 1400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-elevator-zone-1",
+      "pos": [1500, 50, 1500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-micro-hid",
+      "pos": [1600, 50, 1600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-scp096",
+      "pos": [1700, 50, 1700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-scp106",
+      "pos": [1800, 50, 1800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-scp939",
+      "pos": [1900, 50, 1900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-t-like-0",
+      "pos": [2000, 50, 2000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-t-like-1",
+      "pos": [2100, 50, 2100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-t-like-2",
+      "pos": [2200, 50, 2200],
+      "rotation": 90
+    },
+    {
       "schemeId": "hard-warhead-activation",
-      "type": "warhead-activation",
-      "pos": [0, 0, 0],
-      "rotation": 0
+      "pos": [2300, 50, 2300],
+      "rotation": 90,
+      "type": "warhead-activation"
+    },
+    {
+      "schemeId": "light-armory-0",
+      "pos": [2400, 50, 2400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-canteen",
+      "pos": [2500, 50, 2500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-corner-0",
+      "pos": [2600, 50, 2600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-corner-1",
+      "pos": [2700, 50, 2700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-corner-2",
+      "pos": [2800, 50, 2800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-crossroads-0",
+      "pos": [2900, 50, 2900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-crossroads-1",
+      "pos": [3000, 50, 3000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-crossroads-2",
+      "pos": [3100, 50, 3100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "pos": [3200, 50, 3200],
+      "rotation": 90,
+      "type": "door"
+    },
+    {
+      "schemeId": "light-door-empty",
+      "pos": [3300, 50, 3300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door-wall",
+      "pos": [3400, 50, 3400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-dormitory",
+      "pos": [3500, 50, 3500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-elevator-0",
+      "pos": [3600, 50, 3600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-elevator-1",
+      "pos": [3700, 50, 3700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-elevator-zone-0",
+      "pos": [3800, 50, 3800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-elevator-zone-1",
+      "pos": [3900, 50, 3900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-glass-box",
+      "pos": [4000, 50, 4000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-scp173",
+      "pos": [4100, 50, 4100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-scp914",
+      "pos": [4200, 50, 4200],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-warehouse",
+      "pos": [4300, 50, 4300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-toilet",
+      "pos": [4400, 50, 4400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-t-like-0",
+      "pos": [4500, 50, 4500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-t-like-1",
+      "pos": [4600, 50, 4600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-t-like-2",
+      "pos": [4700, 50, 4700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-corner-0",
+      "pos": [4800, 50, 4800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-corner-1",
+      "pos": [4900, 50, 4900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-corner-2",
+      "pos": [5000, 50, 5000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-crossroads-0",
+      "pos": [5100, 50, 5100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-crossroads-1",
+      "pos": [5200, 50, 5200],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-crossroads-2",
+      "pos": [5300, 50, 5300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door",
+      "pos": [5400, 50, 5400],
+      "rotation": 90,
+      "type": "door"
+    },
+    {
+      "schemeId": "office-door-empty",
+      "pos": [5500, 50, 5500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door-wall",
+      "pos": [5600, 50, 5600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-gate-a",
+      "pos": [5700, 50, 5700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-gate-b",
+      "pos": [5800, 50, 5800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-gate-elevator",
+      "pos": [5900, 50, 5900],
+      "rotation": 90,
+      "type": "elevator"
+    },
+    {
+      "schemeId": "office-room-0",
+      "pos": [6000, 50, 6000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-room-1",
+      "pos": [6100, 50, 6100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-room-2",
+      "pos": [6200, 50, 6200],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-t-like-0",
+      "pos": [6300, 50, 6300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-t-like-1",
+      "pos": [6400, 50, 6400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-t-like-2",
+      "pos": [6500, 50, 6500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-road-0",
+      "pos": [6600, 50, 6600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-road-1",
+      "pos": [6700, 50, 6700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-road-2",
+      "pos": [6800, 50, 6800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-road-3",
+      "pos": [6900, 50, 6900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-road-4",
+      "pos": [7000, 50, 7000],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-road-0",
+      "pos": [7100, 50, 7100],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-road-1",
+      "pos": [7200, 50, 7200],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-road-2",
+      "pos": [7300, 50, 7300],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-road-3",
+      "pos": [7400, 50, 7400],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-road-4",
+      "pos": [7500, 50, 7500],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-road-0",
+      "pos": [7600, 50, 7600],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-road-1",
+      "pos": [7700, 50, 7700],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-road-2",
+      "pos": [7800, 50, 7800],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-road-3",
+      "pos": [7900, 50, 7900],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-road-4",
+      "pos": [8000, 50, 8000],
+      "rotation": 90
     },
     {
       "schemeId": "street",
-      "type": "street",
-      "pos": [500, 0, 500],
-      "rotation": 0
+      "pos": [8100, 50, 8100],
+      "rotation": 90,
+      "type": "street"
+    },
+    {
+      "schemeId": "street-warhead-detonation",
+      "pos": [8200, 50, 8200],
+      "rotation": 90,
+      "type": "warhead-detonation"
     }
   ]
 }

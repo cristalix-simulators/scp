@@ -36,6 +36,13 @@ public class MapScpPlugin extends AbstractSpringPlugin {
         ((AttributeRanged) GenericAttributes.maxHealth).b = Double.MAX_VALUE;
         SpigotConfig.maxHealth = Double.MAX_VALUE;
         MinecraftServer.DISABLE_TIME_UPDATE = true;
+        System.setProperty("disable.watchdog", "true");
+    }
+
+    @Override
+    public void onEnable() {
+        super.onEnable();
+        PaperConfig.enableWorldSave = true;
     }
 
 }

@@ -1,6 +1,11 @@
 spring:
   application:
     name: "scp-map-loader"
+  config:
+    import:
+      - classpath:config/sprukkit/core/permission.yml
+      - classpath:config/sprukkit/core/realm.yml
+      - classpath:config/sprukkit/whitelist.yml
 
 server:
   port: ${SPRING_PORT}

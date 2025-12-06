@@ -99,6 +99,8 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_PLAYER_NAME_TIED = "scp.game.player.name.tied";
 
+    public static final String SCP_GAME_LOADING_STATE_MAP = "scp.game.loading-state.map";
+
     public static final String SCP_GAME_STATISTICS_KILLS = "scp.game.statistics.KILLS";
 
     public static final String SCP_GAME_STATISTICS_DEATHS = "scp.game.statistics.DEATHS";

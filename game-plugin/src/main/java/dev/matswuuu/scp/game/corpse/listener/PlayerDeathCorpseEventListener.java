@@ -20,7 +20,6 @@ public class PlayerDeathCorpseEventListener
 
     CorpseService corpseService;
 
-    @Async
     @Override
     public void onEvent(PlayerDeathEvent event) {
         var player = event.getEntity();

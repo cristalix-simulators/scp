@@ -89,6 +89,21 @@ public class SCPGamePlayer extends SessionGamePlayer implements SCPPlayer, Guide
     }
 
     @Override
+    public List<String> getTags() {
+        return List.of();
+    }
+
+    @Override
+    public void setTags(List<String> tags) {
+
+    }
+
+    @Override
+    public Map<String, Object> getMetadata() {
+        return Map.of();
+    }
+
+    @Override
     public Map<String, Long> getCooldownMap() {
         return Map.of();
     }

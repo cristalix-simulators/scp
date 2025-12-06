@@ -12,7 +12,9 @@ import org.bukkit.inventory.ItemStack;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
@@ -22,11 +24,16 @@ public class Meh implements SessionPlayerService, SCP207Manager, SCP268Manager, 
 
     @Bean
     public Function<UUID, GamePlayer> gamePlayerCreateFunction() {
-        return _ -> null;
+        return G::new;
     }
 
     @Override
     public void addEffect(SCPPlayer scpPlayer, ItemStack itemStack) {
+
+    }
+
+    @Override
+    public void removeEffect(SCPPlayer scpPlayer) {
 
     }
 
@@ -46,12 +53,36 @@ public class Meh implements SessionPlayerService, SCP207Manager, SCP268Manager, 
     }
 
     @Override
-    public Optional<GamePlayer> findById(UUID id) {
-        return Optional.empty();
+    public void updateTagsFor(SCPPlayer viewer) {
+
     }
 
     @Override
-    public <S extends GamePlayer> S save(S entity) {
-        return null;
+    public void updateTagsOf(SCPPlayer target) {
+
     }
+
+    @Override
+    public void setNameTags(SCPPlayer scpPlayer, List<String> tags) {
+
+    }
+
+    @Override
+    public <S extends GamePlayer> Mono<S> save(S gamePlayer) {
+        return Mono.just(gamePlayer);
+    }
+
+    @Override
+    public Mono<GamePlayer> findById(UUID playerId) {
+        return Mono.just(new G(playerId));
+    }
+
+
+    public static class G extends GamePlayer {
+
+        public G(UUID id) {
+            super(id);
+        }
+    }
+
 }

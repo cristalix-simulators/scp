@@ -1,0 +1,5 @@
+sprukkit:
+  whitelist:
+    applyHigherGroups: true
+    whitelistedGroups:
+      - "JUNIOR_DEVELOPER"

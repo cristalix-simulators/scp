@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -36,6 +37,21 @@ public class LobbyPlayerService implements SessionPlayerService {
     @Override
     public SCPPlayer getSessionPlayer(UUID playerId) {
         return GamePlayerUtil.getGamePlayer(playerId);
+    }
+
+    @Override
+    public void updateTagsFor(SCPPlayer viewer) {
+
+    }
+
+    @Override
+    public void updateTagsOf(SCPPlayer target) {
+
+    }
+
+    @Override
+    public void setNameTags(SCPPlayer scpPlayer, List<String> tags) {
+
     }
 
     private int getLevel(int xp) {

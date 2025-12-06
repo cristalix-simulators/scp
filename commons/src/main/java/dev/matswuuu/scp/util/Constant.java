@@ -21,6 +21,7 @@ public class Constant {
             // TRAPDOORS
             96,  // Oak Trapdoor
             167, // Iron Trapdoor
+            3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3359, 3404, 3355, 3356, 3357, 3358, // Trapdoors
 
             // WALLS
             139, // Cobblestone Wall (Includes Mossy Variant)

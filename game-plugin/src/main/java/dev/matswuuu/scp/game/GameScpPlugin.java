@@ -3,17 +3,26 @@ package dev.matswuuu.scp.game;
 import com.destroystokyo.paper.PaperConfig;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.annotation.SprukkitApplication;
+import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import net.cristalix.paper.DefaultChunkData;
 import net.cristalix.paper.biome.EmptyChunkBiome;
 import net.cristalix.paper.light.FixedChunkLight;
 import net.diamondden.fix.ItemNbtDataFixer;
 import net.minecraft.server.v1_12_R1.*;
+import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.WorldCreator;
 import org.bukkit.craftbukkit.Main;
 import org.bukkit.craftbukkit.v1_12_R1.util.UnsafeList;
 import org.spigotmc.SpigotConfig;
+import ru.cristalix.core.util.UtilWorld;
 
+import java.io.File;
+import java.io.IOException;
+
+@Slf4j
 @SprukkitApplication(GameScpApplication.class)
 public class GameScpPlugin extends AbstractSpringPlugin {
 

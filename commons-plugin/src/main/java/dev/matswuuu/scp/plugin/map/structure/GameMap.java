@@ -50,6 +50,10 @@ public class GameMap {
     @JsonIgnore
     Multimap<String, Location> spawnLocations;
 
+    public String getSchemePath() {
+        return data.getSchemeData().getPath();
+    }
+
     @Nullable
     @SuppressWarnings("unchecked")
     public <T extends MapStructure<?>> T getStructure(int hash) {

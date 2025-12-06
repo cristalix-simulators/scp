@@ -35,12 +35,12 @@ public class GenerateMapCommand {
                         int midX, int midY, int midZ) {
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(player.getUniqueId());
         var gameMap = mapService.getGameMap(mapPath);
-        mapService.loadMap(arena, gameMap, player.getLocation().set(midX, midY, midZ))
-                .exceptionally(e -> {
-                    player.sendMessage("Failed to load map %s".formatted(e.getMessage()));
-                    return null;
-                })
-                .join();
+//        mapService.loadMap(arena, gameMap, player.getLocation().set(midX, midY, midZ))
+//                .exceptionally(e -> {
+//                    player.sendMessage("Failed to load map %s".formatted(e.getMessage()));
+//                    return null;
+//                })
+//                .join();
     }
 
 }

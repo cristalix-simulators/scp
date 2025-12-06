@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.game.arena;
 
+import dev.matswuuu.scp.game.game.LoadingState;
 import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
@@ -11,6 +12,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.multiarena.ArenaData;
 
@@ -21,10 +24,13 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class GameSCPArena extends SprukkitArena implements SCPArena {
 
+    public static final String DEFAULT_WORLD = "default_world";
+
     final WaveRebornData rebornData = new WaveRebornData();
     final GameMap gameMap;
 
     long timerStart;
+    LoadingState loadingState;
 
     int waveCount;
 
@@ -41,6 +47,17 @@ public class GameSCPArena extends SprukkitArena implements SCPArena {
     @Override
     public ArenaPlayer createPlayer(UUID playerId) {
         return new SCPSessionPlayer(playerId);
+    }
+
+    @Override
+    public Location getSpawnLocation() {
+        var defaultWorld = Bukkit.getWorld(DEFAULT_WORLD);
+        return new Location(defaultWorld, 0, 256, 0);
+    }
+
+    @Override
+    public UUID getId() {
+        return data.getId();
     }
 
 }

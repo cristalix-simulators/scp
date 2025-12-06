@@ -1,34 +1,46 @@
 package dev.matswuuu.scp.game.map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonObject;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.map.event.GameMapLoadedEvent;
 import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.scp.plugin.map.SCPMapService;
+import dev.matswuuu.scp.plugin.map.packet.RequestLoadGameMapPackage;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.plugin.map.structure.MapStructure;
 import dev.matswuuu.scp.game.map.item.MapItemService;
+import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import dev.matswuuu.sprukkit.util.WorldUtil;
+import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Location;
+import org.apache.commons.io.FileUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.WorldCreator;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.spigotmc.AsyncCatcher;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
+import ru.cristalix.core.build.BuildWorldState;
 import ru.cristalix.core.map.IMapService;
+import ru.cristalix.core.map.LoadedMap;
+import ru.cristalix.core.network.ISocketClient;
+import ru.cristalix.core.util.UtilWorld;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -37,19 +49,33 @@ public class GameSCPMapService extends SCPMapService {
 
     MapItemService mapItemService;
     SprukkitArenaController<SprukkitArena> arenaController;
+    ISocketClient socketClient;
 
     public GameSCPMapService(ObjectMapper objectMapper,
                              IMapService mapService,
                              MapItemService mapItemService,
-                             SprukkitArenaController<SprukkitArena> arenaController) {
+                             SprukkitArenaController<SprukkitArena> arenaController,
+                             ISocketClient socketClient) {
         super(objectMapper, mapService);
         this.mapItemService = mapItemService;
         this.arenaController = arenaController;
+        this.socketClient = socketClient;
+    }
+
+    @PostConstruct
+    public void init() {
+        try {
+            UtilWorld.createWorld(null, GameSCPArena.DEFAULT_WORLD, false, false);
+            WorldUtil.disableWorld("world");
+            FileUtils.deleteDirectory(new File(Bukkit.getWorldContainer(), "world"));
+            FileUtils.deleteDirectory(new File(Bukkit.getWorldContainer(), "arena"));
+        } catch (IOException e) {
+            log.error("Failed to create empty world", e);
+        }
     }
 
     private void initializeStructure(SCPArena arena,
                                      GameMap gameMap,
-                                     World sourceWorld,
                                      MapStructure<?> structure,
                                      Vector offset) {
         var pos = structure.getPos().clone();
@@ -65,41 +91,46 @@ public class GameSCPMapService extends SCPMapService {
         var rotation = structure.getRotation();
         for (var presetStructure : scheme.getPresetStructures()) {
             presetStructure.setRotation(presetStructure.getRotation() + rotation);
-            initializeStructure(arena, gameMap, sourceWorld, presetStructure,
+            initializeStructure(arena, gameMap, presetStructure,
                     offset.clone().add(pos));
         }
 
-        placeStructure(sourceWorld, scheme, structure.getLocation());
         mapItemService.spawnItems(structure);
-
         var structureMap = gameMap.getStructureMap();
         structure.getHashes().iterator().forEachRemaining(hash -> structureMap.put(hash, structure));
     }
 
-    @Async
-    public CompletableFuture<GameMap> loadMap(SCPArena arena, GameMap gameMap, Location targetLocation) {
-        AsyncCatcher.enabled = false;
+    public void requestLoadMap(SCPArena arena, GameMap gameMap) {
+        var mapData = gameMap.getData();
+        var jsonMap = read(mapData.getPath());
+        var targetPos = new Vector(0, 100, 0);
+        var worldPath = Bukkit.getWorldContainer().getAbsolutePath() + "/arena";
+        var packet = new RequestLoadGameMapPackage(
+                arena.getId(), jsonMap, worldPath, targetPos);
+        socketClient.write(packet);
+    }
 
-        var gameScheme = getGameScheme(gameMap.getData().getSchemeData().getPath());
+    public void loadMap(UUID arenaId,
+                        String worldName,
+                        Vector offset) {
+        var arena = (GameSCPArena) arenaController.getArenaById(arenaId);
+        if (arena == null) return;
+
+        var world = Bukkit.createWorld(new WorldCreator("arena/" + worldName));
+        var map = new LoadedMap<>(new BuildWorldState(), world);
+        var gameWorld = new GameWorld(worldName, map);
+        arena.getGameWorldMap().put(worldName, gameWorld);
+
+        var gameMap = arena.getGameMap();
+        var mapData = gameMap.getData();
+
+        var gameScheme = getGameScheme(mapData.getSchemeData().getPath());
         gameMap.setScheme(gameScheme);
-        var start = System.currentTimeMillis();
+        for (var structure : gameMap.getSourceStructures()) {
+            initializeStructure(arena, gameMap, structure, offset);
+        }
 
-        var offset = targetLocation.toVector();
-
-        var mapGroup = gameScheme.getMapGroup();
-        var mapName = gameScheme.getMapName();
-        return loadTmpMap(mapGroup, mapName, loadedMap -> {
-            var sourceWorld = loadedMap.getWorld();
-            for (var structure : gameMap.getSourceStructures()) {
-                initializeStructure(arena, gameMap, sourceWorld, structure, offset);
-            }
-
-            var end = System.currentTimeMillis();
-            log.info("Loaded map in {} ms", end - start);
-            AsyncCatcher.enabled = true;
-
-            return gameMap;
-        });
+        new GameMapLoadedEvent(arena).callEvent();
     }
 
     @NotNull

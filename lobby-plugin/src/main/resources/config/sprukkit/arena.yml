@@ -11,11 +11,11 @@ sprukkit:
           minPlayers: 1
           initPlayers: 1
           maxPlayers: 16
-          settings:
-            maps:
-              SCP:
+#          settings:
+#            maps:
+#              SCP:
 #                - "map"
-                - "jungled-complex"
+#                - "jungled-complex"
         TEST:
           minPlayers: 1
           initPlayers: 2

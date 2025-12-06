@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class TestForSpawn {
+public class DebugMapService {
 
     GameSCPMapService gameMapService;
     Wada wada;

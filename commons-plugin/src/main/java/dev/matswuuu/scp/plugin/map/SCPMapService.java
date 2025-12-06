@@ -2,6 +2,7 @@ package dev.matswuuu.scp.plugin.map;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonObject;
 import dev.matswuuu.scp.plugin.map.annotation.MetadataValue;
 import dev.matswuuu.scp.plugin.map.annotation.StructureType;
 import dev.matswuuu.scp.plugin.map.scheme.GameScheme;
@@ -15,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -59,17 +61,23 @@ public class SCPMapService {
     IMapService mapService;
 
     public GameScheme getGameScheme(String path) {
-        return load(path, GameScheme.class);
+        var json = read(path);
+        return load(json, GameScheme.class);
     }
 
     public GameMap getGameMap(String path) {
-        var gameMap = load(path, GameMap.class);
+        var json = read(path);
+        var gameMap = load(json, GameMap.class);
         gameMap.getData().setPath(path);
         return gameMap;
     }
 
+    public GameMap fromJson(String json) {
+        return load(json, GameMap.class);
+    }
+
     @SneakyThrows
-    private <T> T load(String path, Class<T> type) {
+    protected String read(String path) {
         var protocol = path.substring(0, path.indexOf(":"));
         switch (protocol) {
             case HTTPS, HTTP -> {
@@ -92,7 +100,7 @@ public class SCPMapService {
                         throw new SecurityException("SSRF protection: internal or unsafe IPs not allowed");
                     }
                 }
-                return objectMapper.readValue(uri.toURL(), type);
+                return IOUtils.toString(uri, StandardCharsets.UTF_8);
             }
             case CLASSPATH -> {
                 path = path.replace(CLASSPATH, "").substring(3);
@@ -101,15 +109,20 @@ public class SCPMapService {
                 var is = SCPMapService.class.getResourceAsStream(path);
                 Assert.notNull(is, "no resource with path '%s'".formatted(path));
 
-                return objectMapper.readValue(is, type);
+                return IOUtils.toString(is, StandardCharsets.UTF_8);
             }
         }
 
         throw new IllegalArgumentException("%s is not a valid path".formatted(path));
     }
 
-    protected <T> CompletableFuture<T> loadTmpMap(String mapGroup, String mapName,
-                                                  ThrowingFunction<LoadedMap<World>, T> function) {
+    @SneakyThrows
+    protected <T> T load(String json, Class<T> type) {
+        return objectMapper.readValue(json, type);
+    }
+
+    public  <T> CompletableFuture<T> loadTmpMap(String mapGroup, String mapName,
+                                                ThrowingFunction<LoadedMap<World>, T> function) {
         log.info("Loading temporal map {}:{}", mapGroup, mapName);
 
         var key = mapGroup + mapName;

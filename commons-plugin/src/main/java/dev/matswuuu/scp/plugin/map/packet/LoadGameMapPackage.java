@@ -11,17 +11,15 @@ import lombok.experimental.NonFinal;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.network.CorePackage;
 
+import java.util.UUID;
+
 @Getter
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
 public class LoadGameMapPackage extends CorePackage {
 
-    String mapPath;
-    String worldPath;
-    Vector pos;
-
-    @Setter
-    @NonFinal
+    UUID arenaId;
     String worldName;
+    Vector offset;
 
 }
