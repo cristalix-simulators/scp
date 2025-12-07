@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.hud.tab;
 
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
@@ -145,9 +146,9 @@ public class TabService implements Manager {
 
     public void updateGroups(Map<String, Integer> groups) {
         groupsText.setValue(I18n.of(SCPi18n.SCP_GAME_TAB_ROLES,
-                groups.getOrDefault("mtf", 0),
-                groups.getOrDefault("chaos", 0),
-                groups.getOrDefault("scp", 0))
+                groups.getOrDefault(GameClass.SCP, 0),
+                groups.getOrDefault(GameClass.CHAOS, 0),
+                groups.getOrDefault(GameClass.MTF, 0))
         );
     }
 

@@ -23,7 +23,7 @@
         "stamina-regeneration": "Выносливость §a%a\\%",
         "instant-health-regeneration": "Мгновенное здоровье §a%a",
         "instant-stamina-regeneration": "Мгновенная выносливость §a%a\\%",
-        "remove-effect": "Убирает эффекты §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s, §a%s",
+        "remove-effects": "Убирает эффекты §a%a§r, §a%a§r",
 
         "damage": "Урон §a%s",
         "max-distance": "Максимальное расстояние §a%a",

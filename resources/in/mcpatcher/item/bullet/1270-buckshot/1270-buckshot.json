@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "./12.70-buckshot",
-		"particle": "./12.70-buckshot"
+		"0": "./1270-buckshot",
+		"particle": "./1270-buckshot"
 	},
 	"elements": [
 		{

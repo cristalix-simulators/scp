@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "./5.56x45mm",
-		"particle": "./5.56x45mm"
+		"0": "./556x45mm",
+		"particle": "./556x45mm"
 	},
 	"elements": [
 		{

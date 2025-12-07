@@ -99,6 +99,8 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_PLAYER_NAME_TIED = "scp.game.player.name.tied";
 
+    public static final String SCP_GAME_PLAYER_STATE_SCP_106_CORROSION = "scp.game.player.state.SCP_106_CORROSION";
+
     public static final String SCP_GAME_LOADING_STATE_MAP = "scp.game.loading-state.map";
 
     public static final String SCP_GAME_STATISTICS_KILLS = "scp.game.statistics.KILLS";
@@ -305,7 +307,7 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_LORE_INSTANT_STAMINA_REGENERATION = "scp.item.lore.instant-stamina-regeneration";
 
-    public static final String SCP_ITEM_LORE_REMOVE_EFFECT = "scp.item.lore.remove-effect";
+    public static final String SCP_ITEM_LORE_REMOVE_EFFECTS = "scp.item.lore.remove-effects";
 
     public static final String SCP_ITEM_LORE_DAMAGE = "scp.item.lore.damage";
 
@@ -355,7 +357,9 @@ public final class SCPi18n {
 
     public static final String SCP_ITEM_CAMOUFLAGE_LOCALIZED_NAME = "scp.item.camouflage.localized-name";
 
-    public static final String SCP_ITEM_CAMOUFLAGE_DESCRIPTION = "scp.item.camouflage.description";
+    public static final String SCP_ITEM_CAMOUFLAGE_ENABLED_DESCRIPTION = "scp.item.camouflage-enabled.description";
+
+    public static final String SCP_ITEM_CAMOUFLAGE_DISABLED_DESCRIPTION = "scp.item.camouflage-disabled.description";
 
     public static final String SCP_ITEM_CARD_LOCALIZED_NAME = "scp.item.card.localized-name";
 

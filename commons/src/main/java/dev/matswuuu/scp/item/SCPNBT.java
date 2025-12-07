@@ -12,7 +12,7 @@ public class SCPNBT {
     private final Set<String> TAGS = new HashSet<>();
 
     public final String INVULNERABLE = registerNbt("invulnerable");
-
+    public final String TEXTURE_KEY = "scp";
 
     public final String NAME = registerNbt("name");
     public final String TYPE = registerNbt("type");
@@ -30,9 +30,11 @@ public class SCPNBT {
     public final String TIED_SLOWNESS = registerNbt("td-slowness");
     public final String TYABLE_ROLES = registerNbt("td-roles");
 
+    public final String CAMOUFLAGE_ENABLED = registerNbt("camouflage-enabled");
+    public final String CAMOUFLAGE_DISABLED = registerNbt("camouflage-disabled");
     public final String CAMOUFLAGE_TYPE = registerNbt("camouflage");
     public final String CAMOUFLAGE_ROLES = registerNbt("camouflage-roles");
-    public final String CAMOUFLAGE_ENABLED = registerNbt("camouflage-state");
+    public final String CAMOUFLAGE_STATE = registerNbt("camouflage-state");
 
     public final String BULLET_TYPE = registerNbt("bullet");
 

@@ -7,6 +7,7 @@ import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
+import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
@@ -17,6 +18,8 @@ import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.NBTTagString;
 import org.bukkit.inventory.ItemStack;
 import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -54,6 +57,9 @@ public class CamouflageManager {
         roleService.setModel(player, role.getModel());
         playerService.updateTagsOf(scpPlayer);
 
+        itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.CAMOUFLAGE_STATE, true);
+        itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.TEXTURE_KEY, SCPNBT.CAMOUFLAGE_DISABLED);
+
         var actionDuration = NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
         schedulerService.runTaskLater(() -> disable(scpPlayer), actionDuration / 50);
     }
@@ -67,6 +73,14 @@ public class CamouflageManager {
         var role = scpPlayer.getRole();
         roleService.setModel(player, role.getModel());
         playerService.updateTagsOf(scpPlayer);
+
+        Arrays.stream(player.getInventory().getContents())
+                .filter(itemStack -> NBTUtils.hasKey(itemStack, SCPNBT.CAMOUFLAGE_STATE))
+                .findFirst()
+                .ifPresent(itemStack -> {
+                    itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.CAMOUFLAGE_STATE, false);
+                    ItemUtil.setNbt(player, itemStack, SCPNBT.TEXTURE_KEY, SCPNBT.CAMOUFLAGE_ENABLED);
+                });
     }
 
 }

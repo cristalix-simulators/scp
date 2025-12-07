@@ -3,6 +3,7 @@ package dev.matswuuu.scp.plugin.item.provider.consumable.healing;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.configuration.ItemDefinition;
 import dev.matswuuu.scp.plugin.item.configuration.consumable.HealingItemDefinition;
+import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.matswuuu.sprukkit.util.I18n;
 import net.minecraft.server.v1_12_R1.*;
@@ -27,13 +28,21 @@ public class HealingItemNbtProvider extends ConsumableItemNbtProvider<HealingIte
         var instantHealth = itemDefinition.getInstantHealthRegeneration();
         var instantStamina = itemDefinition.getInstantStaminaRegeneration();
 
-        if (health > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_HEALTH_REGENERATION), health));
-        if (stamina > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_STAMINA_REGENERATION), (int) (stamina * 100)));
-        if (instantHealth > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_INSTANT_HEALTH_REGENERATION), instantHealth));
-        if (instantStamina > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_INSTANT_STAMINA_REGENERATION), (int) (instantStamina * 100)));
+        if (health > 0) {
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_HEALTH_REGENERATION), health));
+        }
+        if (stamina > 0) {
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_STAMINA_REGENERATION), (int) (stamina * 100)));
+        }
+        if (instantHealth > 0) {
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_INSTANT_HEALTH_REGENERATION), instantHealth));
+        }
+        if (instantStamina > 0) {
+            lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_INSTANT_STAMINA_REGENERATION), (int) (instantStamina * 100)));
+        }
 
         var removeEffects = itemDefinition.getRemoveEffects().stream()
-                .map(I18nPattern.ITEM_LOCALIZED_NAME::formatted)
+                .map(PlayerState::getLocalizedName)
                 .toArray(Object[]::new);
         if (removeEffects.length > 0) lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.HEALING_REMOVE_EFFECTS), removeEffects));
 

@@ -34,6 +34,16 @@ public class CamouflageItemNbtProvider extends ItemNbtProvider<CamouflageItemDef
     }
 
     @Override
+    public Material getMaterial(CamouflageItemDefinition itemDefinition) {
+        return Material.COAL;
+    }
+
+    @Override
+    public String getTexture(CamouflageItemDefinition itemDefinition) {
+        return SCPNBT.CAMOUFLAGE_ENABLED;
+    }
+
+    @Override
     public Map<String, NBTBase> getNbt(CamouflageItemDefinition itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
         nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.CAMOUFLAGE_TYPE));
@@ -41,11 +51,6 @@ public class CamouflageItemNbtProvider extends ItemNbtProvider<CamouflageItemDef
         nbtMap.put(SCPNBT.COOLDOWN, new NBTTagLong(itemDefinition.getCooldown().toMillis()));
         nbtMap.put(SCPNBT.CAMOUFLAGE_ROLES, new NBTTagList(itemDefinition.getRoles()));
         return nbtMap;
-    }
-
-    @Override
-    public Material getMaterial(CamouflageItemDefinition itemDefinition) {
-        return Material.COAL;
     }
 
 }

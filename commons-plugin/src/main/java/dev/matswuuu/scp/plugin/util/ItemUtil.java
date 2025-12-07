@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 @UtilityClass
 public class ItemUtil {
@@ -28,6 +29,27 @@ public class ItemUtil {
         var clone = itemStack.clone();
         consumer.accept(clone);
         return clone;
+    }
+
+    private ItemStack setNbt(Player player,
+                             ItemStack itemStack,
+                             Supplier<ItemStack> supplier) {
+        var inventory = player.getInventory();
+        var index = inventory.first(itemStack);
+        inventory.removeItem(itemStack);
+        var newItem = supplier.get();
+        inventory.setItem(index, newItem);
+        return newItem;
+    }
+
+    public ItemStack setNbt(Player player, ItemStack itemStack,
+                            String key, String value) {
+        return setNbt(player, itemStack, () -> NBTUtils.setString(itemStack, key, value));
+    }
+
+    public ItemStack setNbt(Player player, ItemStack itemStack,
+                            String key, boolean value) {
+        return setNbt(player, itemStack, () -> NBTUtils.setBoolean(itemStack, key, value));
     }
 
 }

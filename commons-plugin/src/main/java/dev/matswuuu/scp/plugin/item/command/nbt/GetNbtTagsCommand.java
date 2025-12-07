@@ -25,9 +25,9 @@ public class GetNbtTagsCommand {
         var item = player.getInventory().getItemInMainHand();
         var nbt = NBTUtils.getNbtTag(item);
 
-        var builder = new ComponentBuilder(new TextComponent(""));
+        var builder = new ComponentBuilder(new TextComponent("\n"));
         for (var e : nbt.map.entrySet()) {
-            builder.append("%s §7->§r §o%s§r\n".formatted(e.getKey(), e.getValue()));
+            builder.append("§5%s §7->§r §o%s§r\n".formatted(e.getKey(), e.getValue()));
         }
         player.sendMessage(builder.create());
     }

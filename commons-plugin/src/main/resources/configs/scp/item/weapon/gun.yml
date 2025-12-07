@@ -3,7 +3,7 @@ scp:
     - class: "dev.matswuuu.scp.plugin.item.configuration.weapon.gun.GunDefinition"
       name: "com-15"
       group: GUN
-      damage: 15
+      damage: 16
       rechargeDuration: "pt1.5s"
       shootCooldown: "pt0.5s"
       bulletsCapacity: 12
@@ -32,7 +32,7 @@ scp:
       name: "mtf-e11-sr"
       group: GUN
       damage: 22
-      rechargeDuration: "pt5s"
+      rechargeDuration: "pt3s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 40
       bulletType: "556x45mm"
@@ -41,7 +41,7 @@ scp:
       name: "ak"
       group: GUN
       damage: 25
-      rechargeDuration: "pt5s"
+      rechargeDuration: "pt3s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 30
       bulletType: "762x39mm"
@@ -60,7 +60,7 @@ scp:
       group: GUN
       damage: 18
       rechargeDuration: "pt3s"
-      shootCooldown: "pt0.2s"
+      shootCooldown: "pt0.1s"
       bulletsCapacity: 40
       bulletType: "9x19mm"
 

@@ -33,7 +33,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
     private static final String SCP_173 = "scp-173";
     private static final int BLINK_RADIUS = 32;
-    private static final int BLINK_PERIOD = 3;
+    private static final int BLINK_PERIOD = 5;
     private static final Duration BLINK_TIME = Duration.ofSeconds(1);
 
     private static final double DAMAGE_RADIUS = 0.2;

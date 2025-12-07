@@ -40,6 +40,10 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
         return I18nPattern.ITEM_LOCALIZED_NAME.formatted(itemName);
     }
 
+    public String getTexture(T itemDefinition) {
+        return itemDefinition.getName();
+    }
+
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = new HashMap<String, NBTBase>();
         nbtMap.put(SCPNBT.NAME, new NBTTagString(itemDefinition.getName()));
@@ -50,7 +54,7 @@ public abstract class ItemNbtProvider<T extends ItemDefinition> {
     public NBTTagCompound getNbtTag(T itemDefinition) {
         var nbt = getNbt(itemDefinition);
         var tag = new NBTTagCompound();
-        tag.setString("scp", itemDefinition.getName());
+        tag.setString(SCPNBT.TEXTURE_KEY, getTexture(itemDefinition));
         for (var e : nbt.entrySet()) {
             tag.set(e.getKey(), e.getValue());
         }

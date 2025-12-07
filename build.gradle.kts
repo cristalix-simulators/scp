@@ -52,6 +52,8 @@ tasks {
         val items = mapOf(
             "scp-268" to "blaze_rod",
             "scp-428-v" to "flint",
+            "camouflage-enabled" to "coal",
+            "camouflage-disabled" to "coal"
         )
 
         fun processDefault(name: String): Properties {

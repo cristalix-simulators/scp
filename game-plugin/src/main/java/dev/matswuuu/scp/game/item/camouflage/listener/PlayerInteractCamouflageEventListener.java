@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -24,6 +25,7 @@ public class PlayerInteractCamouflageEventListener
 
     @Override
     public void onEvent(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
         var action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
 
@@ -33,8 +35,12 @@ public class PlayerInteractCamouflageEventListener
         var itemStack = player.getInventory().getItemInMainHand();
         if (!ItemUtil.getItemType(itemStack).equals(SCPNBT.CAMOUFLAGE_TYPE)) return;
 
-        var enabled = NBTUtils.getBoolean(itemStack, SCPNBT.CAMOUFLAGE_ENABLED);
-        if (!enabled) camouflageManager.open(scpPlayer, itemStack);
+        var enabled = NBTUtils.getBoolean(itemStack, SCPNBT.CAMOUFLAGE_STATE);
+        if (!enabled) {
+            camouflageManager.open(scpPlayer, itemStack);
+        } else {
+            camouflageManager.disable(scpPlayer);
+        }
     }
 
 }

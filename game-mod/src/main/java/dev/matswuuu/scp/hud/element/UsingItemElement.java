@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.hud.element;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
 import dev.matswuuu.sprukkit.mod.util.TimeFormatter;
 import dev.xdark.clientapi.item.Item;
@@ -29,7 +30,7 @@ public class UsingItemElement extends HorizontalLayout {
 
     public UsingItemElement(String itemNbt, String text, long duration) {
         val itemStack = ItemBuilder.builder(Item.of(337))
-                .tagInfo("scp", itemNbt)
+                .tagInfo(SCPNBT.TEXTURE_KEY, itemNbt)
                 .get();
         val itemRender = new ItemRender(itemStack)
                 .setSize(new V3(24, 24));
