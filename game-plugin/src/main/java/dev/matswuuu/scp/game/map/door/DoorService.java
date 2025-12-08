@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game.map.door;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.map.structure.door.AbstractDoorStructure;
 import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
 import dev.matswuuu.scp.plugin.map.structure.door.DoorStructure;
@@ -11,9 +12,12 @@ import dev.matswuuu.scp.game.map.door.payload.DoorsSpawnPayload;
 import dev.matswuuu.scp.game.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.plugin.player.PlayerState;
+import dev.matswuuu.scp.plugin.util.HashUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -33,6 +37,7 @@ import java.util.stream.Collectors;
 public class DoorService implements GameLifecycle {
 
     Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
+    LongSet doorBlocks = new LongOpenHashSet();
     GameSCPMapService gameMapService;
     MessageService messageService;
     ObjectPermissionService permissionService;
@@ -154,12 +159,24 @@ public class DoorService implements GameLifecycle {
         }
     }
 
+    public boolean isDoorBlock(Block block) {
+        var hash = HashUtil.getHash(block);
+        return doorBlocks.contains(hash);
+    }
+
     @Override
     public void preinitialize(GameSCPArena arena) {
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         for (var structure : structures) {
             updateInstantly(structure, DoorState.CLOSED);
+
+            for (var blocks : structure.getBlockPartitions()) {
+                for (var block : blocks) {
+                    var hash = HashUtil.getHash(block);
+                    doorBlocks.add(hash);
+                }
+            }
         }
     }
 
@@ -168,6 +185,20 @@ public class DoorService implements GameLifecycle {
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         spawnDoors(arena, structures);
+    }
+
+    @Override
+    public void stop(GameSCPArena arena) {
+        var map = arena.getGameMap();
+        var structures = map.getStructures(DoorStructure.class);
+        for (var structure : structures) {
+            for (var blocks : structure.getBlockPartitions()) {
+                for (var block : blocks) {
+                    var hash = HashUtil.getHash(block);
+                    doorBlocks.remove(hash);
+                }
+            }
+        }
     }
 
 }

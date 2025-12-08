@@ -68,6 +68,7 @@ public class SCP106Manager implements GameLifecycle {
     DamageService damageService;
     SchedulerService schedulerService;
     CooldownService cooldownService;
+    DoorService doorService;
     AbstractSpringPlugin plugin;
 
     @NonFinal
@@ -203,8 +204,7 @@ public class SCP106Manager implements GameLifecycle {
         var blockPosition = BlockPosition.fromLong(packet.positionKey);
         var location = MCUtil.toLocation(MCUtil.getNMSWorld(player), blockPosition);
 
-        // todo: check if it is door
-        if (location.getBlock().getType() == DoorState.CLOSED.getMaterial()) {
+        if (doorService.isDoorBlock(location.getBlock())) {
             packet.block = Block.getByCombinedId(0);
         }
     }
