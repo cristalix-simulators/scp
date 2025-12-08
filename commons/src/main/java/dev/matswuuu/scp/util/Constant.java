@@ -8,7 +8,13 @@ import java.util.Collection;
 @UtilityClass
 public class Constant {
 
-    public static final Collection<Integer> BULLET_IGNORE = Arrays.asList(
+    public final Collection<Integer> INTERACTION_DISABLE = Arrays.asList(
+            // DOORS
+            64, 193, 195, 194, 196, 71, 197,
+            // TRAPDOORS
+            96, 167, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3359, 3404, 3355, 3356, 3357, 3358
+    );
+    public final Collection<Integer> BULLET_IGNORE = Arrays.asList(
             0,
             64,  // Wooden Door (Oak)
             193, // Spruce Door
@@ -19,9 +25,7 @@ public class Constant {
             71,  // Iron Door
 
             // TRAPDOORS
-            96,  // Oak Trapdoor
-            167, // Iron Trapdoor
-            3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3359, 3404, 3355, 3356, 3357, 3358, // Trapdoors
+            96, 167, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3359, 3404, 3355, 3356, 3357, 3358,
 
             // WALLS
             139, // Cobblestone Wall (Includes Mossy Variant)

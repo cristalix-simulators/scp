@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.game.map.door.DoorService;
 import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
@@ -30,6 +31,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.*;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
@@ -48,6 +50,7 @@ import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -75,6 +78,7 @@ public class SCP106Manager implements GameLifecycle {
     @PostConstruct
     public void init() {
         dimension = gameWorldService.getGameWorld("scp106-dimension");
+        // TODO: Replace with custom points instead of BuildWorldState
         escapePoints = gameWorldService.getPoints(dimension, "scp106-escape").stream()
                 .map(point -> gameWorldService.getLocation(dimension.getWorld(), point))
                 .toList();

@@ -1,7 +1,9 @@
 package dev.matswuuu.scp.plugin.role.configuration;
 
+import dev.matswuuu.scp.plugin.chat.ChatType;
 import dev.matswuuu.scp.plugin.item.configuration.GameItem;
 import dev.matswuuu.scp.plugin.player.PlayerState;
+import dev.matswuuu.scp.util.i18n.I18nPattern;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
@@ -43,7 +45,12 @@ public class Role {
 
     Set<PlayerState> states = EnumSet.noneOf(PlayerState.class);
     Set<Movement> disableMovements = EnumSet.noneOf(Movement.class);
-    List<GameItem> inventory = List.of();
+    List<ChatType> chats = Collections.emptyList();
+    List<GameItem> inventory = Collections.emptyList();
+
+    public String getLocalizedName() {
+        return I18nPattern.ROLE_NAME.formatted(name);
+    }
 
     public enum Movement {
         FORWARD,

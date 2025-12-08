@@ -13,6 +13,7 @@ public enum PlayerState {
 
     INVULNERABLE,
     UNLIMITED_STAMINA,
+    FLASHED_INVULNERABLE,
 
     // Related to items
     FLASHED,

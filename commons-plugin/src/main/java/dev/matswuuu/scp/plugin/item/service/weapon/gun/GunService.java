@@ -67,9 +67,7 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
-//    @Async
-//    @Scheduled(fixedRate = 20)
-    @BukkitScheduled(fixedRate = 1, async = true)
+    @BukkitScheduled(fixedRate = 100, async = true)
     public void tick() {
         for (var bullet : shotBullets) {
             var shooter = bullet.getShooter();

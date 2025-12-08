@@ -67,6 +67,8 @@ public final class SCPi18n {
 
     public static final String SCP_BIND_MICRO_HID_STOP = "scp.bind.micro-hid-stop";
 
+    public static final String SCP_GAME_SCP_939_NO_KILL = "scp.game.scp-939.no-kill";
+
     public static final String SCP_GAME_TAB_ROLES = "scp.game.tab.roles";
 
     public static final String SCP_GAME_TAB_TOOLTIP = "scp.game.tab.tooltip";
@@ -128,6 +130,16 @@ public final class SCPi18n {
     public static final String SCP_GAME_TIMER_WAITING_PLAYERS = "scp.game.timer.waiting-players";
 
     public static final String SCP_GAME_TIMER_START_IN = "scp.game.timer.start-in";
+
+    public static final String SCP_CHAT_HUMAN_DISPLAY_NAME = "scp.chat.human.display-name";
+
+    public static final String SCP_CHAT_HUMAN_TAG = "scp.chat.human.tag";
+
+    public static final String SCP_CHAT_SCP_DISPLAY_NAME = "scp.chat.scp.display-name";
+
+    public static final String SCP_CHAT_SCP_TAG = "scp.chat.scp.tag";
+
+    public static final String SCP_CHAT_NO_RECIPIENTS = "scp.chat.no-recipients";
 
     public static final String SCP_GAME_MAP_WARHEAD_ENABLE = "scp.game.map.warhead.enable";
 

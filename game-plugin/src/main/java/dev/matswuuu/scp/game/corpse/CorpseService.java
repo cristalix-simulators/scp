@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.corpse;
 
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.sprukkit.scheduler.SchedulerService;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
@@ -42,8 +43,7 @@ public class CorpseService {
     IP13nService p13nService;
     Wada wada;
 
-    @Async
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void clear() {
         var current = System.currentTimeMillis();
         corpseMap.entrySet().removeIf(e -> {

@@ -29,6 +29,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/complex-guard.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "fsp-9"
             amount: 1
@@ -48,6 +50,8 @@ scp:
         health: 100
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scientist.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "first-aid"
             amount: 1
@@ -60,6 +64,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/specialist.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "fr-mg-0"
             amount: 1
@@ -78,6 +84,8 @@ scp:
         health: 130
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/private.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "cross-vector"
             amount: 1
@@ -97,6 +105,8 @@ scp:
         health: 140
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/sergeant.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "mtf-e11-sr"
             amount: 1
@@ -114,6 +124,8 @@ scp:
         health: 150
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/captain.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "fr-mg-0"
             amount: 1
@@ -135,6 +147,8 @@ scp:
         health: 100
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/d-class.png"
+        chats:
+          - HUMAN
 
       - name: "spy-chaos"
         group: "chaos"
@@ -142,6 +156,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/spy-chaos.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "ak"
             amount: 1
@@ -165,6 +181,8 @@ scp:
         health: 100
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/time-traveller.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "adrenaline-syringe"
             amount: 1
@@ -179,6 +197,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/marauder.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "shotgun"
             amount: 1
@@ -202,6 +222,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/rifleman.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "ak"
             amount: 1
@@ -221,6 +243,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/repressor.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "logicer"
             amount: 1
@@ -240,6 +264,8 @@ scp:
         health: 120
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/conscript.png"
+        chats:
+          - HUMAN
         inventory:
           - itemId: "ak"
             amount: 1
@@ -262,6 +288,8 @@ scp:
         walkSpeed: 0.35
         model:
           path: "bedrock/scp-173/scp-173.model"
+        chats:
+          - SCP
         damage: 10000
         states:
           - "UNLIMITED_STAMINA"
@@ -283,9 +311,13 @@ scp:
             z: 1.5
           animations:
             attack: 500
+        chats:
+          - SCP
+          - HUMAN
         damage: 35
         states:
           - "UNLIMITED_STAMINA"
+          - "FLASHED_INVULNERABLE"
         disableMovements:
           - "JUMP"
         canPickupItems: false
@@ -301,6 +333,8 @@ scp:
           animations:
             attack: 500
             revival: 3000
+        chats:
+          - SCP
         damage: 60
         states:
           - "UNLIMITED_STAMINA"
@@ -316,6 +350,8 @@ scp:
         damage: 50
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+        chats:
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -329,6 +365,8 @@ scp:
         damage: 50
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+        chats:
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -342,6 +380,8 @@ scp:
         damage: 50
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+        chats:
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -365,6 +405,8 @@ scp:
             scream: 3000
             idlescream: 1
             running: 500
+        chats:
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -385,6 +427,8 @@ scp:
             z: 1
           animations:
             attack: 500
+        chats:
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
         disableMovements:
@@ -398,6 +442,8 @@ scp:
         health: 200
         model:
           path: "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-035.png"
+        chats:
+          - SCP
         inventory:
           - itemId: "first-aid"
             amount: 1

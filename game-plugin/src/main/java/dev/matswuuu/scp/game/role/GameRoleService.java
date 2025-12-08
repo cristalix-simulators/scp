@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.game.role;
 
+import dev.matswuuu.scp.game.chat.GameChatService;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.role.configuration.Model;
 import dev.matswuuu.scp.plugin.role.configuration.RoleConfiguration;
@@ -29,13 +30,16 @@ import java.util.List;
 public class GameRoleService extends RoleService {
 
     ItemService itemService;
+    GameChatService chatService;
     IDisplayService displayService;
 
     public GameRoleService(RoleConfiguration roleConfiguration,
                            ItemService itemService,
+                           GameChatService chatService,
                            IDisplayService displayService) {
         super(roleConfiguration);
         this.itemService = itemService;
+        this.chatService = chatService;
         this.displayService = displayService;
     }
 
@@ -99,6 +103,7 @@ public class GameRoleService extends RoleService {
         displayService.sendMovementInput(scpPlayer.getId(), GameUtil.getMovementInput(role.getDisableMovements()));
 
         fillInventory(player, role.getInventory());
+        chatService.initializeChats(scpPlayer);
     }
 
     public void initializeRoles(Collection<SCPSessionPlayer> scpPlayers) {

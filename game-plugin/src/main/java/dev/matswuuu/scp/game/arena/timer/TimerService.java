@@ -16,6 +16,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
+import java.util.concurrent.TimeUnit;
+
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -25,7 +27,7 @@ public class TimerService {
     GameService gameService;
     TimerProperties timerProperties;
 
-    @BukkitScheduled(fixedRate = 1)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void updateArenaStatus() {
         for (var a : arenaController.getActiveArenas()) {
             var arena = (GameSCPArena) a;

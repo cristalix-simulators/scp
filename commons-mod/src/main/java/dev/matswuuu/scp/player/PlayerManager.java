@@ -1,16 +1,19 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.event.EventManager;
 import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.xdark.clientapi.event.block.BlockRightClick;
 import dev.xdark.clientapi.event.entity.PlayerJump;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
 import dev.xdark.clientapi.event.inventory.WindowClick;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.event.render.RecipeBookRender;
 import dev.xdark.clientapi.settings.KeyBinding;
+import dev.xdark.clientapi.util.ActionResult;
 import gg.cristalix.enginex.animation.Animation;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -51,10 +54,17 @@ public class PlayerManager implements Manager {
             val slot = event.getSlot();
             event.setCancelled(DISABLED_SLOTS.contains(slot));
         });
-    }
+        Enginex.registerEvent(BlockRightClick.class, event -> {
+            val world = Enginex.getWorld();
+            val position = event.getPosition();
+            val blockState = world.getBlockState(position.getX(), position.getY(), position.getZ());
+            val blockId = blockState.getBlock().getId();
 
-//    KeyBinding sprintKey = Enginex.getClientApi().settingsManager().getBindingByName("key.sprint");
-//        this.setSprinting(sprintKey.isKeyDown());
+            if (Constant.INTERACTION_DISABLE.contains(blockId)) {
+                event.setResult(ActionResult.FAIL);
+            }
+        });
+    }
 
     public void setConfused(long removeTime) {
         if (removeTime > this.unconfusedTime) {

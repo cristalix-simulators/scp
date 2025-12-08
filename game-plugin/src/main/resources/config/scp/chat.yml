@@ -1,0 +1,5 @@
+scp:
+  chat:
+    max-distance:
+      human: 32
+      scp: -1

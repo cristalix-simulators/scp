@@ -40,6 +40,8 @@ public class GrenadeExplodeFlashEventListener
             if (!(entity instanceof Player player)) continue;
 
             var gamePlayer = playerService.getSessionPlayer(player);
+            if (gamePlayer.getStateMap().containsKey(PlayerState.FLASHED_INVULNERABLE)) continue;
+
             gamePlayer.getStateMap().put(PlayerState.FLASHED, removeTime);
             var screenDimmer = ScreenDimmer.builder()
                             .color(Palette.WHITE)
