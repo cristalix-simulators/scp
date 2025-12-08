@@ -63,6 +63,8 @@ public class GameChatService implements GameLifecycle {
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         Objects.requireNonNull(arena, "arena is null");
 
+        System.out.println(arena.getChats());
+
         var player = scpPlayer.getPlayer();
         var role = scpPlayer.getRole();
         var chats = role.getChats().stream()

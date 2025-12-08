@@ -19,9 +19,9 @@
         "access-level": "Уровень доступа §a%a",
 
         "usage-duration": "Время применения §a%a",
-        "health-regeneration": "Здоровье §a%a",
+        "health-regeneration": "Регенерация §a%a",
         "stamina-regeneration": "Выносливость §a%a\\%",
-        "instant-health-regeneration": "Мгновенное здоровье §a%a",
+        "instant-health-regeneration": "Мгновенное регенерация §a%a",
         "instant-stamina-regeneration": "Мгновенная выносливость §a%a\\%",
         "remove-effects": "Убирает эффекты §a%a§r, §a%a§r",
 

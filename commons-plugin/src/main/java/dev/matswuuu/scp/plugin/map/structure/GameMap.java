@@ -56,6 +56,15 @@ public class GameMap {
 
     @Nullable
     @SuppressWarnings("unchecked")
+    public <T extends MapStructure<?>> T getStructure(String schemeId) {
+        return (T) structureMap.values().stream()
+                .filter(structure -> structure.getSchemeId().equals(schemeId))
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Nullable
+    @SuppressWarnings("unchecked")
     public <T extends MapStructure<?>> T getStructure(int hash) {
         return (T) structureMap.get(hash);
     }

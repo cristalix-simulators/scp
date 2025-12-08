@@ -119,10 +119,13 @@ public class SCP939Manager implements PlayerGameLifecycle {
     @GenericEventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         var player = event.getEntity();
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
-        var killer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player.getKiller());
+        var killer = player.getKiller();
+        if (killer == null) return;
 
-        var killerId = killer.getId();
+        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        var scpKiller = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(killer);
+
+        var killerId = scpKiller.getId();
         if (players.contains(killerId)) {
             killedRoles.put(killerId, scpPlayer.getRole());
         }
