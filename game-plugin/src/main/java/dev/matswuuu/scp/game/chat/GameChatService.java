@@ -90,6 +90,9 @@ public class GameChatService implements GameLifecycle {
             var roleComponent = new TranslatableComponent(role.getLocalizedName());
             list.add(1, roleComponent);
 
+            var spacerComponent = new TranslatableComponent(" ");
+            list.add(2, spacerComponent);
+
             return list.toArray(BaseComponent[]::new);
         });
     }

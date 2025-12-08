@@ -137,14 +137,14 @@ public class SCP939Manager implements PlayerGameLifecycle {
         var chatType = ChatType.valueOf(chatData.getTag());
         if (chatType != ChatType.HUMAN) return;
 
+        event.setCancelled(true);
+
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
         var killedRole = killedRoles.get(scpPlayer.getId());
         if (killedRole == null) {
             HudUtil.sendMessage(SCPi18n.SCP_GAME_SCP_939_NO_KILL, player);
             return;
         }
-
-        event.setCancelled(true);
 
         chatService.formatMessage(killedRole, event.getOriginalMessage(), chatType)
                 .thenAccept(components -> chatService.sendMessage(player, chatType, components));

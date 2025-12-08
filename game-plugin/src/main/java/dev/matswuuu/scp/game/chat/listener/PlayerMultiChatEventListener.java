@@ -32,6 +32,8 @@ public class PlayerMultiChatEventListener
 
     @Override
     public void onEvent(PlayerMultiChatEvent event) {
+        if (event.isCancelled()) return;
+
         var player = event.getPlayer();
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
         var chatData = event.getChatData();
