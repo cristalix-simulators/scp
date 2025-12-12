@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game.chat.listener;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.game.chat.GameChatService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.chat.ChatType;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
@@ -36,10 +37,16 @@ public class PlayerMultiChatEventListener
 
         var player = event.getPlayer();
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        if (!scpPlayer.isAlive()) {
+            event.setCancelled(true);
+            return;
+        }
+
         var chatData = event.getChatData();
         var chatType = ChatType.valueOf(chatData.getTag());
 
-        var message = chatService.formatMessage(scpPlayer.getRole(), event.getOriginalMessage(), chatType);
+        var role = scpPlayer.getMetadata(SCPNBT.CAMOUFLAGE_ROLE, scpPlayer.getRole());
+        var message = chatService.formatMessage(role, event.getOriginalMessage(), chatType);
         event.setOriginalMessage(message);
 
         var recipients = chatService.getRecipients(player, event.getRecipients(), chatType);
