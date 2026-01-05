@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.utils.probability;
+package dev.matswuuu.scp.plugin.util;
 
 import lombok.AccessLevel;
 import lombok.ToString;

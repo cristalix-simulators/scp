@@ -22,22 +22,22 @@ import java.util.function.BiConsumer;
 public class SCPWadaConfiguration {
 
     @Bean
-    public WadaCustomizer itemTooltipCustomized() {
+    public WadaCustomizer itemTooltipCustomizer() {
         return wada -> {
             var itemTooltip = ItemTooltip.builder().build();
             wada.getHudManager().enableHudElement(itemTooltip);
         };
     }
 
-    @Bean
-    public BiConsumer<Player, Phrase> playerPhraseConsumer(CooldownService cooldownService) {
-        return (player, phrase) -> {
-            if (player.getUniqueId().equals(UUID.fromString("863f142e-9e24-11ed-b54b-1cb72cb014ae"))) return;
-            if (player.getUniqueId().equals(UUID.fromString("6b0683d2-c78e-11ef-88db-1cb72cb014ae"))) return;
-            cooldownService.cacheExecute(player.getName(), "phrase", () -> {
-                Bukkit.broadcast(new TextComponent(String.format("%s: %s", player.getName(), phrase.getText())));
-            }, 5, TimeUnit.SECONDS);
-        };
-    }
+//    @Bean
+//    public BiConsumer<Player, Phrase> playerPhraseConsumer(CooldownService cooldownService) {
+//        return (player, phrase) -> {
+//            if (player.getUniqueId().equals(UUID.fromString("863f142e-9e24-11ed-b54b-1cb72cb014ae"))) return;
+//            if (player.getUniqueId().equals(UUID.fromString("6b0683d2-c78e-11ef-88db-1cb72cb014ae"))) return;
+//            cooldownService.cacheExecute(player.getName(), "phrase", () -> {
+//                Bukkit.broadcast(new TextComponent(String.format("%s: %s", player.getName(), phrase.getText())));
+//            }, 5, TimeUnit.SECONDS);
+//        };
+//    }
 
 }

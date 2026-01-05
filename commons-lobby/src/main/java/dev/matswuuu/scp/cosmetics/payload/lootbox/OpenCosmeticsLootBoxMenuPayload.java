@@ -1,12 +1,19 @@
 package dev.matswuuu.scp.cosmetics.payload.lootbox;
 
+import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
+import java.util.Map;
+import java.util.Set;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
-@RequiredArgsConstructor
 public class OpenCosmeticsLootBoxMenuPayload {
 
-    private final String test;
+    Map<Integer, Double> priceMap;
+    double discount;
+    int rewardsCount;
 
 }

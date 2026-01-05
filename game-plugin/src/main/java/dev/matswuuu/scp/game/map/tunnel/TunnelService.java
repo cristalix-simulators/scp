@@ -6,6 +6,7 @@ import dev.matswuuu.scp.game.player.GameSessionPlayerService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.game.role.reborn.RebornService;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
@@ -57,6 +58,7 @@ public class TunnelService {
         gameService.teleportToSpawn(scpPlayer);
         playerService.setNameTags(scpPlayer, Collections.emptyList());
         playerService.updateTagsFor(scpPlayer);
+        scpPlayer.removeMetadata(SCPNBT.TIED_DATA);
     }
 
 }

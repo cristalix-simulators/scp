@@ -1,0 +1,30 @@
+scp:
+  cosmetics:
+    loot-boxes:
+      - location: case
+        model:
+          type: CLAY_BALL
+          nbt:
+            scp: case
+        title: scp.lobby.loot-case.title
+        size:
+          x: 2
+          y: 2
+          z: 2
+        priceMap:
+          1: 49
+          3: 119
+          5: 199
+        rewards:
+          - id: 0-aura
+            probability: 0.3
+          - id: 1-aura
+            probability: 0.31
+          - id: 0-aura
+            probability: 0.32
+          - id: 0-tag
+            probability: 0.6
+          - id: 1-tag
+            probability: 0.6
+          - id: 2-tag
+            probability: 0.6

@@ -13,6 +13,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.springframework.stereotype.Component;
 import ru.cristalix.core.display.IDisplayService;
 import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.util.ProfileUtil;
 
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -25,6 +26,9 @@ public class PlayerJoinGameModeEventListener
     @Override
     public void onEvent(PlayerJoinEvent event) {
         var player = event.getPlayer();
+        var playerProfile = player.getPlayerProfile();
+        if (playerProfile.hasProperty("teleportCause") || playerProfile.hasProperty("spectate")) return;
+
         player.setGameMode(GameMode.ADVENTURE);
         player.setAllowFlight(true);
         player.setFlying(true);

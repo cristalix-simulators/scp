@@ -1,9 +1,9 @@
 package dev.matswuuu.scp.lobby.cosmetics;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.lobby.cosmetics.configuration.LootBoxConfiguration;
-import dev.matswuuu.scp.lobby.cosmetics.configuration.LootBoxProperties;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
+import dev.matswuuu.scp.plugin.cosmetics.configuration.CosmeticsConfiguration;
+import dev.matswuuu.scp.plugin.cosmetics.configuration.LootBoxProperties;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -18,7 +18,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -28,7 +27,7 @@ public class LootBoxService {
 
     GameWorldService gameWorldService;
     CosmeticsLootBoxMenu lootBoxMenu;
-    LootBoxConfiguration lootBoxConfiguration;
+    CosmeticsConfiguration cosmeticsConfiguration;
     Wada wada;
 
     private void spawnEntity(LootBoxProperties caseProperties, Location location) {
@@ -64,7 +63,7 @@ public class LootBoxService {
                 .onPlayerInteract((player, button, _) -> {
                     if (button == MouseButton.RIGHT) {
                         var gamePlayer = player.<SCPGamePlayer>getBungeePlayer();
-                        lootBoxMenu.open(gamePlayer);
+                        lootBoxMenu.open(caseProperties, gamePlayer);
                     }
                 })
                 .build();
@@ -73,12 +72,12 @@ public class LootBoxService {
 
     @PostConstruct
     public void init() {
-        for (var caseProperties : lootBoxConfiguration.getCases()) {
-            var location = gameWorldService.getUniquePointLocation(caseProperties.getLocation());
+        for (var lootBoxProperties : cosmeticsConfiguration.getLootBoxes()) {
+            var location = gameWorldService.getUniquePointLocation(lootBoxProperties.getLocation());
             location.getBlock().setType(Material.BARRIER);
-            spawnEntity(caseProperties, location);
-            spawnWorldText(caseProperties, location);
-            spawnStructure(caseProperties, location);
+            spawnEntity(lootBoxProperties, location);
+            spawnWorldText(lootBoxProperties, location);
+            spawnStructure(lootBoxProperties, location);
         }
     }
 

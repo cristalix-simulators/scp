@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @ConfigurationProperties("scp.cosmetics")
 @Configuration
@@ -19,6 +20,7 @@ public class CosmeticsConfiguration {
 
     Map<String, Currency> currencyMap;
     List<CosmeticsCategory> categories;
+    Set<LootBoxProperties> lootBoxes;
 
     /*
     The only reason why we use this is: spring doesn't

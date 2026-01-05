@@ -12,9 +12,8 @@ import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.SCP914State;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.utils.probability.ProbabilityMap;
+import dev.matswuuu.scp.plugin.util.ProbabilityMap;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
@@ -33,7 +32,6 @@ import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.*;

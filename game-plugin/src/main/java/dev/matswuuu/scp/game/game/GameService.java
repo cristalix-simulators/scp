@@ -11,7 +11,7 @@ import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.game.role.GameRoleService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
-import dev.matswuuu.scp.plugin.utils.collection.CollectionUtils;
+import dev.matswuuu.scp.plugin.util.CollectionUtils;
 import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;

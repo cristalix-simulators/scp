@@ -21,7 +21,6 @@ spring:
       - classpath:config/sprukkit/wada/menu/top-menu.yml
       - classpath:config/sprukkit/wada/menu/tutorial-menu.yml
       - classpath:config/scp/scp.yml
-      - classpath:config/scp/loot-box.yml
       - classpath:config/scp/map.yml
       - classpath:config/scp/role.yml
       - classpath:config/scp/target.yml
@@ -30,8 +29,7 @@ spring:
       - classpath:config/scp/cosmetics/tags.yml
       - classpath:config/scp/cosmetics/sounds.yml
       - classpath:config/scp/cosmetics/particles.yml
-#  config:
-#    import: "configserver:http://${SPRING_SECURITY_USERNAME}:${SPRING_SECURITY_PASSWORD}@localhost:${SPRING_SERVER_PORT}"
+      - classpath:config/scp/cosmetics/loot-box.yml
 
 server:
   port: 10090

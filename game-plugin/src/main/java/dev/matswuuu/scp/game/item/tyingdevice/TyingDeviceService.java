@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.item.tyingdevice;
 
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.player.GameSessionPlayerService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.reborn.RebornService;
@@ -52,8 +53,22 @@ public class TyingDeviceService {
                 return true;
             }
 
+            var inventory = player.getInventory();
+
+            // If player switched slot
+            if (inventory.getHeldItemSlot() != tyingData.inventorySlot()) {
+                stopTying(scpPlayer, targetPlayer, itemStack);
+                return true;
+            }
+
+            // If player dropped item
+            if (!inventory.getItemInMainHand().equals(itemStack)) {
+                stopTying(scpPlayer, targetPlayer, itemStack);
+                return true;
+            }
+
             if (current >= tyingData.finishTime()) {
-                finishTying(scpPlayer, targetPlayer, itemStack);
+                finishTying(scpPlayer, targetPlayer, tyingData);
                 return true;
             } else {
                 return false;
@@ -71,11 +86,20 @@ public class TyingDeviceService {
 
         // If target can be untied by teammate
         var tied = targetPlayer.getStateMap().containsKey(PlayerState.TIED);
-        var owner = targetPlayer.<UUID>getMetadata(SCPNBT.TIED_PLAYER_OWNER);
-        if (playerGroup.equals(targetGroup) &&
-                (tied || owner.equals(scpPlayer.getId()))) return true;
+        var data = targetPlayer.<TyingData>getMetadata(SCPNBT.TIED_DATA);
+        var owner = data == null ? null : data.playerId();
 
-        return !playerGroup.equals(targetGroup) && (!tied || owner.equals(scpPlayer.getId()));
+        if (playerGroup.equals(targetGroup)) {
+            if (tied) {
+                return true;
+            }
+            if (owner != null && owner.equals(scpPlayer.getId())) {
+                return true;
+            }
+        }
+
+        return !playerGroup.equals(targetGroup) &&
+                (!tied || (owner != null && owner.equals(scpPlayer.getId())));
     }
 
     public Player getTargetPlayer(SCPSessionPlayer scpPlayer, ItemStack itemStack) {
@@ -101,17 +125,30 @@ public class TyingDeviceService {
         return null;
     }
 
-    public void startTying(SCPSessionPlayer scpPlayer,
-                           SCPSessionPlayer targetPlayer,
-                           ItemStack itemStack) {
+    public void startTying(SCPSessionPlayer scpPlayer, SCPSessionPlayer targetPlayer) {
         if (tyingPlayers.containsKey(targetPlayer.getId())) return;
 
         var player = scpPlayer.getPlayer();
         var target = targetPlayer.getPlayer();
 
+        // Stop tying players
+        var playerId = scpPlayer.getId();
+        tyingPlayers.values().removeIf(tyingData -> {
+            if (!tyingData.playerId().equals(playerId)) return false;
+
+            var t = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(tyingData.targetId());
+            finishTying(scpPlayer, t, tyingData);
+            return true;
+        });
+
+        // Add player
+        var inventory = player.getInventory();
+        var slot = inventory.getHeldItemSlot();
+        var itemStack = inventory.getItemInMainHand();
         var duration = NBTUtils.getLong(itemStack, SCPNBT.TYING_DURATION);
         var finishTime = System.currentTimeMillis() + duration;
-        var tyingData = new TyingData(scpPlayer.getId(), targetPlayer.getId(), itemStack, finishTime);
+        var tyingData = new TyingData(
+                scpPlayer.getId(), targetPlayer.getId(), itemStack, slot, finishTime);
         tyingPlayers.put(targetPlayer.getId(), tyingData);
 
         if (targetPlayer.getStateMap().containsKey(PlayerState.TIED)) {
@@ -136,31 +173,46 @@ public class TyingDeviceService {
         var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
         if (player != null) {
             scpPlayer.setWalkSpeed(player.getWalkSpeed() / slowness);
+            HudUtil.remove(player, itemStack);
         }
         if (target != null) {
             targetPlayer.setWalkSpeed(target.getWalkSpeed() / slowness);
+            HudUtil.remove(target, itemStack);
         }
-
-        HudUtil.remove(player, itemStack);
-        HudUtil.remove(target, itemStack);
     }
 
     private void finishTying(SCPSessionPlayer scpPlayer,
                              SCPSessionPlayer targetPlayer,
-                             ItemStack itemStack) {
-        stopTying(scpPlayer, targetPlayer, itemStack);
+                             TyingData data) {
+        stopTying(scpPlayer, targetPlayer, data.itemStack());
 
         var stateMap = targetPlayer.getStateMap();
         if (stateMap.containsKey(PlayerState.TIED)) {
-            stateMap.remove(PlayerState.TIED);
-            playerService.setNameTags(targetPlayer, Collections.emptyList());
-            rebornService.changeTiedProbability(targetPlayer, false);
+            untie(targetPlayer);
         } else {
-            targetPlayer.putMetadata(SCPNBT.TIED_PLAYER_OWNER, scpPlayer.getId());
+            targetPlayer.putMetadata(SCPNBT.TIED_DATA, data);
             stateMap.put(PlayerState.TIED, Long.MAX_VALUE);
             GameUtil.dropItems(targetPlayer.getPlayer());
             playerService.setNameTags(targetPlayer, List.of(SCPi18n.SCP_GAME_PLAYER_NAME_TIED));
             rebornService.changeTiedProbability(targetPlayer, true);
+        }
+    }
+
+    private void untie(SCPSessionPlayer targetPlayer) {
+        targetPlayer.getStateMap().remove(PlayerState.TIED);
+        playerService.setNameTags(targetPlayer, Collections.emptyList());
+        rebornService.changeTiedProbability(targetPlayer, false);
+    }
+
+    public void untieAll(GameSCPArena arena, SCPSessionPlayer ownerPlayer) {
+        var ownerId = ownerPlayer.getId();
+
+        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+            var data = scpPlayer.<TyingData>getMetadata(SCPNBT.TIED_DATA);
+            if (data == null) continue;
+            if (data.playerId().equals(ownerId)) {
+                untie(scpPlayer);
+            }
         }
     }
 

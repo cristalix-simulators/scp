@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.game.player.listener;
+package dev.matswuuu.scp.game.player.listener.gamemode;
 
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameService;

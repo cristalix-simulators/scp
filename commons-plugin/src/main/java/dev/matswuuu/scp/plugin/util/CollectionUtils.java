@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.plugin.utils.collection;
+package dev.matswuuu.scp.plugin.util;
 
 import lombok.experimental.UtilityClass;
 import org.apache.commons.lang3.RandomUtils;

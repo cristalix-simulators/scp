@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.game.item.tyingdevice.listener;
 
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.game.item.tyingdevice.TyingDeviceService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
@@ -30,6 +31,7 @@ public class PlayerInteractAtEntityTyingDeviceEventListener
 
         var player = event.getPlayer();
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer((player));
+        if (scpPlayer.getRole().getGroup().equals(GameClass.SCP)) return;
 
         var stateMap = scpPlayer.getStateMap();
         if (stateMap.containsKey(PlayerState.SLOT_FOCUSED)) return;
@@ -42,7 +44,7 @@ public class PlayerInteractAtEntityTyingDeviceEventListener
             var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(target);
             if (!tyingDeviceService.isTieable(scpPlayer, targetPlayer)) return;
 
-            tyingDeviceService.startTying(scpPlayer, targetPlayer, itemStack);
+            tyingDeviceService.startTying(scpPlayer, targetPlayer);
         }
     }
 

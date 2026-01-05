@@ -106,7 +106,7 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
         categoryScroll = new VerticalScrollView<>(VerticalLayout.class)
                 .setSize(new V3(248, 594));
         categoryScroll.getLayout()
-                .setSpacing(0);
+                .setSpacing(8);
         categoryScroll.getBar().setAlpha(0);
 
         return new VerticalLayout()

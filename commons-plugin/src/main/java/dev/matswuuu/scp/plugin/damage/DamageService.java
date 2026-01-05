@@ -6,19 +6,14 @@ import dev.matswuuu.scp.plugin.damage.event.PlayerDamageTargetEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
-import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.sprukkit.util.PlayerUtil;
-import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.DamageSource;
 import net.minecraft.server.v1_12_R1.EntityLiving;
-import net.minecraft.server.v1_12_R1.PacketPlayOutAnimation;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftIronGolem;
-import org.bukkit.craftbukkit.v1_12_R1.entity.CraftLivingEntity;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -47,7 +42,7 @@ public class DamageService {
         if (targetGroup.equals(damagerGroup)) return false;
 
         var tied = target.getStateMap().containsKey(PlayerState.TIED);
-        var owner = target.<UUID>getMetadata(SCPNBT.TIED_PLAYER_OWNER);
+        var owner = target.<UUID>getMetadata(SCPNBT.TIED_DATA);
         return damagerGroup.equals(GameClass.SCP) ||
                 (!tied || owner.equals(damager.getId()));
     }

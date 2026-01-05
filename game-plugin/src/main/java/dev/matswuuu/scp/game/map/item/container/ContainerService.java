@@ -9,7 +9,7 @@ import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.utils.collection.CollectionUtils;
+import dev.matswuuu.scp.plugin.util.CollectionUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import gg.cristalix.wada.common.item.ItemBuilder;
 import lombok.AccessLevel;
