@@ -7,8 +7,10 @@ import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.nbt.NBTPrimitive;
 import dev.xdark.clientapi.nbt.NBTTagString;
+import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.item.ItemRender;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
@@ -81,26 +83,28 @@ public class InventoryMenu extends GuiScreenResize<CarvedRectangle> {
                 lore.add(0, NBTTagString.of(I18n.of(SCPi18n.SCP_LOBBY_MENU_INVENTORY_PROBABILITY, stringProbability)));
             }
 
-            itemRender.setItem(itemStack)
-                    .setInteractive(true);
-            itemRender.registerEvent(PreRenderEvent.class, event -> {
-                if (itemRender.isHover()) {
-                    ItemTooltip.INSTANCE.setItemStack(itemStack);
-                    ItemTooltip.INSTANCE.updateTooltipPosition(GLUtils.getMousePos());
-                }
-            });
+            itemRender.setItem(itemStack);
         }
     }
 
-    private VerticalLayout getItemElement(int index) {
+    private Button getItemElement(int index) {
         val itemRender = new ItemRender()
                 .setId("slot-" + index)
-                .setSize(new V3(32, 32));
-
-        return new VerticalLayout()
-                .setInset(8)
-                .setColor(Palette.GRAY_DARK_62)
+                .setSize(new V3(32, 32))
+                .setOriginAndAlign(Relative.CENTER);
+        val button = new Button()
+                .setButtonColor(ButtonColor.GRAY_62)
+                .setSize(new V3(48, 48))
                 .addChild(itemRender);
+        button.registerEvent(PreRenderEvent.class, event -> {
+            val itemStack = itemRender.getItem();
+            if (button.isHover() && itemStack != null) {
+                ItemTooltip.INSTANCE.setItemStack(itemStack);
+                ItemTooltip.INSTANCE.updateTooltipPosition(GLUtils.getMousePos());
+            }
+        });
+
+        return button;
     }
 
 }

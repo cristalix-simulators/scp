@@ -2,12 +2,11 @@ package dev.matswuuu.scp.game.map.scp914;
 
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
+import dev.matswuuu.scp.map.scp914.payload.SCP914UpdatePayload;
 import dev.matswuuu.scp.plugin.map.structure.SCP914Structure;
 import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
 import dev.matswuuu.scp.game.map.scp914.configuration.SCP914Configuration;
 import dev.matswuuu.scp.game.map.scp914.configuration.SCP914Product;
-import dev.matswuuu.scp.game.map.scp914.payload.JsonSCP914AddStructure;
-import dev.matswuuu.scp.game.map.scp914.payload.JsonSCP914UpdatePayload;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.SCP914State;
@@ -17,11 +16,16 @@ import dev.matswuuu.scp.plugin.utils.probability.ProbabilityMap;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import dev.matswuuu.sprukkit.util.WorldUtil;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -36,6 +40,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -45,6 +50,7 @@ public class SCP914Manager implements GameLifecycle {
     Set<SCP914Structure> workingStructures = new HashSet<>();
     ItemService itemService;
     MessageService messageService;
+    Wada wada;
     SCP914Configuration scp914Configuration;
 
     private static void setType(Iterable<Location> blocks, Material material) {
@@ -57,8 +63,7 @@ public class SCP914Manager implements GameLifecycle {
         return new double[]{location.getX(), location.getY(), location.getZ()};
     }
 
-    @BukkitSync
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         var current = System.currentTimeMillis();
         workingStructures.removeIf(structure -> {
@@ -104,24 +109,33 @@ public class SCP914Manager implements GameLifecycle {
                 toArray(control.getLocation(structure)),
                 control.getRotation(structure)
         );
+
         var inputLabel = scheme.getInputLabel();
-        var inputObject = new SCP914AddStructure.Object(
-                toArray(inputLabel.getLocation(structure)),
-                inputLabel.getRotation(structure)
-        );
+        var inputWorldText = WorldText.builder()
+                .location(inputLabel.getLocation(structure))
+                .text("Вход") // TODO: i18n
+                .lookAtPlayer(false, false)
+                .scale(3)
+                .build();
+
         var outputLabel = scheme.getOutputLabel();
-        var outputObject = new SCP914AddStructure.Object(
-                toArray(outputLabel.getLocation(structure)),
-                outputLabel.getRotation(structure)
-        );
+        var outputWorldText = WorldText.builder()
+                .location(outputLabel.getLocation(structure))
+                .text("Выход") // TODO: i18n
+                .lookAtPlayer(false, false)
+                .scale(3)
+                .build();
+        var worldTextManager = wada.getWorldTextManager();
+        worldTextManager.add(inputWorldText);
+        worldTextManager.add(outputWorldText);
 
         var id = structure.getId();
         structureMap.put(id, structure);
 
         var arena = (GameSCPArena) structure.getArena();
         var players = arena.getPlayers();
-        var payload = new JsonSCP914AddStructure(id, controlObject, inputObject, outputObject);
-        messageService.send(players, SCPChannel.SCP_914_ADD, payload);
+        var payload = new SCP914AddStructure(id, controlObject);
+        messageService.send(players, SCPChannel.SCP_914_ADD, payload, JsonMessageSerializer.class);
     }
 
     public void updateDoors(SCP914Structure structure, DoorState state) {
@@ -141,8 +155,8 @@ public class SCP914Manager implements GameLifecycle {
         var arena = (GameSCPArena) structure.getArena();
         var players = arena.getPlayers();
         var id = structure.getId();
-        var payload = new JsonSCP914UpdatePayload(id, state);
-        messageService.send(players, SCPChannel.SCP_914_UPDATE, payload);
+        var payload = new SCP914UpdatePayload(id, state);
+        messageService.send(players, SCPChannel.SCP_914_UPDATE, payload, JsonMessageSerializer.class);
     }
 
     private void addInputItemsFromDropped(SCP914Structure structure) {
@@ -182,6 +196,8 @@ public class SCP914Manager implements GameLifecycle {
 
     public void prepareMachine(SCP914Structure structure) {
         if (workingStructures.contains(structure)) return;
+
+        log.info("Preparing SCP-914. Arena ID: {}", structure.getArena().getId());
 
         var scheme = structure.getScheme();
         var preparingDuration = scheme.getPreparingDuration();
@@ -239,7 +255,6 @@ public class SCP914Manager implements GameLifecycle {
         itemMap.clear();
     }
 
-    @BukkitSync
     @Override
     public void initialize(GameSCPArena arena) {
         var map = arena.getGameMap();

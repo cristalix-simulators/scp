@@ -146,9 +146,9 @@ public class TabService implements Manager {
 
     public void updateGroups(Map<String, Integer> groups) {
         groupsText.setValue(I18n.of(SCPi18n.SCP_GAME_TAB_ROLES,
-                groups.getOrDefault(GameClass.SCP, 0),
+                groups.getOrDefault(GameClass.MTF, 0),
                 groups.getOrDefault(GameClass.CHAOS, 0),
-                groups.getOrDefault(GameClass.MTF, 0))
+                groups.getOrDefault(GameClass.SCP, 0))
         );
     }
 

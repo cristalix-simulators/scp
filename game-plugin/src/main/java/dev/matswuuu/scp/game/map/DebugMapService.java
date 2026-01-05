@@ -19,8 +19,8 @@ public class DebugMapService {
     GameSCPMapService gameMapService;
     Wada wada;
 
-    @BukkitSync
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+//    @BukkitSync
+//    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         for (var player : Bukkit.getOnlinePlayers()) {
 //            var s = gameMapService.getScheme(player);

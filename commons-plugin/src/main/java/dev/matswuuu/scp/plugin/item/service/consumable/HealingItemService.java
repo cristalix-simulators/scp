@@ -12,6 +12,7 @@ import dev.matswuuu.scp.plugin.util.ItemUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -45,8 +46,7 @@ public class HealingItemService {
         return current > consumingItem.getRemoveTime();
     }
 
-    @BukkitSync
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void activate() {
         var removed = items.stream()
                 .filter(this::activate)

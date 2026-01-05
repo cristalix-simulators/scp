@@ -14,8 +14,6 @@ public class SCP914AddStructure {
 
     UUID id;
     Object control;
-    Object inputLabel;
-    Object outputLabel;
 
     @Value
     public static class Object {

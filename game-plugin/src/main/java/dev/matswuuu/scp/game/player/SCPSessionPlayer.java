@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game.player;
 
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.plugin.map.structure.MapStructure;
 import dev.matswuuu.scp.plugin.match.MatchResult;
 import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
@@ -16,8 +17,8 @@ import org.bukkit.attribute.Attribute;
 
 import java.util.*;
 
-@Setter
-@Getter
+@EqualsAndHashCode(callSuper = true)
+@Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
 
@@ -41,6 +42,9 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
      * Результат, с которым игрок завершил игру
      */
     MatchResult result;
+
+    // Cache
+    MapStructure<?> currentStructure;
 
     public SCPSessionPlayer(UUID id) {
         super(id);

@@ -1,6 +1,10 @@
 {
   "scp": {
     "lobby": {
+      "loot-case": {
+        "open": "\uE3FF §7[ПКМ]",
+        "title": "¨ffca42§lЛУТБОКС"
+      },
       "cosmetics": {
         "search": "Поиск",
         "sort-by": "Сортировка",

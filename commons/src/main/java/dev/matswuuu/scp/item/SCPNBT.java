@@ -13,6 +13,7 @@ public class SCPNBT {
 
     public final String INVULNERABLE = registerNbt("invulnerable");
     public final String TEXTURE_KEY = "scp";
+    public final String GAME = "game-item";
 
     public final String NAME = registerNbt("name");
     public final String TYPE = registerNbt("type");

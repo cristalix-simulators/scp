@@ -65,12 +65,13 @@ public class CamouflageManager {
     }
 
     public void disable(SCPPlayer scpPlayer) {
-        var player = scpPlayer.getPlayer();
         if (!scpPlayer.getBoolean(CAMOUFLAGE_ENABLED)) return;
 
         scpPlayer.removeMetadata(CAMOUFLAGE_ENABLED);
         scpPlayer.removeMetadata(SCPNBT.CAMOUFLAGE_ROLE);
+
         var role = scpPlayer.getRole();
+        var player = scpPlayer.getPlayer();
         roleService.setModel(player, role.getModel());
         playerService.updateTagsOf(scpPlayer);
 

@@ -1,11 +1,4 @@
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
 import dev.matswuuu.sprukkit.extension.SprukkitExtension
-import org.apache.commons.io.FileUtils
-import org.apache.commons.io.IOUtils
-import java.io.FileOutputStream
-import java.nio.charset.StandardCharsets
 
 plugins {
     id("io.freefair.lombok") version "8.12"
@@ -48,6 +41,7 @@ ext {
 dependencies {
     implementation(project(":commons-mod"))
     implementation(project(":commons-lobby"))
+    implementation("dev.matswuuu.simulators:lootbox-api:1.0.0")
 }
 
 tasks {

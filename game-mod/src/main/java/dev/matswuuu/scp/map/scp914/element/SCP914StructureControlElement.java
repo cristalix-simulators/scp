@@ -34,6 +34,8 @@ public class SCP914StructureControlElement extends VerticalLayout implements Wor
     Text modeText;
 
     @NonFinal
+    SCP914State state = SCP914State.WAITING;
+    @NonFinal
     SCP914Mode mode;
 
     public SCP914StructureControlElement(UUID id, V3 pos, int rotation) {
@@ -77,9 +79,12 @@ public class SCP914StructureControlElement extends VerticalLayout implements Wor
     public void setMode(SCP914Mode mode) {
         this.mode = mode;
         modeText.setValue(Collections.nCopies(5, mode.getIndicatorText()));
+        setState(state); // Update visual
     }
 
     public void setState(SCP914State state) {
+        this.state = state;
+
         val active = state == SCP914State.WAITING;
         downgradeButton.setActive(active && mode == SCP914Mode.UPGRADE);
         upgradeButton.setActive(active && mode == SCP914Mode.DOWNGRADE);

@@ -3,6 +3,7 @@ package dev.matswuuu.scp.tooltip;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.event.tick.PreTickEvent;

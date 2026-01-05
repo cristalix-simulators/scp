@@ -4,7 +4,9 @@ import dev.matswuuu.scp.SCPi18n;
 import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.val;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.carved.ProgressBar;
@@ -24,6 +26,9 @@ public class StatsContainer extends VerticalLayout {
     ProgressBar healthBar;
     ProgressBar staminaBar;
 
+    @NonFinal
+    boolean active;
+
     public StatsContainer() {
         usingItemLayout = new VerticalLayout()
                 .setSpacing(8);
@@ -41,8 +46,11 @@ public class StatsContainer extends VerticalLayout {
         setPos(new V3(0, -48));
         setOriginAndAlign(Relative.BOTTOM);
         addChild(usingItemLayout, healthBar, staminaBar);
+        setEnabled(false);
 
         registerEvent(PreTickEvent.class, event -> {
+            if (!active) return;
+
             val player = Enginex.getPlayer();
             setEnabled(!player.isSpectator());
 
@@ -61,7 +69,6 @@ public class StatsContainer extends VerticalLayout {
         val health = player.getHealth();
         val maxHealth = player.getMaxHealth();
         val healthProgress = health / maxHealth;
-
         healthBar.setProgress(healthProgress)
                 .setText(String.format("\uE19A %s/%s", (int) health, (int) maxHealth));
     }
@@ -77,6 +84,11 @@ public class StatsContainer extends VerticalLayout {
         }
 
         staminaBar.setProgress(staminaProgress);
+    }
+
+    public StatsContainer setActive(boolean active) {
+        this.active = active;
+        return this;
     }
 
 }

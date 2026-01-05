@@ -27,7 +27,7 @@ public class WorldObject implements Directional {
 
     @Override
     public float getYaw() {
-        return WorldUtil.getYaw(face) - 180;
+        return WorldUtil.getYaw(face);
     }
 
     @Override

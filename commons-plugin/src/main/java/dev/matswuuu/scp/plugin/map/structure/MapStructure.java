@@ -109,7 +109,7 @@ public class MapStructure<T extends MapScheme> {
     }
 
     public BlockFace getFace() {
-        return WorldUtil.getYawDirection(getYaw());
+        return WorldUtil.getYawDirection(getYaw()).getOppositeFace();
     }
 
     /**

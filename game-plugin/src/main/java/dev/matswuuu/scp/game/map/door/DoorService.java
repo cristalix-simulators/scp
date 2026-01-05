@@ -16,6 +16,7 @@ import dev.matswuuu.scp.plugin.util.HashUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
 import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import lombok.AccessLevel;
@@ -48,8 +49,7 @@ public class DoorService implements GameLifecycle {
         }
     }
 
-    @BukkitSync
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         updatingDoors.removeIf(structure -> {
             var state = structure.getState();

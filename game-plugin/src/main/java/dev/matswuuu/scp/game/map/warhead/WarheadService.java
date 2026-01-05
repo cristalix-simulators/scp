@@ -30,7 +30,6 @@ public class WarheadService implements GameLifecycle {
 
     private static final String ESCAPE_POINT = "scp-343-escape";
 
-    GameSCPMapService gameMapService;
     DamageService damageService;
     GameWorldService gameWorldService;
     WarheadConfiguration warheadConfiguration;
@@ -64,11 +63,10 @@ public class WarheadService implements GameLifecycle {
 
         var killingZones = warheadConfiguration.getKillingZones();
         for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
-            var player = scpPlayer.getPlayer();
-            var structure = gameMapService.getStructure(player);
-            assert structure != null;
-            if (!killingZones.contains(structure.getScheme().getZone())) continue;
+            var structure = scpPlayer.getCurrentStructure();
+            if (structure == null || !killingZones.contains(structure.getScheme().getZone())) continue;
 
+            var player = scpPlayer.getPlayer();
             if (scpPlayer.getRole().getName().equals("scp-343")) {
                 var escapeLoc = gameWorldService.getUniquePointLocation(ESCAPE_POINT);
                 player.teleport(escapeLoc);

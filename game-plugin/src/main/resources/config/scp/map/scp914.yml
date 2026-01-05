@@ -18,6 +18,9 @@ scp:
         cross-vector:
           UPGRADE:
             - item-name: "mtf-e11-sr"
+              probability: 0.5
+            - item-name: "ak"
+              probability: 0.5
           DOWNGRADE:
             - item-name: "fsp-9"
         mtf-e11-sr:
@@ -26,8 +29,10 @@ scp:
           DOWNGRADE:
             - item-name: "cross-vector"
         ak:
-          DOWNGRADE:
+          UPGRADE:
             - item-name: "mtf-e11-sr"
+          DOWNGRADE:
+            - item-name: "cross-vector"
 
         revolver:
           UPGRADE:
@@ -43,15 +48,23 @@ scp:
         logicer:
           UPGRADE:
             - item-name: "fr-mg-0"
+          DOWNGRADE:
+            - item-name: "shotgun"
         fr-mg-0:
           UPGRADE:
             - item-name: "logicer"
+          DOWNGRADE:
+            - item-name: "shotgun"
 
         frag-grenade:
+          UPGRADE:
+            - item-name: "flash-grenade"
           DOWNGRADE:
             - item-name: "flash-grenade"
         flash-grenade:
           UPGRADE:
+            - item-name: "frag-grenade"
+          DOWNGRADE:
             - item-name: "frag-grenade"
 
         card-1:
@@ -60,9 +73,13 @@ scp:
         card-2:
           UPGRADE:
             - item-name: "card-3"
+          DOWNGRADE:
+            - item-name: "card-1"
         card-3:
           UPGRADE:
             - item-name: "card-4"
+          DOWNGRADE:
+            - item-name: "card-2"
         card-4:
           UPGRADE:
             - item-name: "card-5"
@@ -71,12 +88,24 @@ scp:
               probability: 0.4
             - item-name: "card-6"
               probability: 0.2
+          DOWNGRADE:
+            - item-name: "card-3"
         card-5:
           UPGRADE:
             - item-name: "card-6"
+          DOWNGRADE:
+            - item-name: "card-4"
         hacking-device:
           UPGRADE:
             - item-name: "card-6"
+          DOWNGRADE:
+            - item-name: "card-4"
+        card-6:
+          DOWNGRADE:
+            - item-name: "card-5"
+              probability: 0.5
+            - item-name: "hacking-device"
+              probability: 0.5
 
         adrenaline-syringe:
           DOWNGRADE:
@@ -93,7 +122,11 @@ scp:
         9x19mm:
           UPGRADE:
             - item-name: "556x45mm"
+          DOWNGRADE:
+            - item-name: "556x45mm"
         556x45mm:
+          UPGRADE:
+            - item-name: "9x19mm"
           DOWNGRADE:
             - item-name: "9x19mm"
         44-mag-fmj:

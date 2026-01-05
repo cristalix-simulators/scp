@@ -18,7 +18,7 @@ public class WaveRebornData {
     long nextWaveTime;
 
     // MTF
-    int dealtSCPDamage;
+    double dealtSCPDamage;
 
     // Chaos
     Map<UUID, Long> officeStayTime;

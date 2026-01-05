@@ -54,19 +54,11 @@ public class GameTimerService implements Manager {
                 .setCarveSize(2)
                 .setSize(new V3(364, 32))
                 .setPos(new V3(0, 16))
-                .setOriginAndAlign(Relative.TOP);
+                .setOriginAndAlign(Relative.TOP)
+                .setSkipRenderWhenDebugInfoOpen(true)
+                .setSkipRenderWhenPlayerListOpen(true);
         timerProgressBar.getTextElement()
                 .setShadow(true);
-        timerProgressBar.registerEvent(PreRenderEvent.class, event -> {
-            if (!timerProgressBar.isEnabled()) return;
-
-            val settings = Enginex.getGameSettings();
-            val tabOpened = Keyboard.isKeyDown(settings.getPlayerListShortcutKey());
-            val socialsOpened = settings.isSocialsMenuOpened();
-            if (!socialsOpened) {
-                timerProgressBar.setAlpha(settings.isDebugInfoHidden() && !tabOpened ? 1 : 0);
-            }
-        });
         timerProgressBar.registerEvent(ProgressBarTimerTickEvent.class, event -> {
             val elapsedSeconds = event.getSeconds();
             val minutes = elapsedSeconds / 60;
@@ -99,7 +91,7 @@ public class GameTimerService implements Manager {
     }
 
     public void setTimerState(boolean enabled) {
-        hudService.getHud().setEnabled(!enabled);
+        hudService.getHud().setActive(!enabled);
         playerProgressBar.setEnabled(enabled);
         timerProgressBar.setEnabled(enabled);
     }

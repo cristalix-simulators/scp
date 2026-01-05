@@ -78,7 +78,7 @@ public class SchemeSelectionMenu extends GuiScreenResize<VerticalLayout> {
                 schemeElement.setEnabled(selectedZone.equals(zone));
             }
         });
-        zoneDropDown.fireEvent(new DropDownListSelectEvent(zoneDropDown, zoneDropDown.getElement(0), 0));
+        zoneDropDown.fireEvent(new DropDownListSelectEvent(zoneDropDown, zoneDropDown.getChild(0), 0));
 
         val controlBlock = new Container()
                 .setSize(new V3(x + 14, 38))

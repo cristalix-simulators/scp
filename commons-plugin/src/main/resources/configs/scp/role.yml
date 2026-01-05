@@ -463,6 +463,9 @@ scp:
         group: "scp"
         subgroup: "scp-343"
         health: 200
+        chats:
+          - HUMAN
+          - SCP
         states:
           - "UNLIMITED_STAMINA"
           - "INVULNERABLE"

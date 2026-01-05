@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.map.event.GameMapLoadedEvent;
+import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.game.role.reborn.RebornService;
 import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.scp.plugin.map.SCPMapService;
 import dev.matswuuu.scp.plugin.map.packet.RequestLoadGameMapPackage;
@@ -13,6 +15,7 @@ import dev.matswuuu.scp.game.map.item.MapItemService;
 import dev.matswuuu.sprukkit.game.world.data.GameWorld;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
 import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import jakarta.annotation.PostConstruct;
 import lombok.AccessLevel;
@@ -48,18 +51,39 @@ import java.util.concurrent.CompletableFuture;
 public class GameSCPMapService extends SCPMapService {
 
     MapItemService mapItemService;
+    RebornService rebornService;
     SprukkitArenaController<SprukkitArena> arenaController;
     ISocketClient socketClient;
 
     public GameSCPMapService(ObjectMapper objectMapper,
                              IMapService mapService,
                              MapItemService mapItemService,
+                             RebornService rebornService,
                              SprukkitArenaController<SprukkitArena> arenaController,
                              ISocketClient socketClient) {
         super(objectMapper, mapService);
         this.mapItemService = mapItemService;
+        this.rebornService = rebornService;
         this.arenaController = arenaController;
         this.socketClient = socketClient;
+    }
+
+    @BukkitScheduled(fixedRate = 500)
+    public void updatePlayerStructures() {
+        for (var arena : arenaController.getActiveArenas()) {
+            var scpArena = (GameSCPArena) arena;
+            for (var scpPlayer : scpArena.<SCPSessionPlayer>getArenaPlayers()) {
+                var structure = getStructure(scpPlayer.getPlayer());
+                scpPlayer.setCurrentStructure(structure);
+
+                if (structure != null) {
+                    switch (structure.getScheme().getZone()) {
+                        case "office" -> rebornService.increaseOfficeReachPercent(scpPlayer);
+                        case "street" -> rebornService.increaseStreetReachPercent(scpPlayer);
+                    }
+                }
+            }
+        }
     }
 
     @PostConstruct

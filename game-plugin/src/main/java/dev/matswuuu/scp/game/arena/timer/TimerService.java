@@ -31,14 +31,14 @@ public class TimerService {
     public void updateArenaStatus() {
         for (var a : arenaController.getActiveArenas()) {
             var arena = (GameSCPArena) a;
+            if (arena.getStatus() != ArenaStatus.WAITING_PLAYERS) continue;
+
             updateTimer(arena);
             updateArenaStatus(arena);
         }
     }
 
     private void updateArenaStatus(GameSCPArena arena) {
-        if (arena.getStatus() != ArenaStatus.WAITING_PLAYERS) return;
-
         var timerStart = arena.getTimerStart();
         if (timerStart == 0) return;
 
@@ -55,7 +55,7 @@ public class TimerService {
 
         var waitingTime = timerProperties.getWaitingTime().toMillis();
         var speedMultiplier = timerProperties.getSpeedMultiplier();
-        return  (long) Math.min(waitingTime,
+        return (long) Math.min(waitingTime,
                 waitingTime * (max - waiting) * speedMultiplier);
     }
 

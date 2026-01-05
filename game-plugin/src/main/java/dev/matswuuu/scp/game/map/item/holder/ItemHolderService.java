@@ -107,7 +107,6 @@ public class ItemHolderService implements GameLifecycle {
         }
     }
 
-    @BukkitSync
     @Override
     public void initialize(GameSCPArena arena) {
         var map = arena.getGameMap();

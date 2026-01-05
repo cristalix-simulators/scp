@@ -519,10 +519,6 @@ public final class SCPi18n {
 
     public static final String SCP_LOBBY_ITEM_LEAVE_LOCALIZED_NAME = "scp.lobby.item.leave.localized-name";
 
-    public static final String SCP_LOBBY_LOOT_CASE_OPEN = "scp.lobby.loot-case.open";
-
-    public static final String SCP_LOBBY_LOOT_CASE_TITLE = "scp.lobby.loot-case.title";
-
     public static final String SCP_LOBBY_MENU_INVENTORY_TITLE = "scp.lobby.menu.inventory.title";
 
     public static final String SCP_LOBBY_MENU_INVENTORY_PROBABILITY = "scp.lobby.menu.inventory.probability";
@@ -564,6 +560,10 @@ public final class SCPi18n {
     public static final String SCP_MAP_BUILDER_LOCALIZED_NAME = "scp.map-builder.localized-name";
 
     public static final String SCP_TARGET_LOCALIZED_NAME = "scp.target.localized-name";
+
+    public static final String SCP_LOBBY_LOOT_CASE_OPEN = "scp.lobby.loot-case.open";
+
+    public static final String SCP_LOBBY_LOOT_CASE_TITLE = "scp.lobby.loot-case.title";
 
     public static final String SCP_LOBBY_COSMETICS_SEARCH = "scp.lobby.cosmetics.search";
 

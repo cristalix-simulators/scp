@@ -225,7 +225,8 @@
     {
       "schemeId": "light-scp914",
       "pos": [4200, 50, 4200],
-      "rotation": 90
+      "rotation": 0,
+      "type": "scp-914"
     },
     {
       "schemeId": "light-warehouse",

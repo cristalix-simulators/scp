@@ -3,7 +3,7 @@
     "lobby": {
       "menu": {
         "inventory": {
-          "title": "Инвентарь %a",
+          "title": "Инвентарь \"%a\"",
           "probability": "§cШанс появления %s\\%"
         }
       }

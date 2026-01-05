@@ -26,7 +26,7 @@ dependencies {
     api(project(":cosmetics-data"))
     api(libs.sprukkit.mod)
     api(libs.sprukkit.mod.addons)
-    api("gg.cristalix:enginex:5.5.0")
+    api("gg.cristalix:enginex:5.12.0-TEST-2")
     api("dev.matswuuu.twindetector:mod:1.0.0")
 }
 

@@ -4,10 +4,10 @@ import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.game.player.GameSessionPlayerService;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
+import dev.matswuuu.scp.game.role.reborn.RebornService;
 import dev.matswuuu.scp.game.util.GameUtil;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.NBTUtils;
@@ -18,7 +18,6 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -31,6 +30,7 @@ public class TyingDeviceService {
 
     Map<UUID, TyingData> tyingPlayers = new HashMap<>();
     GameSessionPlayerService playerService;
+    RebornService rebornService;
 
     @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
@@ -154,11 +154,13 @@ public class TyingDeviceService {
         if (stateMap.containsKey(PlayerState.TIED)) {
             stateMap.remove(PlayerState.TIED);
             playerService.setNameTags(targetPlayer, Collections.emptyList());
+            rebornService.changeTiedProbability(targetPlayer, false);
         } else {
             targetPlayer.putMetadata(SCPNBT.TIED_PLAYER_OWNER, scpPlayer.getId());
             stateMap.put(PlayerState.TIED, Long.MAX_VALUE);
             GameUtil.dropItems(targetPlayer.getPlayer());
             playerService.setNameTags(targetPlayer, List.of(SCPi18n.SCP_GAME_PLAYER_NAME_TIED));
+            rebornService.changeTiedProbability(targetPlayer, true);
         }
     }
 

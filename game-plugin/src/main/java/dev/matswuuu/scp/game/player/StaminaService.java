@@ -1,10 +1,12 @@
 package dev.matswuuu.scp.game.player;
 
 import dev.matswuuu.scp.game.arena.GameSCPArena;
+import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.game.PlayerGameLifecycle;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.sprukkit.annotation.scheduling.BukkitSync;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,17 +20,7 @@ import java.util.concurrent.TimeUnit;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class StaminaService implements PlayerGameLifecycle {
-
-    Set<SCPSessionPlayer> players = new HashSet<>();
-
-    @BukkitSync
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
-    public void regainStamina() {
-        for (var player : players) {
-            regainStamina(player, 16);
-        }
-    }
+public class StaminaService implements GameLifecycle {
 
     private void updateStamina(SCPSessionPlayer scpPlayer, int stamina) {
         if (scpPlayer.getStateMap().containsKey(PlayerState.UNLIMITED_STAMINA)) {
@@ -56,20 +48,13 @@ public class StaminaService implements PlayerGameLifecycle {
     public void initialize(GameSCPArena arena) {
         for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
             player.setStamina(SCPPlayer.MAX_STAMINA);
-            players.add(player);
         }
-    }
 
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
-            players.remove(player);
-        }
-    }
-
-    @Override
-    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
-        players.remove(player);
+        arena.getContext().every(20, _ -> {
+            for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+                regainStamina(player, 16);
+            }
+        });
     }
 
 }

@@ -11,6 +11,7 @@ import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.event.input.KeyPress;
 import dev.xdark.clientapi.io.ClientPath;
 import dev.xdark.clientapi.math.RayTraceResult;
+import dev.xdark.clientapi.math.Vec3d;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.math.boundingbox.util.BoundingBoxUtil;
 import lombok.AccessLevel;
@@ -125,7 +126,8 @@ public class MapConfigService implements Manager {
 
     private JsonArray getTargetPos(int safeId) {
         val player = Enginex.getPlayer();
-        val eyePos = BoundingBoxUtil.getEyePosition(player);
+        val playerPos = Enginex.getGameSettings().getInterpolatedPlayerPos();
+        val eyePos = Vec3d.of(playerPos.getX(), playerPos.getY() + player.getEyeHeight(), playerPos.getZ());
         val endPos = BoundingBoxUtil.getReachEnd(eyePos, player.getLookVec(), 4);
         val blockTrace = Enginex.getWorld().rayTraceBlocks(eyePos, endPos, false, false, true);
 

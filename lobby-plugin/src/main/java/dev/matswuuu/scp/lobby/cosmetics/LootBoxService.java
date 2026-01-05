@@ -1,12 +1,12 @@
-package dev.matswuuu.scp.lobby.lootcase;
+package dev.matswuuu.scp.lobby.cosmetics;
 
 import dev.matswuuu.scp.SCPi18n;
-import dev.matswuuu.scp.lobby.lootcase.configuration.LootCaseConfiguration;
-import dev.matswuuu.scp.lobby.lootcase.configuration.LootCaseProperties;
-import dev.matswuuu.sprukkit.game.world.GameWorldConfiguration;
+import dev.matswuuu.scp.lobby.cosmetics.configuration.LootBoxConfiguration;
+import dev.matswuuu.scp.lobby.cosmetics.configuration.LootBoxProperties;
+import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.sprukkit.game.world.GameWorldService;
 import gg.cristalix.wada.Wada;
-import gg.cristalix.wada.common.item.ItemBuilder;
+import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.common.mouse.MouseButton;
 import gg.cristalix.wada.component.structure.data.Structure;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
@@ -18,22 +18,20 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.springframework.stereotype.Service;
-
-import java.util.Map;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class LootCaseService {
+public class LootBoxService {
 
     GameWorldService gameWorldService;
-    LootCaseConfiguration lootCaseConfiguration;
+    CosmeticsLootBoxMenu lootBoxMenu;
+    LootBoxConfiguration lootBoxConfiguration;
     Wada wada;
 
-    private void spawnEntity(LootCaseProperties caseProperties, Location location) {
+    private void spawnEntity(LootBoxProperties caseProperties, Location location) {
         var entity = location.getWorld().spawn(location, ArmorStand.class);
         entity.setInvulnerable(true);
         entity.setGravity(false);
@@ -43,19 +41,20 @@ public class LootCaseService {
         entity.setHelmet(model.getItemStack());
     }
 
-    private void spawnWorldText(LootCaseProperties caseProperties, Location location) {
+    private void spawnWorldText(LootBoxProperties caseProperties, Location location) {
         var size = caseProperties.getSize();
         var worldText = WorldText.builder()
                 .location(location.clone().add(0, size.getY() + 1, 0))
                 .text(caseProperties.getTitle())
-                .scale(2.5)
                 .lookAtPlayerX(false)
                 .lookAtPlayerY(false)
+                .backgroundColor(Palette.BLACK_62)
+                .scale(2.5)
                 .build();
         wada.getWorldTextManager().add(worldText);
     }
 
-    private void spawnStructure(LootCaseProperties caseProperties, Location location) {
+    private void spawnStructure(LootBoxProperties caseProperties, Location location) {
         var size = caseProperties.getSize();
         var structure = Structure.builder()
                 .location(location.clone().add(0, size.getY() / 2, 0))
@@ -63,7 +62,10 @@ public class LootCaseService {
                 .label(SCPi18n.SCP_LOBBY_LOOT_CASE_OPEN)
                 .alignYawToPlayer(true)
                 .onPlayerInteract((player, button, _) -> {
-                    if (button == MouseButton.RIGHT) openMenu(player);
+                    if (button == MouseButton.RIGHT) {
+                        var gamePlayer = player.<SCPGamePlayer>getBungeePlayer();
+                        lootBoxMenu.open(gamePlayer);
+                    }
                 })
                 .build();
         wada.getStructureManager().add(structure);
@@ -71,17 +73,13 @@ public class LootCaseService {
 
     @PostConstruct
     public void init() {
-        for (var caseProperties : lootCaseConfiguration.getCases()) {
+        for (var caseProperties : lootBoxConfiguration.getCases()) {
             var location = gameWorldService.getUniquePointLocation(caseProperties.getLocation());
             location.getBlock().setType(Material.BARRIER);
             spawnEntity(caseProperties, location);
             spawnWorldText(caseProperties, location);
             spawnStructure(caseProperties, location);
         }
-    }
-
-    private void openMenu(Player player) {
-
     }
 
 }

@@ -3,6 +3,8 @@ package dev.matswuuu.scp.game.role.reborn.listener;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.game.role.reborn.RebornService;
+import dev.matswuuu.scp.plugin.player.PlayerState;
+import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.sprukkit.multiarena.event.ArenaEventListener;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
@@ -22,7 +24,11 @@ public class PlayerDeathRebornEventListener
     @Override
     public void onEvent(PlayerDeathEvent event, GameSCPArena arena) {
         var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getEntity());
-        rebornService.increaseDeathProbability(arena, scpPlayer);
+        rebornService.changeDeathProbability(arena, scpPlayer);
+
+        if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) {
+            rebornService.changeTiedProbability(scpPlayer, false);
+        }
     }
 
 }
