@@ -123,8 +123,8 @@ public class TyingDeviceService {
         }
 
         var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
-        player.setWalkSpeed(player.getWalkSpeed() * slowness);
-        target.setWalkSpeed(target.getWalkSpeed() * slowness);
+        scpPlayer.setWalkSpeed(player.getWalkSpeed() * slowness);
+        targetPlayer.setWalkSpeed(target.getWalkSpeed() * slowness);
     }
 
     private void stopTying(SCPSessionPlayer scpPlayer,
@@ -135,10 +135,10 @@ public class TyingDeviceService {
 
         var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
         if (player != null) {
-            player.setWalkSpeed(player.getWalkSpeed() / slowness);
+            scpPlayer.setWalkSpeed(player.getWalkSpeed() / slowness);
         }
         if (target != null) {
-            target.setWalkSpeed(target.getWalkSpeed() / slowness);
+            targetPlayer.setWalkSpeed(target.getWalkSpeed() / slowness);
         }
 
         HudUtil.remove(player, itemStack);

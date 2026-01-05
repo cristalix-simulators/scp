@@ -195,7 +195,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void changeTiedProbability(SCPSessionPlayer tiedPlayer, boolean add) {
-        var arena = (GameSCPArena) arenaController.getArenaById(tiedPlayer.getId());
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(tiedPlayer.getId());
         Validate.notNull(arena);
 
         var roleName = tiedPlayer.getRole().getSubgroup();
@@ -207,7 +207,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void changeTiedEscapedProbability(SCPSessionPlayer escapedPlayer) {
-        var arena = (GameSCPArena) arenaController.getArenaById(escapedPlayer.getId());
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(escapedPlayer.getId());
         Validate.notNull(arena);
 
         var roleName = escapedPlayer.getRole().getSubgroup();
@@ -219,7 +219,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void increaseSCPDamageProbability(SCPPlayer scpPlayer, double damage) {
-        var arena = (GameSCPArena) arenaController.getArenaById(scpPlayer.getId());
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         Validate.notNull(arena);
 
         var rebornData = arena.getRebornData();
@@ -236,7 +236,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void increaseOfficeReachPercent(SCPSessionPlayer scpPlayer) {
-        var arena = (GameSCPArena) arenaController.getArenaById(scpPlayer.getId());
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         Validate.notNull(arena);
 
         var rebornData = arena.getRebornData();
@@ -253,7 +253,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void increaseStreetReachPercent(SCPSessionPlayer scpPlayer) {
-        var arena = (GameSCPArena) arenaController.getArenaById(scpPlayer.getId());
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         Validate.notNull(arena);
 
         var rebornData = arena.getRebornData();

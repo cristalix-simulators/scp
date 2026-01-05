@@ -86,8 +86,8 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
                 NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
 
-                scpPlayer.setWalkSpeed(0);
-                schedulerService.runTaskLater(() -> scpPlayer.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration
+                scp096.setWalkSpeed(0);
+                schedulerService.runTaskLater(() -> scp096.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration
                 schedulerService.runTaskLater(() -> calmDown(scp096), RAGE_DURATION.toSeconds() * 20);
             }, RAGE_DURATION.toMillis() + RAGE_COOLDOWN.toMillis(), TimeUnit.MILLISECONDS);
         }
@@ -96,7 +96,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private void calmDown(SCPSessionPlayer scp096) {
         var scpPlayer = scp096.getPlayer();
         if (scpPlayer == null) return; // If player left game
-        scpPlayer.setWalkSpeed(scp096.getRole().getWalkSpeed());
+        scp096.setWalkSpeed(scp096.getRole().getWalkSpeed());
         NBTUtils.removeKey(scpPlayer, RAGE_KEY);
         NBTUtils.removeKey(scpPlayer, TARGETS_KEY);
     }

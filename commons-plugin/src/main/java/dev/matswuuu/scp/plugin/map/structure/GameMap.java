@@ -15,9 +15,12 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.craftbukkit.v1_12_R1.CraftServer;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -107,7 +110,8 @@ public class GameMap {
             for (var e : scheme.getSpawnPoints().entrySet()) {
                 var roleName = e.getKey();
                 for (var point : e.getValue()) {
-                    spawnLocations.put(roleName, point.getLocation(structure));
+                    var location = point.getLocation(structure);
+                    spawnLocations.put(roleName, location);
                 }
             }
         }

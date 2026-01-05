@@ -10,7 +10,6 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.StateMap;
 import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
 import dev.matswuuu.sprukkit.util.NBTUtils;
-import gg.cristalix.wada.common.world.holder.MetadataHolder;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.attribute.Attribute;
@@ -132,6 +131,11 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     public boolean isAlive() {
         var player = getPlayer();
         return GameUtil.isAlive(player);
+    }
+
+    public void setWalkSpeed(float speed) {
+        speed = Math.max(0, Math.min(1, speed));
+        getPlayer().setWalkSpeed(speed);
     }
 
 }

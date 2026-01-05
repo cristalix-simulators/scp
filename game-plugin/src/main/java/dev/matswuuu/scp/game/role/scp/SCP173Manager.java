@@ -95,7 +95,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
             var seen = GameUtil.getPlayersInCone(arena, player, BLINK_RADIUS).stream()
                     .filter(GameUtil::isHumanOr343)
                     .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
-            player.setWalkSpeed(seen ? 0 : scpPlayer.getRole().getWalkSpeed());
+            scpPlayer.setWalkSpeed(seen ? 0 : scpPlayer.getRole().getWalkSpeed());
         }
     }
 

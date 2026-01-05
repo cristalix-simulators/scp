@@ -99,7 +99,7 @@ public class GameRoleService extends RoleService {
         player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
         player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
         player.setHealth(role.getHealth());
-        player.setWalkSpeed(role.getWalkSpeed());
+        scpPlayer.setWalkSpeed(role.getWalkSpeed());
         displayService.sendMovementInput(scpPlayer.getId(), GameUtil.getMovementInput(role.getDisableMovements()));
 
         fillInventory(player, role.getInventory());
