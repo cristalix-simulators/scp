@@ -72,6 +72,10 @@ public class SCPChannel {
     public final String COSMETICS_REMOVE = registerChannel(DELIMITER + "cms-rem");
 
     public final String COSMETICS_LOOT_BOX_OPEN = registerChannel(DELIMITER + "cms-l-open");
+    public final String COSMETICS_LOOT_BOX_REQUEST_LOAD = registerChannel(DELIMITER + "cms-l-rload");
+    public final String COSMETICS_LOOT_BOX_LOAD = registerChannel(DELIMITER + "cms-l-load");
+    public final String COSMETICS_LOOT_BOX_UNBOX = registerChannel(DELIMITER + "cms-l-ubx");
+    public final String COSMETICS_LOOT_BOX_UNBOX_RESPONSE = registerChannel(DELIMITER + "cms-l-ubxr");
 
     // ======= Match =======
     public final String MATCH_MENU_OPEN = registerChannel(DELIMITER + "match-open");

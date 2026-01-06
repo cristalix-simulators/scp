@@ -1,36 +1,41 @@
 package dev.matswuuu.scp.cosmetics.lootbox;
 
-import dev.matswuuu.scp.Reward;
+import dev.matswuuu.scp.cosmetics.payload.lootbox.LoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.OpenCosmeticsLootBoxMenuPayload;
+import dev.matswuuu.scp.cosmetics.payload.lootbox.UnboxLootBoxResponsePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.simulators.*;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.MessageService;
-import dev.matswuuu.sprukkit.mod.message.PayloadListener;
 import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.matswuuu.sprukkit.mod.util.CollectionUtils;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.Palette;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.checkerframework.framework.qual.Covariant;
 
 import java.util.*;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Component
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class LootBoxManager implements Manager {
 
-    CompletableFuture<Set<Reward>> rewardsFuture;
+    private CosmeticsLootBoxMenu lootBoxMenu;
 
     @Override
     public void initialize() {
         MessageService.registerListener(
                 OpenCosmeticsLootBoxMenuPayload.class, SCPChannel.COSMETICS_LOOT_BOX_OPEN,
                 this::openMenu
+        );
+        MessageService.registerListener(
+                LoadRewardsPayload.class, SCPChannel.COSMETICS_LOOT_BOX_LOAD,
+                this::loadRewards
+        );
+        MessageService.registerListener(
+                UnboxLootBoxResponsePayload.class, SCPChannel.COSMETICS_LOOT_BOX_UNBOX_RESPONSE,
+                this::unbox
         );
     }
 
@@ -45,39 +50,47 @@ public class LootBoxManager implements Manager {
         rarityColors.put(0.0, Palette.YELLOW_LIGHT);
 
         val settings = new LootBoxSettings()
+                .setTitle("Лутбокс с косметикой")
                 .setRollSpeeds(speeds)
                 .setAmounts(amounts)
                 .setCurrencyEmoji("\uE03D")
-                .setRarityColorProvider((Function<Reward, Color>) lootBoxReward ->
+                .setRarityColorProvider((Function<RewardElement, Color>) lootBoxReward ->
                         rarityColors.floorEntry(lootBoxReward.getProbability()).getValue());
 
-        val rewards = new ArrayList<LootBoxReward>();
-        for (int i = 0; i < 100; i++) {
-            rewards.add(new Reward(String.format("reward-%s", i), 0.01 * i));
-        }
-        LootBoxData data = new LootBoxData()
+        val rewards = payload.getRewards().stream()
+                .map(reward -> (LootBoxReward) new RewardElement(
+                        reward.getId(), reward.getProbability(), reward.getItemProperties()))
+                .collect(Collectors.toSet());
+        val data = new LootBoxData()
                 .setAvailableAmounts(amounts)
                 .setAvailableSpeeds(speeds)
                 .setPriceMap(payload.getPriceMap())
+                .setBalance(payload.getBalance())
                 .setDiscount(payload.getDiscount())
-                .setRewards(new HashSet<>(rewards))
-                .setRewardsCount(rewards.size());
+                .setRewards(rewards)
+                .setRewardsCount(payload.getRewardsCount());
 
-        new LootBoxMenu(settings, data){
-            @Override
-            public CompletableFuture<Collection<LootBoxReward>> loadRewards(int loadedCount) {
-                val future = new CompletableFuture<Collection<LootBoxReward>>();
-                Enginex.getTimerManager().after(1, task -> {
-                    val loaded = rewards.subList(loadedCount, Math.min(loadedCount + 10, rewards.size() - 1));
-                    future.complete(loaded);
-                });
-                return future;
-            }
-        }.open();
+        this.lootBoxMenu = new CosmeticsLootBoxMenu(settings, data, payload.getId());
+        lootBoxMenu.open();
     }
 
-    private void loadRewards() {
-        if (rewardsFuture == null) return;
+    private void loadRewards(LoadRewardsPayload payload) {
+        lootBoxMenu.loadRewards(payload);
+    }
+
+    private void unbox(UnboxLootBoxResponsePayload payload) {
+        lootBoxMenu.getData().setBalance(payload.getBalance());
+
+        val errorMessage = payload.getErrorMessage();
+        if (errorMessage == null) {
+            val rewards = payload.getRewards().stream()
+                    .map(reward -> (LootBoxReward) new RewardElement(
+                            reward.getId(), reward.getProbability(), reward.getItemProperties()))
+                    .collect(Collectors.toList());
+            lootBoxMenu.roll(rewards);
+        } else {
+            lootBoxMenu.error(errorMessage);
+        }
     }
 
 }

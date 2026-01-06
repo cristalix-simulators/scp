@@ -7,6 +7,9 @@ import lombok.experimental.NonFinal;
 import org.apache.commons.lang3.RandomUtils;
 
 import java.util.*;
+import java.util.function.DoubleFunction;
+import java.util.function.DoubleSupplier;
+import java.util.function.Function;
 
 @ToString
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,6 +25,17 @@ public class ProbabilityMap<T> {
             var probability = e.getValue();
             if (probability > 0) {
                 objects.put(sum, e.getKey());
+                sum += probability;
+            }
+        }
+    }
+
+    public ProbabilityMap(Collection<T> collection,
+                          Function<T, Double> probabilityFunction) {
+        for (var object : collection) {
+            var probability = probabilityFunction.apply(object);
+            if (probability > 0) {
+                objects.put(sum, object);
                 sum += probability;
             }
         }

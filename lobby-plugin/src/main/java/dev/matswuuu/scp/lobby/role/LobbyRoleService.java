@@ -1,12 +1,10 @@
 package dev.matswuuu.scp.lobby.role;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 import dev.matswuuu.scp.lobby.player.data.RoleData;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
-import dev.matswuuu.scp.lobby.donate.service.DonateService;
+import dev.matswuuu.scp.lobby.donate.service.SCPDonateService;
 import dev.matswuuu.scp.plugin.role.configuration.Role;
 import dev.matswuuu.scp.plugin.role.configuration.RoleConfiguration;
 import dev.matswuuu.scp.plugin.role.RoleService;
@@ -15,17 +13,16 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LobbyRoleService extends RoleService {
 
-    DonateService donateService;
+    SCPDonateService donateService;
 
     public LobbyRoleService(RoleConfiguration roleConfiguration,
-                            DonateService donateService) {
+                            SCPDonateService donateService) {
         super(roleConfiguration);
         this.donateService = donateService;
     }

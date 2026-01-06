@@ -69,7 +69,7 @@ public class CosmeticsService {
     @SuppressWarnings("unchecked")
     public <T extends CosmeticsProperties> T getCosmeticsProperties(CosmeticsType type, String itemName) {
         var propertyMap = cosmeticsConfiguration.getPropertiesMap(type);
-        return propertyMap == null ? null :  (T) propertyMap.get(itemName);
+        return propertyMap == null ? null : (T) propertyMap.get(itemName);
     }
 
     public void equipItem(SCPPlayer gamePlayer, String itemName) {

@@ -20,7 +20,7 @@ public class CosmeticsConfiguration {
 
     Map<String, Currency> currencyMap;
     List<CosmeticsCategory> categories;
-    Set<LootBoxProperties> lootBoxes;
+    Map<String, LootBoxProperties> lootBoxes;
 
     /*
     The only reason why we use this is: spring doesn't

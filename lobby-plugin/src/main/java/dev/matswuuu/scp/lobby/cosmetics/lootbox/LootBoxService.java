@@ -1,4 +1,4 @@
-package dev.matswuuu.scp.lobby.cosmetics;
+package dev.matswuuu.scp.lobby.cosmetics.lootbox;
 
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
@@ -30,21 +30,22 @@ public class LootBoxService {
     CosmeticsConfiguration cosmeticsConfiguration;
     Wada wada;
 
-    private void spawnEntity(LootBoxProperties caseProperties, Location location) {
+    private void spawnEntity(LootBoxProperties lootBoxProperties, Location location) {
         var entity = location.getWorld().spawn(location, ArmorStand.class);
         entity.setInvulnerable(true);
         entity.setGravity(false);
         entity.setCanTick(false);
         entity.setVisible(false);
-        var model = caseProperties.getModel();
+        entity.setMarker(true);
+        var model = lootBoxProperties.getModel();
         entity.setHelmet(model.getItemStack());
     }
 
-    private void spawnWorldText(LootBoxProperties caseProperties, Location location) {
-        var size = caseProperties.getSize();
+    private void spawnWorldText(LootBoxProperties lootBoxProperties, Location location) {
+        var size = lootBoxProperties.getSize();
         var worldText = WorldText.builder()
                 .location(location.clone().add(0, size.getY() + 1, 0))
-                .text(caseProperties.getTitle())
+                .text(lootBoxProperties.getTitle())
                 .lookAtPlayerX(false)
                 .lookAtPlayerY(false)
                 .backgroundColor(Palette.BLACK_62)
@@ -53,8 +54,8 @@ public class LootBoxService {
         wada.getWorldTextManager().add(worldText);
     }
 
-    private void spawnStructure(LootBoxProperties caseProperties, Location location) {
-        var size = caseProperties.getSize();
+    private void spawnStructure(String id, LootBoxProperties lootBoxProperties, Location location) {
+        var size = lootBoxProperties.getSize();
         var structure = Structure.builder()
                 .location(location.clone().add(0, size.getY() / 2, 0))
                 .size(new V3(size.getX(), size.getY(), size.getZ()))
@@ -63,7 +64,7 @@ public class LootBoxService {
                 .onPlayerInteract((player, button, _) -> {
                     if (button == MouseButton.RIGHT) {
                         var gamePlayer = player.<SCPGamePlayer>getBungeePlayer();
-                        lootBoxMenu.open(caseProperties, gamePlayer);
+                        lootBoxMenu.open(gamePlayer, id, lootBoxProperties);
                     }
                 })
                 .build();
@@ -72,13 +73,19 @@ public class LootBoxService {
 
     @PostConstruct
     public void init() {
-        for (var lootBoxProperties : cosmeticsConfiguration.getLootBoxes()) {
+        for (var e : cosmeticsConfiguration.getLootBoxes().entrySet()) {
+            var id = e.getKey();
+            var lootBoxProperties = e.getValue();
             var location = gameWorldService.getUniquePointLocation(lootBoxProperties.getLocation());
             location.getBlock().setType(Material.BARRIER);
             spawnEntity(lootBoxProperties, location);
             spawnWorldText(lootBoxProperties, location);
-            spawnStructure(lootBoxProperties, location);
+            spawnStructure(id, lootBoxProperties, location);
         }
+    }
+
+    public LootBoxProperties getLootBoxProperties(String id) {
+        return cosmeticsConfiguration.getLootBoxes().get(id);
     }
 
 }

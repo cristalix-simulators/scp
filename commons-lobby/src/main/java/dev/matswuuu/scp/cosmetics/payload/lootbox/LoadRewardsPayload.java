@@ -5,6 +5,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -12,9 +13,6 @@ import java.util.Set;
 @Data
 public class LoadRewardsPayload {
 
-    Set<LootBoxReward> rewards;
-    Map<Integer, Double> priceMap;
-    double discount;
-    int rewardsCount;
+    List<LootBoxReward> rewards;
 
 }

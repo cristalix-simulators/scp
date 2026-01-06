@@ -565,6 +565,8 @@ public final class SCPi18n {
 
     public static final String SCP_LOBBY_LOOT_CASE_TITLE = "scp.lobby.loot-case.title";
 
+    public static final String SCP_LOBBY_LOOT_CASE_ERROR_BALANCE = "scp.lobby.loot-case.error.balance";
+
     public static final String SCP_LOBBY_COSMETICS_SEARCH = "scp.lobby.cosmetics.search";
 
     public static final String SCP_LOBBY_COSMETICS_SORT_BY = "scp.lobby.cosmetics.sort-by";

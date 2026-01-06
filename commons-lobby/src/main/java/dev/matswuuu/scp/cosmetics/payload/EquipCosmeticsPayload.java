@@ -1,13 +1,12 @@
 package dev.matswuuu.scp.cosmetics.payload;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-@Getter
-@FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
-@RequiredArgsConstructor
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@AllArgsConstructor
+@NoArgsConstructor
 public class EquipCosmeticsPayload {
 
     String itemName;

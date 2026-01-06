@@ -3,7 +3,10 @@
     "lobby": {
       "loot-case": {
         "open": "\uE3FF §7[ПКМ]",
-        "title": "¨ffca42§lЛУТБОКС"
+        "title": "¨ffca42§lЛУТБОКС",
+        "error": {
+          "balance": "Недостаточно средств"
+        }
       },
       "cosmetics": {
         "search": "Поиск",
