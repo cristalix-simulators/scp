@@ -1,0 +1,52 @@
+package dev.matswuuu.scp.player;
+
+import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
+import dev.matswuuu.scp.plugin.player.PlayerState;
+import dev.matswuuu.scp.plugin.player.SCPPlayer;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Service;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class StaminaService implements GameLifecycle {
+
+    private void updateStamina(SCPSessionPlayer scpPlayer, int stamina) {
+        if (scpPlayer.getStateMap().containsKey(PlayerState.UNLIMITED_STAMINA)) {
+            scpPlayer.setStamina(SCPPlayer.MAX_STAMINA);
+            return;
+        }
+
+        var playerStamina = Math.max(0, Math.min(SCPPlayer.MAX_STAMINA, scpPlayer.getStamina() + stamina));
+        scpPlayer.setStamina(playerStamina);
+    }
+
+    public void regainStamina(SCPSessionPlayer scpPlayer, int stamina) {
+        if (scpPlayer.getPlayer().isSprinting()) return;
+        if (scpPlayer.getStateMap().containsKey(PlayerState.SCP_106_CORROSION)) {
+            return;
+        }
+        updateStamina(scpPlayer, stamina);
+    }
+
+    public void retrieveStamina(SCPSessionPlayer scpPlayer, int stamina) {
+        updateStamina(scpPlayer, -stamina);
+    }
+
+    @Override
+    public void initialize(GameSCPArena arena) {
+        for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+            player.setStamina(SCPPlayer.MAX_STAMINA);
+        }
+
+        arena.getContext().every(20, _ -> {
+            for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+                regainStamina(player, 16);
+            }
+        });
+    }
+
+}

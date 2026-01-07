@@ -1,0 +1,25 @@
+package dev.matswuuu.scp.game.listener;
+
+import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.game.GameService;
+import dev.matswuuu.sprukkit.multiarena.event.ArenaEventListener;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.springframework.stereotype.Component;
+
+@Component
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class PlayerDeathGameStateEventListener
+        implements ArenaEventListener<PlayerDeathEvent, GameSCPArena> {
+
+    GameService gameService;
+
+    @Override
+    public void onEvent(PlayerDeathEvent event, GameSCPArena arena) {
+        gameService.updateState(arena);
+    }
+
+}
