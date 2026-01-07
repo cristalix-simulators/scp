@@ -8,6 +8,22 @@
   },
   "sourceStructures": [
     {
+      "schemeId": "hard-elevator-1",
+      "pos": [-100, 50, 0],
+      "rotation": 90,
+      "type": "elevator",
+      "linkId": "test",
+      "floor": 0
+    },
+    {
+      "schemeId": "hard-elevator-1",
+      "pos": [-100, 50, -20],
+      "rotation": 180,
+      "type": "elevator",
+      "linkId": "test",
+      "floor": 1
+    },
+    {
       "schemeId": "hard-armory-0",
       "pos": [0, 50, 0],
       "rotation": 90

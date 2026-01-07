@@ -1,13 +1,12 @@
 package dev.matswuuu.scp.map.elevator.listener;
 
-import com.google.gson.JsonObject;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.map.WorldButton;
 import dev.matswuuu.scp.map.elevator.Elevator;
-import dev.matswuuu.scp.map.elevator.ElevatorButton;
 import dev.matswuuu.scp.map.elevator.ElevatorFloor;
 import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
+import dev.matswuuu.scp.util.BlockUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.mod.annotations.component.Component;
 import dev.matswuuu.sprukkit.mod.message.PayloadListener;
@@ -26,17 +25,8 @@ public class SpawnElevatorsPayloadListener implements PayloadListener<ElevatorsS
 
     ElevatorService elevatorService;
 
-    private ElevatorButton spawnCallButton(ElevatorsSpawnPayload.CallButtonDTO payload) {
-        val pos = payload.getPos().add(0, 0.5, 0);
-        val rotation = payload.getRotation();
-        val button = new ElevatorButton();
-        button.setPos(pos, rotation);
-        WorldContext.add(button);
-        return button;
-    }
-
-    private WorldButton spawnControlButton(ElevatorsSpawnPayload.ControlButtonDTO payload) {
-        val pos = payload.getPos();
+    private WorldButton spawnControlButton(ElevatorsSpawnPayload.ControlButton payload) {
+        val pos = BlockUtil.v3(payload.getPos());
         val rotation = payload.getRotation();
         val button = new WorldButton(SCPi18n.SCP_MAP_ELEVATOR_CHOOSE_FLOOR);
         button.setPos(pos, rotation);
@@ -60,9 +50,15 @@ public class SpawnElevatorsPayloadListener implements PayloadListener<ElevatorsS
         for (val elevatorDTO : payload.getElevators()) {
             val floors = new ArrayList<ElevatorFloor>();
             for (val floorDTO : elevatorDTO.getFloors()) {
-                val callButton = spawnCallButton(floorDTO.getCallButton());
+                val callButton = floorDTO.getCallButton();
+                val pos = BlockUtil.v3(callButton.getPos()).add(0, 0.5, 0);
+                val rotation = callButton.getRotation();
+
                 val controlButton = spawnControlButton(floorDTO.getControlButton());
-                val floor = new ElevatorFloor(callButton, controlButton);
+                val floor = new ElevatorFloor(controlButton);
+                floor.setPos(pos, rotation);
+                WorldContext.add(floor);
+
                 floors.add(floor);
             }
 

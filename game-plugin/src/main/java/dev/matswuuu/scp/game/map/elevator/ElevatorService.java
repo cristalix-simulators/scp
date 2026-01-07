@@ -4,15 +4,18 @@ import com.google.common.collect.ArrayListMultimap;
 import dev.matswuuu.scp.game.arena.GameSCPArena;
 import dev.matswuuu.scp.game.game.GameLifecycle;
 import dev.matswuuu.scp.game.map.GameSCPMapService;
+import dev.matswuuu.scp.game.util.GameUtil;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
 import dev.matswuuu.scp.plugin.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.game.map.door.DoorService;
 import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
-import dev.matswuuu.scp.game.map.elevator.payload.ElevatorControlMenuOpenPayload;
-import dev.matswuuu.scp.game.map.elevator.payload.ElevatorUpdatePayload;
-import dev.matswuuu.scp.game.map.elevator.payload.ElevatorsSpawnPayload;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorControlMenuOpenPayload;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorUpdatePayload;
 import dev.matswuuu.scp.game.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
+import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.screendimmer.data.ScreenDimmer;
@@ -42,7 +45,7 @@ public class ElevatorService implements GameLifecycle {
 
     private static final Duration UPDATE_PERIOD = Duration.ofSeconds(5);
     private static final Duration CLOSE_COOLDOWN = Duration.ofSeconds(6);
-    private static final Duration WAIT_COOLDOWN = Duration.ofSeconds(2).plus(Duration.ofMillis(500));
+    private static final Duration WAIT_COOLDOWN = Duration.ofMillis(2_500);
     private static final ScreenDimmer TELEPORT_SCREEN_DIMMER = ScreenDimmer.builder()
             .displayTime(0.75)
             .fadeInTime(0)
@@ -57,26 +60,23 @@ public class ElevatorService implements GameLifecycle {
     Wada wada;
 
     private void spawnElevators(GameSCPArena arena, Collection<Elevator> elevators) {
-        var payloadElevators = new HashSet<ElevatorsSpawnPayload.ElevatorDTO>();
+        var payloadElevators = new HashSet<ElevatorsSpawnPayload.Elevator>();
 
         for (var elevator : elevators) {
             var floors = new ArrayList<ElevatorsSpawnPayload.Floor>();
             for (var structure : elevator.getStructures()) {
                 var scheme = structure.getScheme();
-                var pivot = scheme.getPivot();
-                var structurePos = structure.getPos();
-                var structureFace = structure.getFace();
                 var yaw = structure.getYaw();
 
                 var callButton = scheme.getCallButton();
-                var callButtonDTO = new ElevatorsSpawnPayload.CallBannerDTO(
-                        callButton.getRotatedPos(pivot, structureFace).add(structurePos),
+                var callButtonDTO = new ElevatorsSpawnPayload.CallButton(
+                        GameUtil.pos(callButton.getLocation(structure)),
                         WorldUtil.degrees360(callButton.getYaw() + yaw)
                 );
 
                 var controlButton = scheme.getControlButton();
-                var controlButtonDTO = new ElevatorsSpawnPayload.ControlButtonDTO(
-                        controlButton.getRotatedPos(pivot, structureFace).add(structurePos),
+                var controlButtonDTO = new ElevatorsSpawnPayload.ControlButton(
+                        GameUtil.pos(controlButton.getLocation(structure)),
                         WorldUtil.degrees360(controlButton.getYaw() + yaw)
                 );
 
@@ -85,15 +85,16 @@ public class ElevatorService implements GameLifecycle {
             }
 
             var id = elevator.getId();
-            payloadElevators.add(new ElevatorsSpawnPayload.ElevatorDTO(id, floors));
+            payloadElevators.add(new ElevatorsSpawnPayload.Elevator(id, floors));
         }
 
         var players = arena.getPlayers();
         var payload = new ElevatorsSpawnPayload(payloadElevators);
-        messageService.send(players, SCPChannel.SPAWN_ELEVATORS, payload);
+        messageService.send(players, SCPChannel.SPAWN_ELEVATORS,
+                payload, JsonMessageSerializer.class);
     }
 
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void updateElevators() {
         var current = System.currentTimeMillis();
 
@@ -117,15 +118,7 @@ public class ElevatorService implements GameLifecycle {
 
             var currentFloor = elevator.getCurrentFloor();
             var targetFloor = elevator.getTargetFloor();
-
-            if (currentFloor == targetFloor) {
-                var currentStructure = elevator.getCurrentStructure();
-                if (currentStructure.getState() == DoorState.OPEN) {
-                    doorService.handleDoor(currentStructure, DoorState.CLOSED);
-                }
-
-                continue;
-            }
+            if (currentFloor == targetFloor) continue;
 
             var floor = (int) MathUtil.moveTowards(currentFloor, targetFloor, 1);
             setFloor(elevator, floor);
@@ -135,6 +128,18 @@ public class ElevatorService implements GameLifecycle {
                 arrive(elevator);
             }
         }
+    }
+
+    private void update(Elevator elevator) {
+        var id = elevator.getId();
+        var currentFloor = elevator.getCurrentFloor();
+        var targetFloor = elevator.getTargetFloor();
+
+        var arena = (GameSCPArena) elevator.getStructures().getFirst().getArena();
+        var players = arena.getPlayers();
+        var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
+        messageService.send(players, SCPChannel.ELEVATOR_UPDATE,
+                payload, JsonMessageSerializer.class);
     }
 
     private void setFloor(Elevator elevator, int floor) {
@@ -151,10 +156,7 @@ public class ElevatorService implements GameLifecycle {
             player.teleport(location);
         }
 
-        var arena = (GameSCPArena) elevator.getStructures().getFirst().getArena();
-        var players = arena.getPlayers();
-        var payload = new ElevatorUpdatePayload(elevator.getId(), floor);
-        messageService.send(players, SCPChannel.ELEVATOR_UPDATE, payload);
+        update(elevator);
     }
 
     private void arrive(Elevator elevator) {
@@ -195,6 +197,7 @@ public class ElevatorService implements GameLifecycle {
             elevator.setArrived(false);
         }
 
+        update(elevator);
         log.info("Called elevator '{}' from floor {} to {}",
                 elevator.getId(), elevator.getCurrentFloor(), targetFloor);
     }
@@ -218,6 +221,7 @@ public class ElevatorService implements GameLifecycle {
         var currentStructure = elevator.getCurrentStructure();
         doorService.handleDoor(currentStructure, DoorState.CLOSED);
 
+        update(elevator);
         log.info("Moving elevator '{}' from {} to {}",
                 elevator.getId(), elevator.getCurrentFloor(), targetFloor);
     }
@@ -228,7 +232,8 @@ public class ElevatorService implements GameLifecycle {
         var maxFloor = elevator.getStructures().size();
         var currentFloor = elevator.getCurrentFloor();
         var payload = new ElevatorControlMenuOpenPayload(maxFloor, currentFloor);
-        messageService.send(player, SCPChannel.OPEN_ELEVATOR_MENU, payload);
+        messageService.send(player, SCPChannel.OPEN_ELEVATOR_MENU,
+                payload, JsonMessageSerializer.class);
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
@@ -268,8 +273,10 @@ public class ElevatorService implements GameLifecycle {
             var elevator = new Elevator(key, list, world);
             elevatorMap.put(key + worldName, elevator);
 
-            for (var structure : list) {
-                doorService.updateInstantly(structure, DoorState.CLOSED);
+            for (int i = 0; i < list.size(); i++) {
+                var structure = list.get(i);
+                var state = i == 0 ? DoorState.OPEN : DoorState.CLOSED;
+                doorService.updateInstantly(structure, state);
             }
         }
     }

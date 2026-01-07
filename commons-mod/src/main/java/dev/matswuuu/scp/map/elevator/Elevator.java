@@ -19,14 +19,31 @@ public class Elevator {
     public Elevator(String id, List<ElevatorFloor> floors) {
         this.id = id;
         this.floors = floors;
-        setFloor(0);
+        update(0, 0);
     }
 
-    public void setFloor(int currentFloor) {
+    public void update(int currentFloor, int targetFloor) {
         for (var i = 0; i < floors.size(); i++) {
+            String text;
+            String direction = "";
+            boolean active = false;
+            if (currentFloor == i) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_ARRIVED;
+            } else if (currentFloor < targetFloor) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_MOVING;
+                direction = "\uE431";
+            } else if (currentFloor > targetFloor) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_MOVING;
+                direction = "\uE432";
+            } else {
+                text = SCPi18n.SCP_MAP_ELEVATOR_CALL;
+                active = true;
+            }
+
             val floor = floors.get(i);
-            floor.setFloor(currentFloor);
-            floor.setText(i == currentFloor ? SCPi18n.SCP_MAP_ELEVATOR_ARRIVED : SCPi18n.SCP_MAP_ELEVATOR_CALL);
+            floor.setFloor(currentFloor, direction);
+            floor.setText(text);
+            floor.setActive(active);
         }
     }
 

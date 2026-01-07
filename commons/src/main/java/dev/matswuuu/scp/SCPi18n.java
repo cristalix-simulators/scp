@@ -427,6 +427,8 @@ public final class SCPi18n {
 
     public static final String SCP_MAP_ELEVATOR_CALL = "scp.map.elevator.call";
 
+    public static final String SCP_MAP_ELEVATOR_MOVING = "scp.map.elevator.moving";
+
     public static final String SCP_MAP_ELEVATOR_ARRIVED = "scp.map.elevator.arrived";
 
     public static final String SCP_MAP_ELEVATOR_CHOOSE_FLOOR = "scp.map.elevator.choose-floor";

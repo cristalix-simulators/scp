@@ -18,7 +18,7 @@ import org.bukkit.Location;
 @Setter
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ElevatorStructure extends AbstractDoorStructure<ElevatorScheme>  {
+public class ElevatorStructure extends AbstractDoorStructure<ElevatorScheme> {
 
     @MetadataValue
     final String linkId;

@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.util;
 
 import dev.xdark.clientapi.block.Block;
+import gg.cristalix.enginex.math.V3;
 import lombok.experimental.UtilityClass;
 
 import java.util.Arrays;
@@ -26,6 +27,10 @@ public class BlockUtil {
 
     public boolean isSolid(Block block) {
         return SOLID_BLOCKS.contains(block.getId());
+    }
+
+    public V3 v3(double[] pos) {
+        return new V3(pos[0], pos[1], pos[2]);
     }
 
 }

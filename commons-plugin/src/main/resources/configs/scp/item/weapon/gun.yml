@@ -4,7 +4,7 @@ scp:
       name: "com-15"
       group: GUN
       damage: 16
-      rechargeDuration: "pt1.5s"
+      rechargeDuration: "pt1s"
       shootCooldown: "pt0.5s"
       bulletsCapacity: 12
       bulletType: "9x19mm"
@@ -13,7 +13,7 @@ scp:
       name: "com-18"
       group: GUN
       damage: 18
-      rechargeDuration: "pt1.5s"
+      rechargeDuration: "pt1s"
       shootCooldown: "pt0.25s"
       bulletsCapacity: 12
       bulletType: "9x19mm"
@@ -59,7 +59,7 @@ scp:
       name: "cross-vector"
       group: GUN
       damage: 18
-      rechargeDuration: "pt3s"
+      rechargeDuration: "pt2s"
       shootCooldown: "pt0.1s"
       bulletsCapacity: 40
       bulletType: "9x19mm"
@@ -68,7 +68,7 @@ scp:
       name: "fsp-9"
       group: GUN
       damage: 16
-      rechargeDuration: "pt3s"
+      rechargeDuration: "pt2s"
       shootCooldown: "pt0.2s"
       bulletsCapacity: 30
       bulletType: "9x19mm"

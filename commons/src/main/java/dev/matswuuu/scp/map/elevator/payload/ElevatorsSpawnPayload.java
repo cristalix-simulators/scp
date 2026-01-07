@@ -1,6 +1,5 @@
 package dev.matswuuu.scp.map.elevator.payload;
 
-import gg.cristalix.enginex.math.V3;
 import lombok.Value;
 
 import java.util.List;
@@ -9,10 +8,10 @@ import java.util.Set;
 @Value
 public class ElevatorsSpawnPayload {
 
-    Set<ElevatorDTO> elevators;
+    Set<Elevator> elevators;
 
     @Value
-    public static class ElevatorDTO {
+    public static class Elevator {
 
         String id;
         List<Floor> floors;
@@ -22,23 +21,23 @@ public class ElevatorsSpawnPayload {
     @Value
     public static class Floor {
 
-        CallButtonDTO callButton;
-        ControlButtonDTO controlButton;
+        CallButton callButton;
+        ControlButton controlButton;
 
     }
 
     @Value
-    public static class CallButtonDTO {
+    public static class CallButton {
 
-        V3 pos;
+        double[] pos;
         int rotation;
 
     }
 
     @Value
-    public static class ControlButtonDTO {
+    public static class ControlButton {
 
-        V3 pos;
+        double[] pos;
         int rotation;
 
     }

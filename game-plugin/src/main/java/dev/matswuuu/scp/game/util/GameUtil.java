@@ -183,4 +183,8 @@ public class GameUtil {
         playerInventory.setArmorContents(new ItemStack[4]);
     }
 
+    public double[] pos(Location location) {
+        return new double[]{location.getX(), location.getY(), location.getZ()};
+    }
+
 }
