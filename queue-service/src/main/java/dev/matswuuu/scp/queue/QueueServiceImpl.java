@@ -54,11 +54,13 @@ public class QueueServiceImpl implements QueueService {
         socketClient.addListener(PlayersJoinQueueEvent.class, (realmId, packet) -> {
             var updatedQueues = addPlayers(
                     packet.getQueueId(), packet.getQueueProperties(), packet.getPlayers());
-            socketClient.write(App.NAMESPACE, new QueuesUpdateEvent(updatedQueues));
+            socketClient.write(App.NAMESPACE,
+                    new QueuesUpdateEvent(updatedQueues, QueuesUpdateEvent.Action.JOIN));
         });
         socketClient.addListener(PlayersLeaveQueueEvent.class, (realmId, packet) -> {
             var updatedQueues = removePlayers(packet.getPlayers());
-            socketClient.write(App.NAMESPACE, new QueuesUpdateEvent(updatedQueues));
+            socketClient.write(App.NAMESPACE,
+                    new QueuesUpdateEvent(updatedQueues, QueuesUpdateEvent.Action.LEAVE));
         });
     }
 

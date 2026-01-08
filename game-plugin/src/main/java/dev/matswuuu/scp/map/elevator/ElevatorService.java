@@ -16,6 +16,7 @@ import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
 import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
+import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.screendimmer.data.ScreenDimmer;
@@ -26,9 +27,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.util.Vector;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -167,10 +171,10 @@ public class ElevatorService implements GameLifecycle {
 
     private boolean updateElevatorPlayers(Elevator elevator) {
         var structure = elevator.getCurrentStructure();
-        var loc1 = structure.getPlatformLoc1();
-        var loc2 = structure.getPlatformLoc2().clone().add(0, 5, 0);
+        var min = structure.getAreaMin();
+        var max = structure.getAreaMax();
 
-        var players = WorldUtil.getPlayersInArea(loc1, loc2);
+        var players = WorldUtil.getPlayersInArea(min, max);
         elevator.setPlayers(players);
         return players.isEmpty();
     }

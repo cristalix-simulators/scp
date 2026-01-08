@@ -12,6 +12,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
+import org.bukkit.util.Vector;
 
 @Jacksonized
 @SuperBuilder
@@ -29,6 +30,9 @@ public class ElevatorStructure extends AbstractDoorStructure<ElevatorScheme> {
     Location platformLoc1;
     Location platformLoc2;
 
+    Location areaMin;
+    Location areaMax;
+
     @Override
     public void init() {
         super.init();
@@ -39,6 +43,13 @@ public class ElevatorStructure extends AbstractDoorStructure<ElevatorScheme> {
         var pos2 = WorldUtil.rotateXZ(scheme.getPlatformPos2(), pivot, face);
         platformLoc1 = WorldUtil.getLocation(getWorld(), pos1).add(pos);
         platformLoc2 = WorldUtil.getLocation(getWorld(), pos2).add(pos);
+
+        var vec1 = platformLoc1.toVector();
+        var vec2 = platformLoc2.clone().add(0, 5, 0).toVector();
+        var min = WorldUtil.getMin(vec1, vec2).subtract(new Vector(1, 1, 1));
+        var max = WorldUtil.getMax(vec1, vec2).add(new Vector(1, 1, 1));
+        areaMin = WorldUtil.getLocation(getWorld(), min);
+        areaMax = WorldUtil.getLocation(getWorld(), max);
     }
 
     @Override
