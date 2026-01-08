@@ -42,6 +42,7 @@ public class SCPChannel {
     public final String ELEVATOR_UPDATE = registerChannel(DELIMITER + "elev-upd");
     public final String ELEVATOR_MENU_SELECT_TARGET = registerChannel(DELIMITER + "elev-select");
 
+    public final String MAP_ITEM_MENU_OPEN = registerChannel(DELIMITER + "mapi-open");
     public final String ITEM_HOLDER_SPAWN = registerChannel(DELIMITER + "item-h-spawn");
     public final String ITEM_HOLDER_REMOVE = registerChannel(DELIMITER + "item-h-remove");
     public final String ITEM_HOLDER_UPDATE = registerChannel(DELIMITER + "item-h-update");

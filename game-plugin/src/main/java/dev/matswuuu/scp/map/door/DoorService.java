@@ -61,12 +61,17 @@ public class DoorService implements GameLifecycle {
                 setType(blocks.get(progress), material);
                 setType(blocks.get(maxProgress - progress), material);
             } else {
-                var mid = width / 2;
+                var mid = (width - 1) / 2;
                 maxProgress = mid;
 
-                if (width % 2 != 0) setType(blocks.get(mid), material);
-                setType(blocks.get(mid + progress), material);
-                setType(blocks.get(mid - progress), material);
+                if (width % 2 == 0) {
+                    setType(blocks.get(mid - progress), material);
+                    setType(blocks.get((mid + 1) + progress), material);
+                } else {
+                    setType(blocks.get(mid), material);
+                    setType(blocks.get(mid + progress), material);
+                    setType(blocks.get(mid - progress), material);
+                }
             }
 
             structure.setProgress(progress + 1);

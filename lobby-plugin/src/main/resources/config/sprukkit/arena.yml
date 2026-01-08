@@ -11,11 +11,6 @@ sprukkit:
           minPlayers: 1
           initPlayers: 1
           maxPlayers: 16
-#          settings:
-#            maps:
-#              SCP:
-#                - "map"
-#                - "jungled-complex"
         TEST:
           minPlayers: 1
           initPlayers: 2
@@ -29,10 +24,6 @@ sprukkit:
                 - "$waiting"
                 - "$left"
             image: "test"
-          settings:
-            maps:
-              SCP:
-                - "map"
         GAME:
           minPlayers: 1
           initPlayers: 1
@@ -46,10 +37,6 @@ sprukkit:
                 - "$waiting"
                 - "$left"
             image: "test"
-          settings:
-            maps:
-              SCP:
-                - "map"
     lobby:
       world: "old-lobby"
       inventory:

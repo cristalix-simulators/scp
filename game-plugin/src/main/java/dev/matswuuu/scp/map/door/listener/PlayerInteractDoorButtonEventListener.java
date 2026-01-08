@@ -16,7 +16,8 @@ import org.springframework.stereotype.Component;
 @Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class PlayerInteractDoorButtonEventListener implements BukkitEventListener<PlayerInteractEvent> {
+public class PlayerInteractDoorButtonEventListener
+        implements BukkitEventListener<PlayerInteractEvent> {
 
     DoorService doorService;
 

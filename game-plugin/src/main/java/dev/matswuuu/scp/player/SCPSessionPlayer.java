@@ -26,7 +26,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     Map<StatisticsKey, Long> statisticsMap = new EnumMap<>(StatisticsKey.class);
     StateMap stateMap = new StateMap();
     Role role;
-    List<String> availableRoles;
+    List<String> availableRoles = Collections.emptyList();
     /**
      * Все роли игрока, которые назначались ему за игру
      */

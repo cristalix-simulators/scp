@@ -97,7 +97,7 @@ public class I18nPattern {
         val index = getIndex(schemeId);
         var localizedName = String.format(I18nPattern.SCHEME_NAME, parentName);
         if (index != -1) {
-            localizedName = of(localizedName, index);
+            localizedName = of(localizedName, index + 1);
         }
 
         return localizedName;

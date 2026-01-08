@@ -1,0 +1,62 @@
+apply plugin: "org.hidetake.ssh"
+
+import java.text.DecimalFormat
+
+String getValue(String... keys) {
+    def value = keys.findResult { k ->
+        System.getenv(k) ?: findProperty(k) as String
+    }
+    if (value == null) {
+        throw new IllegalArgumentException("None of the keys were found: ${keys.join(', ')}")
+    }
+    return value
+}
+
+static String getFileSize(File file) {
+    def format = new DecimalFormat("##.#")
+    def mb = file.length() / 1024 / 1024
+    return "${format.format(mb)} MB"
+}
+
+ext.sshHosts = [
+        prod: [
+                host: "new2b2t.dedi.c7x.dev",
+                user: getValue("SSH_USER"),
+                passphrase: getValue("SSH_PASSPHRASE"),
+                identity: file(getValue("PRIVATE_KEY")),
+                dest: "/home/${getValue("SSH_USER")}/scp/prod"
+        ]
+]
+
+ssh {
+    remotes {
+        sshHosts.each { name, cfg ->
+            delegate."$name" {
+                host = cfg.host
+                user = cfg.user
+                identity = cfg.identity
+                passphrase = cfg.passphrase
+                if (cfg.passphrase) passphrase = cfg.passphrase
+                knownHosts = allowAnyHosts
+            }
+        }
+    }
+}
+
+sshHosts.each { name, cfg ->
+    tasks.register("uploadTo${name.capitalize()}") {
+        group "deployment"
+        dependsOn "build"
+        doLast {
+            def from = project.layout.buildDirectory.file("libs/${project.ext.sourcePath}").get().asFile
+            def into = "${cfg.dest}/${project.ext.outputPath}"
+            logger.lifecycle("Uploading from '${from}' to '${into}'. Size: ${getFileSize(from)}")
+
+            ssh.run {
+                session(ssh.remotes[name]) {
+                    put from: from, into: into
+                }
+            }
+        }
+    }
+}

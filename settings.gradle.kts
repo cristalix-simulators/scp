@@ -33,3 +33,4 @@ include("commons-game")
 include("cosmetics-data")
 
 include("map-loader-plugin")
+include("queue-service")

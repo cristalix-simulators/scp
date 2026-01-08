@@ -1,17 +1,28 @@
 [versions]
-lombok = "1.18.36"
-spring = "3.5.3"
+ssh = "2.12.0"
 spring-dependency-management = "1.1.7"
-sprukkit = "0.0.8"
 cristalix-bundler = "6.0.7"
 
+lombok = "1.18.42"
+annotations = "26.0.2"
+
+spring = "3.5.3"
+sprukkit = "0.0.8"
+
+log4j = "2.25.3"
+slf4j = "2.0.17"
+
+core = "1.12.1"
+
 [plugins]
+ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
 spring-boot = { id = "org.springframework.boot", version.ref = "spring" }
 spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
 cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bundler" }
 
 [libraries]
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
+annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
 
 sprukkit-plugin = { group = "dev.matswuuu.sprukkit", name = "sprukkit-plugin", version = "0.0.9-test" }
 sprukkit-mod = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod", version.ref = "sprukkit" }
@@ -19,3 +30,11 @@ sprukkit-mod-addons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-mod-ad
 sprukkit-multiarena-commons = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-commons", version.ref = "sprukkit" }
 sprukkit-multiarena-game = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-game", version.ref = "sprukkit" }
 sprukkit-multiarena-lobby = { group = "dev.matswuuu.sprukkit", name = "sprukkit-multiarena-lobby", version.ref = "sprukkit" }
+
+log4j-core = { group = "org.apache.logging.log4j", name = "log4j-core", version.ref = "log4j" }
+log4j-api = { group = "org.apache.logging.log4j", name = "log4j-api", version.ref = "log4j" }
+log4j-slf4j2-impl = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl", version.ref = "log4j" }
+log4j-jul = { group = "org.apache.logging.log4j", name = "log4j-jul", version.ref = "log4j" }
+slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
+
+core-microservice = { group = "ru.cristalix.core", name = "microservice", version.ref = "core" }

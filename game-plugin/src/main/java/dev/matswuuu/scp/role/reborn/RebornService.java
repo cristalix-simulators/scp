@@ -144,7 +144,6 @@ public class RebornService implements GameLifecycle {
         }
 
         schedulerService.runTaskLater(() -> {
-            System.out.println(789);
             var end = System.currentTimeMillis() + rebornConfiguration.getInvulnerabilityTime().toMillis();
             for (var player : deadPlayers) {
                 player.getPlayer().setGameMode(GameMode.ADVENTURE);

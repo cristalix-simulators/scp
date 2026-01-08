@@ -48,6 +48,7 @@ public class GameService {
     GameRoleService roleService;
     MessageService messageService;
     GameMatchService matchService;
+    BindService bindService;
     SprukkitArenaController<SprukkitArena> arenaController;
     Wada wada;
     GameProperties gameProperties;
@@ -99,12 +100,10 @@ public class GameService {
         arena.setStatus(ArenaStatus.STARTED);
 
         var players = arena.<SCPSessionPlayer>getArenaPlayers();
-//        roleService.assignRoles(players);
-
         for (var player : players) {
             roleService.initializePlayerRole(player);
+            bindService.sendBinds(player);
         }
-
         teleportToSpawn(arena.getGameMap(), players);
 
         new GameStartEvent(arena).callEvent();

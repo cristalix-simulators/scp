@@ -16,6 +16,7 @@ import java.util.*
 plugins {
     java
     id("dev.matswuuu.sprukkit.sprukkit-management") version "0.0.8"
+    alias(libs.plugins.ssh)
 }
 
 buildscript {
@@ -157,6 +158,7 @@ allprojects {
     apply {
         plugin("java")
         plugin("dev.matswuuu.sprukkit.sprukkit-management")
+        from("${rootProject.projectDir}/deployment.gradle")
     }
 
     ext {

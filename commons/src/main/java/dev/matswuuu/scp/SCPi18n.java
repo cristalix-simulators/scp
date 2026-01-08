@@ -121,6 +121,8 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_END_SCP = "scp.game.end.scp";
 
+    public static final String SCP_GAME_BIND_ITEM_MENU = "scp.game.bind.item-menu";
+
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 
     public static final String SCP_GAME_TIMER_PLAYER_JOIN = "scp.game.timer.player-join";
@@ -151,12 +153,6 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_MAP_WARHEAD_TIME_LEFT = "scp.game.map.warhead.time-left";
 
-    public static final String SCP_GAME_ITEM_HOLDER_AMOUNT = "scp.game.item-holder.amount";
-
-    public static final String SCP_GAME_ITEM_HOLDER_TAKE = "scp.game.item-holder.take";
-
-    public static final String SCP_GAME_ITEM_HOLDER_COOLDOWN = "scp.game.item-holder.cooldown";
-
     public static final String SCP_GAME_MAP_DOOR_ACCESS_BANNER = "scp.game.map.door.access-banner";
 
     public static final String SCP_GAME_MAP_DOOR_FREE_ACCESS = "scp.game.map.door.free-access";
@@ -170,6 +166,22 @@ public final class SCPi18n {
     public static final String SCP_GAME_MAP_DOOR_LOCKED = "scp.game.map.door.locked";
 
     public static final String SCP_GAME_MAP_DOOR_BROKEN = "scp.game.map.door.broken";
+
+    public static final String SCP_GAME_ITEM_TITLE = "scp.game.item.title";
+
+    public static final String SCP_GAME_ITEM_INFO = "scp.game.item.info";
+
+    public static final String SCP_GAME_ITEM_SPAWN_AMOUNT = "scp.game.item.spawn-amount";
+
+    public static final String SCP_GAME_ITEM_SPAWN_LOCATION = "scp.game.item.spawn-location";
+
+    public static final String SCP_GAME_ITEM_SPAWN_PROBABILITY = "scp.game.item.spawn-probability";
+
+    public static final String SCP_GAME_ITEM_HOLDER_AMOUNT = "scp.game.item-holder.amount";
+
+    public static final String SCP_GAME_ITEM_HOLDER_TAKE = "scp.game.item-holder.take";
+
+    public static final String SCP_GAME_ITEM_HOLDER_COOLDOWN = "scp.game.item-holder.cooldown";
 
     public static final String SCP_GAME_MAP_SCP914_DOWNGRADE_INDICATOR = "scp.game.map.scp914.downgrade-indicator";
 

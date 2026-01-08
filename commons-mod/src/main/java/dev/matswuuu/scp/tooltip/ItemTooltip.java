@@ -11,6 +11,7 @@ import gg.cristalix.enginex.event.tick.PreTransformEvent;
 import gg.cristalix.enginex.render.tooltip.custom.data.TooltipData;
 import gg.cristalix.enginex.render.tooltip.hovered.HoveredTooltip;
 import gg.cristalix.enginex.render.tooltip.hovered.data.HoveredTooltipData;
+import gg.cristalix.enginex.render.util.GLUtils;
 import gg.cristalix.enginex.util.TextUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -78,6 +79,11 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
                 .addChild(nameCarved, layout);
+    }
+
+    public static void update(ItemStack itemStack) {
+        INSTANCE.setItemStack(itemStack);
+        INSTANCE.updateTooltipPosition(GLUtils.getMousePos());
     }
 
     private List<String> getLore(ItemStack itemStack) {
