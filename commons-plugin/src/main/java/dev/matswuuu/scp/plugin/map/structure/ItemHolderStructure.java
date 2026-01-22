@@ -38,6 +38,11 @@ public class ItemHolderStructure extends MapStructure<ItemHolderScheme> {
     Structure interactableStructure;
 
     @Override
+    public Location getLocation() {
+        return super.getLocation();
+    }
+
+    @Override
     public IntSet getHashes() {
         var block = getBlockLocation().getBlock();
         var hash = HashUtil.getHash(block);

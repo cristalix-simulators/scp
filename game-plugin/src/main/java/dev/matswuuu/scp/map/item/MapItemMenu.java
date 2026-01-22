@@ -22,7 +22,6 @@ import java.util.ArrayList;
 @RequiredArgsConstructor
 public class MapItemMenu {
 
-    MapItemService mapItemService;
     ItemService itemService;
     ConditionService conditionService;
     MessageService messageService;

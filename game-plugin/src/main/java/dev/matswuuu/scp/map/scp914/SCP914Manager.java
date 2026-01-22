@@ -67,9 +67,11 @@ public class SCP914Manager implements GameLifecycle {
             if (structure.getState() == SCP914State.PREPARING) {
                 startMachine(structure);
                 return false;
-            } else {
+            } else if (structure.getState() == SCP914State.WORKING) {
                 stopMachine(structure);
                 return true;
+            } else {
+                return false;
             }
         });
     }
@@ -168,6 +170,9 @@ public class SCP914Manager implements GameLifecycle {
             var mode = structure.getMode(ownerId);
             if (!hasRecipe(itemStack, mode)) continue;
 
+            log.info("Adding item {} for processing in SCP-914. Arena ID: {}",
+                    itemStack, structure.getArena().getId());
+
             item.remove();
             structure.addItems(ownerId, itemStack);
         }
@@ -193,12 +198,12 @@ public class SCP914Manager implements GameLifecycle {
     public void prepareMachine(SCP914Structure structure) {
         if (workingStructures.contains(structure)) return;
 
-        log.info("Preparing SCP-914. Arena ID: {}", structure.getArena().getId());
-
         var scheme = structure.getScheme();
         var preparingDuration = scheme.getPreparingDuration();
         setState(structure, SCP914State.PREPARING, preparingDuration.toMillis());
         workingStructures.add(structure);
+
+        log.info("Preparing SCP-914. Arena ID: {}", structure.getArena().getId());
     }
 
     private void startMachine(SCP914Structure structure) {
@@ -209,6 +214,8 @@ public class SCP914Manager implements GameLifecycle {
 
         addInputItemsFromDropped(structure);
         addInputItemsFromPlayers(structure);
+
+        log.info("Starting SCP-914. Arena ID: {}", structure.getArena().getId());
     }
 
     private void stopMachine(SCP914Structure structure) {

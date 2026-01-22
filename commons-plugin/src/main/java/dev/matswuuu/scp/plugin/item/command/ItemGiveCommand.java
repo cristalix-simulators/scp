@@ -17,8 +17,9 @@ import org.springframework.stereotype.Component;
 @SubCommand(
         parent = ItemCommand.class,
         value = @Command(
-                aliases = "give",
-                permissions = "admin"
+                aliases = "give"
+//                ,
+//                permissions = "admin"
         )
 )
 @Component

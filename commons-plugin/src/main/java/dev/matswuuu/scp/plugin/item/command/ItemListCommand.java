@@ -20,8 +20,9 @@ import java.util.Collection;
 @SubCommand(
         parent = ItemCommand.class,
         value = @Command(
-                aliases = "list",
-                permissions = "admin"
+                aliases = "list"
+//                ,
+//                permissions = "admin"
         )
 )
 @Component

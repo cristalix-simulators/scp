@@ -27,6 +27,7 @@ public class PlayerJoinGameModeEventListener
         player.setGameMode(GameMode.ADVENTURE);
         player.setAllowFlight(true);
         player.setFlying(true);
+        player.setNoDamageTicks(Integer.MAX_VALUE);
         player.setFlySpeed(0);
 
         var movementInput = MovementInput.builder()

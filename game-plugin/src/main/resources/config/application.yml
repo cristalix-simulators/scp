@@ -21,6 +21,7 @@ spring:
       - classpath:config/scp/chat.yml
       - classpath:config/scp/scp.yml
       - classpath:config/scp/game.yml
+      - classpath:config/scp/rejoin.yml
       - classpath:config/scp/timer.yml
       - classpath:config/scp/warhead.yml
       - classpath:config/scp/reborn.yml
@@ -29,21 +30,3 @@ spring:
       - classpath:config/scp/cosmetics/tags.yml
       - classpath:config/scp/cosmetics/sounds.yml
       - classpath:config/scp/cosmetics/particles.yml
-
-server:
-  port: 10091
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    health:
-      show-details: always
-  metrics:
-    enable:
-      jvm: true
-      process: true
-      system: true
-    tags:
-      application: "scp"

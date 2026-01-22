@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,10 +24,9 @@ public class AnimationService {
 
     Map<Player, Long> animations = new ConcurrentHashMap<>();
 
-    @Async
-    @Scheduled(fixedRate = 100)
+    @BukkitScheduled(fixedRate = 100)
     public void update() {
-        val current = System.currentTimeMillis();
+        long current = System.currentTimeMillis();
         animations.entrySet().removeIf(e -> {
             if (current > e.getValue()) {
                 var player = e.getKey();

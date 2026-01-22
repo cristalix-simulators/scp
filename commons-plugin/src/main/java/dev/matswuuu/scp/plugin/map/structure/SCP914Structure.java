@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.plugin.map.structure;
 
+import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
@@ -32,7 +33,7 @@ import java.util.*;
 public class SCP914Structure extends MapStructure<SCP914Scheme> {
 
     final Map<UUID, SCP914Mode> modeMap = new HashMap<>();
-    final Multimap<UUID, ItemStack> inputItemMap = LinkedHashMultimap.create();
+    final Multimap<UUID, ItemStack> inputItemMap = ArrayListMultimap.create();
 
     List<Location> inputDoor;
     List<Location> outputDoor;

@@ -4,6 +4,7 @@ import com.destroystokyo.paper.profile.PlayerProfile;
 import com.fasterxml.jackson.core.type.TypeReference;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
+import dev.matswuuu.scp.player.rejoin.RejoinService;
 import dev.matswuuu.scp.plugin.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.role.RoleService;
@@ -29,6 +30,7 @@ public class PlayerJoinArenaDataEventListener
 
     RoleService roleService;
     CosmeticsService cosmeticsService;
+    RejoinService rejoinService;
 
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
         var chosenRole = ProfileUtil.getProperties(profile, MetadataKey.CHOSEN_ROLE);
@@ -57,11 +59,15 @@ public class PlayerJoinArenaDataEventListener
     @Override
     public void onEvent(PlayerJoinArenaEvent event) {
         var player = event.getPlayer();
+        var playerId = player.getUniqueId();
         var playerProfile = player.getPlayerProfile();
         var arena = event.getArena();
-        var scpPlayer = arena.<SCPSessionPlayer>getArenaPlayer(player.getUniqueId());
+        var scpPlayer = arena.<SCPSessionPlayer>getArenaPlayer(playerId);
         if (scpPlayer == null) return; // If player is spectator
 
+        rejoinService.rejoin(playerId);
+
+        scpPlayer.setArena((GameSCPArena) arena);
         setRole(scpPlayer, playerProfile);
         setCosmetics(scpPlayer, playerProfile);
     }

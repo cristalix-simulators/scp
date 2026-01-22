@@ -36,7 +36,7 @@ public class PlayerAttemptPickupItemSCP914EventListener
 
         NBTUtils.removeKey(item, SCPNBT.SCP_914_PLAYER);
         for (var structure : scp914Manager.getStructures()) {
-            structure.getInputItemMap().removeAll(playerId);
+            structure.getInputItemMap().remove(playerId, item.getItemStack());
         }
     }
 

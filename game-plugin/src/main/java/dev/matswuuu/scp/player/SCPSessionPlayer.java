@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.plugin.map.structure.MapStructure;
@@ -43,6 +44,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     MatchResult result;
 
     // Cache
+    GameSCPArena arena;
     MapStructure<?> currentStructure;
 
     public SCPSessionPlayer(UUID id) {

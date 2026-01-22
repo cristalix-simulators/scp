@@ -15,6 +15,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -73,6 +74,7 @@ public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
             event.callEvent();
             if (event.isCancelled()) return;
 
+            player.setVelocity(new Vector());
             player.teleport(event.getTo());
             scpPlayer.setHealth(data.health());
             scpPlayer.setStamina(data.stamina());

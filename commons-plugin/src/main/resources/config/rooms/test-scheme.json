@@ -2,6 +2,18 @@
   "mapGroup": "SCP",
   "mapName": "jungled-complex",
   "schemes": {
+    "item-holder": {
+        "type": "item-holder",
+        "pos1": [0, 0, 0],
+        "pos2": [0, 0, 0],
+        "pivot": [0, 0, 0],
+        "anchors": [
+          {
+            "pos": [0, 0, 0]
+          }
+        ],
+        "allowIntersection": true
+    },
     "hard-armory-0": {
       "anchors": [
         {
@@ -48,7 +60,97 @@
         125,
         -343
       ],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -4,
+            0,
+            -12
+          ],
+          "itemName": "shotgun",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -5,
+            0,
+            -12
+          ],
+          "itemName": "1270-buckshot",
+          "amount": 16
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            12,
+            0,
+            10
+          ],
+          "itemName": "ak",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            11,
+            0,
+            10
+          ],
+          "itemName": "762x39mm",
+          "amount": 64
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            12,
+            0,
+            -9
+          ],
+          "itemName": "cross-vector",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            11,
+            0,
+            -10
+          ],
+          "itemName": "9x19mm",
+          "amount": 64
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -8,
+            0,
+            12
+          ],
+          "itemName": "flash-grenade",
+          "amount": 3
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -9,
+            0,
+            12
+          ],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "hard-armory-1": {
       "anchors": [
@@ -96,7 +198,97 @@
         125,
         -449
       ],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -11,
+            0,
+            94
+          ],
+          "itemName": "shotgun",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -12,
+            0,
+            94
+          ],
+          "itemName": "1270-buckshot",
+          "amount": 16
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            5,
+            0,
+            116
+          ],
+          "itemName": "ak",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            4,
+            0,
+            116
+          ],
+          "itemName": "762x39mm",
+          "amount": 64
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            5,
+            0,
+            97
+          ],
+          "itemName": "cross-vector",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            4,
+            0,
+            96
+          ],
+          "itemName": "9x19mm",
+          "amount": 64
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -15,
+            0,
+            118
+          ],
+          "itemName": "flash-grenade",
+          "amount": 3
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -16,
+            0,
+            118
+          ],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "hard-checkpoint": {
       "anchors": [
@@ -1686,7 +1878,20 @@
         125,
         -381
       ],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -5,
+            0,
+            0
+          ],
+          "itemName": "micro-hid",
+          "amount": 1
+        }
+      ]
     },
     "hard-scp096": {
       "anchors": [
@@ -1852,6 +2057,30 @@
             "probability": 0.25
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -9,
+            0,
+            -5
+          ],
+          "itemName": "ak",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -8,
+            0,
+            -5
+          ],
+          "itemName": "762x39mm",
+          "amount": 64
+        }
       ]
     },
     "hard-scp939": {
@@ -1935,6 +2164,30 @@
             "amount": 1,
             "probability": 0.25
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            7,
+            0,
+            11
+          ],
+          "itemName": "mtf-e11-sr",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            7,
+            0,
+            10
+          ],
+          "itemName": "556x45mm",
+          "amount": 64
         }
       ]
     },
@@ -2404,6 +2657,30 @@
       },
       "type": "warhead-activation",
       "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -9,
+            0,
+            -4
+          ],
+          "itemName": "revolver",
+          "amount": 1
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -8,
+            0,
+            -4
+          ],
+          "itemName": "44-mag-fmj",
+          "amount": 16
+        }
+      ],
       "spawnPoints": {
         "scp-049": [
           {
@@ -2473,7 +2750,86 @@
         125,
         -384
       ],
-      "zone": "light"
+      "zone": "light",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -13,
+            0,
+            -3
+          ],
+          "itemName": "mtf-e11-sr",
+          "amount": 2
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -12,
+            -1,
+            -3
+          ],
+          "itemName": "556x45mm",
+          "amount": 128
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -13,
+            0,
+            -9
+          ],
+          "itemName": "fsp-9",
+          "amount": 2
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            -12,
+            -1,
+            -9
+          ],
+          "itemName": "9x19mm",
+          "amount": 128
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            2,
+            0,
+            15
+          ],
+          "itemName": "adrenaline-syringe",
+          "amount": 2
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            3,
+            0,
+            15
+          ],
+          "itemName": "first-aid",
+          "amount": 2
+        },
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [
+            12,
+            0,
+            -4
+          ],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "light-canteen": {
       "anchors": [

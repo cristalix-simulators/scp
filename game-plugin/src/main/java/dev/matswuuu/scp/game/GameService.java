@@ -4,6 +4,7 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.configuration.GameProperties;
 import dev.matswuuu.scp.game.event.GameEndEvent;
 import dev.matswuuu.scp.game.event.GameStartEvent;
+import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.match.GameMatchService;
 import dev.matswuuu.scp.plugin.match.MatchResult;
@@ -35,6 +36,7 @@ import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
@@ -46,6 +48,7 @@ import java.util.LinkedHashMap;
 public class GameService {
 
     GameRoleService roleService;
+    GameSessionPlayerService playerService;
     MessageService messageService;
     GameMatchService matchService;
     BindService bindService;
@@ -103,6 +106,7 @@ public class GameService {
         for (var player : players) {
             roleService.initializePlayerRole(player);
             bindService.sendBinds(player);
+            playerService.setNameTags(player, Collections.emptyList());
         }
         teleportToSpawn(arena.getGameMap(), players);
 

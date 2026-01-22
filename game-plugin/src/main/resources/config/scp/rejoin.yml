@@ -1,0 +1,3 @@
+scp:
+  rejoin:
+    rejoin-time: 3m

@@ -16,7 +16,9 @@ import dev.matswuuu.scp.plugin.util.HudUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.message.MessageService;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
+import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.common.mouse.MouseButton;
 import gg.cristalix.wada.component.structure.data.Structure;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +35,6 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class ItemHolderService implements GameLifecycle {
 
-    GameSCPMapService gameMapService;
     ItemService itemService;
     MessageService messageService;
     CooldownService cooldownService;
@@ -50,6 +51,14 @@ public class ItemHolderService implements GameLifecycle {
                 .label(SCPi18n.SCP_GAME_ITEM_HOLDER_TAKE)
                 .centerLabelText(true)
                 .alignYawToPlayer(true)
+                .onPlayerInteract((player, button, _) -> {
+                    if (button != MouseButton.RIGHT) return;
+
+                    var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+                    if (!GameUtil.isHumanOr(scpPlayer, "scp-035")) return;
+
+                    takeItem(scpPlayer, structure);
+                })
                 .build();
         wada.getStructureManager().add(interactableStructure);
         structure.setInteractableStructure(interactableStructure);
@@ -97,15 +106,6 @@ public class ItemHolderService implements GameLifecycle {
         }, cooldownTime, TimeUnit.MILLISECONDS);
     }
 
-    public void handleInteract(SCPSessionPlayer scpPlayer, Block block) {
-        if (!GameUtil.isHumanOr(scpPlayer, "scp-035")) return;
-
-        var structure = gameMapService.<ItemHolderStructure>getStructure(scpPlayer.getPlayer(), block);
-        if (structure != null) {
-            takeItem(scpPlayer, structure);
-        }
-    }
-
     @Override
     public void initialize(GameSCPArena arena) {
         var map = arena.getGameMap();
@@ -114,6 +114,7 @@ public class ItemHolderService implements GameLifecycle {
         var entities = new HashSet<ItemHolderData>();
         for (var holder : holders) {
             var data = spawnHolder(holder);
+            System.out.println(data.pos());
             entities.add(data);
         }
 

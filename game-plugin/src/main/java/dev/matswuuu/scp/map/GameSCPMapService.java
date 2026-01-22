@@ -108,8 +108,7 @@ public class GameSCPMapService extends SCPMapService {
         var rotation = structure.getRotation();
         for (var presetStructure : scheme.getPresetStructures()) {
             presetStructure.setRotation(presetStructure.getRotation() + rotation);
-            initializeStructure(arena, gameMap, presetStructure,
-                    offset.clone().add(pos));
+            initializeStructure(arena, gameMap, presetStructure, offset.clone().add(pos));
         }
 
         var structureMap = gameMap.getStructureMap();

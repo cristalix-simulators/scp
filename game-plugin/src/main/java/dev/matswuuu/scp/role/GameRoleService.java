@@ -98,6 +98,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
             stateMap.put(state, Long.MAX_VALUE);
         }
 
+        player.setNoDamageTicks(0);
         player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
         player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
         player.setHealth(role.getHealth());

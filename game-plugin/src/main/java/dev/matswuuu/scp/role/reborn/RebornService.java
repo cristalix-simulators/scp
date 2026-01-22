@@ -38,7 +38,6 @@ public class RebornService implements GameLifecycle {
     SprukkitArenaController<SprukkitArena> arenaController;
     GameService gameService;
     GameRoleService roleService;
-    SchedulerService schedulerService;
     CorpseService corpseService;
     RebornConfiguration rebornConfiguration;
 
@@ -143,13 +142,17 @@ public class RebornService implements GameLifecycle {
             player.getPlayer().setFlySpeed(0);
         }
 
-        schedulerService.runTaskLater(() -> {
+        var context = arena.getContext();
+        context.after(rebornConfiguration.getTeleportWaitTime().getSeconds() * 20, _ -> {
             var end = System.currentTimeMillis() + rebornConfiguration.getInvulnerabilityTime().toMillis();
-            for (var player : deadPlayers) {
-                player.getPlayer().setGameMode(GameMode.ADVENTURE);
-                player.getStateMap().put(PlayerState.INVULNERABLE, end);
+            for (var scpPlayer : deadPlayers) {
+                var player = scpPlayer.getPlayer();
+                if (player == null) continue; // If player left
+
+                player.setGameMode(GameMode.ADVENTURE);
+                scpPlayer.getStateMap().put(PlayerState.INVULNERABLE, end);
             }
-        }, rebornConfiguration.getTeleportWaitTime().getSeconds() * 20);
+        });
     }
 
     private void addProbability(GameSCPArena arena, String group, double probability) {

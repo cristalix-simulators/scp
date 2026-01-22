@@ -54,7 +54,7 @@ public class ItemHolderService implements Manager {
                 val dx = playerX - entityX;
                 val dz = playerZ - entityZ;
                 val yaw = Math.atan2(-dx, dz) * 180D / Math.PI;
-                entity.setYaw((float) yaw);
+                entity.setYaw((float) yaw + 90);
             }
         });
     }

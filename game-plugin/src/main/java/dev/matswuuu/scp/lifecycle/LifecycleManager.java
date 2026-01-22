@@ -51,24 +51,26 @@ public class LifecycleManager {
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onPlayerJoin(PlayerJoinArenaEvent event) {
-        var player = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
-        var arena = event.getArena();
+        var player = GamePlayerUtil.getGamePlayer(event.getPlayer());
+        if (!(player instanceof SCPSessionPlayer scpPlayer)) return;
 
+        var arena = event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             if (gameLifecycle instanceof PlayerGameLifecycle playerGameLifecycle) {
-                playerGameLifecycle.onPlayerJoin(player, (GameSCPArena) arena);
+                playerGameLifecycle.onPlayerJoin(scpPlayer, (GameSCPArena) arena);
             }
         }
     }
 
     @GenericEventHandler(priority = EventPriority.MONITOR)
     public void onPlayerQuit(PlayerQuitArenaEvent<GameSCPArena> event) {
-        var player = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
-        var arena = event.getArena();
+        var player = GamePlayerUtil.getGamePlayer(event.getPlayer());
+        if (!(player instanceof SCPSessionPlayer scpPlayer)) return;
 
+        var arena = event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             if (gameLifecycle instanceof PlayerGameLifecycle playerGameLifecycle) {
-                playerGameLifecycle.onPlayerQuit(player, arena);
+                playerGameLifecycle.onPlayerQuit(scpPlayer, arena);
             }
         }
     }
