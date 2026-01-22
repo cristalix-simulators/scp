@@ -27,7 +27,6 @@ import java.util.Collections;
 public class TunnelService {
 
     GameRoleService roleService;
-    GameService gameService;
     GameSessionPlayerService playerService;
     SCP207Manager scp207Manager;
     RebornService rebornService;
@@ -59,7 +58,7 @@ public class TunnelService {
         scp207Manager.removeEffect(scpPlayer);
         scpPlayer.setRole(rebornRole);
         roleService.initializePlayerRole(scpPlayer);
-        gameService.teleportToSpawn(scpPlayer);
+        roleService.teleportToSpawn(scpPlayer);
         playerService.setNameTags(scpPlayer, Collections.emptyList());
         playerService.updateTagsFor(scpPlayer);
         scpPlayer.removeMetadata(SCPNBT.TIED_DATA);

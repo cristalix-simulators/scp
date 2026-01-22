@@ -9,7 +9,7 @@ import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.util.CollectionUtils;
+import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
 import gg.cristalix.wada.common.item.ItemBuilder;
 import lombok.AccessLevel;
@@ -69,7 +69,7 @@ public class ContainerService implements GameLifecycle {
 
         var containerItems = map.getContainers();
         var totalItems = containerItems.values().stream().mapToInt(v -> v).sum();
-        var randomContainers = CollectionUtils.getRandomElements(containers, totalItems);
+        var randomContainers = CollectionRandomUtils.getRandomElements(containers, totalItems);
 
         var index = 0;
         for (var e : containerItems.entrySet()) {

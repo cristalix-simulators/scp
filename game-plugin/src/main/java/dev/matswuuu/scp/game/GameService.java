@@ -5,14 +5,12 @@ import dev.matswuuu.scp.game.configuration.GameProperties;
 import dev.matswuuu.scp.game.event.GameEndEvent;
 import dev.matswuuu.scp.game.event.GameStartEvent;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
-import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.match.GameMatchService;
 import dev.matswuuu.scp.plugin.match.MatchResult;
 import dev.matswuuu.scp.plugin.player.StatisticsKey;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.util.CollectionUtils;
 import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
@@ -28,11 +26,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.entity.Player;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Service;
-import org.springframework.util.Assert;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
 import java.util.Collection;
@@ -68,34 +64,9 @@ public class GameService {
         if (loadingState == null) {
             loadingManager.remove(players);
         } else {
-            var progress = RandomUtils.nextDouble(0.2, 0.8);
+            var progress = org.apache.commons.lang3.RandomUtils.nextDouble(0.2, 0.8);
             loadingManager.show(players, gameProperties.getLoadingImageUrl());
             loadingManager.updateProgress(loadingState.getLocalizedText(), progress, players);
-        }
-    }
-
-    public void teleportToSpawn(GameMap gameMap, SCPSessionPlayer scpPlayer) {
-        var locationMap = gameMap.getSpawnLocations();
-        var roleName = scpPlayer.getRole().getSubgroup();
-        var locations = locationMap.get(roleName);
-        if (locations.isEmpty()) {
-            log.warn("No spawn locations found for role {}", roleName);
-            return;
-        }
-
-        var location = CollectionUtils.getRandomElement(locations);
-        scpPlayer.getPlayer().teleport(location);
-    }
-
-    public void teleportToSpawn(SCPSessionPlayer scpPlayer) {
-        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
-        Assert.notNull(arena, "Arena not found");
-        teleportToSpawn(arena.getGameMap(), scpPlayer);
-    }
-
-    public void teleportToSpawn(GameMap gameMap, Collection<SCPSessionPlayer> players) {
-        for (var scpPlayer : players) {
-            teleportToSpawn(gameMap, scpPlayer);
         }
     }
 
@@ -108,7 +79,7 @@ public class GameService {
             bindService.sendBinds(player);
             playerService.setNameTags(player, Collections.emptyList());
         }
-        teleportToSpawn(arena.getGameMap(), players);
+        roleService.teleportToSpawn(arena, players);
 
         new GameStartEvent(arena).callEvent();
         updatePlayers(arena, arena.getPlayers());

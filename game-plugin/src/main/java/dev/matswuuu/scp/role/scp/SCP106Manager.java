@@ -12,7 +12,7 @@ import dev.matswuuu.scp.plugin.item.event.item.PlayerAttemptTeleportEvent;
 import dev.matswuuu.scp.plugin.item.event.item.healing.PlayerUseHealingItemEvent;
 import dev.matswuuu.scp.plugin.player.PlayerState;
 import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.util.CollectionUtils;
+import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.sprukkit.AbstractSpringPlugin;
 import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerSendPacketEvent;
@@ -32,7 +32,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.*;
-import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -114,7 +113,7 @@ public class SCP106Manager implements GameLifecycle {
             if (!nearEscape) return false;
 
             var safePlaces = (int) (escapePoints.size() * ESCAPE_PLACES);
-            var escaped = RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
+            var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
             var scp106 = e.getKey();
             schedulerService.runTask(() -> {
@@ -186,7 +185,7 @@ public class SCP106Manager implements GameLifecycle {
                         point.getTag().equals(lastZone.replace("zone-", ""))) // todo: Maybe change to filter via IZone#isInZone
                 .map(point -> gameWorldService.getLocation(gameWorld.getWorld(), point))
                 .toList();
-        var location = CollectionUtils.getRandomElement(locations);
+        var location = CollectionRandomUtils.getRandomElement(locations);
         player.teleport(location);
 
         ModTransferManager.get().send(SCPChannel.REMOVE_CORROSION, player);

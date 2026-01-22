@@ -1,7 +1,6 @@
 package dev.matswuuu.scp.plugin.util;
 
 import lombok.experimental.UtilityClass;
-import org.apache.commons.lang3.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -9,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 
 @UtilityClass
-public class CollectionUtils {
+public class CollectionRandomUtils {
 
     public <T> List<T> getRandomElements(Collection<T> list, int n) {
         var copy = new ArrayList<>(list);
@@ -18,7 +17,7 @@ public class CollectionUtils {
     }
 
     public <T> T getRandomElement(List<T> list) {
-        return list.get(RandomUtils.nextInt(0, list.size()));
+        return list.get(org.apache.commons.lang3.RandomUtils.nextInt(0, list.size()));
     }
 
     public <T> T getRandomElement(Collection<T> collection) {
@@ -27,7 +26,7 @@ public class CollectionUtils {
     }
 
     public <T> T getRandomElement(T[] array) {
-        return array[RandomUtils.nextInt(0, array.length)];
+        return array[org.apache.commons.lang3.RandomUtils.nextInt(0, array.length)];
     }
 
 }

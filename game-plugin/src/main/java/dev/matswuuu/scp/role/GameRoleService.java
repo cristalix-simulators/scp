@@ -3,6 +3,8 @@ package dev.matswuuu.scp.role;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.chat.GameChatService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
+import dev.matswuuu.scp.plugin.map.structure.GameMap;
+import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.plugin.role.configuration.Model;
 import dev.matswuuu.scp.plugin.role.configuration.RoleConfiguration;
@@ -18,13 +20,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
+import org.springframework.core.Ordered;
 import org.springframework.stereotype.Service;
 import ru.cristalix.core.datasync.EntityDataParameters;
 import ru.cristalix.core.display.IDisplayService;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -34,15 +35,20 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
     ItemService itemService;
     GameChatService chatService;
     IDisplayService displayService;
+    List<RoleSpawnLocationProvider> spawnLocationProviders;
 
     public GameRoleService(RoleConfiguration roleConfiguration,
                            ItemService itemService,
                            GameChatService chatService,
-                           IDisplayService displayService) {
+                           IDisplayService displayService,
+                           List<RoleSpawnLocationProvider> spawnLocationProviders) {
         super(roleConfiguration);
         this.itemService = itemService;
         this.chatService = chatService;
         this.displayService = displayService;
+        this.spawnLocationProviders = spawnLocationProviders.stream()
+                .sorted(Comparator.comparingInt(Ordered::getOrder))
+                .toList();
     }
 
     public void setModel(Player player, Model model) {
@@ -145,6 +151,35 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                 log.error("Could not assign any role for player {}, possible roles {}",
                         scpPlayer.getId(), scpPlayer.getAvailableRoles());
             }
+        }
+    }
+
+    public void teleportToSpawn(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
+        var role = scpPlayer.getRole();
+        var roleName = role.getSubgroup();
+
+        var locations = spawnLocationProviders.stream()
+                .map(provider -> provider.getSpawnLocations(arena, role))
+                .takeWhile(Collection::isEmpty)
+                .findFirst()
+                .orElse(Collections.emptyList());
+        if (locations.isEmpty()) {
+            log.warn("No spawn locations found for role {}", roleName);
+            return;
+        }
+
+        var location = CollectionRandomUtils.getRandomElement(locations);
+        scpPlayer.getPlayer().teleport(location);
+    }
+
+    public void teleportToSpawn(SCPSessionPlayer scpPlayer) {
+        var arena = scpPlayer.getArena();
+        teleportToSpawn(arena, scpPlayer);
+    }
+
+    public void teleportToSpawn(GameSCPArena arena, Collection<SCPSessionPlayer> players) {
+        for (var scpPlayer : players) {
+            teleportToSpawn(arena, scpPlayer);
         }
     }
 

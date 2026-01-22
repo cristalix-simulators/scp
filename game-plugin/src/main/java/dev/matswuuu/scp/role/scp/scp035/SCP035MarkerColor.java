@@ -12,7 +12,7 @@ import lombok.experimental.FieldDefaults;
 @RequiredArgsConstructor
 public enum SCP035MarkerColor {
     RED(Palette.RED_LIGHT),
-    BLUE(Palette.BLUE_LIGHT),;
+    BLUE(Palette.BLUE_LIGHT);
 
     Color color;
 }

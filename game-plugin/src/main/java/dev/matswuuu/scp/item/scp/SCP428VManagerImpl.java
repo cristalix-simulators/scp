@@ -74,6 +74,7 @@ public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
             event.callEvent();
             if (event.isCancelled()) return;
 
+            player.setFallDistance(0);
             player.setVelocity(new Vector());
             player.teleport(event.getTo());
             scpPlayer.setHealth(data.health());

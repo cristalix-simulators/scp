@@ -130,7 +130,7 @@ public class RebornService implements GameLifecycle {
         }
 
         System.out.println("456 " + deadPlayers);
-        gameService.teleportToSpawn(arena.getGameMap(), deadPlayers);
+        roleService.teleportToSpawn(arena, deadPlayers);
 
         var rebornFee = rebornConfiguration.getRebornFee();
         var fee = -(rebornFee.get(rebornGroup) * deadPlayers.size());
