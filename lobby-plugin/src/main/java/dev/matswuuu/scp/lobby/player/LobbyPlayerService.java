@@ -13,6 +13,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+import ru.cristalix.core.openstat.IOpenStatService;
 
 import java.util.List;
 import java.util.UUID;
@@ -24,14 +25,14 @@ public class LobbyPlayerService implements SessionPlayerService {
 
     private static final double MULTIPLIER = 100;
 
-    StatisticService statisticService;
+    PlayerStatisticService statisticService;
     Wada wada;
 
     public void addStatistics(SCPGamePlayer gamePlayer, StatisticsKey key, long value) {
         if (value == 0) return;
         var topData = gamePlayer.getTopData();
         topData.merge(key, value, Long::sum);
-        statisticService.addStatistic(gamePlayer.getId(), key.name(), value);
+        statisticService.addStatistics(gamePlayer.getId(), key, value);
     }
 
     @Override

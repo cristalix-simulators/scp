@@ -28,7 +28,7 @@ public class ActiveMatchMenu {
 
     // TODO: Think about more convenient way to cache
     @NonFinal
-    Set<MatchData> cacheMatches;
+    Set<MatchData> cacheMatches = Collections.emptySet();
     @NonFinal
     long nextMatches;
 

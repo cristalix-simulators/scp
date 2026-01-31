@@ -156,15 +156,13 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
     public void teleportToSpawn(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
         var role = scpPlayer.getRole();
-        var roleName = role.getSubgroup();
-
         var locations = spawnLocationProviders.stream()
                 .map(provider -> provider.getSpawnLocations(arena, role))
-                .takeWhile(Collection::isEmpty)
+                .filter(v -> !v.isEmpty())
                 .findFirst()
                 .orElse(Collections.emptyList());
         if (locations.isEmpty()) {
-            log.warn("No spawn locations found for role {}", roleName);
+            log.warn("No spawn locations found for role {}", role.getSubgroup());
             return;
         }
 

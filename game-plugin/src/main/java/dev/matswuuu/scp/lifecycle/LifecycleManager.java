@@ -6,7 +6,10 @@ import dev.matswuuu.scp.game.event.GameEndEvent;
 import dev.matswuuu.scp.game.event.GameStartEvent;
 import dev.matswuuu.scp.map.event.GameMapLoadedEvent;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
+import dev.matswuuu.scp.plugin.arena.SCPArena;
 import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
+import dev.matswuuu.sprukkit.multiarena.event.ArenaTerminatedEvent;
+import dev.matswuuu.sprukkit.multiarena.event.arena.ArenaTerminateEvent;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerJoinArenaEvent;
 import dev.matswuuu.sprukkit.multiarena.event.player.PlayerQuitArenaEvent;
 import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
@@ -42,8 +45,8 @@ public class LifecycleManager {
     }
 
     @GenericEventHandler
-    public void onGameEnd(GameEndEvent event) {
-        var arena = event.getArena();
+    public void onArenaTerminated(ArenaTerminatedEvent event) {
+        var arena = (GameSCPArena) event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             gameLifecycle.stop(arena);
         }

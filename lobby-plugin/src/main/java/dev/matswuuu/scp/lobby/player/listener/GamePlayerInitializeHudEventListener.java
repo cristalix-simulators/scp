@@ -4,6 +4,7 @@ import dev.matswuuu.scp.lobby.player.LobbyPlayerService;
 import dev.matswuuu.scp.lobby.player.data.SCPGamePlayer;
 import dev.matswuuu.sprukkit.event.gameplayer.GamePlayerInitializeEvent;
 import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
+import dev.matswuuu.sprukkit.event.player.PlayerModLoadedEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
