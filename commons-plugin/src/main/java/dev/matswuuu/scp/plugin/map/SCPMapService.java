@@ -9,6 +9,7 @@ import dev.matswuuu.scp.plugin.map.scheme.GameScheme;
 import dev.matswuuu.scp.plugin.map.scheme.MapScheme;
 import dev.matswuuu.scp.plugin.map.structure.GameMap;
 import dev.matswuuu.scp.util.Pos;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.WorldUtil;
 import lombok.AccessLevel;
@@ -22,7 +23,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.springframework.scheduling.annotation.Async;
-import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import org.springframework.util.function.ThrowingFunction;
 import ru.cristalix.core.map.BukkitWorldLoader;
@@ -30,6 +30,7 @@ import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.map.LoadedMap;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.lang.reflect.Field;
@@ -45,6 +46,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -55,10 +58,15 @@ public class SCPMapService {
     private static final String CLASSPATH = "classpath";
     private static final String HTTPS = "https";
     private static final String HTTP = "http";
+    private static final long TMP_MAP_MAX_IDLE_MILLIS = TimeUnit.HOURS.toMillis(1);
 
-    Map<String, LoadedMap<World>> loadedMaps = new HashMap<>();
+    Map<String, TmpLoadedMap> loadedMaps = new ConcurrentHashMap<>();
     ObjectMapper objectMapper;
     IMapService mapService;
+
+    private String getTmpMapKey(String mapGroup, String mapName) {
+        return mapGroup + ":" + mapName;
+    }
 
     public GameScheme getGameScheme(String path) {
         var json = read(path);
@@ -121,20 +129,29 @@ public class SCPMapService {
         return objectMapper.readValue(json, type);
     }
 
-    public  <T> CompletableFuture<T> loadTmpMap(String mapGroup, String mapName,
+    protected void touchTmpMap(String mapGroup, String mapName) {
+        var loadedMap = loadedMaps.get(getTmpMapKey(mapGroup, mapName));
+        if (loadedMap != null) {
+            loadedMap.touch();
+        }
+    }
+
+    public <T> CompletableFuture<T> loadTmpMap(String mapGroup, String mapName,
                                                 ThrowingFunction<LoadedMap<World>, T> function) {
         log.info("Loading temporal map {}:{}", mapGroup, mapName);
 
-        var key = mapGroup + mapName;
+        var key = getTmpMapKey(mapGroup, mapName);
         CompletableFuture<LoadedMap<World>> future;
-        if (loadedMaps.containsKey(key)) {
-            future = CompletableFuture.completedFuture(loadedMaps.get(key));
+        var tmpLoadedMap = loadedMaps.get(key);
+        if (tmpLoadedMap != null) {
+            tmpLoadedMap.touch();
+            future = CompletableFuture.completedFuture(tmpLoadedMap.getLoadedMap());
         } else {
             var map = mapService.getAllMapsByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
                     new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
 
             future = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {
-                loadedMaps.put(key, loadedMap);
+                loadedMaps.put(key, new TmpLoadedMap(loadedMap));
                 return loadedMap;
             });
         }
@@ -147,6 +164,70 @@ public class SCPMapService {
                 throw new RuntimeException(e);
             }
         });
+    }
+
+    protected void unloadTmpMap(String mapGroup, String mapName, World world) {
+        var key = getTmpMapKey(mapGroup, mapName);
+        var loadedMap = loadedMaps.get(key);
+        if (loadedMap == null) return;
+
+        var loadedWorld = loadedMap.getLoadedMap().getWorld();
+        if (world != null && loadedWorld != null && !loadedWorld.getName().equals(world.getName())) {
+            return;
+        }
+
+        loadedMaps.remove(key);
+        if (loadedWorld != null) {
+            try {
+                WorldUtil.unloadWorld(loadedWorld);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    @BukkitScheduled(fixedRate = 10, timeUnit = TimeUnit.MINUTES)
+    public void unloadIdleTmpMaps() {
+        var now = System.currentTimeMillis();
+        loadedMaps.entrySet().removeIf(entry -> {
+            var tmpLoadedMap = entry.getValue();
+            if (now - tmpLoadedMap.getLastAccess() < TMP_MAP_MAX_IDLE_MILLIS) {
+                return false;
+            }
+
+            var world = tmpLoadedMap.getLoadedMap().getWorld();
+            if (world != null) {
+                try {
+                    WorldUtil.unloadWorld(world);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            return true;
+        });
+    }
+
+    private static class TmpLoadedMap {
+
+        private final LoadedMap<World> loadedMap;
+        private long lastAccess = System.currentTimeMillis();
+
+        private TmpLoadedMap(LoadedMap<World> loadedMap) {
+            this.loadedMap = loadedMap;
+        }
+
+        private LoadedMap<World> getLoadedMap() {
+            return loadedMap;
+        }
+
+        private long getLastAccess() {
+            return lastAccess;
+        }
+
+        private void touch() {
+            lastAccess = System.currentTimeMillis();
+        }
+
     }
 
     private List<String> getMetadataFields(Class<? extends MapScheme> schemeClass) {

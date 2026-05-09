@@ -3,6 +3,7 @@ package dev.matswuuu.scp.lobby.map.build;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.RemovalListener;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.lobby.map.build.data.BuildMapData;
 import dev.matswuuu.scp.lobby.map.build.selection.SchemeSelectionMenu;
@@ -51,7 +52,9 @@ public class BuildMapService extends SCPMapService {
 
     Map<UUID, PlayerBuildData> playerDataMap = new HashMap<>();
     Cache<String, GameScheme> schemeCache = CacheBuilder.newBuilder()
-            .expireAfterWrite(1, TimeUnit.HOURS)
+            .expireAfterAccess(1, TimeUnit.HOURS)
+            .removalListener((RemovalListener<String, GameScheme>) notification ->
+                    unloadCachedScheme(notification.getValue()))
             .build();
     MessageService messageService;
     SchemeSelectionMenu schemeSelectionMenu;
@@ -83,9 +86,27 @@ public class BuildMapService extends SCPMapService {
             }
 
             saveMap(gamePlayer, playerData);
+            var cachedScheme = schemeCache.getIfPresent(playerData.getSchemeUrl());
+            if (cachedScheme == null) {
+                schemeCache.put(playerData.getSchemeUrl(), playerData.getScheme());
+            }
+            var scheme = playerData.getScheme();
+            touchTmpMap(scheme.getMapGroup(), scheme.getMapName());
 
             return false;
         });
+        schemeCache.cleanUp();
+    }
+
+    private void unloadCachedScheme(GameScheme scheme) {
+        if (scheme == null || scheme.getWorld() == null) return;
+
+        var active = playerDataMap.values().stream()
+                .anyMatch(playerData -> playerData.getScheme() == scheme);
+        if (active) return;
+
+        unloadTmpMap(scheme.getMapGroup(), scheme.getMapName(), scheme.getWorld());
+        scheme.setWorld(null);
     }
 
     private KeyBinding[] getKeybindings() {
@@ -199,6 +220,7 @@ public class BuildMapService extends SCPMapService {
         var mapWorld = UtilWorld.createWorld(null, player.getName());
         var playerData = new PlayerBuildData(mapData.getId());
         playerData.setWorld(mapWorld);
+        playerData.setSchemeUrl(schemeUrl);
 
         var cachedScheme = schemeCache.getIfPresent(schemeUrl);
         if (cachedScheme == null) {

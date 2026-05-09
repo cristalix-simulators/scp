@@ -28,7 +28,7 @@ public class PlayerStatisticService {
     Cache<UUID, Map<String, Double>> statisticsCache = Caffeine.newBuilder()
             .expireAfterAccess(1, TimeUnit.HOURS)
             .build();
-    IOpenStatService openStatService;
+//    IOpenStatService openStatService;
     String game = System.getenv("GAME");
     String season = System.getenv("SEASON_KEY");
 
@@ -48,7 +48,7 @@ public class PlayerStatisticService {
         }
 
         if (!containers.isEmpty()) {
-            openStatService.writeGamePlayerStatistics(containers);
+//            openStatService.writeGamePlayerStatistics(containers);
             statisticsCache.invalidateAll();
             log.info("Wrote {} statistics", containers.size());
         }

@@ -20,10 +20,10 @@ import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import dev.matswuuu.sprukkit.util.BlockUtils;
 import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.Entity;
 import net.minecraft.server.v1_12_R1.Vec3D;
 import org.bukkit.*;
@@ -31,8 +31,6 @@ import org.bukkit.craftbukkit.v1_12_R1.entity.CraftLivingEntity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -43,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 @Service
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GunService {
@@ -67,42 +66,51 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
-    @BukkitScheduled(fixedRate = 100, async = true)
+    @BukkitScheduled(fixedRate = 100)
     public void tick() {
-        for (var bullet : shotBullets) {
-            var shooter = bullet.getShooter();
-            var gun = bullet.getGun();
-            var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
-            var maxDistance = Math.pow(NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE), 2);
-            var direction = bullet.getDirection();
-            var stepSize = direction.length() / 10;
-
-            var startLocation = bullet.getLocation();
-            var location = startLocation.clone();
-
-            while (canPass(location) &&
-                    startLocation.distanceSquared(location) < maxDistance) {
-                location.add(direction.clone().normalize().multiply(stepSize));
-
+        try {
+            for (var bullet : shotBullets) {
                 try {
-                    var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
-                            .filter(p -> !p.getUniqueId().equals(shooter))
-                            .filter(p -> hasLineOfSight(((CraftLivingEntity) p).getHandle(), location))
-                            .findFirst()
-                            .orElse(null);
-                    if (target != null) {
-                        var gamePlayer = playerService.getSessionPlayer(shooter);
-                        var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
-                        event.callEvent();
-                        damageService.damage(target, gamePlayer, event.getDamage());
-                        break;
+                    var shooter = bullet.getShooter();
+                    var gun = bullet.getGun();
+                    var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
+                    var maxDistance = Math.pow(NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE), 2);
+                    var direction = bullet.getDirection();
+                    var stepSize = direction.length() / 10;
+                    if (stepSize <= 0) continue;
+
+                    var startLocation = bullet.getLocation();
+                    var location = startLocation.clone();
+
+                    while (canPass(location) &&
+                            startLocation.distanceSquared(location) < maxDistance) {
+                        location.add(direction.clone().normalize().multiply(stepSize));
+
+                        try {
+                            var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
+                                    .filter(p -> !p.getUniqueId().equals(shooter))
+                                    .filter(p -> hasLineOfSight(((CraftLivingEntity) p).getHandle(), location))
+                                    .findFirst()
+                                    .orElse(null);
+                            if (target != null) {
+                                var gamePlayer = playerService.getSessionPlayer(shooter);
+                                if (gamePlayer == null) break;
+
+                                var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
+                                event.callEvent();
+                                damageService.damage(target, gamePlayer, event.getDamage());
+                                break;
+                            }
+                        } catch (NoSuchElementException ignored) {
+                        }
                     }
-                } catch (NoSuchElementException ignored) { // Async iteration of player list
+                } catch (Exception e) {
+                    log.error("Failed to process shot bullet", e);
                 }
             }
+        } finally {
+            shotBullets.clear();
         }
-
-        shotBullets.clear();
     }
 
     private boolean hasLineOfSight(Entity entity, Location location) {

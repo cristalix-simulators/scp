@@ -20,7 +20,7 @@ import java.util.UUID;
 public class Bannnn {
 
     Set<UUID> banned = Set.of(
-            UUID.fromString("863f142e-9e24-11ed-b54b-1cb72cb014ae")
+//            UUID.fromString("863f142e-9e24-11ed-b54b-1cb72cb014ae")
 //            UUID.fromString("584919a0-bed2-11ee-aa3b-1cb72cb014ae")
     );
     ClientHardwareService clientHardwareService;

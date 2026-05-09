@@ -20,6 +20,7 @@ public class PlayerBuildData {
     final UUID mapId;
 
     Set<BuildStructure> structures = new HashSet<>();
+    String schemeUrl;
     GameScheme scheme;
     World world;
 

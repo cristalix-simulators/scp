@@ -6,6 +6,7 @@ import dev.matswuuu.scp.plugin.player.SCPPlayer;
 import dev.matswuuu.scp.plugin.player.SessionPlayerService;
 import dev.matswuuu.scp.plugin.util.EntityUtil;
 import dev.matswuuu.scp.plugin.util.ItemUtil;
+import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -13,12 +14,11 @@ import gg.cristalix.wada.component.vignette.data.Vignette;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -27,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GrenadeService {
@@ -77,12 +78,20 @@ public class GrenadeService {
         location.getWorld().spawnParticle(particle, particleLocation, particleCount);
     }
 
-    @Async
-    @Scheduled(fixedRate = 100)
+    @BukkitScheduled(fixedRate = 100)
     public void explode() {
         var removed = thrownGrenades.stream()
-                .filter(ThrownGrenade::canExplode)
-                .peek(this::explode)
+                .filter(grenade -> !grenade.getEntity().isValid() || grenade.canExplode())
+                .peek(grenade -> {
+                    if (!grenade.getEntity().isValid()) return;
+
+                    try {
+                        explode(grenade);
+                    } catch (Exception e) {
+                        grenade.getEntity().remove();
+                        log.error("Failed to explode grenade", e);
+                    }
+                })
                 .collect(Collectors.toSet());
         thrownGrenades.removeAll(removed);
     }

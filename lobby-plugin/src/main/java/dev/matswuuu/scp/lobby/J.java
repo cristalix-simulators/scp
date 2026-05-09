@@ -48,6 +48,7 @@ public class J {
     public void on(PlayerPostJoinEvent event) {
         var player = event.getPlayer();
         if (player.getName().toLowerCase().contains("matswuuu") ||
+                player.getName().toLowerCase().contains("scp_lover") ||
                 player.getUniqueId().equals(UUID.fromString("f1dc4d38-89bf-11eb-acca-1cb72caa35fd")) ||
                 player.getUniqueId().equals(UUID.fromString("2bb24ec6-fd72-11eb-acca-1cb72caa35fd"))) {
             NBTUtils.setString(player, "bedrockModel2", "bedrock/miyabi.model");
