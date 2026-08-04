@@ -1,8 +1,4 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
-
 plugins {
-    id("io.freefair.lombok") version "8.12"
-    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
     alias(libs.plugins.cristalix.bundler)
 }
 
@@ -15,20 +11,7 @@ java {
 }
 
 apply {
-    plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
-    plugin("io.freefair.lombok")
     plugin("gg.cristalix.bundler")
-}
-
-sprukkitManagement {
-    type = SprukkitExtension.Type.MOD
-}
-
-sprukkit {
-    i18n.apply {
-        isDirectRegistration = true
-        localizationDir = File(rootProject.projectDir, "localization")
-    }
 }
 
 ext {
@@ -52,17 +35,11 @@ tasks {
         modVersion = version.toString()
     }
 
-    generateResourcesConfig {
-        storageUrl = "https://storage.c7x.dev/matswuuu/scp/v$version/"
-        assetsDir = File(rootProject.projectDir, "resources")
-    }
-
     build {
         bundle.get()
     }
 
     jar {
-//        dependsOn(generateResourcesConfig)
         dependsOn(":commons-mod:jar")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE

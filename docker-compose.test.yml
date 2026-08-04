@@ -1,0 +1,22 @@
+services:
+  game-server:
+    container_name: alien-dev-game
+    ports:
+      - "50100:50100"
+    environment:
+      SERVER_PORT: 50100
+      REALM_TYPE: ASIM
+      REALM_ID: -1
+      DB_COLLECTION: alien-players-test
+      CONFIG_REPO: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
+      CONFIG_BRANCH: dev
+      JVM_OPTS: >
+        -Xms1G
+        -Xmx1G
+    volumes:
+      - ./game-server/plugins:/server/plugins
+      - ./game-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 1280M

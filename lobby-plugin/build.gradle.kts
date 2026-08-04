@@ -1,13 +1,9 @@
-import dev.matswuuu.sprukkit.extension.SprukkitExtension
-
-plugins {
-    alias(libs.plugins.spring.boot)
-    alias(libs.plugins.spring.dependency.management)
-}
-
 java {
     targetCompatibility = JavaVersion.VERSION_25
     sourceCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 ext {
@@ -18,22 +14,13 @@ ext {
     set("fileName", "${rootProject.name}-plugin-${version}.jar")
 }
 
-sprukkitManagement {
-    type = SprukkitExtension.Type.PLUGIN
-}
-
 dependencies {
     implementation(project(":commons-plugin"))
     implementation(project(":commons-lobby"))
-    implementation(libs.sprukkit.multiarena.lobby)
     implementation("ru.cristalix.core:custom-blocks:1.4.8")
 }
 
 tasks {
-    bootJar {
-        enabled = false
-    }
-
     compileJava {
         options.compilerArgs.add("--enable-preview")
     }

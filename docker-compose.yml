@@ -1,0 +1,37 @@
+x-defaults: &defaults
+  stdin_open: true
+  tty: true
+  dns:
+    - 8.8.8.8
+    - 1.1.1.1
+  environment:
+    TOWER_IP: tower.c7x.dev
+    TOWER_PORT: 8587
+#    CORE_MOD_DELIVERY: true
+
+services:
+  game-server:
+    <<: *defaults
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/simulators/alien-simulator/game-server:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./game-server/dumps:/server/dumps
+      - ./game-server/crash_logs:/server/crash_logs
+      - ./game-server/logs:/server/logs
+
+  event-server:
+    <<: *defaults
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/simulators/alien-simulator/event-server:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./game-server/dumps:/server/dumps
+      - ./game-server/crash_logs:/server/crash_logs
+      - ./game-server/logs:/server/logs
+
+secrets:
+  app_secrets:
+    file: app_secrets.env

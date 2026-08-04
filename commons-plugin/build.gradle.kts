@@ -7,6 +7,9 @@ plugins {
 java {
     targetCompatibility = JavaVersion.VERSION_25
     sourceCompatibility = JavaVersion.VERSION_25
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 dependencies {
@@ -14,7 +17,6 @@ dependencies {
     api(project(":cosmetics-data"))
     api(project(":commons-game"))
     api(project(":commons-lobby"))
-    api(libs.sprukkit.multiarena.commons)
     api(libs.sprukkit.plugin)
     api("ru.cristalix.core:custom-blocks:1.4.8")
 

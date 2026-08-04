@@ -1,7 +1,6 @@
 plugins {
     `java-library`
     id("io.freefair.lombok") version "8.12"
-    id("dev.matswuuu.sprukkit.sprukkit-mod-codegen") version "0.0.8"
 }
 
 java {
@@ -13,21 +12,13 @@ java {
 }
 
 apply {
-    plugin("dev.matswuuu.sprukkit.sprukkit-mod-codegen")
     plugin("io.freefair.lombok")
-}
-
-codeGen {
-    isGenerateConfig = true
 }
 
 dependencies {
     api(project(":commons"))
     api(project(":cosmetics-data"))
-    api(libs.sprukkit.mod)
-    api(libs.sprukkit.mod.addons)
-    api("gg.cristalix:enginex:5.12.0-TEST-2")
-    api("dev.matswuuu.twindetector:mod:1.0.0")
+    api("gg.cristalix:enginex:5.16.5")
 }
 
 tasks {

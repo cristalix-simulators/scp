@@ -1,23 +1,25 @@
 pluginManagement {
     fun getValue(key: String): String {
-        var value = System.getenv(key)
-        if (value == null) value = settings.extra[key] as String
-        return value
+        return providers.gradleProperty(key)
+            .map { it.split(",") }.get()
+            .firstNotNullOfOrNull {
+                    key -> System.getenv(key) ?: settings.extra[key] as? String
+            } ?: throw IllegalArgumentException("Value not found for keys: keys")
     }
 
     repositories {
         mavenLocal()
-        mavenCentral()
         gradlePluginPortal()
         maven {
             url = uri("https://repo.c7x.dev/repository/maven-public/")
             credentials {
-                username = getValue("C7X_USERNAME")
-                password = getValue("C7X_PASSWORD")
+                username = getValue("REPO_USERNAME")
+                password = getValue("REPO_PASSWORD")
             }
         }
     }
 }
+
 
 rootProject.name = "scp"
 include("lobby-plugin")
