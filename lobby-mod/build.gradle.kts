@@ -24,7 +24,6 @@ ext {
 dependencies {
     implementation(project(":commons-mod"))
     implementation(project(":commons-lobby"))
-    implementation("dev.matswuuu.simulators:lootbox-api:1.0.0")
 }
 
 tasks {

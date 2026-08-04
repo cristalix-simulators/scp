@@ -12,11 +12,6 @@ java {
 }
 
 dependencies {
-    implementation(rootProject.libs.log4j.core)
-    implementation(rootProject.libs.log4j.api)
-    implementation(rootProject.libs.log4j.slf4j2.impl)
-    implementation(rootProject.libs.log4j.jul)
-    implementation(rootProject.libs.slf4j.api)
     implementation(rootProject.libs.core.microservice)
     implementation("com.fasterxml.jackson.core:jackson-databind:2.19.2")
     compileOnly("jakarta.validation:jakarta.validation-api:3.1.1")

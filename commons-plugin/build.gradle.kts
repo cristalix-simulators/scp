@@ -1,7 +1,5 @@
 plugins {
     `java-library`
-    alias(libs.plugins.spring.boot)
-    alias(libs.plugins.spring.dependency.management)
 }
 
 java {
@@ -17,17 +15,10 @@ dependencies {
     api(project(":cosmetics-data"))
     api(project(":commons-game"))
     api(project(":commons-lobby"))
-    api(libs.sprukkit.plugin)
-    api("ru.cristalix.core:custom-blocks:1.4.8")
-
     api("org.jetbrains:annotations:26.0.2")
 }
 
 tasks {
-    bootJar {
-        enabled = false
-    }
-
     compileJava {
         options.compilerArgs.apply {
             add("--enable-preview")
