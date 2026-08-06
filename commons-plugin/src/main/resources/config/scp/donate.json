@@ -1,0 +1,13 @@
+{
+  "sprukkit": {
+    "core": {
+      "donate": {
+        "items": {
+          "test": {
+            "price": 123
+          }
+        }
+      }
+    }
+  }
+}

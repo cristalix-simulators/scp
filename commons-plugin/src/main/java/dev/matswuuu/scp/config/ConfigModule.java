@@ -10,7 +10,6 @@ import dev.matswuuu.scp.AppModule;
 import dev.matswuuu.scp.SCPPlugin;
 import dev.matswuuu.scp.config.donate.DonateConfig;
 import dev.matswuuu.scp.core.realm.RealmConfig;
-import dev.matswuuu.scp.config.rebirth.RebirthConfig;
 import dev.matswuuu.scp.permission.PermissionConfig;
 import dev.matswuuu.scp.cosmetics.config.CosmeticsConfig;
 import dev.matswuuu.scp.item.config.ItemConfig;
@@ -41,8 +40,6 @@ public abstract class ConfigModule implements AppModule {
     private ConfigSupplier<RoleConfig> roleConfig;
     @Getter
     private ConfigSupplier<ItemConfig> itemConfig;
-    @Getter
-    private ConfigSupplier<RebirthConfig> rebirthConfig;
     @Getter
     private ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
 
@@ -82,7 +79,6 @@ public abstract class ConfigModule implements AppModule {
         this.donateConfig = service.registerConfig(DonateConfig.class, "sprukkit.core.donate");
         this.roleConfig = service.registerConfig(RoleConfig.class, "scp.role");
         this.itemConfig = service.registerConfig(ItemConfig.class, "scp.item");
-        this.rebirthConfig = service.registerConfig(RebirthConfig.class, "scp.reborn");
         this.cosmeticsConfig = service.registerConfig(CosmeticsConfig.class, "scp.cosmetics");
     }
 

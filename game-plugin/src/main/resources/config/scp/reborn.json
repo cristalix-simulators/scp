@@ -1,10 +1,10 @@
 {
   "scp": {
     "reborn": {
-      "waveTime": "10s",
-      "teleportWaitTime": "15s",
-      "invulnerabilityTime": "5s",
-      "visibilityWaitTime": "15s",
+      "waveTime": "pt10s",
+      "teleportWaitTime": "pt15s",
+      "invulnerabilityTime": "pt5s",
+      "visibilityWaitTime": "pt15s",
       "minPercent": 0.1,
       "basePercent": {
         "mtf": 0.5,
@@ -57,7 +57,7 @@
       },
       "scpDamage": 1000,
       "scpDamagePercent": 0.1,
-      "officeStayTime": "10s",
+      "officeStayTime": "pt10s",
       "officeReachPercent": 0.1,
       "streetReachPercent": 0.1,
       "mtfRebornWave": {

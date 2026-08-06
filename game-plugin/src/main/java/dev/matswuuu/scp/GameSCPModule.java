@@ -7,6 +7,7 @@ import dev.matswuuu.scp.arena.command.ArenaTpAllCommand;
 import dev.matswuuu.scp.condition.ConditionService;
 import dev.matswuuu.scp.condition.RoleConditionValidator;
 import dev.matswuuu.scp.config.GameConfigModule;
+import dev.matswuuu.scp.corpse.CorpseService;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.cosmetics.handler.AuraCosmeticsHandler;
@@ -28,6 +29,7 @@ import dev.matswuuu.scp.map.GameSCPMapService;
 import dev.matswuuu.scp.map.SCPMapService;
 import dev.matswuuu.scp.map.command.MapCommand;
 import dev.matswuuu.scp.map.item.MapItemMenu;
+import dev.matswuuu.scp.map.item.MapItemService;
 import dev.matswuuu.scp.match.GameMatchService;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.player.SessionPlayerService;
@@ -40,6 +42,7 @@ import dev.matswuuu.scp.player.listener.item.PlayerItemEventListener;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.RoleService;
+import dev.matswuuu.scp.role.reborn.RebornService;
 import dev.matswuuu.scp.util.MetadataKey;
 import dev.matswuuu.scp.util.SCPChannel;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
@@ -71,6 +74,9 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private ConditionService conditionService;
     private ItemCooldownService itemCooldownService;
     private GameMatchService matchService;
+    private CorpseService corpseService;
+    private MapItemService mapItemService;
+    private RebornService rebornService;
     private GameService gameService;
 
     private MapItemMenu mapItemMenu;
@@ -132,6 +138,17 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 CoreApi.get().getService(IChatService.class)
         ));
 
+        this.corpseService = new CorpseService(plugin, IPermissionService.get());
+        this.mapItemService = new MapItemService(itemService, conditionService);
+        this.rebornService = new RebornService(
+                arenaController,
+                gameService,
+                (GameRoleService) roleService,
+                corpseService,
+                configModule.getRebornConfig().get(),
+                mapItemService
+        );
+
         gameService.addKeyBinding(
                 KeyBinding.builder()
                         .defaultKey(35) // H
@@ -159,7 +176,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         pluginManager.registerEvents(new SpectateListener(gameService), plugin);
         pluginManager.registerEvents(new StatisticsListener(), plugin);
         pluginManager.registerEvents(new PlayerJoinArenaDataEventListener(
-                (GameRoleService) roleService,
+                roleService,
                 cosmeticsService,
                 rejoinService,
                 IPermissionService.get()
@@ -193,7 +210,11 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
     @Override
     protected SCPMapService getMapService() {
-        return null;
+        return new GameSCPMapService(
+                objectMapper,
+                IMapService.get(),
+
+        );
     }
 
 }

@@ -1,0 +1,7 @@
+{
+  "scp": {
+    "version": "0.0.1",
+    "storage": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/resources",
+    "textures": "${scp.storage}/textures"
+  }
+}

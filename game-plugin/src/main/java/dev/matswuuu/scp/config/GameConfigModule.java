@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.scp.chat.config.ChatConfig;
 import dev.matswuuu.scp.map.config.MapConfig;
+import dev.matswuuu.scp.role.reborn.configuration.RebornConfig;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
 
@@ -11,7 +12,8 @@ public class GameConfigModule extends ConfigModule {
 
     @Getter
     private ConfigSupplier<MapConfig> mapConfig;
-
+    @Getter
+    private ConfigSupplier<RebornConfig> rebornConfig;
     @Getter
     private ConfigSupplier<ChatConfig> chatConfig;
 
@@ -23,6 +25,7 @@ public class GameConfigModule extends ConfigModule {
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
         this.mapConfig = service.registerConfig(MapConfig.class, "scp.map");
+        this.rebornConfig = service.registerConfig(RebornConfig.class, "scp.reborn");
         this.chatConfig = service.registerConfig(ChatConfig.class, "scp.chat");
     }
 

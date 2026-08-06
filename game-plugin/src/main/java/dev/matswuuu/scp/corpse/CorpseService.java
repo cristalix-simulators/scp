@@ -37,8 +37,6 @@ public class CorpseService {
     Map<UUID, CorpseData> corpseMap = new HashMap<>();
     Plugin plugin;
     IPermissionService permissionService;
-    IP13nService p13nService;
-    Wada wada;
 
     public void clear() {
         var current = System.currentTimeMillis();
@@ -58,7 +56,7 @@ public class CorpseService {
         var player = scpPlayer.getPlayer();
 
         var npcBuilder = FlexibleNPC.builder();
-        p13nService.getPersonalization(playerId)
+        IP13nService.get().getPersonalization(playerId)
                 .thenAccept(p13nData -> {
                     if (p13nData.getAvailableModels().contains(TITS)) {
                         npcBuilder.personalization(TITS);
@@ -76,7 +74,7 @@ public class CorpseService {
                             .metadata("corpse", true)
                             .metadata("playerId", playerId)
                             .build();
-                    wada.getFlexibleNPCManager().add(npc);
+                    Wada.get().getFlexibleNPCManager().add(npc);
 
                     var corpseLifetime = CORPSE_LIFETIME.get(scpPlayer.getRevivalCount());
                     var removeTime = System.currentTimeMillis() + corpseLifetime.toMillis();
@@ -88,7 +86,7 @@ public class CorpseService {
 
     public void removeCorpse(CorpseData corpse) {
         var npc = corpse.getNpc();
-        wada.getFlexibleNPCManager().remove(npc);
+        Wada.get().getFlexibleNPCManager().remove(npc);
         npc.putMetadata("removed", true);
     }
 

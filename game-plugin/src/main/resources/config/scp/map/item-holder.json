@@ -10,7 +10,7 @@
           "762x39mm": 32,
           "1270-buckshot": 32
         },
-        "takeCooldown": "1s"
+        "takeCooldown": "pt1s"
       }
     }
   }

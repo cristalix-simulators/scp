@@ -59,10 +59,10 @@ public class LifecycleManager {
         var player = event.getPlayer().getBungeePlayer();
         if (!(player instanceof SCPSessionPlayer scpPlayer)) return;
 
-        var arena = event.getArena();
+        var arena = (GameSCPArena) event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             if (gameLifecycle instanceof PlayerGameLifecycle playerGameLifecycle) {
-                playerGameLifecycle.onPlayerJoin(scpPlayer, (GameSCPArena) arena);
+                playerGameLifecycle.onPlayerJoin(scpPlayer, arena);
             }
         }
     }
