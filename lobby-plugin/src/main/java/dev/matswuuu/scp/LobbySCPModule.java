@@ -2,6 +2,7 @@ package dev.matswuuu.scp;
 
 import dev.matswuuu.config.bukkit.itemstack.ItemStackProperties;
 import dev.matswuuu.config.wada.world.LocationProvider;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.admin.AdminService;
 import dev.matswuuu.scp.config.LobbyConfigModule;
@@ -13,6 +14,14 @@ import dev.matswuuu.scp.map.command.MapCommand;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.handler.AuraCosmeticsHandler;
+import dev.matswuuu.scp.cosmetics.listener.BuyCosmeticsPayloadListener;
+import dev.matswuuu.scp.cosmetics.listener.EquipCosmeticsPayloadListener;
+import dev.matswuuu.scp.cosmetics.listener.LoadCosmeticsCategoryRequestPayloadListener;
+import dev.matswuuu.scp.cosmetics.listener.RemoveCosmeticsPayloadListener;
+import dev.matswuuu.scp.cosmetics.lootbox.CosmeticsLootBoxMenu;
+import dev.matswuuu.scp.cosmetics.lootbox.LootBoxService;
+import dev.matswuuu.scp.cosmetics.lootbox.RequestLoadRewardsPayloadListener;
+import dev.matswuuu.scp.cosmetics.lootbox.UnboxLootBoxPayloadListener;
 import dev.matswuuu.scp.cosmetics.handler.ParticleCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.handler.TagCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.listener.PlayerQuitCosmeticsEventListener;
@@ -92,6 +101,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     private QueueServiceImpl queueService;
     private CosmeticsService cosmeticsService;
     private CosmeticsParticleService particleService;
+    private CosmeticsLootBoxMenu lootBoxMenu;
+    private LootBoxService lootBoxService;
     private InventoryService inventoryService;
     private TargetEntityService targetEntityService;
     private AdminService adminService;
@@ -183,6 +194,16 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
         this.cosmeticsMenu = new CosmeticsMenu(cosmeticsService, invoiceService, messageService);
 
+        this.lootBoxMenu = new CosmeticsLootBoxMenu(
+                messageService,
+                cosmeticsService,
+                donateService,
+                invoiceService,
+                configModule.getCosmeticsConfig()
+        );
+        lootBoxMenu.init();
+        this.lootBoxService = new LootBoxService(map, lootBoxMenu, configModule.getCosmeticsConfig());
+
         Wada.get().getProfileManager().setEnabled(true);
 
         LobbyConfig lobbyConfig = configModule.getLobbyConfig().get();
@@ -264,6 +285,22 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         pluginManager.registerEvents(new CancellableEventListener(), plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractRoleInventoryEventListener(roleService, itemService, messageService), plugin);
         pluginManager.registerEvents(new TargetEventListener(inventoryService, targetEntityService, itemSelectMenu), plugin);
+    }
+
+    @Override
+    protected void registerMessageListeners(MessageService messageService) {
+        super.registerMessageListeners(messageService);
+        messageService.registerListener(new RemoveCosmeticsPayloadListener(cosmeticsService, cosmeticsMenu));
+        messageService.registerListener(new EquipCosmeticsPayloadListener(cosmeticsService, cosmeticsMenu));
+        messageService.registerListener(new BuyCosmeticsPayloadListener(
+                cosmeticsService,
+                cosmeticsMenu,
+                (LobbyPlayerService) playerService,
+                donateService
+        ));
+        messageService.registerListener(new LoadCosmeticsCategoryRequestPayloadListener(cosmeticsService, messageService));
+        messageService.registerListener(new UnboxLootBoxPayloadListener(lootBoxService, lootBoxMenu));
+        messageService.registerListener(new RequestLoadRewardsPayloadListener(lootBoxService, lootBoxMenu));
     }
 
     @Override

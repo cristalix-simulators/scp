@@ -44,6 +44,7 @@ services:
       - ./map-generator-server/dumps:/server/dumps
       - ./map-generator-server/crash_logs:/server/crash_logs
       - ./map-generator-server/logs:/server/logs
+      - ./map-generator-server/scheme-cache:/server/scheme-cache
 
   queue-service:
     <<: *defaults

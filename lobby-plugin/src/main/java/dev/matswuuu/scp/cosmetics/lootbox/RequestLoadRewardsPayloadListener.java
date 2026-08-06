@@ -2,6 +2,7 @@ package dev.matswuuu.scp.cosmetics.lootbox;
 
 import dev.matswuuu.scp.cosmetics.payload.lootbox.RequestLoadRewardsPayload;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.message.PayloadListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class RequestLoadRewardsPayloadListener
 
     @Override
     public @NotNull String getChannel() {
-        return "";
+        return SCPChannel.COSMETICS_LOOT_BOX_REQUEST_LOAD;
     }
 
     @Override

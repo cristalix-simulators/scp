@@ -18,6 +18,7 @@ import dev.matswuuu.scp.item.command.nbt.GetAllNbtListCommand;
 import dev.matswuuu.scp.item.command.nbt.GetNbtTagsCommand;
 import dev.matswuuu.scp.item.command.nbt.NbtCommand;
 import dev.matswuuu.scp.item.menu.ItemSelectMenu;
+import dev.matswuuu.scp.item.menu.listener.ItemSelectPayloadListener;
 import dev.matswuuu.scp.item.provider.card.CardItemNbtProvider;
 import dev.matswuuu.scp.item.provider.camouflage.CamouflageItemNbtProvider;
 import dev.matswuuu.scp.item.provider.consumable.healing.HealingItemNbtProvider;
@@ -139,6 +140,7 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
     protected void registerMessageListeners(MessageService messageService) {
         messageService.registerListener(new PlayerRechargeGunPayloadListener(playerService, gunService));
         messageService.registerListener(new PlayerStopMicroHIDPayloadListener(microHIDManager));
+        messageService.registerListener(new ItemSelectPayloadListener(itemService));
     }
 
     protected void registerItemServices() {

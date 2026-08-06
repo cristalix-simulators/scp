@@ -136,10 +136,16 @@ public class GameService implements PlayerGameLifecycle {
         arena.setStatus(ArenaStatus.STARTED);
 
         var players = arena.<SCPSessionPlayer>getSCPPlayers();
-        for (var player : players) {
-            roleService.initializePlayerRole(player);
-            Wada.get().getKeyBindingManager().add(player.getPlayer(), keyBindings);
-            playerService.setNameTags(player, Collections.emptyList());
+        for (var scpPlayer : players) {
+            Player player = scpPlayer.getPlayer();
+            player.setAllowFlight(false);
+            player.setFlying(false);
+            player.setNoDamageTicks(0);
+            player.setFlySpeed(1);
+
+            roleService.initializePlayerRole(scpPlayer);
+            Wada.get().getKeyBindingManager().add(player, keyBindings);
+            playerService.setNameTags(scpPlayer, Collections.emptyList());
         }
         roleService.teleportToSpawn(arena, players);
         lifecycleManager.onGameStart(arena);

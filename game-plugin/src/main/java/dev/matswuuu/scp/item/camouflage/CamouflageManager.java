@@ -111,6 +111,7 @@ public class CamouflageManager implements GameLifecycle {
     }
 
     private void onPlayerInteract(PlayerInteractEvent event) {
+        System.out.println(event);
         if (event.getHand() != EquipmentSlot.HAND) return;
         var action = event.getAction();
         if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;

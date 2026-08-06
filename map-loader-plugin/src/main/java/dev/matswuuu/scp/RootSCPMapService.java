@@ -34,14 +34,12 @@ public class RootSCPMapService extends SCPMapService {
 
     private static final List<Integer> ROTATIONS = List.of(0, 90, 180, 270);
     private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
-    private static final String CACHE_PATH = "map-cache";
+    private static final String CACHE_PATH = "/server/scheme-cache";
 
-    private final Plugin plugin;
     private final ISocketClient socketClient;
 
     public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin) {
         super(objectMapper, mapService);
-        this.plugin = plugin;
         this.socketClient = ISocketClient.get();
 
         socketClient.registerCapabilities(
@@ -59,20 +57,23 @@ public class RootSCPMapService extends SCPMapService {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 var offset = packet.getOffset();
                 var worldName = String.valueOf(jsonMap.hashCode());
-                var world = UtilWorld.createWorld(null, worldName, false, false);
-                var targetLocation = WorldUtil.getLocation(world, offset);
+                UUID arenaId = packet.getArenaId();
+                String worldPath = packet.getWorldPath();
 
-                loadMap(gameMap, targetLocation)
-                        .exceptionally(e -> {
-                            log.error("Failed to load map {}", jsonMap, e);
-                            return null;
-                        })
-                        .join();
-                world.save();
-                Bukkit.unloadWorld(world, true);
-
-                // TODO: Move to subdir (arena)
-                moveWorld(packet.getArenaId(), packet.getWorldPath(), worldName, offset);
+                if (Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName))) {
+                    copyWorld(arenaId, worldPath, worldName, offset);
+                } else {
+                    var world = UtilWorld.createWorld(null, worldName, false, false);
+                    var targetLocation = WorldUtil.getLocation(world, offset);
+                    loadMap(gameMap, targetLocation)
+                            .exceptionally(e -> {
+                                log.error("Failed to load map {}", jsonMap, e);
+                                return null;
+                            })
+                            .join();
+                    world.save();
+                    Bukkit.unloadWorld(world, true);
+                }
             });
         });
 
@@ -80,17 +81,18 @@ public class RootSCPMapService extends SCPMapService {
     }
 
     @SneakyThrows
-    private void moveWorld(UUID arenaId, String worldPath,
+    private void copyWorld(UUID arenaId, String worldPath,
                            String sourceWorld, Vector offset) {
-        var targetWorldName = arenaId.toString();
-        var sourceDir = new File(Bukkit.getWorldContainer(), sourceWorld);
-        var targetDir = new File(worldPath, targetWorldName);
+        String targetWorldName = arenaId.toString();
+        File sourceDir = new File(Bukkit.getWorldContainer(), sourceWorld);
+        File targetDir = new File(worldPath, targetWorldName);
+
         Files.createDirectories(Paths.get(worldPath));
         FileUtils.deleteDirectory(targetDir);
-        FileUtils.moveDirectory(sourceDir, targetDir);
+        FileUtils.copyDirectory(sourceDir, targetDir);
         Files.deleteIfExists(targetDir.toPath().resolve("session.lock"));
 
-        log.info("Moved world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
+        log.info("Copied world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
         socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, targetWorldName, offset));
     }
 
@@ -104,8 +106,18 @@ public class RootSCPMapService extends SCPMapService {
             throw new RuntimeException(e);
         }
 
-        WorldUtil.disableWorld("world_nether");
-        WorldUtil.disableWorld("world_the_end");
+        var worldDirs = Bukkit.getWorldContainer().listFiles(File::isDirectory);
+        if (worldDirs != null) {
+            for (var worldDir : worldDirs) {
+                try {
+                    WorldUtil.disableWorld(worldDir.getName());
+                    FileUtils.deleteDirectory(worldDir);
+                    log.info("Deleted world '{}'", worldDir.getName());
+                } catch (IOException e) {
+                    log.error("Failed to delete world '{}'", worldDir.getName(), e);
+                }
+            }
+        }
     }
 
     private Path getSchemesDir(String schemePath) {
