@@ -9,6 +9,7 @@ import net.diamondden.fix.ItemNbtDataFixer;
 import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.spigotmc.AsyncCatcher;
 import org.spigotmc.SpigotConfig;
 import ru.cristalix.core.map.MapService;
 
@@ -18,9 +19,11 @@ public class MapSCPPlugin extends SCPPlugin {
     public void init() {
         System.setProperty("disable.watchdog", "true");
         PaperConfig.enableWorldSave = true;
+        MinecraftServer.SERVER.serverAutoSave = false;
+        MinecraftServer.SERVER.autosavePeriod = 0;
 
         var objectMapper = registerModule(new ObjectMapperModule()).buildMapper();
-        new RootSCPMapService(objectMapper, new MapService());
+        new RootSCPMapService(objectMapper, new MapService(), this);
     }
 
 }

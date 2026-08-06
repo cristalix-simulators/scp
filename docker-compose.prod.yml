@@ -40,6 +40,7 @@ services:
         -Xms2G
         -Xmx2G
     volumes:
+      - ${HOME}/scp/arena:/server/arena
       - ./game-server/plugins:/server/plugins
       - ./game-server/mods:/server/mods
     deploy:
@@ -62,6 +63,7 @@ services:
         -Xms2G
         -Xmx2G
     volumes:
+      - ${HOME}/scp/arena:/server/arena
       - ./map-generator-server/plugins:/server/plugins
       - ./map-generator-server/mods:/server/mods
     deploy:

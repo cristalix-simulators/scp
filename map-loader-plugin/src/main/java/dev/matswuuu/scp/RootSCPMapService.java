@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.network.Capability;
@@ -32,17 +33,21 @@ import java.util.concurrent.CompletableFuture;
 public class RootSCPMapService extends SCPMapService {
 
     private static final List<Integer> ROTATIONS = List.of(0, 90, 180, 270);
+    private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
     private static final String CACHE_PATH = "map-cache";
 
+    private final Plugin plugin;
     private final ISocketClient socketClient;
 
-    public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService) {
+    public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin) {
         super(objectMapper, mapService);
+        this.plugin = plugin;
         this.socketClient = ISocketClient.get();
 
         socketClient.registerCapabilities(
                 Capability.builder()
                         .className(RequestLoadGameMapPackage.class.getName())
+                        .namespace(NAMESPACE)
                         .notification(true)
                         .build()
         );
@@ -51,22 +56,24 @@ public class RootSCPMapService extends SCPMapService {
             var gameMap = fromJson(jsonMap);
             log.info("Creating world for map {}", jsonMap);
 
-            var offset = packet.getOffset();
-            var worldName = String.valueOf(jsonMap.hashCode());
-            var world = UtilWorld.createWorld(null, worldName, false, false);
-            var targetLocation = WorldUtil.getLocation(world, offset);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                var offset = packet.getOffset();
+                var worldName = String.valueOf(jsonMap.hashCode());
+                var world = UtilWorld.createWorld(null, worldName, false, false);
+                var targetLocation = WorldUtil.getLocation(world, offset);
 
-            loadMap(gameMap, targetLocation)
-                    .exceptionally(e -> {
-                        log.error("Failed to load map {}", jsonMap, e);
-                        return null;
-                    })
-                    .join();
-            world.save();
-            Bukkit.unloadWorld(world, true);
+                loadMap(gameMap, targetLocation)
+                        .exceptionally(e -> {
+                            log.error("Failed to load map {}", jsonMap, e);
+                            return null;
+                        })
+                        .join();
+                world.save();
+                Bukkit.unloadWorld(world, true);
 
-            // TODO: Move to subdir (arena)
-            moveWorld(packet.getArenaId(), packet.getWorldPath(), worldName, offset);
+                // TODO: Move to subdir (arena)
+                moveWorld(packet.getArenaId(), packet.getWorldPath(), worldName, offset);
+            });
         });
 
         init();
@@ -78,12 +85,13 @@ public class RootSCPMapService extends SCPMapService {
         var targetWorldName = arenaId.toString();
         var sourceDir = new File(Bukkit.getWorldContainer(), sourceWorld);
         var targetDir = new File(worldPath, targetWorldName);
+        Files.createDirectories(Paths.get(worldPath));
         FileUtils.deleteDirectory(targetDir);
         FileUtils.moveDirectory(sourceDir, targetDir);
         Files.deleteIfExists(targetDir.toPath().resolve("session.lock"));
 
         log.info("Moved world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
-        socketClient.write(new LoadGameMapPackage(arenaId, targetWorldName, offset));
+        socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, targetWorldName, offset));
     }
 
     public void init() {

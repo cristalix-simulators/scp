@@ -23,6 +23,7 @@ import gg.cristalix.wada.component.endscreen.data.EndStatus;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
@@ -52,6 +53,7 @@ public class GameService implements PlayerGameLifecycle {
     private final GameMatchService matchService;
     private final ConfigSupplier<MapConfig> mapConfig;
     private final IDisplayService displayService;
+    @Setter
     private LifecycleManager lifecycleManager;
 
     public GameService(GameRoleService roleService,
@@ -66,10 +68,6 @@ public class GameService implements PlayerGameLifecycle {
         this.matchService = matchService;
         this.mapConfig = mapConfig;
         this.displayService = displayService;
-    }
-
-    public void setLifecycleManager(LifecycleManager lifecycleManager) {
-        this.lifecycleManager = lifecycleManager;
     }
 
     public void addKeyBinding(KeyBinding keyBinding) {
@@ -169,7 +167,8 @@ public class GameService implements PlayerGameLifecycle {
         roleService.teleportToSpawn(arena, players);
         lifecycleManager.onGameStart(arena);
 
-        updatePlayers(arena, arena.getPlayers());    }
+        updatePlayers(arena, arena.getPlayers());
+    }
 
     public void endGame(GameSCPArena arena) {
         arena.setEnded(true);

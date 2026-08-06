@@ -111,7 +111,6 @@ public class CancellableEventListener implements GameLifecycle {
         context.cancel(BlockIgniteEvent.class);
         context.cancel(BlockMultiPlaceEvent.class);
         context.cancel(BlockPhysicsEvent.class);
-        context.cancel(BlockPistonEvent.class);
         context.cancel(BlockPistonExtendEvent.class);
         context.cancel(BlockPistonRetractEvent.class);
         context.cancel(BlockSpreadEvent.class);

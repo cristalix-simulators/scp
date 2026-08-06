@@ -12,6 +12,7 @@ import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.util.WorldUtil;
 import dev.matswuuu.world.BaseWorld;
 import lombok.AccessLevel;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ru.cristalix.core.build.BuildWorldState;
 import ru.cristalix.core.map.IMapService;
+import ru.cristalix.core.map.MapService;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
 import ru.cristalix.core.network.Capability;
@@ -41,9 +43,13 @@ import java.io.IOException;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameSCPMapService extends SCPMapService {
 
+    private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
+
+    @Setter
     @NonFinal RebornService rebornService;
     IArenaController<IArena> arenaController;
     ISocketClient socketClient;
+    @Setter
     @NonFinal LifecycleManager lifecycleManager;
 
     public GameSCPMapService(ObjectMapper objectMapper,
@@ -59,6 +65,7 @@ public class GameSCPMapService extends SCPMapService {
                 Capability.builder()
                         .className(LoadGameMapPackage.class.getName())
                         .notification(true)
+                        .namespace(NAMESPACE)
                         .build()
         );
         socketClient.addListener(LoadGameMapPackage.class, (_, packet) -> {
@@ -73,14 +80,6 @@ public class GameSCPMapService extends SCPMapService {
 
             arena.getContext().after(_ -> loadMap(arena, worldName, offset));
         });
-    }
-
-    public void setRebornService(RebornService rebornService) {
-        this.rebornService = rebornService;
-    }
-
-    public void setLifecycleManager(LifecycleManager lifecycleManager) {
-        this.lifecycleManager = lifecycleManager;
     }
 
     public void updatePlayerStructures() {
@@ -105,7 +104,13 @@ public class GameSCPMapService extends SCPMapService {
             UtilWorld.createWorld(null, GameSCPArena.DEFAULT_WORLD, false, false);
             WorldUtil.disableWorld("world");
             FileUtils.deleteDirectory(new File(Bukkit.getWorldContainer(), "world"));
-            FileUtils.deleteDirectory(new File(Bukkit.getWorldContainer(), "arena"));
+            var arenaDir = new File(Bukkit.getWorldContainer(), "arena");
+            var arenaWorlds = arenaDir.listFiles();
+            if (arenaWorlds != null) {
+                for (var worldDir : arenaWorlds) {
+                    FileUtils.deleteDirectory(worldDir);
+                }
+            }
         } catch (IOException e) {
             log.error("Failed to create empty world", e);
         }
@@ -142,16 +147,20 @@ public class GameSCPMapService extends SCPMapService {
         var worldPath = Bukkit.getWorldContainer().getAbsolutePath() + "/arena";
         var packet = new RequestLoadGameMapPackage(
                 arena.getId(), jsonMap, worldPath, targetPos);
-        socketClient.write(packet);
+        socketClient.write(NAMESPACE, packet);
     }
 
     public void loadMap(GameSCPArena arena,
                         String worldName,
                         Vector offset) {
-        var world = Bukkit.createWorld(new WorldCreator("arena/" + worldName));
+        String fullPath = "arena/" + worldName;
+        log.info("Loading world {}", fullPath);
+        var world = Bukkit.createWorld(new WorldCreator(fullPath));
         var gameWorld = new BaseWorld(world, new BuildWorldState());
         arena.getMaps().put(worldName, gameWorld);
+        log.info("Loaded world {}", fullPath);
 
+        log.info("Loading structures for {}", fullPath);
         var gameMap = arena.getGameMap();
         var mapData = gameMap.getData();
 
@@ -160,6 +169,7 @@ public class GameSCPMapService extends SCPMapService {
         for (var structure : gameMap.getSourceStructures()) {
             initializeStructure(arena, gameMap, structure, offset);
         }
+        log.info("Loaded structures for {}", fullPath);
 
         lifecycleManager.onMapLoaded(arena);
     }

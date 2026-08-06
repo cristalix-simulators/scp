@@ -165,10 +165,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         var particleService = new CosmeticsParticleService(cosmeticsService, messageService);
         cosmeticsService.registerHandler(CosmeticsType.AURA, new AuraCosmeticsHandler());
         cosmeticsService.registerHandler(CosmeticsType.PARTICLE, new ParticleCosmeticsHandler(particleService));
-        cosmeticsService.registerHandler(CosmeticsType.TAG, new TagCosmeticsHandler(
-                CoreApi.get().getService(ITabService.class),
-                CoreApi.get().getService(IChatService.class)
-        ));
+        cosmeticsService.registerHandler(CosmeticsType.TAG, new TagCosmeticsHandler(ITabService.get(), IChatService.get()));
 
         this.corpseService = new CorpseService(IPermissionService.get());
         this.mapItemService = new MapItemService(itemService, conditionService);
