@@ -10,6 +10,7 @@ import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
@@ -17,30 +18,39 @@ import dev.matswuuu.scp.role.RoleService;
 import dev.matswuuu.scp.util.MetadataKey;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.GameMode;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import ru.cristalix.core.GlobalSerializers;
+import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.display.messages.MovementInput;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.util.ProfileUtil;
 
 import java.util.List;
+import java.util.Set;
 import java.util.logging.SocketHandler;
 
 @Slf4j
 public class PlayerJoinArenaDataEventListener implements Listener {
 
+    private final GameService gameService;
     private final RoleService roleService;
     private final CosmeticsService cosmeticsService;
     private final RejoinService rejoinService;
     private final IPermissionService permissionService;
+    private final IDisplayService displayService = IDisplayService.get();
 
-    public PlayerJoinArenaDataEventListener(RoleService roleService,
+    public PlayerJoinArenaDataEventListener(GameService gameService,
+                                            RoleService roleService,
                                             CosmeticsService cosmeticsService,
                                             RejoinService rejoinService,
                                             IPermissionService permissionService) {
+        this.gameService = gameService;
         this.roleService = roleService;
         this.cosmeticsService = cosmeticsService;
         this.rejoinService = rejoinService;
@@ -81,11 +91,35 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         profile.setProperty(new ProfileProperty("group.priority", String.valueOf(priority)));
     }
 
+    private void freezePlayer(Player player) {
+        var playerProfile = player.getPlayerProfile();
+        if (playerProfile.hasProperty("teleportCause") || playerProfile.hasProperty("spectate")) return;
+
+        player.setGameMode(GameMode.ADVENTURE);
+        player.setAllowFlight(true);
+        player.setFlying(true);
+        player.setNoDamageTicks(Integer.MAX_VALUE);
+        player.setFlySpeed(0);
+
+        var movementInput = MovementInput.builder()
+                .allowForward(false)
+                .allowBackwards(false)
+                .allowLeft(false)
+                .allowRight(false)
+                .allowJumps(false)
+                .allowShift(false)
+                .allowSprint(false)
+                .build();
+        displayService.sendMovementInput(player.getUniqueId(), movementInput);
+    }
+
     @EventHandler
     public void onJoin(PlayerJoinArenaEvent event) {
         if (!(event.getArena() instanceof GameSCPArena arena)) return;
 
         var player = event.getPlayer();
+        freezePlayer(player);
+        gameService.updateLoadingState(arena, Set.of(player));
         var playerId = player.getUniqueId();
 
         Object gamePlayer = arena.addPlayer(player);

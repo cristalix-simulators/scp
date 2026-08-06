@@ -1,6 +1,8 @@
 package dev.matswuuu.scp.map;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.game.GameService;
+import dev.matswuuu.scp.game.LoadingState;
 import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.reborn.RebornService;
@@ -52,6 +54,8 @@ public class GameSCPMapService extends SCPMapService {
     ISocketClient socketClient;
     @Setter
     @NonFinal LifecycleManager lifecycleManager;
+    @Setter
+    @NonFinal GameService gameService;
 
     public GameSCPMapService(ObjectMapper objectMapper,
                              IMapService mapService,
@@ -149,6 +153,7 @@ public class GameSCPMapService extends SCPMapService {
         var worldPath = Bukkit.getWorldContainer().getAbsolutePath() + "/arena";
         var packet = new RequestLoadGameMapPackage(
                 arena.getId(), jsonMap, worldPath, targetPos);
+        gameService.setLoadingState((GameSCPArena) arena, LoadingState.LOADING_MAP);
         socketClient.write(NAMESPACE, packet);
     }
 

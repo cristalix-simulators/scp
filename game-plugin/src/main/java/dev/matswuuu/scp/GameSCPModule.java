@@ -1,6 +1,7 @@
 package dev.matswuuu.scp;
 
 import com.google.common.reflect.TypeToken;
+import dev.matswuuu.config.wada.world.LocationProvider;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.arena.SCPArenaCreator;
 import dev.matswuuu.scp.arena.command.ArenaTpAllCommand;
@@ -59,8 +60,11 @@ import dev.matswuuu.scp.role.scp.SCP939Manager;
 import dev.matswuuu.scp.role.scp.scp035.SCP035Manager;
 import dev.matswuuu.scp.util.MetadataKey;
 import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.wada.WadaAddons;
+import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import ru.cristalix.core.CoreApi;
@@ -129,6 +133,10 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     protected void registerBeans() {
         arenaController.setCreateHandler("SCP_NEW", new SCPArenaCreator(plugin, (GameSCPMapService) mapService, configModule.getMapConfig()));
 
+        LocationProvider locationProvider = _ -> Bukkit.getWorld(GameSCPArena.DEFAULT_WORLD).getSpawnLocation();
+        configModule.getWadaConfigModule().init(locationProvider, Wada.get());
+        configModule.getWadaAddonsConfigModule().init(WadaAddons.get());
+
         this.conditionService = new ConditionService();
         conditionService.registerValidator(new RoleConditionValidator());
         this.itemCooldownService = new ItemCooldownService();
@@ -143,7 +151,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 (GameSessionPlayerService) playerService,
                 messageService,
                 matchService,
-                configModule.getMapConfig(),
+                configModule.getGameConfig(),
                 IDisplayService.get()
         );
 
@@ -181,6 +189,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         gameService.setLifecycleManager(lifecycleManager);
 
         var scpMapService = (GameSCPMapService) mapService;
+        scpMapService.setGameService(gameService);
         scpMapService.setRebornService(rebornService);
         scpMapService.setLifecycleManager(lifecycleManager);
 
@@ -248,6 +257,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle((GameRoleService) roleService);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
+                gameService,
                 roleService,
                 cosmeticsService,
                 rejoinService,

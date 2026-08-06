@@ -3,6 +3,7 @@ package dev.matswuuu.scp.game;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.game.configuration.GameConfig;
 import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.match.GameMatchService;
@@ -51,7 +52,7 @@ public class GameService implements PlayerGameLifecycle {
     private final GameSessionPlayerService playerService;
     private final MessageService messageService;
     private final GameMatchService matchService;
-    private final ConfigSupplier<MapConfig> mapConfig;
+    private final ConfigSupplier<GameConfig> gameConfig;
     private final IDisplayService displayService;
     @Setter
     private LifecycleManager lifecycleManager;
@@ -60,13 +61,13 @@ public class GameService implements PlayerGameLifecycle {
                        GameSessionPlayerService playerService,
                        MessageService messageService,
                        GameMatchService matchService,
-                       ConfigSupplier<MapConfig> mapConfig,
+                       ConfigSupplier<GameConfig> gameConfig,
                        IDisplayService displayService) {
         this.roleService = roleService;
         this.playerService = playerService;
         this.messageService = messageService;
         this.matchService = matchService;
-        this.mapConfig = mapConfig;
+        this.gameConfig = gameConfig;
         this.displayService = displayService;
     }
 
@@ -79,30 +80,6 @@ public class GameService implements PlayerGameLifecycle {
         var context = arena.getContext();
         context.subscribe(PlayerDeathEvent.class, _ -> updateState(arena));
         context.subscribe(PlayerDeathEvent.class, EventPriority.MONITOR, this::onPlayerDeathGameMode);
-        context.subscribe(PlayerJoinEvent.class, this::onPlayerJoinGameMode);
-    }
-
-    private void onPlayerJoinGameMode(PlayerJoinEvent event) {
-        var player = event.getPlayer();
-        var playerProfile = player.getPlayerProfile();
-        if (playerProfile.hasProperty("teleportCause") || playerProfile.hasProperty("spectate")) return;
-
-        player.setGameMode(GameMode.ADVENTURE);
-        player.setAllowFlight(true);
-        player.setFlying(true);
-        player.setNoDamageTicks(Integer.MAX_VALUE);
-        player.setFlySpeed(0);
-
-        var movementInput = MovementInput.builder()
-                .allowForward(false)
-                .allowBackwards(false)
-                .allowLeft(false)
-                .allowRight(false)
-                .allowJumps(false)
-                .allowShift(false)
-                .allowSprint(false)
-                .build();
-        displayService.sendMovementInput(player.getUniqueId(), movementInput);
     }
 
     private void onPlayerDeathGameMode(PlayerDeathEvent event) {
@@ -150,7 +127,7 @@ public class GameService implements PlayerGameLifecycle {
             loadingManager.remove(players);
         } else {
             var progress = org.apache.commons.lang3.RandomUtils.nextDouble(0.2, 0.8);
-            loadingManager.show(players, mapConfig.get().getGame().getLoadingImageUrl());
+            loadingManager.show(players, gameConfig.get().getLoadingImageUrl());
             loadingManager.updateProgress(loadingState.getLocalizedText(), progress, players);
         }
     }
