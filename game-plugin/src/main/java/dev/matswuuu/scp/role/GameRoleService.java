@@ -1,33 +1,29 @@
 package dev.matswuuu.scp.role;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.chat.GameChatService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
-import dev.matswuuu.scp.plugin.map.structure.GameMap;
-import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
+import dev.matswuuu.scp.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.role.configuration.Model;
-import dev.matswuuu.scp.plugin.role.configuration.RoleConfiguration;
+import dev.matswuuu.scp.role.configuration.Model;
+import dev.matswuuu.scp.role.configuration.RoleConfig;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.item.configuration.GameItem;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.role.RoleService;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
+import dev.matswuuu.scp.item.config.GameItem;
+import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.util.NBTUtils;
+import dev.matswuuu.scp.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
-import org.springframework.core.Ordered;
-import org.springframework.stereotype.Service;
 import ru.cristalix.core.datasync.EntityDataParameters;
 import ru.cristalix.core.display.IDisplayService;
 
 import java.util.*;
 
-@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameRoleService extends RoleService implements PlayerGameLifecycle {
@@ -37,17 +33,17 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
     IDisplayService displayService;
     List<RoleSpawnLocationProvider> spawnLocationProviders;
 
-    public GameRoleService(RoleConfiguration roleConfiguration,
+    public GameRoleService(ConfigSupplier<RoleConfig> roleConfig,
                            ItemService itemService,
                            GameChatService chatService,
                            IDisplayService displayService,
                            List<RoleSpawnLocationProvider> spawnLocationProviders) {
-        super(roleConfiguration);
+        super(roleConfig);
         this.itemService = itemService;
         this.chatService = chatService;
         this.displayService = displayService;
         this.spawnLocationProviders = spawnLocationProviders.stream()
-                .sorted(Comparator.comparingInt(Ordered::getOrder))
+                .sorted(Comparator.comparingInt(RoleSpawnLocationProvider::getOrder))
                 .toList();
     }
 
@@ -119,7 +115,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         var totalPlayers = scpPlayers.size();
 
         var roleLimits = new HashMap<String, Double>();
-        for (var possibleRole : roleConfiguration.getPossibleRoles()) {
+        for (var possibleRole : roleConfig.get().getPossibleRoles()) {
             var limit = Math.ceil(possibleRole.percent() * totalPlayers);
             for (var role : possibleRole.roles()) {
                 roleLimits.put(role, limit);
@@ -183,7 +179,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
     @Override
     public void onPlayerJoin(SCPSessionPlayer player, GameSCPArena arena) {
-        var players = arena.<SCPSessionPlayer>getArenaPlayers();
+        var players = arena.<SCPSessionPlayer>getSCPPlayers();
         assignRoles(players);
     }
 

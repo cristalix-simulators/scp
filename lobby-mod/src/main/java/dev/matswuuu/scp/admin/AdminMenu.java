@@ -1,6 +1,8 @@
 package dev.matswuuu.scp.admin;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.ButtonColor;
@@ -79,6 +81,17 @@ public class AdminMenu extends GuiScreenResize<VerticalLayout> {
                 .addChild(mainLayout);
         setOpenAnimation(true);
         setCloseAnimation(true);
+    }
+
+    public static void init() {
+        MessageService.registerListener(
+                AdminPanelOpenPayload.class, SCPChannel.ADMIN_PANEL_OPEN,
+                payload -> {
+                    if (Enginex.getCurrentScreen() != null) return;
+                    val dataList = payload.getPlayerDataList();
+                    new AdminMenu(dataList).open();
+                }
+        );
     }
 
     private void selectPlayer(int index) {

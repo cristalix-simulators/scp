@@ -2,12 +2,9 @@ package dev.matswuuu.scp.condition;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.condition.RoleCondition;
-import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
 
-@Component
 public class RoleConditionValidator implements ConditionValidator<RoleCondition> {
 
     @Override
@@ -21,7 +18,7 @@ public class RoleConditionValidator implements ConditionValidator<RoleCondition>
         var present = condition.isPresent();
 
         var roles = new HashSet<String>();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var role = scpPlayer.getRole();
             roles.add(role.getName());
         }

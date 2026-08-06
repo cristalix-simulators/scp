@@ -1,38 +1,34 @@
 package dev.matswuuu.scp.map.warhead;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
-import dev.matswuuu.scp.plugin.damage.DamageService;
-import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadActivationStructure;
-import dev.matswuuu.scp.plugin.map.structure.warhead.WarheadDetonationStructure;
-import dev.matswuuu.scp.map.warhead.configuration.WarheadConfiguration;
+import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.map.config.MapConfig;
+import dev.matswuuu.scp.map.structure.warhead.WarheadActivationStructure;
+import dev.matswuuu.scp.map.structure.warhead.WarheadDetonationStructure;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.sprukkit.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.util.I18n;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.world.WorldPoint;
+import ru.cristalix.core.i18n.I18n;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 
-@Service
 @Slf4j
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class WarheadService implements GameLifecycle {
 
     private static final String ESCAPE_POINT = "scp-343-escape";
 
-    DamageService damageService;
-    GameWorldService gameWorldService;
-    WarheadConfiguration warheadConfiguration;
-    Wada wada;
+    private final DamageService damageService;
+    private final ConfigSupplier<MapConfig> mapConfig;
+
+    public WarheadService(DamageService damageService, ConfigSupplier<MapConfig> mapConfig) {
+        this.damageService = damageService;
+        this.mapConfig = mapConfig;
+    }
 
     private boolean canInteract(SCPSessionPlayer scpPlayer) {
         return GameUtil.isHumanOr(scpPlayer, "scp-035", "scp-343");
@@ -45,7 +41,7 @@ public class WarheadService implements GameLifecycle {
         arena.setActivatedWarhead(true);
 
         var gameMap = arena.getGameMap();
-        var worldTextManger = wada.getWorldTextManager();
+        var worldTextManger = Wada.get().getWorldTextManager();
 
         for (var structure : gameMap.getStructures(WarheadActivationStructure.class)) {
             worldTextManger.setText(structure.getWorldText(), SCPi18n.SCP_GAME_MAP_WARHEAD_ENABLED);
@@ -60,15 +56,15 @@ public class WarheadService implements GameLifecycle {
 
         log.info("Detonating warhead for arena {}", arena.getData().getId());
 
-        var killingZones = warheadConfiguration.getKillingZones();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        var killingZones = mapConfig.get().getWarhead().getKillingZones();
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var structure = scpPlayer.getCurrentStructure();
             if (structure == null || !killingZones.contains(structure.getScheme().getZone())) continue;
 
             var player = scpPlayer.getPlayer();
             if (scpPlayer.getRole().getName().equals("scp-343")) {
-                var escapeLoc = gameWorldService.getUniquePointLocation(ESCAPE_POINT);
-                player.teleport(escapeLoc);
+                WorldPoint escapePoint = arena.getMap().requirePoint(ESCAPE_POINT);
+                player.teleport(escapePoint.getAdjustedLocation());
                 continue;
             }
 
@@ -83,12 +79,12 @@ public class WarheadService implements GameLifecycle {
         if (arena.getWarheadDetonation() > 0) return;
 
         var detonationTime = System.currentTimeMillis() +
-                warheadConfiguration.getDetonationDuration().toMillis();
+                mapConfig.get().getWarhead().getDetonationDuration().toMillis();
         arena.setWarheadDetonation(detonationTime);
 
         var gameMap = arena.getGameMap();
         var structures = gameMap.getStructures(WarheadDetonationStructure.class);
-        var worldTextManger = wada.getWorldTextManager();
+        var worldTextManger = Wada.get().getWorldTextManager();
 
         arena.getContext().every(20, task -> {
             var current = System.currentTimeMillis();
@@ -109,7 +105,7 @@ public class WarheadService implements GameLifecycle {
     @Override
     public void initialize(GameSCPArena arena) {
         var gameMap = arena.getGameMap();
-        var worldTextManger = wada.getWorldTextManager();
+        var worldTextManger = Wada.get().getWorldTextManager();
 
         var activationStructures = gameMap.getStructures(WarheadActivationStructure.class);
         for (var structure : activationStructures) {
@@ -121,7 +117,7 @@ public class WarheadService implements GameLifecycle {
                     .renderDistance(32)
                     .scale(1.4)
                     .onPlayerInteract((player, _, _) ->
-                            activateWarhead(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
+                            activateWarhead(player.getBungeePlayer(), (GameSCPArena) structure.getArena()))
                     .build();
             structure.setWorldText(worldText);
             worldTextManger.add(worldText);
@@ -137,7 +133,7 @@ public class WarheadService implements GameLifecycle {
                     .renderDistance(32)
                     .scale(1.4)
                     .onPlayerInteract((player, _, _) ->
-                            prepareDetonation(GamePlayerUtil.getGamePlayer(player), (GameSCPArena) structure.getArena()))
+                            prepareDetonation(player.getBungeePlayer(), (GameSCPArena) structure.getArena()))
                     .build();
             structure.setWorldText(worldText);
             worldTextManger.add(worldText);

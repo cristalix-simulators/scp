@@ -1,13 +1,14 @@
 package dev.matswuuu.scp.item.camouflage;
 
 import com.google.gson.annotations.Expose;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionChoosePayload;
+import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionMenuPayload;
+import dev.matswuuu.scp.item.menu.ItemSelectMenu;
+import dev.matswuuu.scp.item.menu.payload.ItemSelectMenuOpenPayload;
 import dev.matswuuu.scp.role.RoleData;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.util.JsonUtils;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -53,6 +54,17 @@ public class CamouflageRoleSelectionMenu extends GuiScreenResize<CarvedRectangle
                 .setSize(roleScroll.getSize().add(new V3(28 + 14, 28)))
                 .setColor(Palette.GREY_DARK_62)
                 .addChild(roleScroll);
+    }
+
+    public static void init() {
+        MessageService.registerListener(
+                CamouflageSelectionMenuPayload.class, SCPChannel.CAMOUFLAGE_SELECTION_OPEN,
+                payload -> {
+                    if (Enginex.getCurrentScreen() != null) return;
+                    val menu = new CamouflageRoleSelectionMenu(payload.getRoles());
+                    menu.open();
+                }
+        );
     }
 
     private Button getRoleElement(RoleData role) {

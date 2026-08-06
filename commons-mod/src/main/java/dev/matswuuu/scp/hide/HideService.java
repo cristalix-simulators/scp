@@ -1,19 +1,16 @@
 package dev.matswuuu.scp.hide;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.event.render.EntityRender;
 import gg.cristalix.enginex.Enginex;
 import lombok.val;
 
-@Component
-public class HideService implements Manager {
+public class HideService implements Bean {
 
     @Override
-    public void registerEvents(EventManager eventManager) {
+    public void init() {
         Enginex.registerEvent(EntityRender.class, event -> {
             val entity = event.getEntity();
             if (!(entity instanceof EntityPlayer)) return;

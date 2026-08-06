@@ -1,30 +1,43 @@
 package dev.matswuuu.scp.player;
 
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
+import dev.matswuuu.scp.util.Animation;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.bukkit.entity.Player;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.player.PlayerAnimationEvent;
+import org.bukkit.event.player.PlayerAnimationType;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class AnimationService {
+public class AnimationService implements GameLifecycle {
 
     private static final String NBT = "animation";
 
     Map<Player, Long> animations = new ConcurrentHashMap<>();
 
-    @BukkitScheduled(fixedRate = 100)
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.subscribe(PlayerAnimationEvent.class, this::onAnimation);
+        context.every(20, _ -> update());
+    }
+
+    private void onAnimation(PlayerAnimationEvent event) {
+        if (event.getAnimationType() != PlayerAnimationType.ARM_SWING) return;
+
+        var player = event.getPlayer();
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        play(scpPlayer, Animation.ATTACK);
+    }
+
     public void update() {
         long current = System.currentTimeMillis();
         animations.entrySet().removeIf(e -> {

@@ -3,26 +3,28 @@ package dev.matswuuu.scp.map.item.container;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
-import dev.matswuuu.scp.plugin.map.structure.ContainerStructure;
+import dev.matswuuu.scp.map.structure.ContainerStructure;
 import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
-import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.util.CollectionRandomUtils;
+import dev.matswuuu.scp.util.NBTUtils;
 import gg.cristalix.wada.common.item.ItemBuilder;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.stereotype.Service;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class ContainerService implements GameLifecycle {
@@ -81,6 +83,20 @@ public class ContainerService implements GameLifecycle {
                 spawnContainer(container, item);
             }
         }
+    }
+
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
+
+        var block = event.getClickedBlock();
+        if (block == null) return;
+
+        var player = event.getPlayer();
+        if (player.getGameMode() == GameMode.SPECTATOR) return;
+
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        handleInteract(scpPlayer, block);
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block) {

@@ -7,25 +7,20 @@ import dev.matswuuu.scp.corpse.CorpseService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.GameRoleService;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.util.HudUtil;
 import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP049Manager implements PlayerGameLifecycle {
@@ -39,8 +34,6 @@ public class SCP049Manager implements PlayerGameLifecycle {
     CorpseService corpseService;
     GameRoleService roleService;
 
-    @Async
-    @Scheduled(fixedRate = 500)
     public void update() {
         var current = System.currentTimeMillis();
         revivingCorpses.entrySet().removeIf(e -> {
@@ -71,8 +64,10 @@ public class SCP049Manager implements PlayerGameLifecycle {
 
     private void revive(CorpseData corpse) {
         corpseService.removeCorpse(corpse);
-        var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(corpse.getOwnerId());
-        if (targetPlayer == null) return;
+
+        var player = Bukkit.getPlayer(corpse.getOwnerId());
+        if (player == null) return;
+        SCPSessionPlayer targetPlayer = player.getBungeePlayer();
 
         targetPlayer.getStateMap().clear();
         var revivalCount = targetPlayer.getRevivalCount();
@@ -80,6 +75,12 @@ public class SCP049Manager implements PlayerGameLifecycle {
         targetPlayer.setRole(role);
         roleService.initializePlayerRole(targetPlayer);
         corpseService.reviveCorpse(corpse);
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(PlayerFlexibleNpcInteractEvent.class, this::onPlayerRightClickNpc);
     }
 
     @Override
@@ -95,13 +96,14 @@ public class SCP049Manager implements PlayerGameLifecycle {
         revivingCorpses.remove(playerId);
     }
 
-    @GenericEventHandler
-    public void onPlayerRightClickNpc(PlayerFlexibleNpcInteractEvent event) {
+    private void onPlayerRightClickNpc(PlayerFlexibleNpcInteractEvent event) {
         var npc = event.getNpc();
         if (!npc.getBoolean("corpse")) return;
 
         var player = event.getPlayer();
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        if (player == null) return;
+        SCPSessionPlayer scpPlayer = player.getBungeePlayer();
+
         if (!scpPlayer.getRole().getName().equals(SCP_049)) return;
 
         var targetId = npc.getUUID("playerId");

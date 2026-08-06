@@ -3,7 +3,6 @@ package dev.matswuuu.scp.match;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -49,14 +48,13 @@ public class ActiveMatchElement extends VerticalLayout {
                 .setSize(new V3(326, 8 + titleText.getSize().getY() + 8))
                 .addChild(titleText, playtimeText);
 
-        val image = new Image()
+        val image = new Image(schemeData.getPreviewImagePath())
                 .setCarveSize(4)
                 .setCarveCorners(true, true, false, false)
                 .setOutline(2)
                 .setOutlineColor(Palette.GRAY_28)
                 .setSize(new V3(326, 118))
                 .addChild(titleCarved);
-        ImageUtil.setTexture(image, schemeData.getPreviewImagePath());
 
         val groupMap = matchData.getGroupMap();
         val groupLayout = new HorizontalLayout()

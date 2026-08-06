@@ -1,9 +1,0 @@
-scp:
-  role:
-    scp035:
-      marker-duration: 2m
-      markers:
-        red:
-          - hard-scp096
-        blue:
-          - hard-armory-0

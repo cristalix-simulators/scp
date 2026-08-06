@@ -1,42 +1,65 @@
 package dev.matswuuu.scp.chat;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.chat.configuration.ChatProperties;
+import dev.matswuuu.scp.chat.config.ChatConfig;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.chat.ChatType;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.util.HudUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.multichat.data.ChatData;
+import gg.cristalix.wada.component.multichat.event.PlayerMultiChatEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.entity.Player;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.EventPriority;
+import ru.cristalix.core.event.EventContext;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-@EnableConfigurationProperties(ChatProperties.class)
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GameChatService implements GameLifecycle {
 
-    SprukkitArenaController<SprukkitArena> arenaController;
-    Wada wada;
-    ChatProperties chatProperties;
+    IArenaController<IArena> arenaController;
+    ConfigSupplier<ChatConfig> chatConfig;
 
     @Override
     public void preinitialize(GameSCPArena arena) {
-        var multiChatManager = wada.getMultiChatManager();
+        EventContext context = arena.getContext();
+        context.subscribe(PlayerMultiChatEvent.class, EventPriority.MONITOR, event -> {
+            if (event.isCancelled()) return;
+
+            var player = event.getPlayer();
+            SCPSessionPlayer scpPlayer = player.getBungeePlayer();
+            if (!scpPlayer.isAlive()) {
+                event.setCancelled(true);
+                return;
+            }
+
+            var chatData = event.getChatData();
+            var chatType = ChatType.valueOf(chatData.getTag());
+
+            var role = scpPlayer.getMetadata(SCPNBT.CAMOUFLAGE_ROLE, scpPlayer.getRole());
+            var message = formatMessage(role, event.getOriginalMessage(), chatType);
+            event.setOriginalMessage(message);
+
+            var recipients = getRecipients(player, event.getRecipients(), chatType);
+            event.setRecipients(recipients);
+
+            verifyDistance(player, recipients, chatType);
+        });
+
+        var multiChatManager = Wada.get().getMultiChatManager();
         var chatMap = arena.getChats();
 
         for (var chatType : ChatType.values()) {
@@ -53,7 +76,7 @@ public class GameChatService implements GameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        var multiChatManager = wada.getMultiChatManager();
+        var multiChatManager = Wada.get().getMultiChatManager();
         var chatMap = arena.getChats();
         multiChatManager.removeChats(chatMap.values().toArray(ChatData[]::new));
     }
@@ -68,13 +91,13 @@ public class GameChatService implements GameLifecycle {
                 .map(chatType -> arena.getChats().get(chatType).getChatId())
                 .toArray(UUID[]::new);
 
-        var multiChatManager = wada.getMultiChatManager();
+        var multiChatManager = Wada.get().getMultiChatManager();
         multiChatManager.removeAll(player);
         multiChatManager.addPlayerToChats(player, chats);
     }
 
     public int getMaxDistance(ChatType chatType) {
-        return chatProperties.getMaxDistance().get(chatType);
+        return chatConfig.get().getMaxDistance().get(chatType);
     }
 
     public CompletableFuture<BaseComponent[]> formatMessage(Role role,

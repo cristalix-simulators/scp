@@ -1,8 +1,0 @@
-scp:
-  warhead:
-    auto-start-time: 16m
-    detonation-duration: 2m
-    killing-zones:
-      - light
-      - hard
-      - office

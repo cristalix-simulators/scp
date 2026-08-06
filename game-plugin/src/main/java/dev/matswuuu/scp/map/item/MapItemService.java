@@ -3,29 +3,30 @@ package dev.matswuuu.scp.map.item;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.condition.ConditionService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
-import dev.matswuuu.scp.plugin.map.scheme.MapItem;
-import dev.matswuuu.scp.plugin.map.structure.GameMap;
-import dev.matswuuu.scp.plugin.map.structure.MapStructure;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
+import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.item.service.ItemService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang3.RandomUtils;
-import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
-import java.util.Set;
-
-@Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class MapItemService implements GameLifecycle {
 
-    ItemService itemService;
-    ConditionService conditionService;
+    private final ItemService itemService;
+    private final ConditionService conditionService;
+
+    public MapItemService(ItemService itemService,
+                          ConditionService conditionService) {
+        this.itemService = itemService;
+        this.conditionService = conditionService;
+    }
 
     @Override
     public void preinitialize(GameSCPArena arena) {
+        spawnItems(arena);
+    }
+
+    public void spawnItems(GameSCPArena arena) {
         var map = arena.getGameMap();
         for (var structure : map.getStructures()) {
             spawnItems(structure);

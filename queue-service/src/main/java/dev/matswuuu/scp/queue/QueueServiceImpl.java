@@ -25,7 +25,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
-@RequiredArgsConstructor
 public class QueueServiceImpl implements QueueService {
 
     private final Map<String, QueueData> queueMap = new HashMap<>();
@@ -33,6 +32,16 @@ public class QueueServiceImpl implements QueueService {
     private final IRealmService realmService;
     private final ITransferService transferService;
     private final IMultiArenaService arenaService;
+
+    public QueueServiceImpl(ISocketClient socketClient,
+                            IRealmService realmService,
+                            ITransferService transferService,
+                            IMultiArenaService arenaService) {
+        this.socketClient = socketClient;
+        this.realmService = realmService;
+        this.transferService = transferService;
+        this.arenaService = arenaService;
+    }
 
     public void init() {
         realmService.forceUpdate();

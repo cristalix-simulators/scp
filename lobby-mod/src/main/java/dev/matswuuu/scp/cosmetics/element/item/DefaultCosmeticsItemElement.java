@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.cosmetics.element.item;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.CosmeticsItem;
 import dev.matswuuu.scp.cosmetics.CosmeticsType;
@@ -7,7 +8,6 @@ import dev.matswuuu.scp.cosmetics.Currency;
 import dev.matswuuu.scp.cosmetics.configuration.CosmeticsProperties;
 import dev.matswuuu.scp.cosmetics.payload.RemoveCosmeticsPayload;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.element.AbstractElement;

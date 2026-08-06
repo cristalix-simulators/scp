@@ -1,36 +1,34 @@
 package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.player.SessionPlayerService;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.stereotype.Service;
-import org.springframework.util.Assert;
+import org.apache.commons.lang3.Validate;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
 import ru.cristalix.core.tab.ITabService;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class GameSessionPlayerService implements SessionPlayerService {
 
-    SprukkitArenaController<SprukkitArena> arenaController;
+    IArenaController<IArena> arenaController;
     ITabService tabService;
     Wada wada;
 
     @Override
     public SCPPlayer getSessionPlayer(UUID playerId) {
-        var arena = arenaController.getArenaByPlayer(playerId);
-        return arena == null ? null : arena.getArenaPlayer(playerId);
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(playerId);
+        return arena == null
+                ? null : arena.getPlayersMap().get(playerId).getBungeePlayer();
     }
 
     private boolean isEnemy(SCPPlayer player, SCPPlayer target) {
@@ -59,31 +57,31 @@ public class GameSessionPlayerService implements SessionPlayerService {
 
     @Override
     public void updateTagsFor(SCPPlayer viewer) {
-        var arena = arenaController.getArenaByPlayer(viewer.getId());
-        Assert.notNull(arena, "Arena not found");
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(viewer.getId());
+        Validate.notNull(arena, "Arena not found");
 
-        for (var target : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var target : arena.getSCPPlayers()) {
             updateTag(viewer, target);
         }
     }
 
     @Override
     public void updateTagsOf(SCPPlayer target) {
-        var arena = arenaController.getArenaByPlayer(target.getId());
-        Assert.notNull(arena, "Arena not found");
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(target.getId());
+        Validate.notNull(arena, "Arena not found");
 
-        for (var viewer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var viewer : arena.getSCPPlayers()) {
             updateTag(viewer, target);
         }
     }
 
     @Override
     public void setNameTags(SCPPlayer scpPlayer, List<String> tags) {
-        var arena = arenaController.getArenaByPlayer(scpPlayer.getId());
-        Assert.notNull(arena, "Arena not found");
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
+        Validate.notNull(arena, "Arena not found");
 
         scpPlayer.setTags(tags);
-        for (var viewerPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var viewerPlayer : arena.getSCPPlayers()) {
             updateTag(viewerPlayer, scpPlayer);
         }
     }

@@ -5,8 +5,10 @@ import dev.matswuuu.scp.map.WorldButton;
 import dev.matswuuu.scp.map.WorldObject;
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.SCP914State;
+import dev.matswuuu.scp.map.scp914.payload.SCP914SetModePayload;
+import dev.matswuuu.scp.map.scp914.payload.SCP914StartPayload;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.message.MessageService;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Text;
@@ -43,13 +45,13 @@ public class SCP914StructureControlElement extends VerticalLayout implements Wor
                 .setSize(new V3(20, 16));
         downgradeButton.registerEvent(ButtonRightActionEvent.class, event -> {
             setMode(SCP914Mode.DOWNGRADE);
-            ModTransferManager.get().send(SCPChannel.SCP_914_SET_MODE, id, SCP914Mode.DOWNGRADE.name());
+            MessageService.get().sendJson(SCPChannel.SCP_914_SET_MODE, new SCP914SetModePayload(id, SCP914Mode.DOWNGRADE.name()));
         });
         this.upgradeButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_UPGRADE)
                 .setSize(new V3(20, 16));
         upgradeButton.registerEvent(ButtonRightActionEvent.class, event -> {
             setMode(SCP914Mode.UPGRADE);
-            ModTransferManager.get().send(SCPChannel.SCP_914_SET_MODE, id, SCP914Mode.UPGRADE.name());
+            MessageService.get().sendJson(SCPChannel.SCP_914_SET_MODE, new SCP914SetModePayload(id, SCP914Mode.UPGRADE.name()));
         });
         this.modeText = new Text()
                 .setLineHeight(16)
@@ -66,7 +68,8 @@ public class SCP914StructureControlElement extends VerticalLayout implements Wor
         startButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_START)
                 .setSize(new V3(48, 12));
         startButton.registerEvent(ButtonRightActionEvent.class, event ->
-                ModTransferManager.get().send(SCPChannel.SCP_914_START, id));
+                MessageService.get().sendJson(SCPChannel.SCP_914_START, new SCP914StartPayload(id))
+        );
 
         setMode(SCP914Mode.UPGRADE);
         setPos(pos.add(0, 0.5, 0), rotation);

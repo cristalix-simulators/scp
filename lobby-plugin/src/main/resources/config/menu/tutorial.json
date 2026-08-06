@@ -1,0 +1,63 @@
+{
+  "wada": {
+    "npc": {
+      "npcs": [
+        {
+          "location": "tutorial-npc",
+          "customName": "scp.tutorial-npc.localized-name",
+          "skin": {
+            "url": "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          },
+          "lookAtPlayer": true,
+          "metadata": {
+            "tutorialMenu": true
+          }
+        }
+      ]
+    }
+  },
+  "wadaAddons": {
+    "menu": {
+      "tutorial": {
+        "settings": {
+          "sections": [
+            {
+              "sectionName": "1",
+              "sectionDescription": "1",
+              "topics": [
+                {
+                  "id": "1",
+                  "title": "1",
+                  "pages": [
+                    {
+                      "image": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png",
+                      "text": "text"
+                    },
+                    {
+                      "image": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png",
+                      "text": "text"
+                    }
+                  ]
+                },
+                {
+                  "id": "2",
+                  "title": "1",
+                  "pages": [
+                    {
+                      "image": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png",
+                      "text": "text"
+                    },
+                    {
+                      "image": "https://storage.c7x.dev/matswuuu/beeswarm/v3.0.0/resources/textures/gui/glossary/amulet-icon.png",
+                      "text": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

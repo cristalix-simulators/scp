@@ -1,19 +1,20 @@
 package dev.matswuuu.scp.corpse;
 
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
 import gg.cristalix.wada.component.flexiblenpc.data.NpcState;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.p13n.IP13nService;
 import ru.cristalix.core.permissions.IPermissionService;
 
@@ -21,9 +22,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class CorpseService {
@@ -36,12 +35,11 @@ public class CorpseService {
     );
 
     Map<UUID, CorpseData> corpseMap = new HashMap<>();
-    SchedulerService schedulerService;
+    Plugin plugin;
     IPermissionService permissionService;
     IP13nService p13nService;
     Wada wada;
 
-    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void clear() {
         var current = System.currentTimeMillis();
         corpseMap.entrySet().removeIf(e -> {
@@ -104,8 +102,8 @@ public class CorpseService {
     }
 
     public void reviveCorpse(CorpseData corpse) {
-        schedulerService.runTask(() -> {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(corpse.getOwnerId());
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            var scpPlayer = Bukkit.getPlayer(corpse.getOwnerId()).<SCPSessionPlayer>getBungeePlayer();
 
             var revivalCount = scpPlayer.getRevivalCount();
             scpPlayer.setRevivalCount(revivalCount + 1);
@@ -115,6 +113,32 @@ public class CorpseService {
             player.setGameMode(GameMode.ADVENTURE);
             player.teleport(corpse.getNpc().getLocation().clone().add(0, 1, 0));
         });
+    }
+
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        removeCorpse(event.getPlayer());
+    }
+
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        var player = event.getEntity();
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        if (!scpPlayer.getRole().isSpawnCorpse()) return;
+
+        var killer = player.getKiller();
+        var original = player.getLocation().clone();
+        var location = original.clone();
+        while (location.getBlock().getType().isSolid()) {
+            location = location.subtract(0, 0.15, 0);
+            if (location.getY() == 0) {
+                location = original.clone();
+                break;
+            }
+        }
+
+        location = location.subtract(0, 1, 0);
+        location.setYaw(original.getYaw() + RandomUtils.nextFloat(0, 70) - 35);
+        location.setPitch(RandomUtils.nextFloat(25, 75));
+        spawnCorpse(scpPlayer, killer == null ? null : killer.getUniqueId(), location);
     }
 
 }

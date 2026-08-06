@@ -1,0 +1,40 @@
+package dev.matswuuu.scp.config;
+
+import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.config.ConfigurationService;
+import dev.matswuuu.scp.database.MongoConfig;
+import dev.matswuuu.scp.leaderboard.LeaderboardConfig;
+import dev.matswuuu.scp.target.configuration.TargetEntityConfig;
+import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.sprukkit.multiarena.configuration.LobbyConfig;
+import lombok.Getter;
+import tools.jackson.databind.ObjectMapper;
+
+public class LobbyConfigModule extends ConfigModule {
+
+    @Getter
+    private ConfigSupplier<MongoConfig> mongoConfig;
+    @Getter
+    private ConfigSupplier<LeaderboardConfig> leaderboardConfig;
+    @Getter
+    private ConfigSupplier<TargetEntityConfig> targetEntityConfig;
+    @Getter
+    private ConfigSupplier<LobbyConfig> lobbyConfig;
+    @Getter
+    private ConfigSupplier<MultiArenaConfig> arenaConfig;
+
+    public LobbyConfigModule(ObjectMapper objectMapper) {
+        super(objectMapper);
+    }
+
+    @Override
+    protected void registerConfigs(ConfigurationService service) {
+        super.registerConfigs(service);
+        this.mongoConfig = service.registerConfig(MongoConfig.class, "scp.database.mongo");
+        this.leaderboardConfig = service.registerConfig(LeaderboardConfig.class, "scp.leaderboard");
+        this.targetEntityConfig = service.registerConfig(TargetEntityConfig.class, "scp.target");
+        this.lobbyConfig = service.registerConfig(LobbyConfig.class, "scp.lobby");
+        this.arenaConfig = service.registerConfig(MultiArenaConfig.class, "scp.arena");
+    }
+
+}

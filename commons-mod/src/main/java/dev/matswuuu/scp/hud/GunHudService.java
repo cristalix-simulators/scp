@@ -1,9 +1,8 @@
 package dev.matswuuu.scp.hud;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.module.Manager;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
@@ -17,9 +16,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GunHudService implements Manager {
+public class GunHudService implements Bean {
 
     VerticalLayout bulletsLayout = new VerticalLayout();
 
@@ -44,7 +42,7 @@ public class GunHudService implements Manager {
     }
 
     @Override
-    public void initialize() {
+    public void init() {
         val bulletsText = new Text();
 
         bulletsLayout.setInset(12)

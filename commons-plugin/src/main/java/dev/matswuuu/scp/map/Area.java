@@ -1,0 +1,32 @@
+package dev.matswuuu.scp.map;
+
+import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.util.WorldUtil;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.util.Vector;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Data
+public class Area {
+
+    Vector pos1;
+    Vector pos2;
+
+    public Vector getPos1(MapStructure<?> structure) {
+        var pivot = structure.getScheme().getPivot();
+        var structurePos = structure.getPos();
+        var structureFace = structure.getFace();
+        return WorldUtil.rotateXZ(pos1, pivot, structureFace).add(structurePos.clone());
+    }
+
+    public Vector getPos2(MapStructure<?> structure) {
+        var pivot = structure.getScheme().getPivot();
+        var structurePos = structure.getPos();
+        var structureFace = structure.getFace();
+        return WorldUtil.rotateXZ(pos2, pivot, structureFace).add(structurePos.clone());
+    }
+
+
+}

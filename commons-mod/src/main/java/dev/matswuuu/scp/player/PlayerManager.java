@@ -1,11 +1,9 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.message.MessageService;
 import dev.xdark.clientapi.event.block.BlockRightClick;
 import dev.xdark.clientapi.event.entity.PlayerJump;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
@@ -14,33 +12,33 @@ import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.event.render.RecipeBookRender;
 import dev.xdark.clientapi.settings.KeyBinding;
 import dev.xdark.clientapi.util.ActionResult;
-import gg.cristalix.enginex.animation.Animation;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.transfer.ModTransfer;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import gg.cristalix.enginex.Enginex;
 import lombok.val;
 
 import java.util.Arrays;
 import java.util.List;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class PlayerManager implements Manager {
+public class PlayerManager implements Bean {
 
     private static final List<Integer> DISABLED_SLOTS = Arrays.asList(0, 1, 2, 3, 4, 45);
 
     long unconfusedTime;
 
     @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                SCPChannel.PLAYER_CONFUSE,
-                long.class, duration -> setConfused(System.currentTimeMillis() + duration)
-        );
-    }
+    public void init() {
+        ModTransfer.registerChannel(SCPChannel.PLAYER_CONFUSE, data -> {
+            val duration = data.readLong();
+            setConfused(System.currentTimeMillis() + duration);
+        });
+        ModTransfer.registerChannel(SCPChannel.FLASH_GRENADE_EXPLODE, data -> {
+            val displayTime = data.readLong() * 1_000;
+            setConfused(System.currentTimeMillis() + displayTime);
+        });
 
-    @Override
-    public void registerEvents(EventManager eventManager) {
         Enginex.registerEvent(GameTickPre.class, event -> {
             if (System.currentTimeMillis() > unconfusedTime) unconfusedTime = 0;
         });

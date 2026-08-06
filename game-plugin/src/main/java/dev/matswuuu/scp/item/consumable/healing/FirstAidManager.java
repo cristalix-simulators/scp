@@ -2,30 +2,30 @@ package dev.matswuuu.scp.item.consumable.healing;
 
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.corpse.CorpseData;
 import dev.matswuuu.scp.corpse.CorpseService;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.util.HudUtil;
+import dev.matswuuu.scp.util.ItemUtil;
 import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
+import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class FirstAidManager {
+public class FirstAidManager implements GameLifecycle {
 
     private static final String FIRST_AID = "first-aid";
     private static final Duration REVIVE_DURATION = Duration.ofSeconds(4);
@@ -34,8 +34,6 @@ public class FirstAidManager {
     Map<UUID, CorpseData> revivingCorpses = new HashMap<>();
     CorpseService corpseService;
 
-    @Async
-    @Scheduled(fixedRate = 500)
     public void update() {
         var current = System.currentTimeMillis();
         revivingCorpses.entrySet().removeIf(e -> {
@@ -55,7 +53,7 @@ public class FirstAidManager {
             }
 
             if (corpse.getRevivalTime() + REVIVE_DURATION.toMillis() < current) {
-                var rescuerPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(rescuer);
+                var rescuerPlayer = rescuer.<SCPSessionPlayer>getBungeePlayer();
                 revive(rescuerPlayer, corpse);
                 HudUtil.remove(rescuer, FIRST_AID);
                 return true;
@@ -67,8 +65,9 @@ public class FirstAidManager {
 
     private void revive(SCPSessionPlayer rescuerPlayer, CorpseData corpse) {
         corpseService.removeCorpse(corpse);
-        var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(corpse.getOwnerId());
-        if (targetPlayer == null) return;
+        var bukkitTarget = Bukkit.getPlayer(corpse.getOwnerId());
+        if (bukkitTarget == null) return;
+        var targetPlayer = bukkitTarget.<SCPSessionPlayer>getBungeePlayer();
 
         targetPlayer.setHealth(REVIVE_HEALTH);
         corpseService.reviveCorpse(corpse);
@@ -81,7 +80,7 @@ public class FirstAidManager {
     public void revive(SCPSessionPlayer scpPlayer, FlexibleNPC npc) {
         var targetId = npc.getUUID("playerId");
         var corpse = corpseService.getCorpse(targetId);
-        var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(targetId);
+        var targetPlayer = Bukkit.getPlayer(targetId).<SCPSessionPlayer>getBungeePlayer();
         if (targetPlayer.getRevivalCount() > 0) return;
 
         var player = scpPlayer.getPlayer();
@@ -89,8 +88,9 @@ public class FirstAidManager {
 
         if (!scpPlayer.getRole().getGroup().equals(targetPlayer.getRole().getGroup())) return;
 
-        var killer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(corpse.getKiller());
-        if (killer != null && killer.getRole().getGroup().equals(GameClass.SCP)) return;
+        var killerId = corpse.getKiller();
+        var killer = killerId == null ? null : Bukkit.getPlayer(killerId);
+        if (killer != null && killer.<SCPSessionPlayer>getBungeePlayer().getRole().getGroup().equals(GameClass.SCP)) return;
 
         scpPlayer.getStateMap().put(PlayerState.SLOT_FOCUSED,
                 System.currentTimeMillis() + REVIVE_DURATION.toMillis());
@@ -98,6 +98,25 @@ public class FirstAidManager {
                 SCPi18n.SCP_GAME_HUD_FIRST_AID_REVIVAL, REVIVE_DURATION.toMillis());
         corpse.setRevivalTime(System.currentTimeMillis());
         revivingCorpses.put(scpPlayer.getId(), corpse);
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.every(10, _ -> update());
+        context.subscribe(PlayerFlexibleNpcInteractEvent.class, this::onPlayerRightClickNpc);
+    }
+
+    private void onPlayerRightClickNpc(PlayerFlexibleNpcInteractEvent event) {
+        var npc = event.getNpc();
+        if (!npc.getBoolean("corpse")) return;
+
+        var player = event.getPlayer();
+        var itemStack = player.getInventory().getItemInMainHand();
+        if (!ItemUtil.getItemName(itemStack).equals(FIRST_AID)) return;
+
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        revive(scpPlayer, npc);
     }
 
 }

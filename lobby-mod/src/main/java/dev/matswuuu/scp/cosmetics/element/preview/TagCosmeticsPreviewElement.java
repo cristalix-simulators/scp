@@ -3,7 +3,6 @@ package dev.matswuuu.scp.cosmetics.element.preview;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.CosmeticsItem;
 import dev.matswuuu.scp.cosmetics.configuration.TagProperties;
-import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
@@ -72,13 +71,12 @@ public class TagCosmeticsPreviewElement extends CosmeticsPreviewElement<TagPrope
                 .setPos(new V3(14, 14))
                 .addChild(chatText, tabLayout);
 
-        val image = new Image()
+        val image = new Image(previewLocation)
                 .setCarveSize(4)
                 .setOutline(2)
                 .setOutlineColor(Palette.GRAY_28)
                 .setSize(new V3(320, 166))
                 .addChild(layout);
-        ImageUtil.setTexture(image, previewLocation);
         return image;
     }
 

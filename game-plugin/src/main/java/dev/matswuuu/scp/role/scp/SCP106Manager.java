@@ -6,42 +6,29 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.door.DoorService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.damage.DamageService;
-import dev.matswuuu.scp.plugin.item.event.item.PlayerAttemptTeleportEvent;
-import dev.matswuuu.scp.plugin.item.event.item.healing.PlayerUseHealingItemEvent;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
-import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.AbstractSpringPlugin;
-import dev.matswuuu.sprukkit.event.packet.AsyncGamePlayerSendPacketEvent;
-import dev.matswuuu.sprukkit.game.world.GameWorldService;
-import dev.matswuuu.sprukkit.game.world.data.GameWorld;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.PlayerUtil;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
-import jakarta.annotation.PostConstruct;
+import dev.matswuuu.scp.util.*;
+import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.item.event.item.PlayerAttemptTeleportEvent;
+import dev.matswuuu.scp.item.event.item.healing.PlayerUseHealingItemEvent;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.player.SCPPlayer;
+import gg.cristalix.wada.transfer.ModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.*;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.math.V3;
 
 import java.time.Duration;
@@ -49,7 +36,6 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP106Manager implements GameLifecycle {
@@ -62,29 +48,21 @@ public class SCP106Manager implements GameLifecycle {
 
     Map<UUID, GameSCPArena> players = new HashMap<>();
     Multimap<SCPSessionPlayer, SCPSessionPlayer> playersInDimension = HashMultimap.create();
-    GameWorldService gameWorldService;
     DamageService damageService;
-    SchedulerService schedulerService;
-    CooldownService cooldownService;
+    Plugin plugin;
     DoorService doorService;
-    AbstractSpringPlugin plugin;
 
-    @NonFinal
-    GameWorld dimension;
-    @NonFinal
+//    GameWorld dimension;
     List<Location> escapePoints;
 
-    @PostConstruct
     public void init() {
-        dimension = gameWorldService.getGameWorld("scp106-dimension");
-        // TODO: Replace with custom points instead of BuildWorldState
-        escapePoints = gameWorldService.getPoints(dimension, "scp106-escape").stream()
-                .map(point -> gameWorldService.getLocation(dimension.getWorld(), point))
-                .toList();
+//        dimension = gameWorldService.getGameWorld("scp106-dimension");
+//        // TODO: Replace with custom points instead of BuildWorldState
+//        escapePoints = gameWorldService.getPoints(dimension, "scp106-escape").stream()
+//                .map(point -> gameWorldService.getLocation(dimension.getWorld(), point))
+//                .toList();
     }
 
-    @Async
-    @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.SECONDS)
     public void damage() {
         playersInDimension.entries().removeIf(e -> {
             var scpPlayer = e.getValue();
@@ -116,7 +94,7 @@ public class SCP106Manager implements GameLifecycle {
             var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
             var scp106 = e.getKey();
-            schedulerService.runTask(() -> {
+            Bukkit.getScheduler().runTask(plugin, () -> {
                 var arena = players.get(scp106.getId());
                 GameUtil.showPlayers(plugin, arena, player);
 
@@ -133,7 +111,7 @@ public class SCP106Manager implements GameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (!playerRole.equals(SCP_106)) continue;
 
@@ -146,7 +124,7 @@ public class SCP106Manager implements GameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             players.remove(scpPlayer.getId());
             playersInDimension.removeAll(scpPlayer);
         }
@@ -160,7 +138,7 @@ public class SCP106Manager implements GameLifecycle {
 
         var playerLocation = player.getLocation();
         var playerV3 = new V3(playerLocation.getX(), playerLocation.getY(), playerLocation.getZ());
-        var zone = arena.getGameWorld().getBuildWorldState().getZones().entrySet().stream()
+        var zone = arena.getMap().getBuildWorldState().getZones().entrySet().stream()
                 .filter(e -> e.getKey().startsWith("zone-"))
                 .filter(e -> e.getValue().isInZone(playerV3))
                 .map(Map.Entry::getKey)
@@ -179,7 +157,7 @@ public class SCP106Manager implements GameLifecycle {
 
         var player = scpPlayer.getPlayer();
         var lastZone = NBTUtils.getString(player, LAST_ZONE_KEY);
-        var gameWorld = players.get(scp106.getId()).getGameWorld();
+        var gameWorld = players.get(scp106.getId()).getMap();
         var locations = gameWorldService.getPoints(gameWorld, "escape_106").stream()
                 .filter(point -> point.getTag().equals(lastZone) ||
                         point.getTag().equals(lastZone.replace("zone-", ""))) // todo: Maybe change to filter via IZone#isInZone
@@ -188,12 +166,14 @@ public class SCP106Manager implements GameLifecycle {
         var location = CollectionRandomUtils.getRandomElement(locations);
         player.teleport(location);
 
-        ModTransferManager.get().send(SCPChannel.REMOVE_CORROSION, player);
+        new ModTransfer()
+                .send(SCPChannel.REMOVE_CORROSION, player);
+
         NBTUtils.removeKey(player, LAST_ZONE_KEY);
         GameUtil.glow(scp106.getPlayer(), player, Long.MAX_VALUE);
     }
 
-    @GenericEventHandler
+    @EventHandler
     public void onPacketBlockChange(AsyncGamePlayerSendPacketEvent<PacketPlayOutBlockChange> event) {
         var player = event.getPlayer();
         if (!players.containsKey(player.getUniqueId())) return;
@@ -207,7 +187,7 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @GenericEventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player damagerPlayer)) return;
         if (!players.containsKey(damagerPlayer.getUniqueId())) return;
@@ -215,15 +195,15 @@ public class SCP106Manager implements GameLifecycle {
         if (!(event.getEntity() instanceof Player targetPlayer)) return;
         if (NBTUtils.hasKey(targetPlayer, LAST_ZONE_KEY)) return; // Prevent StackOverflowException
 
-        var target = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(targetPlayer);
+        var target = targetPlayer.<SCPSessionPlayer>getBungeePlayer();
         if (!GameUtil.isHuman(target)) return;
 
-        var damager = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(damagerPlayer);
+        var damager = damagerPlayer.<SCPSessionPlayer>getBungeePlayer();
         var id = "attack";
-        if (cooldownService.hasCooldown(damager, id)) {
+        if (CooldownUtils.hasCooldown(damager.getPlayer().getName(), id)) {
             event.setCancelled(true);
         } else {
-            cooldownService.setCachedCooldown(damager, id, ATTACK_SPEED.toMillis(), TimeUnit.MILLISECONDS);
+            CooldownUtils.setCooldown(damager.getPlayer().getName(), id, ATTACK_SPEED.toMillis(), TimeUnit.MILLISECONDS);
 
             var stateMap = target.getStateMap();
             if (stateMap.containsKey(PlayerState.SCP_207)) {
@@ -242,7 +222,8 @@ public class SCP106Manager implements GameLifecycle {
             }
 
             stateMap.put(PlayerState.SCP_106_CORROSION, Long.MAX_VALUE);
-            ModTransferManager.get().send(SCPChannel.ADD_CORROSION, target);
+            new ModTransfer()
+                    .send(SCPChannel.ADD_CORROSION, target.getPlayer());
         }
     }
 
@@ -258,11 +239,11 @@ public class SCP106Manager implements GameLifecycle {
         });
     }
 
-    @GenericEventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerDeath(PlayerDeathEvent event) {
         var player = event.getEntity();
 
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         var stateMap = scpPlayer.getStateMap();
         stateMap.remove(PlayerState.SCP_106_CORROSION);
         stateMap.remove(PlayerState.SCP_106_INJURY);
@@ -273,16 +254,16 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @GenericEventHandler
+    @EventHandler
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         var world = dimension.getWorld();
         if (!world.equals(event.getFrom().getWorld())) return;
 
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
+        var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
         removePlayer(scpPlayer);
     }
 
-    @GenericEventHandler
+    @EventHandler
     public void onPlayerAttemptTeleport(PlayerAttemptTeleportEvent event) {
         var world = dimension.getWorld();
         if (world.equals(event.getTo().getWorld())) {
@@ -290,16 +271,17 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @GenericEventHandler
+    @EventHandler
     public void onPlayerUseHealingItem(PlayerUseHealingItemEvent event) {
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(event.getPlayer());
+        var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
         if (!scpPlayer.getStateMap().containsKey(PlayerState.SCP_106_CORROSION)) return;
 
         var itemName = event.getItemName();
         if (itemName.equals("adrenaline-syringe")) {
             event.setInstantStaminaRegeneration(SCPPlayer.MAX_STAMINA);
         } else if (itemName.equals("scp-500")) {
-            ModTransferManager.get().send(SCPChannel.REMOVE_CORROSION, scpPlayer);
+            new ModTransfer()
+                    .send(SCPChannel.REMOVE_CORROSION, scpPlayer.getPlayer());
         }
     }
 

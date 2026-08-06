@@ -1,0 +1,12 @@
+{
+  "scp": {
+    "cosmetics": {
+      "sounds": {
+        "bulb-sound": {
+          "type": "sound",
+          "soundLocation": "scp:sounds/bulb.ogg"
+        }
+      }
+    }
+  }
+}

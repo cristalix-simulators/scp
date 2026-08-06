@@ -1,39 +1,48 @@
 package dev.matswuuu.scp.match;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.match.MatchData;
-import dev.matswuuu.scp.plugin.match.MatchPlayerData;
-import dev.matswuuu.scp.plugin.match.packet.SaveMatchDataPackage;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
+import dev.matswuuu.scp.match.packet.GetActiveMatchesPackage;
+import dev.matswuuu.scp.match.packet.SaveMatchDataPackage;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
+import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.IRealmService;
 
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class GameMatchService {
 
     IRealmService realmService;
     ISocketClient socketClient;
-    SprukkitArenaController<SprukkitArena> arenaController;
-
-    @Value("${scp.version}")
+    IArenaController<IArena> arenaController;
     String version;
+
+    public GameMatchService(IRealmService realmService,
+                            ISocketClient socketClient,
+                            IArenaController<IArena> arenaController,
+                            String version) {
+        this.realmService = realmService;
+        this.socketClient = socketClient;
+        this.arenaController = arenaController;
+        this.version = version;
+
+        socketClient.registerCapabilities(
+                Capability.builder()
+                        .className(GetActiveMatchesPackage.class.getName())
+                        .build()
+        );
+        socketClient.addListener(GetActiveMatchesPackage.class, (realmId, packet) ->
+                packet.setMatches(getActiveMatches()));
+    }
 
     public MatchData getMatchData(GameSCPArena arena) {
         var current = System.currentTimeMillis();
-        var players = arena.getAllPlayerMap().values().stream()
-                .map(v -> (SCPSessionPlayer) v)
+        var players = arena.getSCPPlayers().stream()
                 .map(v -> new MatchPlayerData(v.getId(), v.getAllRoles(), v.getStatisticsMap(), v.getResult()))
                 .collect(Collectors.toMap(MatchPlayerData::id, v -> v));
 

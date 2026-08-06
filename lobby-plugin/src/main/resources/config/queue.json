@@ -1,0 +1,43 @@
+{
+  "wada": {
+    "npc": {
+      "npcs": [
+        {
+          "location": "queue-old",
+          "skin": {
+            "url": "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          },
+          "lookAtPlayer": true,
+          "metadata": {
+            "arenaName": "SCP_NEW",
+            "arenaType": "TEST"
+          }
+        },
+        {
+          "location": "queue-npc",
+          "skin": {
+            "url": "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          },
+          "lookAtPlayer": true,
+          "metadata": {
+            "arenaName": "SCP_NEW",
+            "arenaType": "GAME"
+          }
+        },
+        {
+          "location": "solo-queue",
+          "skin": {
+            "url": "https://webdata.c7x.dev/textures/skin/d518ed30-005a-11e9-8374-1cb72caa35fd"
+          },
+          "lookAtPlayer": true,
+          "modelResourcePath": "bedrock/miyabi.model",
+          "currentModelAnimationId": "fly",
+          "metadata": {
+            "arenaName": "SCP_NEW",
+            "arenaType": "TEST_SOLO"
+          }
+        }
+      ]
+    }
+  }
+}

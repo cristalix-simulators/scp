@@ -3,14 +3,12 @@ package dev.matswuuu.scp.map.elevator.listener;
 import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.map.elevator.payload.PlayerSelectElevatorFloorPayload;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.PayloadListener;
+import dev.matswuuu.message.PayloadListener;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
-import org.springframework.stereotype.Component;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerSelectElevatorFloorPayloadListener

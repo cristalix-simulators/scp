@@ -1,0 +1,748 @@
+{
+  "scp": {
+    "role": {
+      "possibleRoles": [
+        {
+          "percent": 0.25,
+          "roles": [
+            "complex-guard"
+          ]
+        },
+        {
+          "percent": 0.15,
+          "roles": [
+            "scientist"
+          ]
+        },
+        {
+          "percent": 0.5,
+          "roles": [
+            "d-class",
+            "spy-chaos",
+            "time-traveller"
+          ]
+        },
+        {
+          "percent": 0.1,
+          "roles": [
+            "scp-343",
+            "scp-173",
+            "scp-939",
+            "scp-049",
+            "scp-096",
+            "scp-106",
+            "scp-035"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "name": "complex-guard",
+          "group": "mtf",
+          "subgroup": "complex-guard",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/complex-guard.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "fsp-9",
+              "amount": 1
+            },
+            {
+              "itemId": "9x19mm",
+              "amount": 90
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "flash-grenade",
+              "amount": 1
+            },
+            {
+              "itemId": "card-3",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "scientist",
+          "group": "mtf",
+          "subgroup": "scientist",
+          "health": 100,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scientist.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "card-2",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "specialist",
+          "group": "mtf",
+          "subgroup": "specialist",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/specialist.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "fr-mg-0",
+              "amount": 1
+            },
+            {
+              "itemId": "556x45mm",
+              "amount": 150
+            },
+            {
+              "itemId": "adrenaline-syringe",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "card-5",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "private",
+          "group": "mtf",
+          "subgroup": "private",
+          "health": 130,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/private.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "cross-vector",
+              "amount": 1
+            },
+            {
+              "itemId": "9x19mm",
+              "amount": 120
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "flash-grenade",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "card-4",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "sergeant",
+          "group": "mtf",
+          "subgroup": "sergeant",
+          "health": 140,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/sergeant.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "mtf-e11-sr",
+              "amount": 1
+            },
+            {
+              "itemId": "556x45mm",
+              "amount": 120
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "card-4",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "captain",
+          "group": "mtf",
+          "subgroup": "captain",
+          "health": 150,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/captain.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "fr-mg-0",
+              "amount": 1
+            },
+            {
+              "itemId": "556x45mm",
+              "amount": 300
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "adrenaline-syringe",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "card-5",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "d-class",
+          "group": "chaos",
+          "subgroup": "d-class",
+          "health": 100,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/d-class.png"
+          },
+          "chats": [
+            "HUMAN"
+          ]
+        },
+        {
+          "name": "spy-chaos",
+          "group": "chaos",
+          "subgroup": "spy-chaos",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/spy-chaos.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "ak",
+              "amount": 1
+            },
+            {
+              "itemId": "762x39mm",
+              "amount": 90
+            },
+            {
+              "itemId": "shotgun",
+              "amount": 1
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1
+            },
+            {
+              "itemId": "camouflage",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "hacking-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "time-traveller",
+          "group": "chaos",
+          "subgroup": "time-traveller",
+          "health": 100,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/time-traveller.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "adrenaline-syringe",
+              "amount": 1
+            },
+            {
+              "itemId": "card-2",
+              "amount": 1
+            },
+            {
+              "itemId": "scp-428-v",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "marauder",
+          "group": "chaos",
+          "subgroup": "marauder",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/marauder.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "shotgun",
+              "amount": 1
+            },
+            {
+              "itemId": "revolver",
+              "amount": 1
+            },
+            {
+              "itemId": "1270-buckshot",
+              "amount": 36
+            },
+            {
+              "itemId": "44-mag-fmj",
+              "amount": 18
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1
+            },
+            {
+              "itemId": "frag-grenade",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "hacking-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "rifleman",
+          "group": "chaos",
+          "subgroup": "rifleman",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/rifleman.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "ak",
+              "amount": 1
+            },
+            {
+              "itemId": "762x39mm",
+              "amount": 90
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "hacking-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "repressor",
+          "group": "chaos",
+          "subgroup": "repressor",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/repressor.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "logicer",
+              "amount": 1
+            },
+            {
+              "itemId": "762x39mm",
+              "amount": 300
+            },
+            {
+              "itemId": "adrenaline-syringe",
+              "amount": 1
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "hacking-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "conscript",
+          "group": "chaos",
+          "subgroup": "conscript",
+          "health": 120,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/conscript.png"
+          },
+          "chats": [
+            "HUMAN"
+          ],
+          "inventory": [
+            {
+              "itemId": "ak",
+              "amount": 1
+            },
+            {
+              "itemId": "762x39mm",
+              "amount": 90
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1
+            },
+            {
+              "itemId": "tying-device",
+              "amount": 1
+            },
+            {
+              "itemId": "hacking-device",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "scp-173",
+          "group": "scp",
+          "subgroup": "scp-173",
+          "health": 3200,
+          "walkSpeed": 0.35,
+          "model": {
+            "path": "bedrock/scp-173/scp-173.model"
+          },
+          "chats": [
+            "SCP"
+          ],
+          "damage": 10000,
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        },
+        {
+          "name": "scp-939",
+          "group": "scp",
+          "subgroup": "scp-939",
+          "health": 2200,
+          "walkSpeed": 0.22,
+          "model": {
+            "path": "bedrock/scp-939/scp-939.model",
+            "scale": {
+              "x": 1.5,
+              "y": 0.5,
+              "z": 1.5
+            },
+            "animations": {
+              "attack": 500
+            }
+          },
+          "chats": [
+            "SCP",
+            "HUMAN"
+          ],
+          "damage": 35,
+          "states": [
+            "UNLIMITED_STAMINA",
+            "FLASHED_INVULNERABLE"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        },
+        {
+          "name": "scp-049",
+          "group": "scp",
+          "subgroup": "scp-049",
+          "health": 1600,
+          "walkSpeed": 0.18,
+          "model": {
+            "path": "bedrock/scp-049/scp-049.model",
+            "animations": {
+              "attack": 500,
+              "revival": 3000
+            }
+          },
+          "chats": [
+            "SCP"
+          ],
+          "damage": 60,
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        },
+        {
+          "name": "scp-049-2-0",
+          "group": "scp",
+          "subgroup": "scp-049",
+          "health": 300,
+          "walkSpeed": 0.16,
+          "damage": 50,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+          },
+          "chats": [
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false
+        },
+        {
+          "name": "scp-049-2-1",
+          "group": "scp",
+          "subgroup": "scp-049",
+          "health": 200,
+          "walkSpeed": 0.16,
+          "damage": 50,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+          },
+          "chats": [
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false
+        },
+        {
+          "name": "scp-049-2-2",
+          "group": "scp",
+          "subgroup": "scp-049",
+          "health": 100,
+          "walkSpeed": 0.16,
+          "damage": 50,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-049-2.png"
+          },
+          "chats": [
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false
+        },
+        {
+          "name": "scp-096",
+          "group": "scp",
+          "subgroup": "scp-096",
+          "health": 1200,
+          "damage": 10000,
+          "walkSpeed": 0.1,
+          "model": {
+            "path": "bedrock/scp-096/scp-096.model",
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "animations": {
+              "attack": 500,
+              "scream": 3000,
+              "idlescream": 1,
+              "running": 500
+            }
+          },
+          "chats": [
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        },
+        {
+          "name": "scp-106",
+          "group": "scp",
+          "subgroup": "scp-106",
+          "health": 2000,
+          "walkSpeed": 0.2,
+          "model": {
+            "path": "bedrock/scp-106/scp-106.model",
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "animations": {
+              "attack": 500
+            }
+          },
+          "chats": [
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA"
+          ],
+          "disableMovements": [
+            "JUMP"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        },
+        {
+          "name": "scp-035",
+          "group": "scp",
+          "subgroup": "scp-035",
+          "health": 200,
+          "model": {
+            "path": "https://storage.c7x.dev/matswuuu/scp/v${scp.version}/textures/skin/scp-035.png"
+          },
+          "chats": [
+            "SCP"
+          ],
+          "inventory": [
+            {
+              "itemId": "first-aid",
+              "amount": 1
+            },
+            {
+              "itemId": "card-3",
+              "amount": 1
+            },
+            {
+              "itemId": "first-aid",
+              "amount": 1,
+              "probability": 0.3
+            },
+            {
+              "itemId": "painkiller",
+              "amount": 1,
+              "probability": 0.3
+            },
+            {
+              "itemId": "adrenaline-syringe",
+              "amount": 1,
+              "probability": 0.3
+            }
+          ]
+        },
+        {
+          "name": "scp-343",
+          "group": "scp",
+          "subgroup": "scp-343",
+          "health": 200,
+          "chats": [
+            "HUMAN",
+            "SCP"
+          ],
+          "states": [
+            "UNLIMITED_STAMINA",
+            "INVULNERABLE"
+          ],
+          "canPickupItems": false,
+          "spawnCorpse": false
+        }
+      ]
+    }
+  }
+}

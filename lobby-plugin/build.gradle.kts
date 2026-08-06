@@ -1,3 +1,7 @@
+plugins {
+    id("com.gradleup.shadow") version "9.2.2"
+}
+
 java {
     targetCompatibility = JavaVersion.VERSION_25
     sourceCompatibility = JavaVersion.VERSION_25
@@ -7,30 +11,37 @@ java {
 }
 
 ext {
-    set("project-path", "/lobby")
-    set("dev-outPath", "${get("dev-path")}/${get("project-path")}/plugins")
-    set("test-outPath", "${get("test-path")}/${get("project-path")}/plugins")
-    set("prod-outPath", "${get("prod-path")}/${get("project-path")}/plugins")
-    set("fileName", "${rootProject.name}-plugin-${version}.jar")
+    set("sourcePath", "${name}-${version}.jar")
+    set("outputPath", "lobby-server/plugins/lobby-plugin.jar")
+    set("dockerName", "lobby-server")
 }
 
 dependencies {
     implementation(project(":commons-plugin"))
     implementation(project(":commons-lobby"))
-    implementation("ru.cristalix.core:custom-blocks:1.4.8")
 }
 
 tasks {
+    named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
+        archiveFileName.set(ext.get("sourcePath") as String)
+        archiveClassifier.set("")
+        mergeServiceFiles()
+
+        val lib = "${project.group}.lib"
+        relocate("com.fasterxml", "$lib.com.fasterxml")
+        relocate("tools.jackson", "$lib.tools.jackson")
+        relocate("jakarta", "$lib.jakarta")
+    }
+
     compileJava {
-        options.compilerArgs.add("--enable-preview")
+        dependsOn("clean")
+    }
+
+    build {
+        dependsOn(shadowJar)
     }
 
     jar {
-        dependsOn(":commons-plugin:jar")
-        from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
-        exclude("META-INF/*.RSA", "META-INF/*.SF")
-
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        archiveFileName = project.ext.get("fileName") as String
+        dependsOn(":commons:jar")
     }
 }

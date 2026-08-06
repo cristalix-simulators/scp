@@ -1,6 +1,6 @@
 package dev.matswuuu.scp.map.elevator;
 
-import dev.matswuuu.scp.plugin.map.structure.door.ElevatorStructure;
+import dev.matswuuu.scp.map.structure.door.ElevatorStructure;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;

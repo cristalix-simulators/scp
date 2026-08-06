@@ -2,26 +2,24 @@ package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
-import dev.matswuuu.scp.plugin.map.structure.MapStructure;
-import dev.matswuuu.scp.plugin.match.MatchResult;
-import dev.matswuuu.scp.plugin.player.StatisticsKey;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.player.StateMap;
-import dev.matswuuu.sprukkit.multiarena.arena.ArenaPlayer;
-import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.match.MatchResult;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
 
 import java.util.*;
 
-@EqualsAndHashCode(callSuper = true)
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
+public class SCPSessionPlayer implements SCPPlayer {
 
+    private UUID id;
     CosmeticsData cosmetics = new CosmeticsData();
     Map<String, Long> cooldownMap = new HashMap<>();
     Map<StatisticsKey, Long> statisticsMap = new EnumMap<>(StatisticsKey.class);
@@ -48,17 +46,15 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     MapStructure<?> currentStructure;
 
     public SCPSessionPlayer(UUID id) {
-        super(id);
-
+        this.id = id;
         statisticsMap.put(StatisticsKey.KILLS, 0L);
         statisticsMap.put(StatisticsKey.DEATHS, 0L);
         statisticsMap.put(StatisticsKey.DEALT_DAMAGE, 0L);
         statisticsMap.put(StatisticsKey.RECEIVED_DAMAGE, 0L);
     }
 
-    @Override
-    public Map<String, Long> getCooldownMap() {
-        return cooldownMap;
+    public Player getPlayer() {
+        return Bukkit.getPlayer(id);
     }
 
     @Override
@@ -136,7 +132,7 @@ public class SCPSessionPlayer extends ArenaPlayer implements SCPPlayer {
     }
 
     public void setWalkSpeed(float speed) {
-        speed = Math.max(0, Math.min(1, speed));
+        speed = Math.clamp(speed, 0, 1);
         getPlayer().setWalkSpeed(speed);
     }
 

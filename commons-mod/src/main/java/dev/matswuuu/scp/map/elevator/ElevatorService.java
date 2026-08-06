@@ -3,12 +3,16 @@ package dev.matswuuu.scp.map.elevator;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.mojang.authlib.GameProfile;
+import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.map.FakeBlock3dRender;
 import dev.matswuuu.scp.map.WorldButton;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorControlMenuOpenPayload;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorUpdatePayload;
+import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
+import dev.matswuuu.scp.util.BlockUtil;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.entity.PlayerModelPart;
@@ -27,7 +31,10 @@ import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.layout.LayoutPriority;
 import gg.cristalix.enginex.element.layout.type.GridLayout;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
+import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
 import gg.cristalix.enginex.math.MutableV3;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -38,14 +45,10 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import lombok.var;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ElevatorService implements Manager {
+public class ElevatorService implements Bean {
 
     Map<String, Elevator> elevatorMap = new HashMap<>();
 
@@ -57,8 +60,79 @@ public class ElevatorService implements Manager {
         elevatorMap.put(elevator.getId(), elevator);
     }
 
+    private WorldButton spawnControlButton(ElevatorsSpawnPayload.ControlButton payload) {
+        val pos = BlockUtil.v3(payload.getPos());
+        val rotation = payload.getRotation();
+        val button = new WorldButton(SCPi18n.SCP_MAP_ELEVATOR_CHOOSE_FLOOR);
+        button.setPos(pos, rotation);
 
-//    V3 cameraOffset = new V3();
+        WorldContext.add(button);
+        return button;
+    }
+
+    @Override
+    public void init() {
+        MessageService.registerListener(
+                ElevatorsSpawnPayload.class, SCPChannel.SPAWN_ELEVATORS,
+                payload -> {
+                    for (val elevatorDTO : payload.getElevators()) {
+                        val floors = new ArrayList<ElevatorFloor>();
+                        for (val floorDTO : elevatorDTO.getFloors()) {
+                            val callButton = floorDTO.getCallButton();
+                            val pos = BlockUtil.v3(callButton.getPos()).add(0, 0.5, 0);
+                            val rotation = callButton.getRotation();
+
+                            val controlButton = spawnControlButton(floorDTO.getControlButton());
+                            val floor = new ElevatorFloor(controlButton);
+                            floor.setPos(pos, rotation);
+                            WorldContext.add(floor);
+
+                            floors.add(floor);
+                        }
+
+                        val elevator = new Elevator(elevatorDTO.getId(), floors);
+                        addElevator(elevator);
+                    }
+                }
+        );
+        MessageService.registerListener(
+                ElevatorControlMenuOpenPayload.class, SCPChannel.OPEN_ELEVATOR_MENU,
+                payload -> {
+                    val maxFloor = payload.getMaxFloor();
+                    val currentFloor = payload.getCurrentFloor();
+
+                    val layout = new HorizontalLayout();
+                    val screen = new GuiScreenResize<>(layout);
+
+                    for (var i = 0; i < maxFloor; i++) {
+                        val button = new Button(String.valueOf(i + 1))
+                                .setButtonColor(ButtonColor.BLUE)
+                                .setActive(i != currentFloor);
+                        val floorIndex = i;
+                        button.registerEvent(ButtonLeftActionEvent.class, event -> {
+                            screen.close();
+                            MessageService.get().sendJson(SCPChannel.ELEVATOR_MENU_SELECT_TARGET, floorIndex);
+                        });
+
+                        layout.addChild(button);
+                    }
+
+                    screen.open();
+                }
+        );
+        MessageService.registerListener(
+                ElevatorUpdatePayload.class, SCPChannel.ELEVATOR_UPDATE,
+                payload -> {
+                    val id = payload.getId();
+                    val currentFloor = payload.getCurrentFloor();
+                    val targetFloor = payload.getTargetFloor();
+                    val elevator = getElevator(id);
+                    elevator.update(currentFloor, targetFloor);
+                }
+        );
+    }
+
+    //    V3 cameraOffset = new V3();
 //    V3 cameraPos = new V3();
 //    double cameraZoomAnimation;
 //    boolean working;

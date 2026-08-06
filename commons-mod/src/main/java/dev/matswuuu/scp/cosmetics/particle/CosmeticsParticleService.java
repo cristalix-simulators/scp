@@ -1,9 +1,10 @@
 package dev.matswuuu.scp.cosmetics.particle;
 
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
+import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.Bean;
+import dev.matswuuu.scp.cosmetics.particle.payload.ParticleCosmeticsAddPayload;
+import dev.matswuuu.scp.cosmetics.particle.payload.ParticleCosmeticsRemovePayload;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
@@ -31,14 +32,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class CosmeticsParticleService implements Manager {
+public class CosmeticsParticleService implements Bean {
 
     Map<Integer, ParticleData> particleMap = new HashMap<>();
 
     @Override
-    public void initialize() {
+    public void init() {
         val particleSystem = new ParticleSystem();
         val zone = new CubeParticleZone(new V3(0.3, 0.3, 0.3));
         WorldContext.add(particleSystem);
@@ -53,11 +53,27 @@ public class CosmeticsParticleService implements Manager {
                 if (entityId == player.getEntityId()) entity = player;
                 if (entity == null) continue;
 
-                val pos = EntityUtil.getEntityV3(entity).add(0, 0.3, 0);
+                val pos = new V3(entity.getX(), entity.getY(), entity.getZ()).add(0, 0.3, 0);
                 val particleData = e.getValue();
                 particleSystem.spawnParticles(particleData, zone, pos, 1);
             }
         });
+
+        MessageService.registerListener(
+                ParticleCosmeticsAddPayload.class, SCPChannel.COSMETICS_PARTICLES_ADD,
+                payload -> {
+                    val entityId = payload.getEntityId();
+                    val particles = payload.getParticles();
+                    addParticle(entityId, particles);
+                }
+        );
+        MessageService.registerListener(
+                ParticleCosmeticsRemovePayload.class, SCPChannel.COSMETICS_PARTICLES_REMOVE,
+                payload -> {
+                    val entityId = payload.getEntityId();
+                    removeParticle(entityId);
+                }
+        );
     }
 
     public void addParticle(int entityId, Set<String> particleNames) {

@@ -1,5 +1,8 @@
-name: "SCP"
-main: "dev.matswuuu.scp.MapScpPlugin"
-version: "0.0.1"
-api-version: "1.12.2"
-author: "matswuuu"
+name: SCP
+main: dev.matswuuu.scp.MapSCPPlugin
+version: 1.0.0
+api-version: 1.12.2
+load: POSTWORLD
+author: matswuuu
+depend:
+  - CoreAPI

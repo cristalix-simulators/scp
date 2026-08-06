@@ -3,31 +3,27 @@ package dev.matswuuu.scp.role.scp;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
+import dev.matswuuu.scp.util.CooldownUtils;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.item.event.item.weapon.PlayerShootEntityEvent;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.service.cooldown.CooldownService;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.item.event.item.weapon.PlayerShootEntityEvent;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang.ArrayUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP096Manager implements PlayerGameLifecycle {
@@ -41,11 +37,8 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private static final float RAGE_SPEED = 0.4F;
 
     Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
-    CooldownService cooldownService;
-    SchedulerService schedulerService;
+    Plugin plugin;
 
-    @Async
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void checkPlayersInCone() {
         for (var e : players.entrySet()) {
             var scpPlayer = e.getKey();
@@ -81,14 +74,14 @@ public class SCP096Manager implements PlayerGameLifecycle {
         if (isRaged) {
             rage(scp096, target);
         } else {
-            cooldownService.execute(scp096, "scp096-rage", () -> {
+            CooldownUtils.execute(scp096.getPlayer().getName(), "scp096-rage", () -> {
                 rage(scp096, target);
 
                 NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
 
                 scp096.setWalkSpeed(0);
-                schedulerService.runTaskLater(() -> scp096.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration
-                schedulerService.runTaskLater(() -> calmDown(scp096), RAGE_DURATION.toSeconds() * 20);
+                Bukkit.getScheduler().runTaskLater(plugin, () -> scp096.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration
+                Bukkit.getScheduler().runTaskLater(plugin, () -> calmDown(scp096), RAGE_DURATION.toSeconds() * 20);
             }, RAGE_DURATION.toMillis() + RAGE_COOLDOWN.toMillis(), TimeUnit.MILLISECONDS);
         }
     }
@@ -102,8 +95,15 @@ public class SCP096Manager implements PlayerGameLifecycle {
     }
 
     @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(PlayerShootEntityEvent.class, this::onPlayerShootEntity);
+        context.subscribe(EntityDamageByEntityEvent.class, EventPriority.LOWEST, this::onEntityDamageByEntity);
+    }
+
+    @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_096)) {
                 players.put(scpPlayer, arena);
@@ -113,7 +113,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             players.remove(scpPlayer);
         }
     }
@@ -123,12 +123,11 @@ public class SCP096Manager implements PlayerGameLifecycle {
         players.remove(player);
     }
 
-    @GenericEventHandler
-    public void onPlayerShootEntity(PlayerShootEntityEvent event) {
+    private void onPlayerShootEntity(PlayerShootEntityEvent event) {
         var targetEntity = event.getTarget();
         if (!(targetEntity instanceof Player player)) return;
 
-        var target = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        SCPSessionPlayer target = player.getBungeePlayer();
         if (!players.containsKey(target)) return;
 
         var shooter = event.getGamePlayer();
@@ -141,10 +140,9 @@ public class SCP096Manager implements PlayerGameLifecycle {
         tryRage(target, shooter);
     }
 
-    @GenericEventHandler(priority = EventPriority.LOWEST)
-    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+    private void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player)) return;
-        var damager = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        SCPSessionPlayer damager = player.getBungeePlayer();
         if (!players.containsKey(damager)) return;
 
         var targetId = event.getEntity().getEntityId();

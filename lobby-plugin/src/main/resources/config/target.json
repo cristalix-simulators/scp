@@ -1,0 +1,30 @@
+{
+  "wada": {
+    "zone": {
+      "zones": [
+        {
+          "key": "target-zone",
+          "location": "target",
+          "size": 11,
+          "color": "RED",
+          "height": 10,
+          "metadata": {
+            "targetZone": true
+          }
+        }
+      ]
+    }
+  },
+  "scp": {
+    "target": {
+      "entities": [
+        {
+          "location": "target",
+          "entityType": "IRON_GOLEM",
+          "name": "i18n.scp.target.localized-name|!|scp.util.press-rmb",
+          "maxHealth": 10000
+        }
+      ]
+    }
+  }
+}

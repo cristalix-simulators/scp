@@ -4,29 +4,24 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.damage.DamageService;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.player.PlayerState;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.screendimmer.data.ScreenDimmer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP173Manager implements PlayerGameLifecycle {
@@ -42,11 +37,9 @@ public class SCP173Manager implements PlayerGameLifecycle {
     DamageService damageService;
     Wada wada;
 
-    @Async
-    @Scheduled(fixedRate = BLINK_PERIOD, timeUnit = TimeUnit.SECONDS)
     public void blink() {
         for (var playerId : players.keySet()) {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
+            var scpPlayer = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
             var scpLocation = scpPlayer.getPlayer().getLocation();
@@ -59,18 +52,16 @@ public class SCP173Manager implements PlayerGameLifecycle {
             wada.getScreenDimmerManager().show(screenDimmer, players);
 
             for (var p : players) {
-                var nearbyPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(p);
+                var nearbyPlayer = p.<SCPSessionPlayer>getBungeePlayer();
                 var stateMap = nearbyPlayer.getStateMap();
                 stateMap.put(PlayerState.SCP_173_BLINKING, System.currentTimeMillis() + BLINK_TIME.toMillis());
             }
         }
     }
 
-    @Async
-    @Scheduled(fixedRate = 100)
     public void damage() {
         for (var playerId : players.keySet()) {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
+            var scpPlayer = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
             var damage = scpPlayer.getRole().getDamage();
@@ -83,11 +74,9 @@ public class SCP173Manager implements PlayerGameLifecycle {
         }
     }
 
-    @Async
-    @Scheduled(fixedRate = 100)
     public void updateWalkSpeed() {
         for (var e : players.entrySet()) {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(e.getKey());
+            var scpPlayer = Bukkit.getPlayer(e.getKey()).<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
             var player = scpPlayer.getPlayer();
@@ -100,8 +89,14 @@ public class SCP173Manager implements PlayerGameLifecycle {
     }
 
     @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(EntityDamageByEntityEvent.class, this::onEntityDamageByEntity);
+    }
+
+    @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_173)) {
                 players.put(scpPlayer.getId(), arena);
@@ -121,13 +116,12 @@ public class SCP173Manager implements PlayerGameLifecycle {
         players.remove(player.getId());
     }
 
-    @GenericEventHandler
-    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+    private void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player targetPlayer)) return;
         if (!(event.getDamager() instanceof Player damagerPlayer)) return;
 
-        var target = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(targetPlayer);
-        var damager = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(damagerPlayer);
+        SCPSessionPlayer target = targetPlayer.getBungeePlayer();
+        SCPSessionPlayer damager = damagerPlayer.getBungeePlayer();
 
         if (!damager.getRole().getName().equals(SCP_173)) return;
 

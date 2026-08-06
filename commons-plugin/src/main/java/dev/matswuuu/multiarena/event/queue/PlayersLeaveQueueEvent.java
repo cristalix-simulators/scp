@@ -1,0 +1,20 @@
+package dev.matswuuu.multiarena.event.queue;
+
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+import ru.cristalix.core.network.CorePackage;
+
+import java.util.Collection;
+import java.util.UUID;
+
+@Builder
+@EqualsAndHashCode(callSuper = true)
+@Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@AllArgsConstructor
+@RequiredArgsConstructor
+public class PlayersLeaveQueueEvent extends CorePackage {
+
+    Collection<UUID> players;
+
+}

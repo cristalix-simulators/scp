@@ -1,0 +1,15 @@
+{
+  "scp": {
+    "map": {
+      "warhead": {
+        "autoStartTime": "16m",
+        "detonationDuration": "2m",
+        "killingZones": [
+          "light",
+          "hard",
+          "office"
+        ]
+      }
+    }
+  }
+}

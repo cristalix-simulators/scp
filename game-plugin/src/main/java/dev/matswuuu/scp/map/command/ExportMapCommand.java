@@ -1,33 +1,28 @@
 package dev.matswuuu.scp.map.command;
 
-import dev.matswuuu.scp.map.GameSCPMapService;
-import dev.matswuuu.sprukkit.command.annotations.Command;
-import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.command.annotations.SubCommand;
-import dev.matswuuu.sprukkit.command.annotations.validation.Sender;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.bukkit.entity.Player;
-import org.springframework.stereotype.Component;
+import dev.matswuuu.scp.map.SCPMapService;
+import ru.cristalix.core.commander.BukkitCommand;
+import ru.cristalix.core.commander.argument.StringArgument;
+import ru.cristalix.core.commander.execution.BukkitCommandExecution;
+import ru.cristalix.core.commander.type.CommandExecutorType;
 
-@SubCommand(
-        parent = MapCommand.class,
-        value = @Command(
-                aliases = "export",
-                permissions = "scp.map"
-        )
-)
-@Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class ExportMapCommand {
+public class ExportMapCommand extends BukkitCommand {
 
-    GameSCPMapService mapService;
+    private final SCPMapService mapService;
+    private final StringArgument blocksConfig = new StringArgument("blocksConfig");
 
-    @CommandHandler
-    public void execute(@Sender Player player,
-                        String blocksConfig) {
+    public ExportMapCommand(SCPMapService mapService) {
+        super("export");
+        this.mapService = mapService;
+        setPermission(MapCommand.PERMISSION);
+        setAllowedExecutors(CommandExecutorType.PLAYER);
+        setArguments(blocksConfig);
+    }
+
+    @Override
+    protected void onHandle(BukkitCommandExecution execution) {
+        var player = execution.getSender().getPlayer();
+        var blocksConfig = execution.getArgumentValue(this.blocksConfig);
         mapService.exportScheme(blocksConfig).thenAccept(url ->
                 player.sendMessage("§c>>> Exported to %s".formatted(url)));
     }

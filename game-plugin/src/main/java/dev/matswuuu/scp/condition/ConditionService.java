@@ -1,26 +1,23 @@
 package dev.matswuuu.scp.condition;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.plugin.condition.Condition;
-import dev.matswuuu.scp.plugin.condition.Conditional;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-@Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ConditionService {
 
-    Map<Class<? extends Condition>, ConditionValidator<?>> validatorMap = new HashMap<>();
+    private final Map<Class<? extends Condition>, ConditionValidator<?>> validatorMap = new HashMap<>();
 
-    public ConditionService(Set<ConditionValidator<?>> validators) {
-        for (var validator : validators) {
-            validatorMap.put(validator.getConditionClass(), validator);
-        }
+    public ConditionService() {
+
+    }
+
+    public void registerValidator(ConditionValidator<?> validator) {
+        validatorMap.put(validator.getConditionClass(), validator);
     }
 
     @SuppressWarnings("unchecked")

@@ -1,36 +1,33 @@
 package dev.matswuuu.scp.item.weapon.gun;
 
-import dev.matswuuu.scp.bind.BindInitializer;
+import dev.matswuuu.scp.Bean;
+import dev.matswuuu.scp.SCPMod;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.util.BlockUtil;
-import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.CooldownUtil;
+import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
+import dev.matswuuu.message.MessageService;
 import dev.xdark.clientapi.entity.EntityPlayer;
 import dev.xdark.clientapi.entity.EntityProvider;
 import dev.xdark.clientapi.event.input.KeyBindingChangeState;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.math.MutableV3;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.transfer.ModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import gg.cristalix.enginex.Enginex;
-import gg.cristalix.enginex.math.MutableV3;
-import gg.cristalix.enginex.math.V3;
 
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GunService implements Manager {
+public class GunService implements Bean {
 
     Collection<ShotBullet> shotBullets = ConcurrentHashMap.newKeySet();
 
@@ -41,7 +38,7 @@ public class GunService implements Manager {
         while (iterator.hasNext()) {
             val bullet = iterator.next();
             val entity = bullet.getEntity();
-            val currentPos = EntityUtil.getEntityV3(entity);
+            val currentPos = new V3(entity.getX(), entity.getY(), entity.getZ());
             val start = bullet.getStartPos();
             val maxDistance = bullet.getMaxDistance();
             val block = world.getBlockState(currentPos.getX(), currentPos.getY(), currentPos.getZ()).getBlock();
@@ -49,13 +46,13 @@ public class GunService implements Manager {
 
             if ((BlockUtil.isSolid(block) || id > 3_000) && !Constant.BULLET_IGNORE.contains(id)) {
                 iterator.remove();
-                world.removeEntity(entity);
+                entity.remove();
                 continue;
             }
 
             if (start.squaredDistance(currentPos) > maxDistance) {
                 iterator.remove();
-                world.removeEntity(entity);
+                entity.remove();
                 continue;
             }
 
@@ -68,7 +65,7 @@ public class GunService implements Manager {
                 if (!e.getEntityBoundingBox().intersects(bulletBB)) continue;
 
                 iterator.remove();
-                world.removeEntity(entity);
+                entity.remove();
                 break;
             }
         }
@@ -81,11 +78,11 @@ public class GunService implements Manager {
         val direction = new MutableV3(vec3d.getX(), vec3d.getY(), vec3d.getZ()).multiply(7);
 
         val world = Enginex.getWorld();
-        val entity = Enginex.getClientApi().entityProvider().newEntity(EntityProvider.EGG, world);
+        val entity = Enginex.getClientApi().entityProvider().newFakeEntity(EntityProvider.EGG, world);
         entity.teleport(start.getX(), start.getY(), start.getZ());
         entity.setMotion(direction.getX(), direction.getY(), direction.getZ());
         entity.setNoGravity(true);
-        world.spawnEntity(entity);
+        entity.spawn();
 
         val bullet = new ShotBullet(shooter.getUniqueID(), entity, maxDistance, start);
         shotBullets.add(bullet);
@@ -99,10 +96,10 @@ public class GunService implements Manager {
     }
 
     @Override
-    public void registerEvents(EventManager eventManager) {
+    public void init() {
         Enginex.registerEvent(GameLoop.class, event -> tick());
         Enginex.registerEvent(KeyBindingChangeState.class, event -> {
-            if (!event.getName().equals(BindInitializer.RELOAD_GUN_BINDING.getDescription())) return;
+            if (!event.getName().equals(SCPMod.RELOAD_GUN_BINDING.getKeyBinding().getDescription())) return;
             if (!event.isPressed()) return;
 
             val currentItem = Enginex.getPlayer().getHeldItemMainhand();
@@ -111,10 +108,10 @@ public class GunService implements Manager {
             if (!nbt.getString(SCPNBT.TYPE).equals(SCPNBT.GUN_TYPE)) return;
 
             CooldownUtil.execute("reload-gun", () ->
-                    ModTransferManager.get().send(SCPChannel.GUN_RELOAD), 1, TimeUnit.SECONDS);
+                    MessageService.get().sendJson(SCPChannel.GUN_RELOAD, null), 1, TimeUnit.SECONDS);
         });
         Enginex.registerEvent(KeyBindingChangeState.class, event -> {
-            if (!event.getName().equals(BindInitializer.MICRO_HID_STOP_BINDING.getDescription())) return;
+            if (!event.getName().equals(SCPMod.MICRO_HID_STOP_BINDING.getKeyBinding().getDescription())) return;
             if (!event.isPressed()) return;
 
             val currentItem = Enginex.getPlayer().getHeldItemMainhand();
@@ -123,20 +120,14 @@ public class GunService implements Manager {
             if (!nbt.getString(SCPNBT.TYPE).equals(SCPNBT.MICRO_HID_TYPE)) return;
 
             CooldownUtil.execute("micro-hid-stop", () ->
-                    ModTransferManager.get().send(SCPChannel.MICRO_HID_STOP), 1, TimeUnit.SECONDS);
+                    MessageService.get().sendJson(SCPChannel.MICRO_HID_STOP, null), 1, TimeUnit.SECONDS);
         });
-    }
 
-    @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                SCPChannel.GUN_SHOOT,
-                data -> {
-                    val entityId = data.readInt();
-                    val maxDistance = Math.pow(data.readDouble(), 2);
-                    shoot(entityId, maxDistance);
-                }
-        );
+        MessageService.registerListener(gg.cristalix.enginex.transfer.ModTransfer.class, SCPChannel.GUN_SHOOT, data -> {
+            val entityId = data.readInt();
+            val maxDistance = Math.pow(data.readDouble(), 2);
+            shoot(entityId, maxDistance);
+        });
     }
 
 }

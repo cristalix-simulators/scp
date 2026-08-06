@@ -1,20 +1,16 @@
 package dev.matswuuu.scp.role;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
+import dev.matswuuu.scp.role.configuration.Role;
 import org.bukkit.Location;
-import org.springframework.core.Ordered;
-import org.springframework.stereotype.Component;
 
 import java.util.Collection;
-import java.util.List;
 
-@Component
 public class PointRoleSpawnLocationProvider implements RoleSpawnLocationProvider {
 
     @Override
     public int getOrder() {
-        return Ordered.LOWEST_PRECEDENCE;
+        return Integer.MIN_VALUE;
     }
 
     @Override

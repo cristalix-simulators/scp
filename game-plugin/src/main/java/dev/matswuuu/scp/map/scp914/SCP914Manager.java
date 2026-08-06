@@ -1,22 +1,18 @@
 package dev.matswuuu.scp.map.scp914;
 
+import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
+import dev.matswuuu.scp.map.config.MapConfig;
+import dev.matswuuu.scp.map.config.SCP914ProductProperties;
 import dev.matswuuu.scp.map.scp914.payload.SCP914UpdatePayload;
-import dev.matswuuu.scp.plugin.map.structure.SCP914Structure;
-import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
-import dev.matswuuu.scp.map.scp914.configuration.SCP914Configuration;
-import dev.matswuuu.scp.map.scp914.configuration.SCP914Product;
+import dev.matswuuu.scp.map.structure.SCP914Structure;
+import dev.matswuuu.scp.map.structure.door.DoorState;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
-import dev.matswuuu.scp.plugin.util.ProbabilityMap;
-import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.WorldUtil;
+import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.util.*;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.AccessLevel;
@@ -28,26 +24,29 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.ItemMergeEvent;
+import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 @Slf4j
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP914Manager implements GameLifecycle {
 
     Map<UUID, SCP914Structure> structureMap = new HashMap<>();
     Set<SCP914Structure> workingStructures = new HashSet<>();
+    Plugin plugin;
     ItemService itemService;
     MessageService messageService;
     Wada wada;
-    SCP914Configuration scp914Configuration;
+    ConfigSupplier<MapConfig> mapConfig;
 
     private static void setType(Iterable<Location> blocks, Material material) {
         for (var location : blocks) {
@@ -59,7 +58,6 @@ public class SCP914Manager implements GameLifecycle {
         return new double[]{location.getX(), location.getY(), location.getZ()};
     }
 
-    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         var current = System.currentTimeMillis();
         workingStructures.removeIf(structure -> {
@@ -84,11 +82,11 @@ public class SCP914Manager implements GameLifecycle {
         return structureMap.values();
     }
 
-    public Map<String, Map<SCP914Mode, List<SCP914Product>>> getRecipes() {
-        return scp914Configuration.getRecipes();
+    public Map<String, Map<SCP914Mode, List<SCP914ProductProperties>>> getRecipes() {
+        return mapConfig.get().getScp914().getRecipes();
     }
 
-    public Map<SCP914Mode, List<SCP914Product>> getRecipes(ItemStack itemStack) {
+    public Map<SCP914Mode, List<SCP914ProductProperties>> getRecipes(ItemStack itemStack) {
         var itemName = NBTUtils.getString(itemStack, SCPNBT.NAME);
         return itemName == null ? null : getRecipes().get(itemName);
     }
@@ -133,7 +131,7 @@ public class SCP914Manager implements GameLifecycle {
         var arena = (GameSCPArena) structure.getArena();
         var players = arena.getPlayers();
         var payload = new SCP914AddStructure(id, controlObject);
-        messageService.send(players, SCPChannel.SCP_914_ADD, payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.SCP_914_ADD, payload);
     }
 
     public void updateDoors(SCP914Structure structure, DoorState state) {
@@ -154,7 +152,7 @@ public class SCP914Manager implements GameLifecycle {
         var players = arena.getPlayers();
         var id = structure.getId();
         var payload = new SCP914UpdatePayload(id, state);
-        messageService.send(players, SCPChannel.SCP_914_UPDATE, payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.SCP_914_UPDATE, payload);
     }
 
     private void addInputItemsFromDropped(SCP914Structure structure) {
@@ -239,7 +237,7 @@ public class SCP914Manager implements GameLifecycle {
                 outputItem = inputItem;
             } else {
                 var map = recipes.stream()
-                        .collect(Collectors.toMap(v -> v, SCP914Product::getProbability));
+                        .collect(Collectors.toMap(v -> v, SCP914ProductProperties::getProbability));
                 var product = new ProbabilityMap<>(map).get();
                 outputItem = itemService.getItemStack(product.getItemName());
                 outputItem.setAmount(inputItem.getAmount());
@@ -256,6 +254,72 @@ public class SCP914Manager implements GameLifecycle {
             }
         }
         itemMap.clear();
+    }
+
+    private void onItemMerge(ItemMergeEvent event) {
+        var item = event.getEntity();
+        if (NBTUtils.hasKey(item, SCPNBT.SCP_914_PLAYER)) {
+            event.setCancelled(true);
+        }
+    }
+
+    private void onPlayerAttemptPickupItem(PlayerAttemptPickupItemEvent event) {
+        var item = event.getItem();
+        var ownerId = NBTUtils.getUUID(item, SCPNBT.SCP_914_PLAYER);
+        if (ownerId == null) return;
+
+        var player = event.getPlayer();
+        var playerId = player.getUniqueId();
+        var owner = Bukkit.getPlayer(ownerId);
+        if (GameUtil.isAlive(owner) && !ownerId.equals(playerId)) {
+            event.setCancelled(true);
+            return;
+        }
+
+        NBTUtils.removeKey(item, SCPNBT.SCP_914_PLAYER);
+        for (var structure : getStructures()) {
+            structure.getInputItemMap().remove(playerId, item.getItemStack());
+        }
+    }
+
+    private void onPlayerDropItem(PlayerDropItemEvent event) {
+        var item = event.getItemDrop();
+        var playerId = event.getPlayer().getUniqueId();
+
+        item.setPickupDelay(Short.MAX_VALUE);
+
+        // Wait until item lands
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            item.setPickupDelay(10);
+
+            var itemStack = item.getItemStack();
+            var location = item.getLocation();
+            var world = location.getWorld();
+            var vector = location.toVector();
+
+            var structures = getStructures();
+            for (var structure : structures) {
+                if (!structure.getWorld().equals(world)) continue;
+
+                var min = structure.getMinInputPos();
+                var max = structure.getMaxInputPos();
+                if (!vector.isInAABB(min, max)) continue;
+
+                var mode = structure.getMode(playerId);
+                if (!hasRecipe(itemStack, mode)) return;
+
+                NBTUtils.setUUID(item, SCPNBT.SCP_914_PLAYER, playerId);
+                break;
+            }
+        }, 20);
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(ItemMergeEvent.class, this::onItemMerge);
+        context.subscribe(PlayerAttemptPickupItemEvent.class, this::onPlayerAttemptPickupItem);
+        context.subscribe(PlayerDropItemEvent.class, this::onPlayerDropItem);
     }
 
     @Override

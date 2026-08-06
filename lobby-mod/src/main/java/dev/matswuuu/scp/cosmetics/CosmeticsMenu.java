@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.cosmetics;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.configuration.CosmeticsProperties;
 import dev.matswuuu.scp.cosmetics.configuration.TagProperties;
@@ -11,8 +12,6 @@ import dev.matswuuu.scp.cosmetics.element.preview.CosmeticsPreviewElement;
 import dev.matswuuu.scp.cosmetics.payload.LoadCosmeticsCategoryRequestPayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.C7xColor;
 import gg.cristalix.enginex.color.palette.Palette;

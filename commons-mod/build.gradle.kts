@@ -1,6 +1,5 @@
 plugins {
     `java-library`
-    id("io.freefair.lombok") version "8.12"
 }
 
 java {
@@ -11,24 +10,11 @@ java {
     }
 }
 
-apply {
-    plugin("io.freefair.lombok")
-}
-
 dependencies {
     api(project(":commons"))
+    implementation(project(":commons-game"))
     api(project(":cosmetics-data"))
     api("gg.cristalix:enginex:5.16.5")
-}
-
-tasks {
-    jar {
-        dependsOn(":commons:jar")
-        dependsOn(":cosmetics-data:jar")
-
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        from(configurations.runtimeClasspath.get().map {
-            if (it.isDirectory) it else zipTree(it)
-        })
-    }
+    api("gg.cristalix:particle-system:2.2.1")
+    api(rootProject.libs.message.mod)
 }

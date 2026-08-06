@@ -1,30 +1,40 @@
 package dev.matswuuu.scp.item.camouflage;
 
+import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.item.ItemCooldownService;
+import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionChoosePayload;
 import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionMenuOpenPayload;
+import dev.matswuuu.scp.item.event.item.weapon.PlayerShootEvent;
 import dev.matswuuu.scp.role.GameRoleService;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.player.SessionPlayerService;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.util.ItemUtil;
+import dev.matswuuu.scp.player.SessionPlayerService;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.util.ItemUtil;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.NBTTagString;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.stereotype.Component;
+import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.Arrays;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class CamouflageManager {
+public class CamouflageManager implements GameLifecycle {
 
     private static final String CAMOUFLAGE_ENABLED = "camouflage-enabled";
 
@@ -32,7 +42,7 @@ public class CamouflageManager {
     SessionPlayerService playerService;
     ItemCooldownService itemCooldownService;
     MessageService messageService;
-    SchedulerService schedulerService;
+    Plugin plugin;
 
     public void open(SCPPlayer player, ItemStack itemStack) {
         var roles = NBTUtils.getNbtTag(itemStack).getList(SCPNBT.CAMOUFLAGE_ROLES, 8).list.stream()
@@ -61,7 +71,7 @@ public class CamouflageManager {
         itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.TEXTURE_KEY, SCPNBT.CAMOUFLAGE_DISABLED);
 
         var actionDuration = NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
-        schedulerService.runTaskLater(() -> disable(scpPlayer), actionDuration / 50);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> disable(scpPlayer), actionDuration / 50);
     }
 
     public void disable(SCPPlayer scpPlayer) {
@@ -82,6 +92,53 @@ public class CamouflageManager {
                     itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.CAMOUFLAGE_STATE, false);
                     ItemUtil.setNbt(player, itemStack, SCPNBT.TEXTURE_KEY, SCPNBT.CAMOUFLAGE_ENABLED);
                 });
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(EntityDamageEvent.class, EventPriority.MONITOR, event -> {
+            if (event.isCancelled()) return;
+            onPlayerDamage(event);
+        });
+        context.subscribe(PlayerInteractEvent.class, this::onPlayerInteract);
+        context.subscribe(PlayerShootEvent.class, this::onPlayerShoot);
+    }
+
+    private void onPlayerDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        var scpPlayer = playerService.getSessionPlayer(player);
+        disable(scpPlayer);
+    }
+
+    private void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        var action = event.getAction();
+        if (action != Action.RIGHT_CLICK_AIR && Action.RIGHT_CLICK_BLOCK != action) return;
+
+        var player = event.getPlayer();
+        var scpPlayer = playerService.getSessionPlayer(player);
+
+        var itemStack = player.getInventory().getItemInMainHand();
+        if (!ItemUtil.getItemType(itemStack).equals(SCPNBT.CAMOUFLAGE_TYPE)) return;
+
+        var enabled = NBTUtils.getBoolean(itemStack, SCPNBT.CAMOUFLAGE_STATE);
+        if (!enabled) {
+            open(scpPlayer, itemStack);
+        } else {
+            disable(scpPlayer);
+        }
+    }
+
+    private void onPlayerShoot(PlayerShootEvent event) {
+        disable(event.getGamePlayer());
+    }
+
+    public void onCamouflageSelectionChoose(Player player, CamouflageSelectionChoosePayload message) {
+        var scpPlayer = playerService.getSessionPlayer(player);
+        var roleName = message.getRoleName();
+        var role = roleService.getRole(roleName);
+        enable(scpPlayer, role);
     }
 
 }

@@ -5,10 +5,10 @@ import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.item.ItemCooldownService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.item.event.item.PlayerAttemptTeleportEvent;
-import dev.matswuuu.scp.plugin.item.service.scp.SCP428VManager;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.sprukkit.util.NBTUtils;
+import dev.matswuuu.scp.item.event.item.PlayerAttemptTeleportEvent;
+import dev.matswuuu.scp.item.service.scp.SCP428VManager;
+import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,13 +16,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
@@ -32,7 +28,6 @@ public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
     Map<UUID, NavigableMap<Long, Data>> pointMap = new HashMap<>();
     ItemCooldownService itemCooldownService;
 
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void savePoints() {
         var iterator = pointMap.entrySet().iterator();
         while (iterator.hasNext()) {
@@ -87,7 +82,7 @@ public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(TIME_TRAVELLER)) {
                 pointMap.put(scpPlayer.getId(), new TreeMap<>(Comparator.reverseOrder()));

@@ -1,71 +1,84 @@
 package dev.matswuuu.scp.map;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.map.event.GameMapLoadedEvent;
+import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.reborn.RebornService;
-import dev.matswuuu.scp.plugin.arena.SCPArena;
-import dev.matswuuu.scp.plugin.map.SCPMapService;
-import dev.matswuuu.scp.plugin.map.packet.RequestLoadGameMapPackage;
-import dev.matswuuu.scp.plugin.map.structure.GameMap;
-import dev.matswuuu.scp.plugin.map.structure.MapStructure;
-import dev.matswuuu.scp.map.item.MapItemService;
-import dev.matswuuu.sprukkit.game.world.data.GameWorld;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.WorldUtil;
-import jakarta.annotation.PostConstruct;
+import dev.matswuuu.scp.arena.SCPArena;
+import dev.matswuuu.scp.map.packet.LoadGameMapPackage;
+import dev.matswuuu.scp.map.packet.RequestLoadGameMapPackage;
+import dev.matswuuu.scp.map.structure.GameMap;
+import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.util.WorldUtil;
+import dev.matswuuu.world.BaseWorld;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.WorldCreator;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.springframework.stereotype.Service;
-import org.springframework.util.Assert;
 import ru.cristalix.core.build.BuildWorldState;
 import ru.cristalix.core.map.IMapService;
-import ru.cristalix.core.map.LoadedMap;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
+import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.util.UtilWorld;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
-@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameSCPMapService extends SCPMapService {
 
     RebornService rebornService;
-    SprukkitArenaController<SprukkitArena> arenaController;
+    IArenaController<IArena> arenaController;
     ISocketClient socketClient;
+    LifecycleManager lifecycleManager;
 
     public GameSCPMapService(ObjectMapper objectMapper,
                              IMapService mapService,
                              RebornService rebornService,
-                             SprukkitArenaController<SprukkitArena> arenaController,
-                             ISocketClient socketClient) {
+                             IArenaController<IArena> arenaController,
+                             ISocketClient socketClient,
+                             LifecycleManager lifecycleManager,
+                             Plugin plugin) {
         super(objectMapper, mapService);
         this.rebornService = rebornService;
         this.arenaController = arenaController;
         this.socketClient = socketClient;
+        this.lifecycleManager = lifecycleManager;
+
+        init();
+        socketClient.registerCapabilities(
+                Capability.builder()
+                        .className(LoadGameMapPackage.class.getName())
+                        .notification(true)
+                        .build()
+        );
+        socketClient.addListener(LoadGameMapPackage.class, (_, packet) -> {
+            var arenaId = packet.getArenaId();
+            var worldName = packet.getWorldName();
+            var offset = packet.getOffset();
+            Bukkit.getScheduler().runTask(plugin, () -> loadMap(arenaId, worldName, offset));
+        });
     }
 
-    @BukkitScheduled(fixedRate = 500)
     public void updatePlayerStructures() {
         for (var arena : arenaController.getActiveArenas()) {
             var scpArena = (GameSCPArena) arena;
-            for (var scpPlayer : scpArena.<SCPSessionPlayer>getArenaPlayers()) {
+            for (var scpPlayer : scpArena.<SCPSessionPlayer>getSCPPlayers()) {
                 var structure = getStructure(scpPlayer.getPlayer());
                 scpPlayer.setCurrentStructure(structure);
 
@@ -79,7 +92,6 @@ public class GameSCPMapService extends SCPMapService {
         }
     }
 
-    @PostConstruct
     public void init() {
         try {
             UtilWorld.createWorld(null, GameSCPArena.DEFAULT_WORLD, false, false);
@@ -102,7 +114,7 @@ public class GameSCPMapService extends SCPMapService {
         var gameScheme = gameMap.getScheme();
         var schemeMap = gameScheme.getSchemes();
         var scheme = schemeMap.get(schemeId);
-        Assert.notNull(scheme, "Scheme with id '%s' not found".formatted(schemeId));
+        Validate.notNull(scheme, "Scheme with id '%s' not found".formatted(schemeId));
         structure.init(scheme, arena);
 
         var rotation = structure.getRotation();
@@ -128,13 +140,15 @@ public class GameSCPMapService extends SCPMapService {
     public void loadMap(UUID arenaId,
                         String worldName,
                         Vector offset) {
-        var arena = (GameSCPArena) arenaController.getArenaById(arenaId);
+        var arena = (GameSCPArena) arenaController.getActiveArenas().stream()
+                .filter(a -> a.getData().getId().equals(arenaId))
+                .findFirst()
+                .orElse(null);
         if (arena == null) return;
 
         var world = Bukkit.createWorld(new WorldCreator("arena/" + worldName));
-        var map = new LoadedMap<>(new BuildWorldState(), world);
-        var gameWorld = new GameWorld(worldName, map);
-        arena.getGameWorldMap().put(worldName, gameWorld);
+        var gameWorld = new BaseWorld(world, new BuildWorldState());
+        arena.getMaps().put(worldName, gameWorld);
 
         var gameMap = arena.getGameMap();
         var mapData = gameMap.getData();
@@ -145,7 +159,7 @@ public class GameSCPMapService extends SCPMapService {
             initializeStructure(arena, gameMap, structure, offset);
         }
 
-        new GameMapLoadedEvent(arena).callEvent();
+        lifecycleManager.onMapLoaded(arena);
     }
 
     @NotNull

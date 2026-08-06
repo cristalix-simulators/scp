@@ -1,21 +1,87 @@
 services:
-  game-server:
-    container_name: alien-dev-game
+  lobby-server:
+    container_name: scp-prod-lobby
+    restart: unless-stopped
     ports:
-      - "50100:50100"
+      - "48100:48100"
     environment:
-      SERVER_PORT: 50100
-      REALM_TYPE: ASIM
-      REALM_ID: -1
-      DB_COLLECTION: alien-players-prod
-      CONFIG_REPO: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
-      CONFIG_BRANCH: dev
+      SERVER_PORT: 48100
+      REALM_TYPE: SCPL
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      MONGO_PLAYER_COLLECTION: players-prod_data
+      #CONFIG_REPO: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
+      #CONFIG_BRANCH: dev
       JVM_OPTS: >
         -Xms1G
         -Xmx1G
     volumes:
+      - ./lobby-server/plugins:/server/plugins
+      - ./lobby-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 1280M
+
+  game-server:
+    container_name: scp-prod-game
+    restart: unless-stopped
+    ports:
+      - "48101:48101"
+    environment:
+      SERVER_PORT: 48101
+      REALM_TYPE: SCPG
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      JVM_OPTS: >
+        -Xms2G
+        -Xmx2G
+    volumes:
       - ./game-server/plugins:/server/plugins
       - ./game-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  map-generator-server:
+    container_name: scp-prod-map
+    restart: unless-stopped
+    ports:
+      - "48102:48102"
+    environment:
+      SERVER_PORT: 48102
+      REALM_TYPE: SCPM
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      JVM_OPTS: >
+        -Xms2G
+        -Xmx2G
+    volumes:
+      - ./map-generator-server/plugins:/server/plugins
+      - ./map-generator-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  queue-service:
+    container_name: scp-prod-queue
+    restart: unless-stopped
+    ports:
+      - "48103:48103"
+    environment:
+      SERVER_PORT: 48103
+      REALM_TYPE: SCPQ
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      JVM_OPTS: >
+        -Xms1G
+        -Xmx1G
     deploy:
       resources:
         limits:

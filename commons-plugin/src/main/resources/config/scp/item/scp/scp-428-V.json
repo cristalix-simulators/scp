@@ -1,0 +1,16 @@
+{
+  "scp": {
+    "item": {
+      "items": [
+        {
+          "name": "scp-428-v",
+          "group": "OTHER",
+          "canBeDropped": false,
+          "travelTime": "pt1m",
+          "cooldown": "pt2m",
+          "type": "scp-428-v"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,0 @@
-scp:
-  game:
-    loading-image-url: ${scp.textures}/icon.png

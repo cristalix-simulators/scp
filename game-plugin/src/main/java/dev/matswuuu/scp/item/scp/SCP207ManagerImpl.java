@@ -4,14 +4,12 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.damage.DamageService;
-import dev.matswuuu.scp.plugin.item.service.scp.SCP207Manager;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.scp.plugin.util.ItemUtil;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.item.service.scp.SCP207Manager;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.util.ItemUtil;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +17,12 @@ import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.stereotype.Component;
 
 import java.util.*;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
@@ -89,7 +86,7 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         }
     }
 
-    @GenericEventHandler
+    @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         var from = event.getFrom();
         var to = event.getTo();
@@ -100,7 +97,7 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         }
 
         var player = event.getPlayer();
-        var scpPlayer = GamePlayerUtil.findGamePlayer(player, SCPSessionPlayer.class);
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         if (scpPlayer == null) return;
         var data = players.get(scpPlayer.getId());
         if (data == null) return;

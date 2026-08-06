@@ -1,56 +1,125 @@
 package dev.matswuuu.scp.game;
 
+import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.game.configuration.GameProperties;
-import dev.matswuuu.scp.game.event.GameEndEvent;
-import dev.matswuuu.scp.game.event.GameStartEvent;
+import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.match.GameMatchService;
-import dev.matswuuu.scp.plugin.match.MatchResult;
-import dev.matswuuu.scp.plugin.player.StatisticsKey;
+import dev.matswuuu.scp.match.MatchResult;
+import dev.matswuuu.scp.player.StatisticsKey;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.scp.util.TimeFormatter;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
-import dev.matswuuu.sprukkit.util.TimeFormatter;
+import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.endscreen.data.EndScreen;
 import gg.cristalix.wada.component.endscreen.data.EndStatus;
+import gg.cristalix.wada.component.keybinding.data.KeyBinding;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.display.messages.MovementInput;
 import ru.cristalix.core.multiarena.ArenaStatus;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
+import ru.cristalix.core.transfer.ITransferService;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.*;
 
-@EnableConfigurationProperties(GameProperties.class)
-@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class GameService {
+public class GameService implements PlayerGameLifecycle {
+
+    private final Set<KeyBinding> keyBindings = new HashSet<>();
 
     GameRoleService roleService;
     GameSessionPlayerService playerService;
     MessageService messageService;
     GameMatchService matchService;
-    BindService bindService;
-    SprukkitArenaController<SprukkitArena> arenaController;
-    Wada wada;
-    GameProperties gameProperties;
+    ConfigSupplier<MapConfig> mapConfig;
+    IDisplayService displayService;
+
+    public void addKeyBinding(KeyBinding keyBinding) {
+        keyBindings.add(keyBinding);
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.subscribe(PlayerDeathEvent.class, _ -> updateState(arena));
+        context.subscribe(PlayerDeathEvent.class, EventPriority.MONITOR, this::onPlayerDeathGameMode);
+        context.subscribe(PlayerJoinEvent.class, this::onPlayerJoinGameMode);
+    }
+
+    private void onPlayerJoinGameMode(PlayerJoinEvent event) {
+        var player = event.getPlayer();
+        var playerProfile = player.getPlayerProfile();
+        if (playerProfile.hasProperty("teleportCause") || playerProfile.hasProperty("spectate")) return;
+
+        player.setGameMode(GameMode.ADVENTURE);
+        player.setAllowFlight(true);
+        player.setFlying(true);
+        player.setNoDamageTicks(Integer.MAX_VALUE);
+        player.setFlySpeed(0);
+
+        var movementInput = MovementInput.builder()
+                .allowForward(false)
+                .allowBackwards(false)
+                .allowLeft(false)
+                .allowRight(false)
+                .allowJumps(false)
+                .allowShift(false)
+                .allowSprint(false)
+                .build();
+        displayService.sendMovementInput(player.getUniqueId(), movementInput);
+    }
+
+    private void onPlayerDeathGameMode(PlayerDeathEvent event) {
+        var player = event.getEntity();
+        player.setGameMode(GameMode.SPECTATOR);
+        player.setFlySpeed(0.2F);
+
+        var world = player.getWorld();
+        for (var stack : event.getDrops()) {
+            if (stack != null && stack.getType() != Material.AIR) {
+                world.dropItem(player.getLocation(), stack);
+            }
+        }
+        player.getInventory().clear();
+
+        var movementInput = MovementInput.builder()
+                .allowForward(true)
+                .allowBackwards(true)
+                .allowLeft(true)
+                .allowRight(true)
+                .allowShift(true)
+                .allowJumps(true)
+                .allowSprint(true)
+                .build();
+        displayService.sendMovementInput(player.getUniqueId(), movementInput);
+
+        event.setCancelled(true);
+    }
+
+    @Override
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
+        updateState(arena);
+    }
 
     public void setLoadingState(GameSCPArena arena, LoadingState loadingState) {
         arena.setLoadingState(loadingState);
@@ -59,13 +128,13 @@ public class GameService {
 
     public void updateLoadingState(GameSCPArena arena, Collection<? extends Player> players) {
         var loadingState = arena.getLoadingState();
-        var loadingManager = wada.getLoadingScreenManager();
+        var loadingManager = Wada.get().getLoadingScreenManager();
 
         if (loadingState == null) {
             loadingManager.remove(players);
         } else {
             var progress = org.apache.commons.lang3.RandomUtils.nextDouble(0.2, 0.8);
-            loadingManager.show(players, gameProperties.getLoadingImageUrl());
+            loadingManager.show(players, mapConfig.get().getGame().getLoadingImageUrl());
             loadingManager.updateProgress(loadingState.getLocalizedText(), progress, players);
         }
     }
@@ -73,22 +142,25 @@ public class GameService {
     public void startGame(GameSCPArena arena) {
         arena.setStatus(ArenaStatus.STARTED);
 
-        var players = arena.<SCPSessionPlayer>getArenaPlayers();
+        var players = arena.<SCPSessionPlayer>getSCPPlayers();
         for (var player : players) {
             roleService.initializePlayerRole(player);
-            bindService.sendBinds(player);
+            Wada.get().getKeyBindingManager().add(player.getPlayer(), keyBindings);
             playerService.setNameTags(player, Collections.emptyList());
         }
         roleService.teleportToSpawn(arena, players);
 
-        new GameStartEvent(arena).callEvent();
-        updatePlayers(arena, arena.getPlayers());
-    }
+        updatePlayers(arena, arena.getPlayers());    }
 
     public void endGame(GameSCPArena arena) {
         arena.setEnded(true);
-        new GameEndEvent(arena).callEvent();
-        arenaController.scheduleCloseArena(arena, 10 * 20);
+        arena.getContext().after(10 * 20, _ -> {
+            var lobby = arena.getLobbyRealm();
+            var players = arena.getPlayersIds();
+            if (!players.isEmpty()) {
+                ITransferService.get().transferBatch(players, lobby);
+            }
+        });
 
         var matchData = matchService.getMatchData(arena);
         matchService.sendMatchData(matchData);
@@ -96,13 +168,13 @@ public class GameService {
 
     public void updatePlayers(GameSCPArena arena, Collection<? extends Player> players) {
         var groups = new HashMap<String, Integer>();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             if (!scpPlayer.isAlive()) continue;
             var group = scpPlayer.getRole().getGroup();
             groups.merge(group, 1, Integer::sum);
         }
         var payload = new TabUpdatePayload(groups);
-        messageService.send(players, SCPChannel.UPDATE_TAB, payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.UPDATE_TAB, payload);
     }
 
     public void removePlayer(GameSCPArena arena,
@@ -143,7 +215,7 @@ public class GameService {
 
         var player = scpPlayer.getPlayer();
         if (player != null) {
-            wada.getEndScreenManager().show(endScreen.build(), player);
+            Wada.get().getEndScreenManager().show(endScreen.build(), player);
         }
     }
 
@@ -158,8 +230,7 @@ public class GameService {
         if (alive.keySet().size() != 1) return;
 
         var winners = alive.values();
-        var losers = arena.getAllPlayerMap().values().stream()
-                .map(v -> (SCPSessionPlayer) v)
+        var losers = arena.getSCPPlayers().stream()
                 .filter(v -> !winners.contains(v))
                 .toList();
         var winnerGroup = winners.iterator().next().getRole().getGroup();

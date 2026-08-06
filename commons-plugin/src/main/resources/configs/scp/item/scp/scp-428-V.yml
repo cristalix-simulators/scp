@@ -1,8 +1,0 @@
-scp:
-  item:
-    - class: "dev.matswuuu.scp.plugin.item.configuration.scp.SCP428VItemDefinition"
-      name: "scp-428-v"
-      group: OTHER
-      canBeDropped: false
-      travelTime: "pt1m"
-      cooldown: "pt2m"

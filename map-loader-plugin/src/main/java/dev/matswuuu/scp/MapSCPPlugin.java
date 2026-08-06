@@ -1,0 +1,26 @@
+package dev.matswuuu.scp;
+
+import com.destroystokyo.paper.PaperConfig;
+import dev.matswuuu.scp.jackson.ObjectMapperModule;
+import net.cristalix.paper.DefaultChunkData;
+import net.cristalix.paper.biome.EmptyChunkBiome;
+import net.cristalix.paper.light.FixedChunkLight;
+import net.diamondden.fix.ItemNbtDataFixer;
+import net.minecraft.server.v1_12_R1.*;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.spigotmc.SpigotConfig;
+import ru.cristalix.core.map.MapService;
+
+public class MapSCPPlugin extends SCPPlugin {
+
+    @Override
+    public void init() {
+        System.setProperty("disable.watchdog", "true");
+        PaperConfig.enableWorldSave = true;
+
+        var objectMapper = registerModule(new ObjectMapperModule()).buildMapper();
+        new RootSCPMapService(objectMapper, new MapService());
+    }
+
+}

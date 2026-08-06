@@ -1,23 +1,20 @@
 package dev.matswuuu.scp.map.elevator;
 
 import com.google.common.collect.ArrayListMultimap;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
-import dev.matswuuu.scp.plugin.map.structure.door.ElevatorStructure;
+import dev.matswuuu.scp.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.map.door.DoorService;
-import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
+import dev.matswuuu.scp.map.structure.door.DoorState;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorControlMenuOpenPayload;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorUpdatePayload;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.BlockUtils;
-import dev.matswuuu.sprukkit.util.WorldUtil;
+import dev.matswuuu.scp.util.WorldUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.screendimmer.data.ScreenDimmer;
 import gg.cristalix.wada.math.util.MathUtil;
@@ -27,20 +24,18 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.GameMode;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 
 import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-@Service
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -93,11 +88,9 @@ public class ElevatorService implements GameLifecycle {
 
         var players = arena.getPlayers();
         var payload = new ElevatorsSpawnPayload(payloadElevators);
-        messageService.send(players, SCPChannel.SPAWN_ELEVATORS,
-                payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.SPAWN_ELEVATORS, payload);
     }
 
-    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void updateElevators() {
         var current = System.currentTimeMillis();
 
@@ -141,8 +134,7 @@ public class ElevatorService implements GameLifecycle {
         var arena = (GameSCPArena) elevator.getStructures().getFirst().getArena();
         var players = arena.getPlayers();
         var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
-        messageService.send(players, SCPChannel.ELEVATOR_UPDATE,
-                payload, JsonMessageSerializer.class);
+        messageService.send(players, SCPChannel.ELEVATOR_UPDATE, payload);
     }
 
     private void setFloor(Elevator elevator, int floor) {
@@ -234,8 +226,7 @@ public class ElevatorService implements GameLifecycle {
         var maxFloor = elevator.getStructures().size();
         var currentFloor = elevator.getCurrentFloor();
         var payload = new ElevatorControlMenuOpenPayload(maxFloor, currentFloor);
-        messageService.send(player, SCPChannel.OPEN_ELEVATOR_MENU,
-                payload, JsonMessageSerializer.class);
+        messageService.send(player, SCPChannel.OPEN_ELEVATOR_MENU, payload);
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
@@ -255,10 +246,25 @@ public class ElevatorService implements GameLifecycle {
         }
     }
 
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
+
+        var block = event.getClickedBlock();
+        if (block == null) return;
+
+        var player = event.getPlayer();
+        if (player.getGameMode() == GameMode.SPECTATOR) return;
+
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        var face = event.getBlockFace();
+        handleInteract(scpPlayer, block, face);
+    }
+
     @Override
     public void preinitialize(GameSCPArena arena) {
         var map = arena.getGameMap();
-        var world = arena.getGameWorld().getWorld();
+        var world = arena.getMap().getWorld();
         var structures = map.getStructures(ElevatorStructure.class);
 
         // Group by unique id
@@ -285,7 +291,7 @@ public class ElevatorService implements GameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        var worldName = arena.getGameWorld().getWorld().getName();
+        var worldName = arena.getMap().getWorld().getName();
         var map = arena.getGameMap();
         var structures = map.getStructures(ElevatorStructure.class);
         var elevators = structures.stream()
@@ -297,7 +303,7 @@ public class ElevatorService implements GameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        var world = arena.getGameWorld().getWorld();
+        var world = arena.getMap().getWorld();
         elevatorMap.object2ObjectEntrySet().removeIf(e ->
                 e.getValue().getWorld().equals(world));
     }

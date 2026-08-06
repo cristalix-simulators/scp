@@ -1,11 +1,9 @@
 package dev.matswuuu.scp.hud.tab;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.network.NetworkPlayerInfo;
 import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
@@ -31,10 +29,9 @@ import gg.cristalix.enginex.element.layout.type.GridLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.player.PlayerHead;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-public class TabService implements Manager {
+public class TabService implements Bean {
 
     Text groupsText;
 
@@ -58,7 +55,7 @@ public class TabService implements Manager {
     }
 
     @Override
-    public void initialize() {
+    public void init() {
         groupsText = new Text()
                 .setColor(MinecraftColor.MINECRAFT_7)
                 .setOriginAndAlign(Relative.CENTER);
@@ -119,7 +116,7 @@ public class TabService implements Manager {
                 .setPos(new V3(10, 0))
                 .setOriginAndAlign(Relative.LEFT);
         val displayName = playerInfo.getDisplayName();
-        if (displayName == null) return null; // When player just joined
+        if (displayName == null) return null;
 
         val nameText = new Text()
                 .setPos(new V3(34, 0))

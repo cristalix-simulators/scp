@@ -3,11 +3,13 @@ package dev.matswuuu.scp.item.menu;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.ItemGroup;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.menu.payload.ItemSelectMenuOpenPayload;
 import dev.matswuuu.scp.tooltip.ItemTooltip;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
+import dev.matswuuu.message.MessageService;
 import dev.xdark.clientapi.item.ItemStack;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.ButtonColor;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Text;
@@ -84,6 +86,17 @@ public class ItemSelectMenu extends GuiScreenResize<CarvedRectangle> {
         select(groupList.get(0));
     }
 
+    public static void init() {
+        MessageService.registerListener(
+                ItemSelectMenuOpenPayload.class, SCPChannel.ITEM_SELECT_MENU_OPEN,
+                payload -> {
+                    if (Enginex.getCurrentScreen() != null) return;
+                    val itemMap = payload.getItemMap();
+                    new ItemSelectMenu(itemMap).open();
+                }
+        );
+    }
+
     private Button getItemElement(ItemStack itemStack) {
         val itemRender = new ItemRender(itemStack)
                 .setSize(new V3(32, 32))
@@ -95,7 +108,7 @@ public class ItemSelectMenu extends GuiScreenResize<CarvedRectangle> {
                 .addChild(itemRender);
         button.registerEvent(ButtonLeftActionEvent.class, event -> {
             val name = itemStack.getTagCompound().getString(SCPNBT.NAME);
-            ModTransferManager.get().send(SCPChannel.ITEM_SELECT, name);
+            MessageService.get().sendJson(SCPChannel.ITEM_SELECT, name);
         });
         button.registerEvent(PreRenderEvent.class, event -> {
             if (button.isHover()) {

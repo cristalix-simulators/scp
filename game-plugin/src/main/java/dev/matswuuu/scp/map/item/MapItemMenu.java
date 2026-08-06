@@ -1,23 +1,20 @@
 package dev.matswuuu.scp.map.item;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.condition.ConditionService;
 import dev.matswuuu.scp.map.item.payload.OpenMapItemMenuPayload;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.item.service.ItemService;
+import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.message.serializer.json.JsonMessageSerializer;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArenaController;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.multiarena.IArena;
+import ru.cristalix.core.multiarena.IArenaController;
 
 import java.util.ArrayList;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class MapItemMenu {
@@ -25,7 +22,7 @@ public class MapItemMenu {
     ItemService itemService;
     ConditionService conditionService;
     MessageService messageService;
-    SprukkitArenaController<SprukkitArena> arenaController;
+    IArenaController<IArena> arenaController;
 
     public void open(SCPSessionPlayer scpPlayer) {
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
@@ -52,8 +49,7 @@ public class MapItemMenu {
         }
 
         var payload = new OpenMapItemMenuPayload(payloadItems);
-        messageService.send(scpPlayer.getPlayer(), SCPChannel.MAP_ITEM_MENU_OPEN,
-                payload, JsonMessageSerializer.class);
+        messageService.send(scpPlayer.getPlayer(), SCPChannel.MAP_ITEM_MENU_OPEN, payload);
     }
 
 }

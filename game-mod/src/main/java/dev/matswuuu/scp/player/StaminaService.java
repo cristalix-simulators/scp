@@ -1,8 +1,6 @@
 package dev.matswuuu.scp.player;
 
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.scp.Bean;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.enginex.Enginex;
@@ -10,14 +8,13 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class StaminaService implements Manager {
+public class StaminaService implements Bean {
 
     boolean allowSprinting;
 
     @Override
-    public void registerEvents(EventManager eventManager) {
+    public void init() {
         Enginex.registerEvent(GameLoop.class, event -> {
             val player = Enginex.getPlayer();
             val nbt = player.getCustomNbt();

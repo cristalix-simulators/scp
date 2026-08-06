@@ -2,6 +2,11 @@ plugins {
     alias(libs.plugins.cristalix.bundler)
 }
 
+ext {
+    set("sourcePath", "${name}-bundle-${version}.jar")
+    set("outputPath", "game-server/mods/mod.jar")
+}
+
 java {
     targetCompatibility = JavaVersion.VERSION_1_8
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -10,15 +15,13 @@ java {
     }
 }
 
-apply {
-    plugin("gg.cristalix.bundler")
-}
-
-ext {
-    set("dev-outPath", "${get("dev-path")}/game/mods")
-    set("test-outPath", "${get("test-path")}/game/mods")
-    set("prod-outPath", "${get("prod-path")}/game/mods")
-    set("fileName", "${name}-bundle-${version}.jar")
+bundle {
+    modName = "SCP"
+    mainClass = "dev.matswuuu.scp.GameSCPMod"
+    author = "matswuuu"
+    asyncModLoad = true
+    modVersion = version.toString()
+    optimizationPasses = 0
 }
 
 dependencies {
@@ -27,29 +30,46 @@ dependencies {
 }
 
 tasks {
-    bundle {
-        modName = "SCP"
-        mainClass = "dev.matswuuu.scp.GameSCPMod"
-        author = "matswuuu"
-        asyncModLoad = true
-        modVersion = version.toString()
+    compileJava {
+        dependsOn("clean")
     }
 
     build {
+        dependsOn("bundle")
         bundle.get()
     }
 
     jar {
-        dependsOn(":commons-mod:jar")
-
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        from(configurations.getByName("runtimeClasspath").map {
-            if (it.isDirectory) it else zipTree(it)
-        })
     }
+}
 
-    compileJava {
-        options.compilerArgs.add("-Xlint:unchecked")
-        options.compilerArgs.add("-Xlint:deprecation")
+afterEvaluate {
+    tasks.named<gg.cristalix.bundler.BundlerTask>("bundle") {
+        printusage(project.layout.buildDirectory.file("usage.txt").get().asFile)
+        printmapping(project.layout.buildDirectory.file("mapping.txt").get().asFile)
+        printconfiguration(project.layout.buildDirectory.file("proguard-configuration.txt").get().asFile)
+
+        // Keep field names
+        keepclassmembernames(
+            """
+            class ** {
+                <fields>;
+            }
+            """.trimIndent()
+        )
+
+        // Keep all lambdas (Therefore all fields will be kept too)
+        // Fixes "throw null"
+        keepclassmembers("""
+            class * {
+                synthetic <methods>;
+            }
+        """.trimIndent())
+        keepclasseswithmembers("""
+            class * {
+                synthetic <methods>;
+            }
+        """.trimIndent())
     }
 }

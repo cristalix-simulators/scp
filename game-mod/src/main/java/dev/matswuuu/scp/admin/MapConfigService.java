@@ -2,10 +2,8 @@ package dev.matswuuu.scp.admin;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.module.Manager;
-import dev.matswuuu.sprukkit.mod.util.EntityUtil;
-import dev.matswuuu.sprukkit.mod.util.JsonUtils;
+import com.google.gson.Gson;
+import dev.matswuuu.scp.Bean;
 import dev.xdark.clientapi.block.Blocks;
 import dev.xdark.clientapi.event.chat.ChatSend;
 import dev.xdark.clientapi.event.input.KeyPress;
@@ -22,9 +20,8 @@ import org.lwjgl.input.Keyboard;
 
 import java.util.Arrays;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class MapConfigService implements Manager {
+public class MapConfigService implements Bean {
 
     boolean enabled;
     boolean safe;
@@ -43,7 +40,7 @@ public class MapConfigService implements Manager {
     }
 
     @Override
-    public void initialize() {
+    public void init() {
         Enginex.registerEvent(ChatSend.class, event -> {
             val message = event.getMessage();
             if (!message.startsWith("/scp:")) return;
@@ -189,13 +186,13 @@ public class MapConfigService implements Manager {
         val group = output.get("mapGroup").getAsString();
         val name = output.get("mapName").getAsString();
         val path = ClientPath.of(String.format("scp-%s-%s.json", group, name));
-        JsonUtils.save(path, output);
+        new Gson().toJson(output);
         Enginex.sendChatMessage(String.format("§7Saved to %s", path));
     }
 
     private void load(String group, String name) {
         val path = ClientPath.of(String.format("scp-%s-%s.json", group, name));
-        output = JsonUtils.load(path, JsonObject.class);
+        output = new Gson().fromJson(new Gson().toJson(path), JsonObject.class);
         Enginex.sendChatMessage(String.format("Loaded from %s", path));
     }
 
@@ -238,7 +235,9 @@ public class MapConfigService implements Manager {
     private void addSpawnPoint(String roleName) {
         if (checkObject()) return;
 
-        val p = EntityUtil.getPlayerV3();
+        val player = Enginex.getPlayer();
+        val playerPos = Enginex.getGameSettings().getInterpolatedPlayerPos();
+        val p = new V3(playerPos.getX(), playerPos.getY(), playerPos.getZ());
         val pos = new JsonArray();
         pos.add(p.getX());
         pos.add(p.getY());

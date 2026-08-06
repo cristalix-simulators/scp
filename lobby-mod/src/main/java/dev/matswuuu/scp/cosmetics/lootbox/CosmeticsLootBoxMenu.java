@@ -1,14 +1,14 @@
 package dev.matswuuu.scp.cosmetics.lootbox;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.LoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.RequestLoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.UnboxLootBoxPayload;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.simulators.LootBoxData;
-import dev.matswuuu.simulators.LootBoxMenu;
-import dev.matswuuu.simulators.LootBoxReward;
-import dev.matswuuu.simulators.LootBoxSettings;
-import dev.matswuuu.sprukkit.mod.message.MessageService;
+import dev.matswuuu.simulator.LootBoxData;
+import dev.matswuuu.simulator.LootBoxMenu;
+import dev.matswuuu.simulator.LootBoxReward;
+import dev.matswuuu.simulator.LootBoxSettings;
 import lombok.val;
 
 import java.util.Collection;

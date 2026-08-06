@@ -1,44 +1,51 @@
 package dev.matswuuu.scp.map.door;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
-import dev.matswuuu.scp.plugin.map.structure.door.AbstractDoorStructure;
-import dev.matswuuu.scp.plugin.map.structure.door.DoorState;
-import dev.matswuuu.scp.plugin.map.structure.door.DoorStructure;
+import dev.matswuuu.scp.map.structure.door.AbstractDoorStructure;
+import dev.matswuuu.scp.map.structure.door.DoorState;
+import dev.matswuuu.scp.map.structure.door.DoorStructure;
 import dev.matswuuu.scp.map.door.payload.DoorUpdatePayload;
 import dev.matswuuu.scp.map.door.payload.DoorsSpawnPayload;
 import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.util.HashUtil;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.util.HashUtil;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.message.MessageService;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.springframework.stereotype.Service;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.util.Vector;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-@Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class DoorService implements GameLifecycle {
 
-    Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
-    LongSet doorBlocks = new LongOpenHashSet();
-    GameSCPMapService gameMapService;
-    MessageService messageService;
-    ObjectPermissionService permissionService;
+    private final Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
+    private final LongSet doorBlocks = new LongOpenHashSet();
+    private final GameSCPMapService gameMapService;
+    private final MessageService messageService;
+    private final ObjectPermissionService permissionService;
+
+    public DoorService(GameSCPMapService gameMapService,
+                       MessageService messageService,
+                       ObjectPermissionService permissionService) {
+        this.gameMapService = gameMapService;
+        this.messageService = messageService;
+        this.permissionService = permissionService;
+    }
 
     private void setType(Iterable<Block> blocks, Material material) {
         for (var block : blocks) {
@@ -46,7 +53,6 @@ public class DoorService implements GameLifecycle {
         }
     }
 
-    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void update() {
         updatingDoors.removeIf(structure -> {
             var state = structure.getState();
@@ -87,6 +93,10 @@ public class DoorService implements GameLifecycle {
         });
     }
 
+    private double[] pos(Vector vector) {
+        return new double[]{vector.getX(), vector.getY(), vector.getZ()};
+    }
+
     private void spawnDoors(GameSCPArena arena, Collection<DoorStructure> structures) {
         var payloadDoors = new HashSet<DoorsSpawnPayload.DoorDTO>();
 
@@ -101,7 +111,7 @@ public class DoorService implements GameLifecycle {
                     .map(banner -> {
                         var pos = banner.getRotatedPos(pivot, structureFace);
                         return new DoorsSpawnPayload.BannerDTO(
-                                pos.add(structurePos.clone()),
+                                pos(pos.add(structurePos.clone())),
                                 banner.getRotation(structure)
                         );
                     })
@@ -110,7 +120,7 @@ public class DoorService implements GameLifecycle {
                     .map(button -> {
                         var pos = button.getRotatedPos(pivot, structureFace);
                         return new DoorsSpawnPayload.ButtonDTO(
-                                pos.add(structurePos.clone()),
+                                pos(pos.add(structurePos.clone())),
                                 button.getRotation(structure)
                         );
                     })
@@ -159,6 +169,21 @@ public class DoorService implements GameLifecycle {
         if (permissionService.hasEnoughPermission(player, structure)) {
             handleDoor(structure);
         }
+    }
+
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
+
+        var block = event.getClickedBlock();
+        if (block == null) return;
+
+        var player = event.getPlayer();
+        if (player.getGameMode() == GameMode.SPECTATOR) return;
+
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        var face = event.getBlockFace();
+        handleInteract(scpPlayer, block, face);
     }
 
     public boolean isDoorBlock(Block block) {

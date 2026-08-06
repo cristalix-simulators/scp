@@ -6,28 +6,23 @@ import dev.matswuuu.scp.chat.GameChatService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.plugin.chat.ChatType;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.AbstractSpringPlugin;
-import dev.matswuuu.sprukkit.listener.event.annotations.GenericEventHandler;
-import dev.matswuuu.sprukkit.scheduler.SchedulerService;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.chat.ChatType;
+import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.util.HudUtil;
+import dev.matswuuu.scp.util.NBTUtils;
 import gg.cristalix.wada.component.multichat.event.PlayerMultiChatEvent;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class SCP939Manager implements PlayerGameLifecycle {
@@ -37,8 +32,7 @@ public class SCP939Manager implements PlayerGameLifecycle {
 
     Set<UUID> players = new HashSet<>();
     Map<UUID, Role> killedRoles = new HashMap<>();
-    SchedulerService schedulerService;
-    AbstractSpringPlugin plugin;
+    Plugin plugin;
     GameChatService chatService;
 
     private void glow(Player scp, Player targetPlayer, boolean hidden) {
@@ -46,7 +40,7 @@ public class SCP939Manager implements PlayerGameLifecycle {
                 hidden == NBTUtils.getBoolean(targetPlayer, SCP_939)) return;
 
         NBTUtils.setBoolean(targetPlayer, SCP_939, hidden);
-        schedulerService.runTask(() -> {
+        Bukkit.getScheduler().runTask(plugin, () -> {
             if (hidden) {
                 scp.hidePlayer(plugin, targetPlayer);
             } else {
@@ -57,17 +51,15 @@ public class SCP939Manager implements PlayerGameLifecycle {
         });
     }
 
-    @Async
-    @Scheduled(fixedRate = 500)
     public void glow() {
         for (var playerId : players) {
-            var scp = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
+            var scp = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
             var scpPlayer = scp.getPlayer();
             var scpLocation = scpPlayer.getPlayer().getLocation();
 
             var players = scpLocation.getWorld().getPlayers();
             for (var player : players) {
-                var target = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+                var target = player.<SCPSessionPlayer>getBungeePlayer();
                 if (!GameUtil.isHuman(target)) continue;
 
                 if (target.getStateMap().containsKey(PlayerState.SHOT_RECENTLY)) {
@@ -91,8 +83,15 @@ public class SCP939Manager implements PlayerGameLifecycle {
     }
 
     @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.subscribe(PlayerMultiChatEvent.class, this::onPlayerMultiChat);
+        context.subscribe(PlayerDeathEvent.class, this::onPlayerDeath);
+    }
+
+    @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_939)) {
                 players.add(scpPlayer.getId());
@@ -114,14 +113,13 @@ public class SCP939Manager implements PlayerGameLifecycle {
         killedRoles.remove(playerId);
     }
 
-    @GenericEventHandler
-    public void onPlayerDeath(PlayerDeathEvent event) {
+    private void onPlayerDeath(PlayerDeathEvent event) {
         var player = event.getEntity();
         var killer = player.getKiller();
         if (killer == null) return;
 
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
-        var scpKiller = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(killer);
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        var scpKiller = killer.<SCPSessionPlayer>getBungeePlayer();
 
         var killerId = scpKiller.getId();
         if (players.contains(killerId)) {
@@ -129,8 +127,7 @@ public class SCP939Manager implements PlayerGameLifecycle {
         }
     }
 
-    @GenericEventHandler
-    public void onPlayerMultiChat(PlayerMultiChatEvent event) {
+    private void onPlayerMultiChat(PlayerMultiChatEvent event) {
         var player = event.getPlayer();
         if (!players.contains(player.getUniqueId())) return;
 
@@ -140,7 +137,7 @@ public class SCP939Manager implements PlayerGameLifecycle {
 
         event.setCancelled(true);
 
-        var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         var killedRole = killedRoles.get(scpPlayer.getId());
         if (killedRole == null) {
             HudUtil.sendMessage(SCPi18n.SCP_GAME_SCP_939_NO_KILL, player);

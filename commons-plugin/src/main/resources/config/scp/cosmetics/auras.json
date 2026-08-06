@@ -1,0 +1,20 @@
+{
+  "scp": {
+    "cosmetics": {
+      "auras": {
+        "0-aura": {
+          "type": "aura",
+          "imagePath": "${scp.textures}/cosmetics/aura/0-aura.png"
+        },
+        "1-aura": {
+          "type": "aura",
+          "imagePath": "${scp.textures}/cosmetics/aura/1-aura.png"
+        },
+        "2-aura": {
+          "type": "aura",
+          "imagePath": "${scp.textures}/cosmetics/aura/2-aura.png"
+        }
+      }
+    }
+  }
+}

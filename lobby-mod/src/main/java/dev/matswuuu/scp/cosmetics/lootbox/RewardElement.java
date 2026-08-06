@@ -3,8 +3,7 @@ package dev.matswuuu.scp.cosmetics.lootbox;
 import dev.matswuuu.scp.cosmetics.configuration.AuraProperties;
 import dev.matswuuu.scp.cosmetics.configuration.CosmeticsProperties;
 import dev.matswuuu.scp.cosmetics.configuration.TagProperties;
-import dev.matswuuu.simulators.LootBoxReward;
-import dev.matswuuu.sprukkit.mod.util.ImageUtil;
+import dev.matswuuu.simulator.LootBoxReward;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.item.Items;
 import gg.cristalix.enginex.element.AbstractElement;
@@ -46,8 +45,7 @@ public class RewardElement implements LootBoxReward {
                     .setPosX(emoji.length() == 1 ? 4 : 6);
         } else if (itemProperties instanceof AuraProperties) {
             val aura = (AuraProperties) itemProperties;
-            val image = new Image();
-            ImageUtil.setTexture(image, aura.getImagePath());
+            val image = new Image(aura.getImagePath());
             return image;
         }
 

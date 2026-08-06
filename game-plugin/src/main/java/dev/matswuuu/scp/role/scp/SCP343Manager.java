@@ -4,18 +4,14 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.bukkit.Bukkit;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SCP343Manager implements PlayerGameLifecycle {
 
@@ -25,15 +21,14 @@ public class SCP343Manager implements PlayerGameLifecycle {
 
     Set<UUID> players = new HashSet<>();
 
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void healPlayers() {
         for (var playerId : players) {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
+            var scpPlayer = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
             var scpLocation = scpPlayer.getPlayer().getLocation();
             var players = GameUtil.getNearbyHumans(scpLocation, RADIUS);
 
             for (var player : players) {
-                var nearbyPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(player);
+                var nearbyPlayer = player.<SCPSessionPlayer>getBungeePlayer();
                 nearbyPlayer.setHealth(nearbyPlayer.getHealth() + HEAL);
             }
         }
@@ -41,7 +36,7 @@ public class SCP343Manager implements PlayerGameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(SCP_343)) {
                 players.add(scpPlayer.getId());

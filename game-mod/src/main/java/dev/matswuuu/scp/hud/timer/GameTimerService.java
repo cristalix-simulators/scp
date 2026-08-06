@@ -1,11 +1,10 @@
 package dev.matswuuu.scp.hud.timer;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.hud.HudService;
 import dev.matswuuu.scp.util.SCPChannel;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
+import dev.matswuuu.message.MessageService;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.carved.ProgressBar;
@@ -15,6 +14,7 @@ import gg.cristalix.enginex.event.tick.PreTickEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.render.context.type.Overlay;
+import gg.cristalix.enginex.transfer.ModTransfer;
 import gg.cristalix.i18n.I18n;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -27,10 +27,9 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-public class GameTimerService implements Manager {
+public class GameTimerService implements Bean {
 
     final HudService hudService;
 
@@ -38,7 +37,7 @@ public class GameTimerService implements Manager {
     ProgressBar timerProgressBar;
 
     @Override
-    public void initialize() {
+    public void init() {
         playerProgressBar = new ProgressBar()
                 .setCarveSize(2)
                 .setSize(new V3(364, 12))
@@ -74,20 +73,14 @@ public class GameTimerService implements Manager {
         val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
         val spectate = playerInfo.getGameProfile().getProperties().containsKey("spectate");
         setTimerState(!spectate);
-    }
 
-    @Override
-    public void registerChannels(ModTransferManager modTransferManager) {
-        modTransferManager.registerChannel(
-                SCPChannel.TIMER_UPDATE,
-                data -> {
-                    val waiting = data.readInt();
-                    val required = data.readInt();
-                    val start = data.readLong();
-                    val end = data.readLong();
-                    updateTimer(waiting, required, start, end);
-                }
-        );
+        MessageService.registerListener(ModTransfer.class, SCPChannel.TIMER_UPDATE, data -> {
+            val waiting = data.readInt();
+            val required = data.readInt();
+            val start = data.readLong();
+            val end = data.readLong();
+            updateTimer(waiting, required, start, end);
+        });
     }
 
     public void setTimerState(boolean enabled) {

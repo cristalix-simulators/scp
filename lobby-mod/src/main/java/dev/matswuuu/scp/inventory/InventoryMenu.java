@@ -1,8 +1,10 @@
 package dev.matswuuu.scp.inventory;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.inventory.payload.RoleInventoryOpenPayload;
 import dev.matswuuu.scp.tooltip.ItemTooltip;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.nbt.NBTPrimitive;
@@ -85,6 +87,17 @@ public class InventoryMenu extends GuiScreenResize<CarvedRectangle> {
 
             itemRender.setItem(itemStack);
         }
+    }
+
+    public static void init() {
+        MessageService.registerListener(
+                RoleInventoryOpenPayload.class, SCPChannel.ROLE_INVENTORY_OPEN,
+                payload -> {
+                    val roleName = payload.getRoleName();
+                    val itemMap = payload.getItemMap();
+                    new InventoryMenu(roleName, itemMap).open();
+                }
+        );
     }
 
     private Button getItemElement(int index) {

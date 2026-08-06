@@ -1,0 +1,34 @@
+package dev.matswuuu.scp.item.provider.weapon.grenade;
+
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.config.ItemDefinition;
+import dev.matswuuu.scp.item.config.weapon.grenade.FlashGrenadeDefinition;
+import dev.matswuuu.scp.util.i18n.I18nPattern;
+import ru.cristalix.core.i18n.I18n;
+import net.minecraft.server.v1_12_R1.*;
+
+import java.util.List;
+import java.util.Map;
+
+public class FlashGrenadeNbtProvider extends GrenadeNbtProvider<FlashGrenadeDefinition> {
+
+    @Override
+    public boolean match(ItemDefinition itemDefinition) {
+        return itemDefinition instanceof FlashGrenadeDefinition;
+    }
+
+    @Override
+    public List<String> getLore(FlashGrenadeDefinition itemDefinition) {
+        var lore = super.getLore(itemDefinition);
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.FLASH_GRENADE_FLASH_DURATION), itemDefinition.getFlashDuration()));
+        return lore;
+    }
+
+    @Override
+    public Map<String, NBTBase> getNbt(FlashGrenadeDefinition itemDefinition) {
+        var nbtMap = super.getNbt(itemDefinition);
+        nbtMap.put(SCPNBT.FLASH_GRENADE_FLASH_DURATION, new NBTTagDouble(itemDefinition.getFlashDuration()));
+        return nbtMap;
+    }
+
+}

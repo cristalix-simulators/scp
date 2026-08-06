@@ -1,8 +1,0 @@
-scp:
-  tunnel:
-    reborn-roles:
-      d-class: conscript
-      scientist: specialist
-    tied-reborn-roles:
-      d-class: private
-      scientist: conscript

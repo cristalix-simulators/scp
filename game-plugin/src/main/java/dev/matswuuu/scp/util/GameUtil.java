@@ -5,12 +5,9 @@ import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import dev.matswuuu.sprukkit.modtransfer.ModTransferManager;
-import dev.matswuuu.sprukkit.multiarena.arena.SprukkitArena;
-import dev.matswuuu.sprukkit.util.WorldUtil;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.player.SCPPlayer;
+import gg.cristalix.wada.transfer.ModTransfer;
 import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.EntityItem;
 import org.bukkit.GameMode;
@@ -24,6 +21,7 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.multiarena.Arena;
 
 import java.time.Duration;
 import java.util.Arrays;
@@ -74,7 +72,7 @@ public class GameUtil {
         return world.getNearbyEntitiesByType(Player.class, location, radius, radius, radius, entity -> {
             if (entity.getGameMode() == GameMode.SPECTATOR) return false;
 
-            var nearbyPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(entity.getUniqueId());
+            var nearbyPlayer = entity.<SCPSessionPlayer>getBungeePlayer();
             return nearbyPlayer != null && predicate.test(nearbyPlayer);
         });
     }
@@ -94,7 +92,7 @@ public class GameUtil {
         var squaredRadius = radius * radius;
 
         var players = new HashSet<SCPSessionPlayer>();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             if (scpPlayer.getId().equals(sourceId)) continue;
             var player = scpPlayer.getPlayer();
             if (player.getLocation().distanceSquared(sourceLocation) > squaredRadius) continue;
@@ -112,17 +110,20 @@ public class GameUtil {
 
     public void glow(Player player, Entity target, long millis) {
         millis = Math.min(millis, Duration.ofHours(1).toMillis());
-        ModTransferManager.get().send(SCPChannel.GLOW, player, target.getEntityId(), millis);
+        new ModTransfer()
+                .writeInt(target.getEntityId())
+                .writeLong(millis)
+                .send(SCPChannel.GLOW, player);
     }
 
-    public void showPlayers(Plugin plugin, SprukkitArena arena, Player player) {
+    public void showPlayers(Plugin plugin, Arena arena, Player player) {
         for (var p : arena.getPlayers()) {
             p.showPlayer(plugin, player);
             player.showPlayer(plugin, p);
         }
     }
 
-    public void hidePlayers(Plugin plugin, SprukkitArena arena, Player player) {
+    public void hidePlayers(Plugin plugin, Arena arena, Player player) {
         for (var p : arena.getPlayers()) {
             p.hidePlayer(plugin, player);
             player.hidePlayer(plugin, p);
@@ -130,7 +131,7 @@ public class GameUtil {
     }
 
     public List<SCPSessionPlayer> getAlive(GameSCPArena arena, String group) {
-        return arena.<SCPSessionPlayer>getArenaPlayers().stream()
+        return arena.<SCPSessionPlayer>getSCPPlayers().stream()
                 .filter(p -> isAlive(p.getPlayer()))
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();
@@ -138,7 +139,7 @@ public class GameUtil {
 
     public Multimap<String, SCPSessionPlayer> getAlive(GameSCPArena arena) {
         var multimap = HashMultimap.<String, SCPSessionPlayer>create();
-        for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
             if (!isAlive(player.getPlayer())) continue;
             var group = player.getRole().getGroup();
             multimap.put(group, player);
@@ -147,7 +148,7 @@ public class GameUtil {
     }
 
     public List<SCPSessionPlayer> getDead(GameSCPArena arena, String group) {
-        return arena.<SCPSessionPlayer>getArenaPlayers().stream()
+        return arena.<SCPSessionPlayer>getSCPPlayers().stream()
                 .filter(p -> !isAlive(p.getPlayer()))
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();

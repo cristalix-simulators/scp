@@ -1,0 +1,330 @@
+{
+  "scp": {
+    "map": {
+      "scp914": {
+        "recipes": {
+          "com-15": {
+            "UPGRADE": [
+              {
+                "itemName": "com-18"
+              }
+            ]
+          },
+          "com-18": {
+            "UPGRADE": [
+              {
+                "itemName": "fsp-9"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "com-15"
+              }
+            ]
+          },
+          "fsp-9": {
+            "UPGRADE": [
+              {
+                "itemName": "cross-vector"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "com-18"
+              }
+            ]
+          },
+          "cross-vector": {
+            "UPGRADE": [
+              {
+                "itemName": "mtf-e11-sr",
+                "probability": 0.5
+              },
+              {
+                "itemName": "ak",
+                "probability": 0.5
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "fsp-9"
+              }
+            ]
+          },
+          "mtf-e11-sr": {
+            "UPGRADE": [
+              {
+                "itemName": "ak"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "cross-vector"
+              }
+            ]
+          },
+          "ak": {
+            "UPGRADE": [
+              {
+                "itemName": "mtf-e11-sr"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "cross-vector"
+              }
+            ]
+          },
+          "revolver": {
+            "UPGRADE": [
+              {
+                "itemName": "shotgun"
+              }
+            ]
+          },
+          "shotgun": {
+            "UPGRADE": [
+              {
+                "itemName": "logicer",
+                "probability": 0.5
+              },
+              {
+                "itemName": "fr-mg-0",
+                "probability": 0.5
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "revolver"
+              }
+            ]
+          },
+          "logicer": {
+            "UPGRADE": [
+              {
+                "itemName": "fr-mg-0"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "shotgun"
+              }
+            ]
+          },
+          "fr-mg-0": {
+            "UPGRADE": [
+              {
+                "itemName": "logicer"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "shotgun"
+              }
+            ]
+          },
+          "frag-grenade": {
+            "UPGRADE": [
+              {
+                "itemName": "flash-grenade"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "flash-grenade"
+              }
+            ]
+          },
+          "flash-grenade": {
+            "UPGRADE": [
+              {
+                "itemName": "frag-grenade"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "frag-grenade"
+              }
+            ]
+          },
+          "card-1": {
+            "UPGRADE": [
+              {
+                "itemName": "card-2"
+              }
+            ]
+          },
+          "card-2": {
+            "UPGRADE": [
+              {
+                "itemName": "card-3"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "card-1"
+              }
+            ]
+          },
+          "card-3": {
+            "UPGRADE": [
+              {
+                "itemName": "card-4"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "card-2"
+              }
+            ]
+          },
+          "card-4": {
+            "UPGRADE": [
+              {
+                "itemName": "card-5",
+                "probability": 0.4
+              },
+              {
+                "itemName": "hacking-device",
+                "probability": 0.4
+              },
+              {
+                "itemName": "card-6",
+                "probability": 0.2
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "card-3"
+              }
+            ]
+          },
+          "card-5": {
+            "UPGRADE": [
+              {
+                "itemName": "card-6"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "card-4"
+              }
+            ]
+          },
+          "hacking-device": {
+            "UPGRADE": [
+              {
+                "itemName": "card-6"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "card-4"
+              }
+            ]
+          },
+          "card-6": {
+            "DOWNGRADE": [
+              {
+                "itemName": "card-5",
+                "probability": 0.5
+              },
+              {
+                "itemName": "hacking-device",
+                "probability": 0.5
+              }
+            ]
+          },
+          "adrenaline-syringe": {
+            "DOWNGRADE": [
+              {
+                "itemName": "first-aid"
+              }
+            ]
+          },
+          "first-aid": {
+            "UPGRADE": [
+              {
+                "itemName": "adrenaline-syringe"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "painkiller"
+              }
+            ]
+          },
+          "painkiller": {
+            "UPGRADE": [
+              {
+                "itemName": "first-aid"
+              }
+            ]
+          },
+          "9x19mm": {
+            "UPGRADE": [
+              {
+                "itemName": "556x45mm"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "556x45mm"
+              }
+            ]
+          },
+          "556x45mm": {
+            "UPGRADE": [
+              {
+                "itemName": "9x19mm"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "9x19mm"
+              }
+            ]
+          },
+          "44-mag-fmj": {
+            "UPGRADE": [
+              {
+                "itemName": "1270-buckshot"
+              }
+            ]
+          },
+          "1270-buckshot": {
+            "UPGRADE": [
+              {
+                "itemName": "762x39mm"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "44-mag-fmj"
+              }
+            ]
+          },
+          "762x39mm": {
+            "DOWNGRADE": [
+              {
+                "itemName": "1270-buckshot"
+              }
+            ]
+          },
+          "micro-hid": {
+            "UPGRADE": [
+              {
+                "itemName": "micro-hid"
+              }
+            ],
+            "DOWNGRADE": [
+              {
+                "itemName": "micro-hid"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

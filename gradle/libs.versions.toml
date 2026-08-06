@@ -2,10 +2,21 @@
 ssh = "2.12.0"
 cristalix-bundler = "6.1.4"
 
-lombok = "1.18.42"
-annotations = "26.0.2"
+lombok = "1.18.46"
+annotations = "26.1.0"
 
-core = "1.12.1"
+enginex = "5.16.5"
+
+diamondpaper = "1.4.16"
+bukkit-api = "1.15.16"
+wada = "4.13.4"
+wada-addons = "0.0.57"
+
+config = "1.0.0-SNAPSHOT"
+world = "1.0.0-SNAPSHOT"
+message = "1.0.0-SNAPSHOT"
+tutorial-mod = "0.0.1"
+
 
 [plugins]
 ssh = { id = "org.hidetake.ssh", version.ref = "ssh" }
@@ -15,4 +26,23 @@ cristalix-bundler = { id = "gg.cristalix.bundler", version.ref = "cristalix-bund
 lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
 annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
 
-core-microservice = { group = "ru.cristalix.core", name = "microservice", version.ref = "core" }
+#core-microservice = { group = "ru.cristalix.core", name = "microservice", version.ref = "core" }
+
+
+
+
+enginex = { group = "gg.cristalix", name = "enginex", version.ref = "enginex"}
+
+config-core = { group = "dev.matswuuu.config", name = "core", version.ref = "config" }
+config-bukkit = { group = "dev.matswuuu.config", name = "bukkit", version.ref = "config" }
+config-wada = { group = "dev.matswuuu.config", name = "wada", version.ref = "config" }
+config-wada-addons = { group = "dev.matswuuu.config", name = "wada-addons", version.ref = "config" }
+world = { group = "dev.matswuuu.world", name = "world", version.ref = "world" }
+message-plugin = { group = "dev.matswuuu.message", name = "plugin", version.ref = "message" }
+message-mod = { group = "dev.matswuuu.message", name = "mod", version.ref = "message" }
+tutorial-mod = { group = "dev.matswuuu.wada", name = "tutorial", version.ref = "tutorial-mod"}
+
+diamondpaper = { group = "gg.cristalix", name = "diamondpaper", version.ref = "diamondpaper" }
+bukkit-api = { group = "ru.cristalix.core", name = "bukkit-api", version.ref = "bukkit-api" }
+wada = { group = "gg.cristalix", name = "wada", version.ref = "wada" }
+wada-addons = { group = "dev.matswuuu.wada", name = "addons", version.ref = "wada-addons" }

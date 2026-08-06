@@ -1,9 +1,12 @@
 package dev.matswuuu.scp.tooltip;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
+import dev.xdark.clientapi.event.render.ItemTooltipRender;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.render.font.Font;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.event.tick.PreTickEvent;
@@ -44,6 +47,17 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
 
     static {
         PostOverlay.add(INSTANCE.getElement());
+
+        Enginex.registerEvent(ItemTooltipRender.class, event -> {
+            val item = event.getStack();
+            val nbt = item.getTagCompound();
+            if (nbt == null) return;
+            if (!nbt.hasKey(SCPNBT.GAME)) return;
+
+            event.setCancelled(true);
+            ItemTooltip.INSTANCE.setItemStack(item);
+            ItemTooltip.INSTANCE.updateTooltipPosition(new V3(event.getX(), event.getY()));
+        });
     }
 
     Text nameText;

@@ -1,36 +1,45 @@
 package dev.matswuuu.scp.player.listener;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.cosmetics.CosmeticsService;
+import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
-import dev.matswuuu.scp.plugin.cosmetics.CosmeticsService;
-import dev.matswuuu.scp.plugin.cosmetics.data.CosmeticsData;
-import dev.matswuuu.scp.plugin.role.RoleService;
-import dev.matswuuu.scp.plugin.util.MetadataKey;
-import dev.matswuuu.sprukkit.event.listener.BukkitEventListener;
-import dev.matswuuu.sprukkit.multiarena.event.player.PlayerJoinArenaEvent;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
+import dev.matswuuu.scp.role.RoleService;
+import dev.matswuuu.scp.util.MetadataKey;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import ru.cristalix.core.GlobalSerializers;
+import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
+import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.util.ProfileUtil;
 
 import java.util.List;
 
 @Slf4j
-@Component
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
-public class PlayerJoinArenaDataEventListener
-        implements BukkitEventListener<PlayerJoinArenaEvent> {
+public class PlayerJoinArenaDataEventListener implements Listener {
 
-    RoleService roleService;
-    CosmeticsService cosmeticsService;
-    RejoinService rejoinService;
+    private final RoleService roleService;
+    private final CosmeticsService cosmeticsService;
+    private final RejoinService rejoinService;
+    private final IPermissionService permissionService;
+
+    public PlayerJoinArenaDataEventListener(RoleService roleService,
+                                            CosmeticsService cosmeticsService,
+                                            RejoinService rejoinService,
+                                            IPermissionService permissionService) {
+        this.roleService = roleService;
+        this.cosmeticsService = cosmeticsService;
+        this.rejoinService = rejoinService;
+        this.permissionService = permissionService;
+    }
 
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
         var chosenRole = ProfileUtil.getProperties(profile, MetadataKey.CHOSEN_ROLE);
@@ -56,20 +65,32 @@ public class PlayerJoinArenaDataEventListener
         }
     }
 
-    @Override
-    public void onEvent(PlayerJoinArenaEvent event) {
+    @SneakyThrows
+    @EventHandler
+    public void onPreLogin(AsyncPlayerPreLoginEvent event) {
+        var profile = event.getPlayerProfile();
+        var context = permissionService.getPermissionContext(profile.getId()).get();
+        var priority = context.getBestGroup().getPriority();
+        profile.setProperty(new ProfileProperty("group.priority", String.valueOf(priority)));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onJoin(PlayerJoinArenaEvent event) {
+        if (!(event.getArena() instanceof GameSCPArena arena)) return;
+
         var player = event.getPlayer();
         var playerId = player.getUniqueId();
         var playerProfile = player.getPlayerProfile();
-        var arena = event.getArena();
-        var scpPlayer = arena.<SCPSessionPlayer>getArenaPlayer(playerId);
+
+        var scpPlayer = arena.getPlayersMap().get(playerId);
         if (scpPlayer == null) return; // If player is spectator
 
-        rejoinService.rejoin(playerId);
+        var scp = scpPlayer.<SCPSessionPlayer>getBungeePlayer();
 
-        scpPlayer.setArena((GameSCPArena) arena);
-        setRole(scpPlayer, playerProfile);
-        setCosmetics(scpPlayer, playerProfile);
+        rejoinService.rejoin(playerId);
+        scp.setArena(arena);
+        setRole(scp, playerProfile);
+        setCosmetics(scp, playerProfile);
     }
 
 }

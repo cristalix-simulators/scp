@@ -2,7 +2,6 @@ package dev.matswuuu.scp.cosmetics.element.preview;
 
 import dev.matswuuu.scp.cosmetics.configuration.AuraProperties;
 import dev.matswuuu.scp.cosmetics.CosmeticsItem;
-import dev.matswuuu.sprukkit.mod.util.ImageUtil;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.player.PlayerModel;
@@ -43,7 +42,7 @@ public class AuraCosmeticsPreviewElement extends CosmeticsPreviewElement<AuraPro
 
     @Override
     protected void setItem(CosmeticsItem item, AuraProperties properties) {
-        ImageUtil.setTexture(image, properties.getImagePath());
+        image.setTexture(properties.getImagePath());
     }
 
 }

@@ -2,14 +2,15 @@ package dev.matswuuu.scp.role.scp.scp035;
 
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
+import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
-import dev.matswuuu.scp.plugin.damage.DamageService;
-import dev.matswuuu.scp.plugin.role.configuration.Role;
-import dev.matswuuu.scp.plugin.util.CollectionRandomUtils;
+import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.util.CollectionRandomUtils;
 import dev.matswuuu.scp.role.RoleSpawnLocationProvider;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
 import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.vignette.data.Vignette;
 import gg.cristalix.wada.component.worldmarker.data.WorldMarker;
@@ -17,18 +18,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 import gg.cristalix.wada.Wada;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
-@EnableConfigurationProperties(SCP035Properties.class)
-@Component
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -45,16 +40,15 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
     Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
     Wada wada;
-    SCP035Properties scp035Properties;
+    ConfigSupplier<MapConfig> mapConfig;
 
-    @Async
-    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
     public void damage() {
         for (var playerId : players.keySet()) {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(playerId);
+            var player = Bukkit.getPlayer(playerId);
+            if (player == null) continue;
+            SCPSessionPlayer scpPlayer = player.getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
-            var player = scpPlayer.getPlayer();
             var vignette = Vignette.builder()
                     .color(Palette.RED)
                     .alpha(0.86)
@@ -67,6 +61,7 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
 
     private void showMarkers(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
         var player = scpPlayer.getPlayer();
+        var scp035Properties = mapConfig.get().getScp035();
         var duration = scp035Properties.getMarkerDuration().toSeconds();
         var markers = scp035Properties.getMarkers();
         var markerManager = wada.getWorldMarkerManager();
@@ -97,7 +92,7 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var playerRole = scpPlayer.getRole().getName();
             if (playerRole.equals(GameClass.SCP_035)) {
                 players.put(scpPlayer.getId(), arena);
@@ -125,7 +120,7 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
         }
 
         var map = arena.getGameMap();
-        var scpPlayers = arena.<SCPSessionPlayer>getArenaPlayers().stream()
+        var scpPlayers = arena.<SCPSessionPlayer>getSCPPlayers().stream()
                 .filter(scpPlayer -> SPAWN_LOCATIONS_ROLES.contains(scpPlayer.getRole().getSubgroup()))
                 .toList();
         if (scpPlayers.isEmpty()) {

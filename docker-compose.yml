@@ -10,9 +10,20 @@ x-defaults: &defaults
 #    CORE_MOD_DELIVERY: true
 
 services:
+  lobby-server:
+    <<: *defaults
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/scp_test/lobby-server:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ${HOME}/maps_cache:/home/root/maps_cache
+      - ./lobby-server/dumps:/server/dumps
+      - ./lobby-server/crash_logs:/server/crash_logs
+      - ./lobby-server/logs:/server/logs
+
   game-server:
     <<: *defaults
-    image: registry.gitlab.com/cristalix/butowka/matswuuu/simulators/alien-simulator/game-server:latest
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/scp_test/game-server:latest
     secrets:
       - app_secrets
     volumes:
@@ -21,16 +32,27 @@ services:
       - ./game-server/crash_logs:/server/crash_logs
       - ./game-server/logs:/server/logs
 
-  event-server:
+  map-generator-server:
     <<: *defaults
-    image: registry.gitlab.com/cristalix/butowka/matswuuu/simulators/alien-simulator/event-server:latest
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/scp_test/map-generator-server:latest
     secrets:
       - app_secrets
     volumes:
       - ${HOME}/maps_cache:/home/root/maps_cache
-      - ./game-server/dumps:/server/dumps
-      - ./game-server/crash_logs:/server/crash_logs
-      - ./game-server/logs:/server/logs
+      - ./map-generator-server/dumps:/server/dumps
+      - ./map-generator-server/crash_logs:/server/crash_logs
+      - ./map-generator-server/logs:/server/logs
+
+  queue-service:
+    <<: *defaults
+    image: registry.gitlab.com/cristalix/butowka/matswuuu/scp_test/queue-service:latest
+    secrets:
+      - app_secrets
+    volumes:
+      - ./queue-service/dumps:/server/dumps
+      - ./queue-service/crash_logs:/server/crash_logs
+      - ./queue-service/logs:/server/logs
+
 
 secrets:
   app_secrets:

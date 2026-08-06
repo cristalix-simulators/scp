@@ -182,6 +182,41 @@ allprojects {
             from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
         }
     }
+
+    if ((name.endsWith("plugin") || name.endsWith("service")) && !name.contains("common")) {
+        afterEvaluate {
+            tasks {
+                val baseTag = "registry.gitlab.com/cristalix/butowka/matswuuu/scp_test/${project.ext["dockerName"]}"
+                val tagLatest = "$baseTag:latest"
+
+                register<Exec>("dockerBuild") {
+                    group = "docker"
+
+                    environment("REPO_USERNAME", getValue("REPO_USERNAME"))
+                    environment("REPO_PASSWORD", getValue("REPO_PASSWORD"))
+                    val repoId = "c7x-repo"
+                    val dockerFile = if (project.name.endsWith("service"))
+                        "docker/service/Dockerfile" else "docker/plugin/Dockerfile"
+                    commandLine(
+                        "docker",
+                        "build",
+                        "-t", tagLatest,
+                        "-f", "${rootProject.projectDir.absolutePath}/$dockerFile",
+                        "--build-arg", "MODULE=${project.name}",
+                        "--build-arg", "REPO_ID=$repoId",
+                        "--secret", "id=repo_user,env=REPO_USERNAME",
+                        "--secret", "id=repo_password,env=REPO_PASSWORD",
+                        "${rootProject.projectDir.absolutePath}"
+                    )
+                }
+                register<Exec>("dockerPush") {
+                    group = "docker"
+                    dependsOn("dockerBuild")
+                    commandLine("docker", "push", tagLatest)
+                }
+            }
+        }
+    }
 }
 
 fun getValue(key: String): String {

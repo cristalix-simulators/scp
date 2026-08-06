@@ -1,0 +1,34 @@
+package dev.matswuuu.scp.cosmetics.lootbox;
+
+import dev.matswuuu.scp.cosmetics.payload.lootbox.RequestLoadRewardsPayload;
+import dev.matswuuu.scp.player.data.SCPGamePlayer;
+import dev.matswuuu.message.PayloadListener;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+public class RequestLoadRewardsPayloadListener
+        implements PayloadListener<RequestLoadRewardsPayload> {
+
+    LootBoxService lootBoxService;
+    CosmeticsLootBoxMenu lootBoxMenu;
+
+    @Override
+    public @NotNull String getChannel() {
+        return "";
+    }
+
+    @Override
+    public void onMessage(Player player, RequestLoadRewardsPayload payload) {
+        SCPGamePlayer gamePlayer = player.getBungeePlayer();
+        var lootBoxId = payload.getId();
+        var loadedCount = payload.getLoadedCount();
+        var lootBoxProperties = lootBoxService.getLootBoxProperties(lootBoxId);
+        lootBoxMenu.loadRewards(gamePlayer, lootBoxProperties, loadedCount);
+    }
+
+}

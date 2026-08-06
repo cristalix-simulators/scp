@@ -4,7 +4,6 @@ import dev.matswuuu.scp.cosmetics.CosmeticsItem;
 import dev.matswuuu.scp.cosmetics.configuration.CosmeticsProperties;
 import dev.matswuuu.scp.cosmetics.Currency;
 import dev.matswuuu.scp.cosmetics.configuration.ParticleProperties;
-import dev.matswuuu.sprukkit.mod.addons.particle.SphereParticleZone;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.event.tick.PostRenderEvent;
 import gg.cristalix.enginex.math.V3;
@@ -17,6 +16,7 @@ import gg.cristalix.particle.system.texture.TextureData;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -59,7 +59,7 @@ public class ParticleCosmeticsItemElement extends CosmeticsItemElement<ParticleP
             val current = System.currentTimeMillis();
             if (current < nextSpawn) return;
             nextSpawn = current + 1_000;
-            particleSystem.spawnParticles(particleData, SphereParticleZone.createXY(5), new V3(), 5);
+            particleSystem.spawnParticles(particleData, new SphereParticleZone(3), new V3(), 5);
         });
 
         return particleSystem;

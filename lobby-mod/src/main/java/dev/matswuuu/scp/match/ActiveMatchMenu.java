@@ -1,6 +1,10 @@
 package dev.matswuuu.scp.match;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.match.payload.OpenActiveMatchMenuPayload;
+import dev.matswuuu.scp.util.SCPChannel;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.simple.SimpleAnimation;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -15,6 +19,7 @@ import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
 import lombok.val;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class ActiveMatchMenu extends GuiScreenResize<CarvedRectangle> {
@@ -70,6 +75,18 @@ public class ActiveMatchMenu extends GuiScreenResize<CarvedRectangle> {
                 .setSize(gamesScroll.getSize().add(new V3(28 + 14, 28 + 14 + titleText.getSize().getY())))
                 .setColor(Palette.GREY_DARK_62)
                 .addChild(titleText, closeText);
+    }
+
+    public static void init() {
+        MessageService.registerListener(
+                OpenActiveMatchMenuPayload.class, SCPChannel.MATCH_MENU_OPEN,
+                payload -> {
+                    if (Enginex.getCurrentScreen() instanceof ActiveMatchMenu) return;
+                    val matches = payload.getMatches();
+                    matches.sort(Comparator.comparingLong(MatchData::getStartTime));
+                    new ActiveMatchMenu(matches).open();
+                }
+        );
     }
 
 }

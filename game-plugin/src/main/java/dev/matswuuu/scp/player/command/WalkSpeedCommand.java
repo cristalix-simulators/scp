@@ -1,24 +1,29 @@
 package dev.matswuuu.scp.player.command;
 
-import dev.matswuuu.sprukkit.command.annotations.Command;
-import dev.matswuuu.sprukkit.command.annotations.CommandHandler;
-import dev.matswuuu.sprukkit.command.annotations.completer.Completer;
-import dev.matswuuu.sprukkit.command.annotations.validation.Range;
-import dev.matswuuu.sprukkit.command.tabcompleter.impl.PlayerCompleterHandler;
-import org.bukkit.entity.Player;
-import org.springframework.stereotype.Component;
+import ru.cristalix.core.commander.BukkitCommand;
+import ru.cristalix.core.commander.argument.FloatArgument;
+import ru.cristalix.core.commander.argument.PlayerArgument;
+import ru.cristalix.core.commander.argument.data.PlayerArgumentInfo;
+import ru.cristalix.core.commander.execution.BukkitCommandExecution;
 
-@Command(
-        aliases = "walk-speed",
-        permissions = "scp.walk-speed"
-)
-@Component
-public class WalkSpeedCommand {
+public class WalkSpeedCommand extends BukkitCommand {
 
-    @CommandHandler
-    public void execute(@Completer(PlayerCompleterHandler.class) Player target,
-                        @Range(min = 0, max = 1) float walkSpeed) {
-        target.setWalkSpeed(walkSpeed);
+    public static final String PERMISSION = "scp.walk-speed";
+
+    private final PlayerArgument target = new PlayerArgument("target");
+    private final FloatArgument walkSpeed = new FloatArgument("walkSpeed");
+
+    public WalkSpeedCommand() {
+        super("walk-speed");
+        setPermission(PERMISSION);
+        setArguments(target, walkSpeed);
+    }
+
+    @Override
+    protected void onHandle(BukkitCommandExecution execution) {
+        var targetPlayer = execution.<PlayerArgumentInfo>getArgumentValue(target).getPlayer();
+        var walkSpeed = execution.getArgumentValue(this.walkSpeed);
+        targetPlayer.setWalkSpeed(walkSpeed);
     }
 
 }

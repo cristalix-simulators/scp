@@ -1,14 +1,13 @@
 package dev.matswuuu.scp.map.item.holder;
 
+import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
-import dev.matswuuu.sprukkit.mod.annotations.component.Component;
-import dev.matswuuu.sprukkit.mod.event.EventManager;
-import dev.matswuuu.sprukkit.mod.module.Manager;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
 import dev.xdark.clientapi.entity.EntityProvider;
+import dev.xdark.clientapi.entity.FakeEntityArmorStand;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import dev.xdark.clientapi.event.render.EntitiesRenderPre;
 import dev.xdark.clientapi.event.render.EntityRender;
@@ -28,11 +27,10 @@ import lombok.var;
 import java.util.HashMap;
 import java.util.Map;
 
-@Component
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ItemHolderService implements Manager {
+public class ItemHolderService implements Bean {
 
-    Map<V3, EntityArmorStand> entityMap = new HashMap<>();
+    Map<V3, FakeEntityArmorStand> entityMap = new HashMap<>();
 
     private String getText(ItemStack itemStack, int amount) {
         val itemName = itemStack.getTagCompound().getString(SCPNBT.NAME);
@@ -41,7 +39,7 @@ public class ItemHolderService implements Manager {
     }
 
     @Override
-    public void registerEvents(EventManager eventManager) {
+    public void init() {
         Enginex.registerEvent(GameLoop.class, event -> {
             val playerPos = Enginex.getGameSettings().getInterpolatedPlayerPos();
             val playerX = playerPos.getX();
@@ -61,8 +59,7 @@ public class ItemHolderService implements Manager {
 
     public void spawnHolder(V3 pos, ItemStack itemStack, int amount) {
         val world = Enginex.getWorld();
-        val entity = (EntityArmorStand) Enginex.getClientApi().entityProvider()
-                .newEntity(EntityProvider.ARMOR_STAND, world);
+        val entity = Enginex.getClientApi().entityProvider().newFakeArmorStand(world);
         entity.teleport(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
         entity.setItemInSlot(EntityEquipmentSlot.HEAD, itemStack);
         entity.setCustomNameTag(getText(itemStack, amount));
@@ -70,14 +67,13 @@ public class ItemHolderService implements Manager {
         entity.setNoGravity(true);
         entity.setAlwaysRenderNameTag(true);
         entity.getCustomNbt().put("item-holder", true);
-        world.spawnEntity(entity);
+        entity.spawn();
         entityMap.put(pos, entity);
     }
 
     public void removeHolder(V3 pos) {
         val entity = entityMap.remove(pos);
-        val world = Enginex.getWorld();
-        world.removeEntity(entity);
+        entity.remove();
     }
 
     public void updateHolder(V3 pos, int amount) {

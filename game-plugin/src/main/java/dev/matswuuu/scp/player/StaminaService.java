@@ -2,17 +2,14 @@ package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.player.SCPPlayer;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.springframework.stereotype.Service;
+import org.bukkit.Material;
+import org.bukkit.event.player.PlayerMoveEvent;
 
-@Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
+import java.util.Set;
+
 public class StaminaService implements GameLifecycle {
+
+    private static final Set<Material> DISABLED = Set.of(Material.VINE, Material.LADDER);
 
     private void updateStamina(SCPSessionPlayer scpPlayer, int stamina) {
         if (scpPlayer.getStateMap().containsKey(PlayerState.UNLIMITED_STAMINA)) {
@@ -20,7 +17,7 @@ public class StaminaService implements GameLifecycle {
             return;
         }
 
-        var playerStamina = Math.max(0, Math.min(SCPPlayer.MAX_STAMINA, scpPlayer.getStamina() + stamina));
+        var playerStamina = Math.clamp(scpPlayer.getStamina() + stamina, 0, SCPPlayer.MAX_STAMINA);
         scpPlayer.setStamina(playerStamina);
     }
 
@@ -36,14 +33,54 @@ public class StaminaService implements GameLifecycle {
         updateStamina(scpPlayer, -stamina);
     }
 
+    public void onPlayerMove(PlayerMoveEvent event) {
+        var player = event.getPlayer();
+        if (!player.isSprinting()) return;
+
+        var from = event.getFrom();
+        var to = event.getTo();
+        if (from.getBlockX() == to.getBlockX() &&
+                from.getBlockY() == to.getBlockY() &&
+                from.getBlockZ() == to.getBlockZ()) {
+            return;
+        }
+
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        if (!scpPlayer.isAlive()) return;
+
+        retrieveStamina(scpPlayer, 2);
+    }
+
+    public void onPlayerClimb(PlayerMoveEvent event) {
+        var player = event.getPlayer();
+        var block = player.getLocation().getBlock();
+        if (!DISABLED.contains(block.getType())) return;
+
+        var to = event.getTo();
+        var from = event.getFrom();
+        if (to.getY() > from.getY()) {
+            var newTo = from.clone();
+            newTo.setYaw(to.getYaw());
+            newTo.setPitch(to.getPitch());
+            event.setTo(newTo);
+        }
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.subscribe(PlayerMoveEvent.class, this::onPlayerMove);
+        context.subscribe(PlayerMoveEvent.class, this::onPlayerClimb);
+    }
+
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
             player.setStamina(SCPPlayer.MAX_STAMINA);
         }
 
         arena.getContext().every(20, _ -> {
-            for (var player : arena.<SCPSessionPlayer>getArenaPlayers()) {
+            for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
                 regainStamina(player, 16);
             }
         });

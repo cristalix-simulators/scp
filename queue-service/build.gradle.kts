@@ -1,6 +1,7 @@
 ext {
     set("sourcePath", "${name}-${version}.jar")
     set("outputPath", "queue-service/service.jar")
+    set("dockerName", "queue-service")
 }
 
 java {
@@ -12,8 +13,12 @@ java {
 }
 
 dependencies {
-    implementation(rootProject.libs.core.microservice)
+    implementation("ru.cristalix.core:microservice:1.15.16")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.19.2")
+    implementation("org.slf4j:slf4j-api:2.0.17")
+    implementation("org.apache.logging.log4j:log4j-core:2.25.3")
+    implementation("org.apache.logging.log4j:log4j-api:2.25.3")
+    implementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.25.3")
     compileOnly("jakarta.validation:jakarta.validation-api:3.1.1")
     compileOnly(rootProject.libs.annotations)
 }

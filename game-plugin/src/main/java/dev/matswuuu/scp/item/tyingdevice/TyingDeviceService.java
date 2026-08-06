@@ -3,42 +3,77 @@ package dev.matswuuu.scp.item.tyingdevice;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
+import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.reborn.RebornService;
 import dev.matswuuu.scp.util.GameUtil;
-import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.scp.plugin.player.PlayerState;
-import dev.matswuuu.scp.plugin.util.HudUtil;
-import dev.matswuuu.sprukkit.scheduling.annotations.BukkitScheduled;
-import dev.matswuuu.sprukkit.util.NBTUtils;
-import dev.matswuuu.sprukkit.util.player.GamePlayerUtil;
+import dev.matswuuu.scp.util.HudUtil;
+import dev.matswuuu.scp.util.ItemUtil;
+import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.springframework.stereotype.Service;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
-@Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class TyingDeviceService {
+public class TyingDeviceService implements GameLifecycle {
 
     Map<UUID, TyingData> tyingPlayers = new HashMap<>();
     GameSessionPlayerService playerService;
     RebornService rebornService;
 
-    @BukkitScheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+
+        context.every(10, _ -> update());
+
+        context.subscribe(PlayerDeathEvent.class, event -> {
+            var gamePlayer = event.getEntity().<SCPSessionPlayer>getBungeePlayer();
+            untieAll(arena, gamePlayer);
+        });
+
+        context.subscribe(PlayerInteractAtEntityEvent.class, event -> {
+            if (event.getHand() != EquipmentSlot.HAND) return;
+
+            var player = event.getPlayer();
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+            if (scpPlayer.getRole().getGroup().equals(GameClass.SCP)) return;
+
+            var stateMap = scpPlayer.getStateMap();
+            if (stateMap.containsKey(PlayerState.SLOT_FOCUSED)) return;
+
+            var itemStack = player.getInventory().getItemInMainHand();
+            if (!ItemUtil.getItemType(itemStack).equals(SCPNBT.TYING_DEVICE_TYPE)) return;
+
+            var rightClicked = event.getRightClicked();
+            if (!(rightClicked instanceof Player target)) return;
+
+            var targetPlayer = target.<SCPSessionPlayer>getBungeePlayer();
+            if (!isTieable(scpPlayer, targetPlayer)) return;
+
+            startTying(scpPlayer, targetPlayer);
+        });
+    }
+
     public void update() {
         var current = System.currentTimeMillis();
         tyingPlayers.values().removeIf(tyingData -> {
-            var scpPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(tyingData.playerId());
-            var targetPlayer = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(tyingData.targetId());
+            var scpPlayer = Bukkit.getPlayer(tyingData.playerId()).<SCPSessionPlayer>getBungeePlayer();
+            var targetPlayer = Bukkit.getPlayer(tyingData.targetId()).<SCPSessionPlayer>getBungeePlayer();
             var itemStack = tyingData.itemStack();
 
             var player = scpPlayer.getPlayer();
@@ -136,7 +171,7 @@ public class TyingDeviceService {
         tyingPlayers.values().removeIf(tyingData -> {
             if (!tyingData.playerId().equals(playerId)) return false;
 
-            var t = GamePlayerUtil.<SCPSessionPlayer>getGamePlayer(tyingData.targetId());
+            var t = Bukkit.getPlayer(tyingData.targetId()).<SCPSessionPlayer>getBungeePlayer();
             finishTying(scpPlayer, t, tyingData);
             return true;
         });
@@ -207,7 +242,7 @@ public class TyingDeviceService {
     public void untieAll(GameSCPArena arena, SCPSessionPlayer ownerPlayer) {
         var ownerId = ownerPlayer.getId();
 
-        for (var scpPlayer : arena.<SCPSessionPlayer>getArenaPlayers()) {
+        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
             var data = scpPlayer.<TyingData>getMetadata(SCPNBT.TIED_DATA);
             if (data == null) continue;
             if (data.playerId().equals(ownerId)) {
