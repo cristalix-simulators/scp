@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.arena.timer;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.scp.arena.timer.configuration.TimerConfig;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
@@ -13,12 +14,12 @@ import ru.cristalix.core.multiarena.ArenaStatus;
 public class TimerService implements GameLifecycle {
 
     private final GameService gameService;
-    private final ConfigSupplier<MapConfig> mapConfig;
+    private final ConfigSupplier<TimerConfig> timerConfig;
 
     public TimerService(GameService gameService,
-                        ConfigSupplier<MapConfig> mapConfig) {
+                        ConfigSupplier<TimerConfig> timerConfig) {
         this.gameService = gameService;
-        this.mapConfig = mapConfig;
+        this.timerConfig = timerConfig;
     }
 
     @Override
@@ -46,7 +47,7 @@ public class TimerService implements GameLifecycle {
         var max = arenaInfo.getMaxPlayers();
         var waiting = arena.getPlayers().size();
 
-        var timerProperties = mapConfig.get().getTimer();
+        var timerProperties = timerConfig.get();
         var waitingTime = timerProperties.getWaitingTime().toMillis();
         var speedMultiplier = timerProperties.getSpeedMultiplier();
         return (long) Math.min(waitingTime,

@@ -21,6 +21,7 @@ import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.multiarena.Arena;
 import ru.cristalix.core.multiarena.ArenaData;
+import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.realm.RealmId;
 
 import java.util.Collection;
@@ -76,6 +77,7 @@ public class GameSCPArena extends Arena implements SCPArena {
 
     @Override
     public void initialize() {
+        setStatus(ArenaStatus.WAITING_PLAYERS);
     }
 
     public Collection<SCPSessionPlayer> getSCPPlayers() {

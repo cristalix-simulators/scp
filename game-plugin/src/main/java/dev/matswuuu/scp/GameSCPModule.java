@@ -185,7 +185,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         scpMapService.setLifecycleManager(lifecycleManager);
 
         this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService());
-        this.timerService = new TimerService(gameService, configModule.getMapConfig());
+        this.timerService = new TimerService(gameService, configModule.getTimerConfig());
         this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig());
         this.scp939Manager = new SCP939Manager(plugin, gameChatService);
         this.scp343Manager = new SCP343Manager();
