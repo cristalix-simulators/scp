@@ -224,11 +224,6 @@ public class CancellableEventListener implements Listener {
     }
 
     @EventHandler
-    public void on(HorseJumpEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
     public void on(LingeringPotionSplashEvent event) {
         event.setCancelled(true);
     }

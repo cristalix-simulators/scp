@@ -13,6 +13,7 @@ import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
 import ru.cristalix.core.multiarena.event.ArenaTerminateEvent;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
+import ru.cristalix.core.multiarena.event.PlayerLeaveArenaEvent;
 
 import java.util.Set;
 
@@ -67,11 +68,11 @@ public class LifecycleManager {
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerQuit(PlayerQuitEvent event) {
+    public void onPlayerQuit(PlayerLeaveArenaEvent event) {
         var player = event.getPlayer().getBungeePlayer();
         if (!(player instanceof SCPSessionPlayer scpPlayer)) return;
 
-        var arena = event.getArena();
+        var arena = (GameSCPArena) event.getArena();
         for (var gameLifecycle : gameLifecycles) {
             if (gameLifecycle instanceof PlayerGameLifecycle playerGameLifecycle) {
                 playerGameLifecycle.onPlayerQuit(scpPlayer, arena);

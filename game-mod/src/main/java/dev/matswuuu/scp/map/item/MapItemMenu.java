@@ -1,8 +1,10 @@
 package dev.matswuuu.scp.map.item;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.element.AbstractMenu;
 import dev.matswuuu.scp.map.item.payload.OpenMapItemMenuPayload;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.item.ItemStack;
 import dev.xdark.clientapi.item.Items;
 import gg.cristalix.enginex.color.palette.Palette;
@@ -46,6 +48,13 @@ public class MapItemMenu extends AbstractMenu {
         getRootElement()
                 .addChild(infoContainer, itemScrollWrapper);
         setHeader(SCPi18n.SCP_GAME_ITEM_TITLE);
+    }
+
+    public static void init() {
+        MessageService.registerListener(
+                OpenMapItemMenuPayload.class, SCPChannel.MAP_ITEM_MENU_OPEN,
+                payload -> new MapItemMenu(payload).open()
+        );
     }
 
 }

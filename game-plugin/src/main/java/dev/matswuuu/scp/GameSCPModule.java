@@ -104,7 +104,6 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 (GameSessionPlayerService) playerService,
                 messageService,
                 matchService,
-                arenaController,
                 configModule.getMapConfig(),
                 IDisplayService.get()
         );

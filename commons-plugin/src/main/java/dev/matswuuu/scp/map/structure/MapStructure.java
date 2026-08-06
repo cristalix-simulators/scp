@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import dev.matswuuu.scp.arena.SCPArena;
 import dev.matswuuu.scp.map.scheme.*;
+import dev.matswuuu.scp.map.scheme.SCP106DimensionScheme;
 import dev.matswuuu.scp.map.scheme.door.DoorScheme;
 import dev.matswuuu.scp.map.scheme.door.ElevatorScheme;
 import dev.matswuuu.scp.map.scheme.warhead.WarheadActivationScheme;
@@ -39,6 +40,7 @@ import java.util.UUID;
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = MapStructure.class, name = MapScheme.TYPE),
+        @JsonSubTypes.Type(value = SCP106DimensionStructure.class, name = SCP106DimensionScheme.TYPE),
         @JsonSubTypes.Type(value = DoorStructure.class, name = DoorScheme.TYPE),
         @JsonSubTypes.Type(value = ElevatorStructure.class, name = ElevatorScheme.TYPE),
         @JsonSubTypes.Type(value = ContainerStructure.class, name = ContainerScheme.TYPE),

@@ -149,7 +149,7 @@ public class GameChatService implements GameLifecycle {
         assert arena != null;
 
         var chatId = arena.getChats().get(chatType).getChatId();
-        var multiChatManager = wada.getMultiChatManager();
+        var multiChatManager = Wada.get().getMultiChatManager();
         multiChatManager.sendChatMessage(chatId, components);
     }
 

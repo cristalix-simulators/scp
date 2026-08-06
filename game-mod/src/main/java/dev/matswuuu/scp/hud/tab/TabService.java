@@ -1,8 +1,10 @@
 package dev.matswuuu.scp.hud.tab;
 
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.network.NetworkPlayerInfo;
 import gg.cristalix.i18n.I18n;
@@ -56,6 +58,14 @@ public class TabService implements Bean {
 
     @Override
     public void init() {
+        MessageService.registerListener(
+                TabUpdatePayload.class, SCPChannel.UPDATE_TAB,
+                payload -> {
+                    val groups = payload.getGroups();
+                    updateGroups(groups);
+                }
+        );
+
         groupsText = new Text()
                 .setColor(MinecraftColor.MINECRAFT_7)
                 .setOriginAndAlign(Relative.CENTER);

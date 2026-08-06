@@ -11,6 +11,7 @@ import dev.xdark.clientapi.io.ClientPath;
 import dev.xdark.clientapi.math.RayTraceResult;
 import dev.xdark.clientapi.math.Vec3d;
 import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.math.boundingbox.util.BoundingBoxUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -235,7 +236,6 @@ public class MapConfigService implements Bean {
     private void addSpawnPoint(String roleName) {
         if (checkObject()) return;
 
-        val player = Enginex.getPlayer();
         val playerPos = Enginex.getGameSettings().getInterpolatedPlayerPos();
         val p = new V3(playerPos.getX(), playerPos.getY(), playerPos.getZ());
         val pos = new JsonArray();

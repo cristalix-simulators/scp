@@ -1,8 +1,15 @@
 package dev.matswuuu.scp.map.item.holder;
 
+import com.google.gson.JsonObject;
+import dev.matswuuu.message.JsonUtils;
+import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.map.item.holder.payload.ItemHolderRemovePayload;
+import dev.matswuuu.scp.map.item.holder.payload.ItemHolderUpdatePayload;
+import dev.matswuuu.scp.util.BlockUtil;
+import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import dev.xdark.clientapi.entity.Entity;
 import dev.xdark.clientapi.entity.EntityArmorStand;
@@ -40,6 +47,27 @@ public class ItemHolderService implements Bean {
 
     @Override
     public void init() {
+        MessageService.registerListener(
+                ItemHolderRemovePayload.class, SCPChannel.ITEM_HOLDER_REMOVE,
+                payload -> removeHolder(BlockUtil.v3(payload.getPos()))
+        );
+        MessageService.registerListener(
+                JsonObject.class, SCPChannel.ITEM_HOLDER_SPAWN,
+                payload -> {
+                    for (val json : payload.getAsJsonArray("holders")) {
+                        val obj = json.getAsJsonObject();
+                        val pos = JsonUtils.GSON.fromJson(obj.get("pos"), V3.class);
+                        val itemStack = JsonUtils.GSON.fromJson(obj.get("itemStack"), ItemStack.class);
+                        val amount = obj.get("amount").getAsInt();
+                        spawnHolder(pos, itemStack, amount);
+                    }
+                }
+        );
+        MessageService.registerListener(
+                ItemHolderUpdatePayload.class, SCPChannel.ITEM_HOLDER_UPDATE,
+                payload -> updateHolder(BlockUtil.v3(payload.getPos()), payload.getAmount())
+        );
+
         Enginex.registerEvent(GameLoop.class, event -> {
             val playerPos = Enginex.getGameSettings().getInterpolatedPlayerPos();
             val playerX = playerPos.getX();

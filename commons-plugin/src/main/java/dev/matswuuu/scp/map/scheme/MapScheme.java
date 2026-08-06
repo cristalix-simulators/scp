@@ -33,6 +33,7 @@ import java.util.*;
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = MapScheme.class, name = MapScheme.TYPE),
+        @JsonSubTypes.Type(value = SCP106DimensionScheme.class, name = SCP106DimensionScheme.TYPE),
         @JsonSubTypes.Type(value = DoorScheme.class, name = DoorScheme.TYPE),
         @JsonSubTypes.Type(value = ElevatorScheme.class, name = ElevatorScheme.TYPE),
         @JsonSubTypes.Type(value = ContainerScheme.class, name = ContainerScheme.TYPE),

@@ -2,9 +2,11 @@ package dev.matswuuu.scp.hud.element;
 
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.SCPNBT;
-import dev.matswuuu.sprukkit.mod.util.ItemBuilder;
-import dev.matswuuu.sprukkit.mod.util.TimeFormatter;
+import dev.matswuuu.scp.util.TimeFormatter;
 import dev.xdark.clientapi.item.Item;
+import dev.xdark.clientapi.item.ItemStack;
+import dev.xdark.clientapi.item.Items;
+import dev.xdark.clientapi.nbt.NBTTagString;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
@@ -29,9 +31,8 @@ public class UsingItemElement extends HorizontalLayout {
     ProgressBar progressBar;
 
     public UsingItemElement(String itemNbt, String text, long duration) {
-        val itemStack = ItemBuilder.builder(Item.of(337))
-                .tagInfo(SCPNBT.TEXTURE_KEY, itemNbt)
-                .get();
+        ItemStack itemStack = ItemStack.of(Item.of(337), 1, 0);
+        itemStack.setTagInfo(SCPNBT.TEXTURE_KEY, NBTTagString.of(itemNbt));
         val itemRender = new ItemRender(itemStack)
                 .setSize(new V3(24, 24));
         val itemLayout = new VerticalLayout()
