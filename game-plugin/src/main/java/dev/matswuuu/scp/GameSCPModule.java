@@ -254,7 +254,6 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 IPermissionService.get()
         );
         pluginManager.registerEvents(joinDataEventListener, plugin);
-        lifecycleManager.registerLifecycle(joinDataEventListener);
     }
 
     @Override

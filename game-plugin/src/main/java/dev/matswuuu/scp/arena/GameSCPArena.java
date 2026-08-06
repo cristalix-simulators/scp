@@ -24,10 +24,7 @@ import ru.cristalix.core.multiarena.ArenaData;
 import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.realm.RealmId;
 
-import java.util.Collection;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Setter
@@ -37,6 +34,7 @@ public class GameSCPArena extends Arena implements SCPArena {
     public static final String DEFAULT_WORLD = "default_world";
 
     private final Multimap<String, BaseWorld> maps = HashMultimap.create();
+    private final Map<UUID, SCPSessionPlayer> scpPlayers = new HashMap<>();
     private final WaveRebornData rebornData = new WaveRebornData();
     private final Map<ChatType, ChatData> chats = new EnumMap<>(ChatType.class);
     private final GameMap gameMap;
@@ -80,6 +78,15 @@ public class GameSCPArena extends Arena implements SCPArena {
         setStatus(ArenaStatus.WAITING_PLAYERS);
     }
 
+    public Object addPlayer(Player player) {
+        UUID playerId = player.getUniqueId();
+        // TODO: Check for spectator player, return SpectatorPlayer
+
+        SCPSessionPlayer scpPlayer = scpPlayers.computeIfAbsent(playerId, SCPSessionPlayer::new);
+        player.setBungeePlayer(scpPlayer);
+        return scpPlayer;
+    }
+
     public Collection<SCPSessionPlayer> getSCPPlayers() {
         return getPlayers().stream()
                 .map(Player::getBungeePlayer)
@@ -88,8 +95,15 @@ public class GameSCPArena extends Arena implements SCPArena {
                 .collect(Collectors.toSet());
     }
 
+    public Map<UUID, JsonObject> getPlayerMetadata() {
+        JsonObject settings = getData().getInfo().getSettings();
+        JsonObject playerMetadata = settings.getAsJsonObject("playerMetadata");
+        return playerMetadata.asMap().entrySet().stream()
+                .collect(Collectors.toMap(e -> UUID.fromString(e.getKey()), e -> e.getValue().getAsJsonObject()));
+    }
+
     public RealmId getLobbyRealm() {
-        var settings = getData().getInfo().getSettings();
+        JsonObject settings = getData().getInfo().getSettings();
         return RealmId.of(settings.get("lobby-realm").getAsString());
     }
 

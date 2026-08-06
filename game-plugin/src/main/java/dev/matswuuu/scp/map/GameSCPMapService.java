@@ -29,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 import ru.cristalix.core.build.BuildWorldState;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.map.MapService;
+import ru.cristalix.core.multiarena.ArenaController;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
 import ru.cristalix.core.network.Capability;
@@ -82,6 +83,7 @@ public class GameSCPMapService extends SCPMapService {
         });
     }
 
+    // TODO: Run periodically using Arena#getContext
     public void updatePlayerStructures() {
         for (var arena : arenaController.getActiveArenas()) {
             var scpArena = (GameSCPArena) arena;
@@ -158,6 +160,7 @@ public class GameSCPMapService extends SCPMapService {
         var world = Bukkit.createWorld(new WorldCreator(fullPath));
         var gameWorld = new BaseWorld(world, new BuildWorldState());
         arena.getMaps().put(worldName, gameWorld);
+        arena.addWorld(world);
         log.info("Loaded world {}", fullPath);
 
         log.info("Loading structures for {}", fullPath);

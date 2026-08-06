@@ -3,6 +3,10 @@ package dev.matswuuu.scp.player.listener;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.reflect.TypeToken;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
@@ -23,9 +27,10 @@ import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.util.ProfileUtil;
 
 import java.util.List;
+import java.util.logging.SocketHandler;
 
 @Slf4j
-public class PlayerJoinArenaDataEventListener implements GameLifecycle, Listener {
+public class PlayerJoinArenaDataEventListener implements Listener {
 
     private final RoleService roleService;
     private final CosmeticsService cosmeticsService;
@@ -42,28 +47,24 @@ public class PlayerJoinArenaDataEventListener implements GameLifecycle, Listener
         this.permissionService = permissionService;
     }
 
-    @Override
-    public void preinitialize(GameSCPArena arena) {
-        arena.getContext().subscribe(PlayerJoinArenaEvent.class, EventPriority.MONITOR, this::onJoin);
-    }
-
-    private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
-        var chosenRole = ProfileUtil.getProperties(profile, MetadataKey.CHOSEN_ROLE);
+    private void setRole(SCPSessionPlayer scpPlayer, JsonObject playerMetadata) {
+        var chosenRole = playerMetadata.get(MetadataKey.CHOSEN_ROLE);
         if (chosenRole == null) {
-            var jsonRoles = ProfileUtil.getProperties(profile, MetadataKey.ROLES);
-            var roles = GlobalSerializers.<List<String>>fromJson(
-                    jsonRoles, new TypeReference<List<String>>(){}.getType());
+            JsonElement jsonRoles = playerMetadata.get(MetadataKey.ROLES);
+            List<String> roles = GlobalSerializers.fromJson(jsonRoles.getAsString(),
+                    TypeToken.getParameterized(List.class, String.class).getType());
             scpPlayer.setAvailableRoles(roles);
             log.info("Possible roles for {} are {}", scpPlayer.getId(), roles);
         } else {
-            scpPlayer.setRole(roleService.getRole(chosenRole));
+            scpPlayer.setRole(roleService.getRole(chosenRole.getAsString()));
             log.info("Role for player {} is {}", scpPlayer.getId(), chosenRole);
         }
     }
 
-    private void setCosmetics(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
-        var json = ProfileUtil.getProperties(profile, MetadataKey.COSMETICS);
+    private void setCosmetics(SCPSessionPlayer scpPlayer, JsonObject playerMetadata) {
+        var json = playerMetadata.get(MetadataKey.COSMETICS);
         var cosmetics = GlobalSerializers.fromJson(json, CosmeticsData.class);
+        if (cosmetics == null) cosmetics = new CosmeticsData();
         scpPlayer.setCosmetics(cosmetics);
 
         for (var itemName : cosmetics.getSelected().values()) {
@@ -80,22 +81,21 @@ public class PlayerJoinArenaDataEventListener implements GameLifecycle, Listener
         profile.setProperty(new ProfileProperty("group.priority", String.valueOf(priority)));
     }
 
+    @EventHandler
     public void onJoin(PlayerJoinArenaEvent event) {
         if (!(event.getArena() instanceof GameSCPArena arena)) return;
 
         var player = event.getPlayer();
         var playerId = player.getUniqueId();
-        var playerProfile = player.getPlayerProfile();
 
-        var scpPlayer = arena.getPlayersMap().get(playerId);
-        if (scpPlayer == null) return; // If player is spectator
-
-        var scp = scpPlayer.<SCPSessionPlayer>getBungeePlayer();
-
-        rejoinService.rejoin(playerId);
-        scp.setArena(arena);
-        setRole(scp, playerProfile);
-        setCosmetics(scp, playerProfile);
+        Object gamePlayer = arena.addPlayer(player);
+        if (gamePlayer instanceof SCPSessionPlayer scpPlayer) {
+            rejoinService.rejoin(playerId);
+            scpPlayer.setArena(arena);
+            JsonObject playerMetadata = arena.getPlayerMetadata().getOrDefault(playerId, new JsonObject());
+            setRole(scpPlayer, playerMetadata);
+            setCosmetics(scpPlayer, playerMetadata);
+        }
     }
 
 }

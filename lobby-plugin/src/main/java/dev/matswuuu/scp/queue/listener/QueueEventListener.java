@@ -18,6 +18,10 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.util.ProfileUtil;
 
+import java.util.List;
+import java.util.SequencedSet;
+import java.util.Set;
+
 @Slf4j
 public class QueueEventListener implements Listener {
 
@@ -76,7 +80,7 @@ public class QueueEventListener implements Listener {
 
         var chosenRole = gamePlayer.getChosenRole();
         if (chosenRole == null) {
-            var roles = roleService.getSortedRoles(gamePlayer).keySet();
+            SequencedSet<String> roles = roleService.getSortedRoles(gamePlayer).sequencedKeySet();
             metadata.put(MetadataKey.ROLES, GlobalSerializers.toJson(roles));
         } else {
             metadata.put(MetadataKey.CHOSEN_ROLE, chosenRole);
