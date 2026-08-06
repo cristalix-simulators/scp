@@ -10,7 +10,7 @@ import dev.matswuuu.multiarena.event.queue.PlayersJoinQueueEvent;
 import dev.matswuuu.multiarena.event.queue.PlayersLeaveQueueEvent;
 import dev.matswuuu.multiarena.event.queue.QueuesUpdateEvent;
 import dev.matswuuu.scp.util.I18nUtils;
-import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
 import dev.matswuuu.scp.queue.event.PlayerJoinQueueEvent;
 import dev.matswuuu.scp.queue.event.PlayerLeaveQueueEvent;
 import dev.matswuuu.scp.queue.ban.QueueBanService;
@@ -146,49 +146,50 @@ public class QueueServiceImpl implements QueueService {
 
     @Override
     public void joinQueue(UUID playerId, String name, String type, boolean party) {
-        getPlayers(playerId, party).thenAccept(players -> {
-            players = players.stream()
-                    .filter(id -> Bukkit.getPlayer(id) != null && Bukkit.getPlayer(id).isOnline())
-                    .toList();
-            var allowedPlayers = queueBanService.filterPlayers(players);
+        getPlayers(playerId, party)
+                .thenAccept(players -> {
+                    players = players.stream()
+                            .filter(id -> Bukkit.getPlayer(id) != null && Bukkit.getPlayer(id).isOnline())
+                            .toList();
+                    var allowedPlayers = queueBanService.filterPlayers(players);
 
-            for (var bannedPlayer : players) {
-                if (allowedPlayers.contains(bannedPlayer)) continue;
-                var message = queueBanService.getUnbanMessage(playerId);
-                I18nUtils.sendTranslatableMessage(bannedPlayer, message);
-            }
+                    for (var bannedPlayer : players) {
+                        if (allowedPlayers.contains(bannedPlayer)) continue;
+                        var message = queueBanService.getUnbanMessage(playerId);
+                        I18nUtils.sendTranslatableMessage(bannedPlayer, message);
+                    }
 
-            var playerData = new HashMap<UUID, Map<String, String>>();
-            var iterator = allowedPlayers.iterator();
-            while (iterator.hasNext()) {
-                var id = iterator.next();
-                var player = Bukkit.getPlayer(id);
-                if (player == null) {
-                    iterator.remove();
-                    continue;
-                }
+                    var playerData = new HashMap<UUID, Map<String, String>>();
+                    var iterator = allowedPlayers.iterator();
+                    while (iterator.hasNext()) {
+                        var id = iterator.next();
+                        var player = Bukkit.getPlayer(id);
+                        if (player == null) {
+                            iterator.remove();
+                            continue;
+                        }
 
-                var event = new PlayerJoinQueueEvent(player, name, type);
-                event.callEvent();
-                if (event.isCancelled()) {
-                    iterator.remove();
-                    continue;
-                }
+                        var event = new PlayerJoinQueueEvent(player, name, type);
+                        event.callEvent();
+                        if (event.isCancelled()) {
+                            iterator.remove();
+                            continue;
+                        }
 
-                playerData.put(id, event.getTransferMetadata());
-            }
+                        playerData.put(id, event.getTransferMetadata());
+                    }
 
-            var arenaProperties = this.arenaConfig.get().getTags().get(name).get(type);
-            var event = PlayersJoinQueueEvent.builder()
-                    .queueId("%s-%s".formatted(name, type))
-                    .queueProperties(queuePropertiesProvider.apply(arenaProperties))
-                    .players(playerData)
-                    .build();
-            socketClient.write(NAMESPACE, event);
-        }).exceptionally(e -> {
-            log.error("Exception while joining queue. Player: {}, name: {}, type: {}", playerId, name, type, e);
-            return null;
-        });
+                    var arenaProperties = this.arenaConfig.get().getTags().get(name).get(type);
+                    var event = PlayersJoinQueueEvent.builder()
+                            .queueId("%s-%s".formatted(name, type))
+                            .queueProperties(queuePropertiesProvider.apply(arenaProperties))
+                            .players(playerData)
+                            .build();
+                    socketClient.write(NAMESPACE, event);
+                }).exceptionally(e -> {
+                    log.error("Exception while joining queue. Player: {}, name: {}, type: {}", playerId, name, type, e);
+                    return null;
+                });
     }
 
     @Override

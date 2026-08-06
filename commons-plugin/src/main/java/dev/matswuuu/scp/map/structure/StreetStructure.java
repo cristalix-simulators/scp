@@ -4,21 +4,14 @@ import dev.matswuuu.scp.map.scheme.StreetScheme;
 import dev.matswuuu.scp.util.WorldUtil;
 import dev.matswuuu.world.zone.Cube;
 import dev.matswuuu.world.zone.WorldZone;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class StreetStructure extends MapStructure<StreetScheme> {
 
-    WorldZone tunnelBox;
+    private WorldZone tunnelBox;
 
     @Override
     protected void init() {

@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.queue;
 
-import dev.matswuuu.sprukkit.multiarena.data.queue.QueueData;
-import dev.matswuuu.sprukkit.multiarena.data.queue.QueueProperties;
+import dev.matswuuu.multiarena.data.queue.QueueData;
+import dev.matswuuu.multiarena.data.queue.QueueProperties;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;

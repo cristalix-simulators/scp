@@ -19,12 +19,8 @@ import dev.matswuuu.scp.util.WorldUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import jakarta.validation.constraints.*;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.BlockFace;
@@ -50,31 +46,28 @@ import java.util.UUID;
         @JsonSubTypes.Type(value = WarheadDetonationStructure.class, name = WarheadDetonationScheme.TYPE),
         @JsonSubTypes.Type(value = StreetStructure.class, name = StreetScheme.TYPE)
 })
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
 public class MapStructure<T extends MapScheme> {
 
     @JsonIgnore
-    final UUID id = UUID.randomUUID();
+    protected final UUID id = UUID.randomUUID();
 
     @NotBlank
-    String schemeId;
+    protected String schemeId;
     @NotNull
-    Vector pos;
+    protected Vector pos;
 
-    int rotation;
+    protected int rotation;
 
     @JsonIgnore
-    SCPArena arena;
+    protected SCPArena arena;
     @JsonIgnore
-    T scheme;
+    protected T scheme;
     @JsonIgnore
-    Location minLoc;
+    protected Location minLoc;
     @JsonIgnore
-    Location maxLoc;
+    protected Location maxLoc;
 
     protected void init() {
         var location = getLocation();

@@ -5,30 +5,25 @@ import dev.matswuuu.scp.map.annotation.StructureType;
 import dev.matswuuu.scp.map.structure.door.DoorStructure;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
+import lombok.Setter;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 
 import java.util.Set;
 
 @StructureType(DoorStructure.class)
-@Jacksonized
-@SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Setter
 public class DoorScheme extends AbstractDoorScheme {
 
     public static final String TYPE = "door";
 
     @NotNull
-    Set<Banner> banners;
+    private Set<Banner> banners;
     @NotEmpty
     @NotNull
-    Set<Button> buttons;
+    private Set<Button> buttons;
 
     @Override
     public String getObjectType() {

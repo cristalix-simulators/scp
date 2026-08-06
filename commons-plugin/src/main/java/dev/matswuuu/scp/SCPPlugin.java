@@ -9,17 +9,17 @@ import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.spigotmc.SpigotConfig;
+import ru.cristalix.core.tinyprotocol.ProtocolInjector;
 
 import java.util.HashSet;
 import java.util.Set;
 
 public abstract class SCPPlugin extends JavaPlugin {
 
-    public static final String PROFILE = System.getenv().getOrDefault("c", "dev");
+    public static final String PROFILE = System.getenv().getOrDefault("PROFILE", "dev");
     private final Set<AppModule> modules = new HashSet<>();
 
     public SCPPlugin() {
-
     }
 
     public abstract void init();

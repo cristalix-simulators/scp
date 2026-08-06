@@ -65,7 +65,6 @@ public class SCP106Manager implements GameLifecycle {
         this.doorService = doorService;
         this.arenaController = arenaController;
 
-        ProtocolInjector.getInstance().inject(plugin);
         ProtocolInjector.getInstance().register(PacketPlayOutBlockChange.class, this::onPacketBlockChange, 0);
     }
 

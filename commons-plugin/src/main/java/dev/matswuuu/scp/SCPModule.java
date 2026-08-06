@@ -66,6 +66,7 @@ import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmStatus;
 import ru.cristalix.core.tab.ITabService;
+import ru.cristalix.core.tinyprotocol.ProtocolInjector;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Set;
@@ -186,6 +187,8 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
     @Override
     public void init() {
         CoreApi coreApi = CoreApi.get();
+
+        ProtocolInjector.getInstance().inject(plugin);
 
         IMapService mapService = new MapService();
         coreApi.registerService(IMapService.class, mapService);

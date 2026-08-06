@@ -12,14 +12,8 @@ import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.util.Pos;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.apache.commons.lang3.Validate;
 import org.bukkit.util.Vector;
 
@@ -43,47 +37,40 @@ import java.util.*;
         @JsonSubTypes.Type(value = WarheadDetonationScheme.class, name = WarheadDetonationScheme.TYPE),
         @JsonSubTypes.Type(value = StreetScheme.class, name = StreetScheme.TYPE)
 })
-@Jacksonized
-@SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED, makeFinal = true)
+@Setter
 public class MapScheme {
 
     public static final String TYPE = "default";
 
     // Set from key
-    @Setter
-    @NonFinal
-    String id;
+    protected String id;
 
     @NotNull
-    Vector pos1;
+    protected Vector pos1;
     @NotNull
-    Vector pos2;
+    protected Vector pos2;
     @NotNull
-    Vector pivot;
+    protected Vector pivot;
     @NotEmpty
     @NotNull
-    Set<Anchor> anchors;
+    protected Set<Anchor> anchors;
 
     @NotEmpty
-    String zone;
+    protected String zone;
 
-    @Builder.Default
     @NotNull
-    Map<String, List<SpawnPoint>> spawnPoints = Collections.emptyMap();
-    @Builder.Default
+    protected Map<String, List<SpawnPoint>> spawnPoints = Collections.emptyMap();
     @NotNull
-    Set<MapItem> items = Collections.emptySet();
-    @Builder.Default
+    protected Set<MapItem> items = Collections.emptySet();
     @NotNull
-    Set<MapStructure<?>> presetStructures = Collections.emptySet();
+    protected Set<MapStructure<?>> presetStructures = Collections.emptySet();
 
-    boolean allowIntersection;
+    protected boolean allowIntersection;
 
     // Utils fields that are used only for serialization
-    Set<Pos> occupiedBlocks = new HashSet<>();
-    List<String> metadataFields = new ArrayList<>();
+    protected Set<Pos> occupiedBlocks = new HashSet<>();
+    protected List<String> metadataFields = new ArrayList<>();
 
     public void setOccupiedBlocks(Set<Pos> occupiedBlocks) {
         this.occupiedBlocks.addAll(occupiedBlocks);

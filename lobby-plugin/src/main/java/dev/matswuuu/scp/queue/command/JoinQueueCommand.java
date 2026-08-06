@@ -2,11 +2,10 @@ package dev.matswuuu.scp.queue.command;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.util.SprukkitTranslate;
-import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
 import dev.matswuuu.scp.queue.QueueService;
 import dev.matswuuu.scp.queue.command.completer.QueueNameCompleter;
 import dev.matswuuu.scp.queue.command.completer.QueueTypeCompleter;
-import gg.cristalix.wada.common.item.ItemBuilder;
 import ru.cristalix.core.commander.BukkitCommand;
 import ru.cristalix.core.commander.argument.StringArgument;
 import ru.cristalix.core.commander.execution.BukkitCommandExecution;

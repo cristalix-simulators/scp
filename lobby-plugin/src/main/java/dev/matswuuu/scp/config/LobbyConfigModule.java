@@ -5,8 +5,8 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.scp.database.MongoConfig;
 import dev.matswuuu.scp.leaderboard.LeaderboardConfig;
 import dev.matswuuu.scp.target.configuration.TargetEntityConfig;
-import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
-import dev.matswuuu.sprukkit.multiarena.configuration.LobbyConfig;
+import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.multiarena.configuration.LobbyConfig;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
 

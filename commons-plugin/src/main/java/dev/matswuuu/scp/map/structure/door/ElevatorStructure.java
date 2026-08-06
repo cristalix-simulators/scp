@@ -5,33 +5,26 @@ import dev.matswuuu.scp.map.scheme.door.ElevatorScheme;
 import dev.matswuuu.scp.util.WorldUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 import org.bukkit.util.Vector;
 
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ElevatorStructure extends AbstractDoorStructure<ElevatorScheme> {
 
     @MetadataValue
-    final String linkId;
+    private String linkId;
     @MetadataValue
-    final int floor;
+    private int floor;
 
     // Cache data
-    Location platformLoc1;
-    Location platformLoc2;
+    private Location platformLoc1;
+    private Location platformLoc2;
 
-    Location areaMin;
-    Location areaMax;
+    private Location areaMin;
+    private Location areaMax;
 
     @Override
     public void init() {

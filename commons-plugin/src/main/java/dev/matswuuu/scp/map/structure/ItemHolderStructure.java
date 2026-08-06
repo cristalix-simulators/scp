@@ -9,31 +9,24 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ItemHolderStructure extends MapStructure<ItemHolderScheme> {
 
     @MetadataValue
     @NotBlank
-    final String itemName;
+    private String itemName;
 
     @MetadataValue
     @Min(1)
-    int amount;
+    private int amount;
 
     @JsonIgnore
-    Structure interactableStructure;
+    private Structure interactableStructure;
 
     @Override
     public Location getLocation() {

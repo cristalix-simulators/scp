@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.queue.command;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
 import dev.matswuuu.scp.queue.QueueService;
 import dev.matswuuu.scp.queue.command.completer.QueueNameCompleter;
 import dev.matswuuu.scp.queue.command.completer.QueueTypeCompleter;

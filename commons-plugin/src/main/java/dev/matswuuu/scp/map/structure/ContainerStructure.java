@@ -7,32 +7,23 @@ import dev.matswuuu.scp.util.HashUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import jakarta.validation.constraints.Min;
-import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
 
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ContainerStructure extends MapStructure<ContainerScheme> implements PermissionedObject {
 
     @MetadataValue
     @Min(0)
-    @Builder.Default // Todo: Require to be loaded from config
-    final int accessLevel = 4;
+    private int accessLevel = 4; // Todo: Require to be loaded from config
 
-    String itemId;
-    ArmorStand containerEntity;
-    ArmorStand itemEntity;
+    private String itemId;
+    private ArmorStand containerEntity;
+    private ArmorStand itemEntity;
 
     @Override
     public int getAccessLevel() {

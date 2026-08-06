@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.queue.command.completer;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
+import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
 import org.bukkit.util.StringUtil;
 
 import java.util.List;

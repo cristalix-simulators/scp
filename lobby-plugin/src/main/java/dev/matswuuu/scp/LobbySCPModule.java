@@ -2,7 +2,6 @@ package dev.matswuuu.scp;
 
 import dev.matswuuu.config.bukkit.itemstack.ItemStackProperties;
 import dev.matswuuu.config.wada.world.LocationProvider;
-import dev.matswuuu.config.wada.world.WorldObjectProperties;
 import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.admin.AdminService;
 import dev.matswuuu.scp.config.LobbyConfigModule;
@@ -46,13 +45,12 @@ import dev.matswuuu.scp.queue.banner.QueueBannerServiceImpl;
 import dev.matswuuu.scp.queue.command.QueueCommand;
 import dev.matswuuu.scp.queue.hud.QueueHudService;
 import dev.matswuuu.scp.queue.hud.QueueHudServiceImpl;
-import dev.matswuuu.sprukkit.multiarena.ArenaService;
-import dev.matswuuu.sprukkit.multiarena.configuration.LobbyConfig;
+import dev.matswuuu.multiarena.ArenaService;
+import dev.matswuuu.multiarena.configuration.LobbyConfig;
 import dev.matswuuu.wada.WadaAddons;
 import dev.matswuuu.world.BaseWorld;
 import gg.cristalix.wada.Wada;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
@@ -189,11 +187,6 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
         LobbyConfig lobbyConfig = configModule.getLobbyConfig().get();
         Map<Integer, ItemStackProperties> items = lobbyConfig.getItems();
-
-        System.out.println(items);
-        items.values().forEach(item -> {
-            System.out.println(item.getItemStack());
-        });
 
         lobbyService.setAutoFlyCondition(player -> player.hasPermission("lobby.fly"));
         lobbyService.setItem(0, items.get(0).getItemStack(), _-> true, _ -> {});

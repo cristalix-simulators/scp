@@ -1,12 +1,8 @@
 package dev.matswuuu.scp.map.structure;
 
 import dev.matswuuu.scp.map.scheme.SCP106DimensionScheme;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 
 import java.util.Collections;
@@ -14,15 +10,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Jacksonized
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCP106DimensionStructure extends MapStructure<SCP106DimensionScheme> {
 
-    Location spawnLocation;
-    Map<String, List<Location>> escapeLocations = Collections.emptyMap();
+    private Location spawnLocation;
+    private Map<String, List<Location>> escapeLocations = Collections.emptyMap();
 
     @Override
     protected void init() {

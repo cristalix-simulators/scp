@@ -1,16 +1,13 @@
 package dev.matswuuu.scp.queue;
 
 import dev.matswuuu.scp.App;
-import dev.matswuuu.sprukkit.multiarena.data.queue.QueueData;
-import dev.matswuuu.sprukkit.multiarena.data.queue.QueueProperties;
-import dev.matswuuu.sprukkit.multiarena.event.arena.ArenaCreatePacket;
-import dev.matswuuu.sprukkit.multiarena.event.queue.PlayersJoinQueueEvent;
-import dev.matswuuu.sprukkit.multiarena.event.queue.PlayersLeaveQueueEvent;
-import dev.matswuuu.sprukkit.multiarena.event.queue.QueuesUpdateEvent;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
+import dev.matswuuu.multiarena.data.queue.QueueData;
+import dev.matswuuu.multiarena.data.queue.QueueProperties;
+import dev.matswuuu.multiarena.event.arena.ArenaCreatePacket;
+import dev.matswuuu.multiarena.event.queue.PlayersJoinQueueEvent;
+import dev.matswuuu.multiarena.event.queue.PlayersLeaveQueueEvent;
+import dev.matswuuu.multiarena.event.queue.QueuesUpdateEvent;
 import lombok.SneakyThrows;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import ru.cristalix.core.multiarena.ArenaInfo;
@@ -46,6 +43,10 @@ public class QueueServiceImpl implements QueueService {
     public void init() {
         realmService.forceUpdate();
 
+        System.out.println(App.NAMESPACE);
+        System.out.println(App.NAMESPACE);
+        System.out.println(App.NAMESPACE);
+
         socketClient.registerCapability(
                 Capability.builder()
                         .className(PlayersJoinQueueEvent.class.getName())
@@ -60,13 +61,13 @@ public class QueueServiceImpl implements QueueService {
                         .namespace(App.NAMESPACE)
                         .build()
         );
-        socketClient.addListener(PlayersJoinQueueEvent.class, (realmId, packet) -> {
-            var updatedQueues = addPlayers(
-                    packet.getQueueId(), packet.getQueueProperties(), packet.getPlayers());
+        socketClient.addListener(PlayersJoinQueueEvent.class, (_, packet) -> {
+            System.out.println(packet);
+            var updatedQueues = addPlayers(packet.getQueueId(), packet.getQueueProperties(), packet.getPlayers());
             socketClient.write(App.NAMESPACE,
                     new QueuesUpdateEvent(updatedQueues, QueuesUpdateEvent.Action.JOIN));
         });
-        socketClient.addListener(PlayersLeaveQueueEvent.class, (realmId, packet) -> {
+        socketClient.addListener(PlayersLeaveQueueEvent.class, (_, packet) -> {
             var updatedQueues = removePlayers(packet.getPlayers());
             socketClient.write(App.NAMESPACE,
                     new QueuesUpdateEvent(updatedQueues, QueuesUpdateEvent.Action.LEAVE));

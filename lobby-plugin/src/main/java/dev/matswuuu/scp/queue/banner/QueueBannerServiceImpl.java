@@ -1,7 +1,7 @@
 package dev.matswuuu.scp.queue.banner;
 
 import dev.matswuuu.config.ConfigSupplier;
-import dev.matswuuu.sprukkit.multiarena.configuration.LobbyConfig;
+import dev.matswuuu.multiarena.configuration.LobbyConfig;
 import dev.matswuuu.scp.queue.QueueService;
 import dev.matswuuu.scp.queue.banner.config.QueueBannerProperties;
 import dev.matswuuu.world.BaseWorld;

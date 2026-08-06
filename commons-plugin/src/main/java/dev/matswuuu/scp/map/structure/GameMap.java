@@ -12,9 +12,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectCollection;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import lombok.AccessLevel;
 import lombok.Data;
-import lombok.experimental.FieldDefaults;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -26,19 +24,18 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 public class GameMap {
 
     @JsonIgnore
-    Int2ObjectMap<MapStructure<?>> structureMap = new Int2ObjectOpenHashMap<>();
+    private Int2ObjectMap<MapStructure<?>> structureMap = new Int2ObjectOpenHashMap<>();
 
     @NotNull
-    GameMapData data;
+    private GameMapData data;
     @NotEmpty
-    Set<MapStructure<?>> sourceStructures;
+    private Set<MapStructure<?>> sourceStructures;
     @NotNull
-    Map<String, Integer> containers = Map.of(
+    private Map<String, Integer> containers = Map.of(
             "scp-500", 3,
             "scp-207", 3,
             "scp-268", 1
@@ -46,9 +43,9 @@ public class GameMap {
 
     // Cache
     @JsonIgnore
-    GameScheme scheme;
+    private GameScheme scheme;
     @JsonIgnore
-    Multimap<String, Location> spawnLocations;
+    private Multimap<String, Location> spawnLocations;
 
     public String getSchemePath() {
         return data.getSchemeData().getPath();

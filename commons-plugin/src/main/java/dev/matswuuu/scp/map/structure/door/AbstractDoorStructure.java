@@ -6,35 +6,28 @@ import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.util.BlockUtils;
 import dev.matswuuu.scp.util.O;
 import dev.matswuuu.scp.util.WorldUtil;
-import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 
 import java.util.List;
 
-@SuperBuilder
 @Setter
 @Getter
-@FieldDefaults(level = AccessLevel.PROTECTED)
 public abstract class AbstractDoorStructure<T extends AbstractDoorScheme> extends MapStructure<T> {
 
     // Cache data
-    Location doorPos1;
-    Location doorPos2;
-    List<List<Block>> blockPartitions;
-    int width;
+    protected Location doorPos1;
+    protected Location doorPos2;
+    protected List<List<Block>> blockPartitions;
+    protected int width;
 
-    @Builder.Default
-    DoorState state = DoorState.CLOSED;
+    protected DoorState state = DoorState.CLOSED;
     /**
      * Door width / 2
      */
-    int progress;
+    protected int progress;
 
     @Override
     public void init() {

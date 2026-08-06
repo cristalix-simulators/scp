@@ -5,50 +5,42 @@ import dev.matswuuu.scp.map.Area;
 import dev.matswuuu.scp.map.annotation.StructureType;
 import dev.matswuuu.scp.map.structure.SCP914Structure;
 import jakarta.validation.constraints.NotNull;
-import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
+import lombok.Setter;
 import org.bukkit.block.BlockFace;
 import org.bukkit.util.Vector;
 
 import java.time.Duration;
 
 @StructureType(SCP914Structure.class)
-@Jacksonized
-@SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@Setter
 public class SCP914Scheme extends MapScheme {
 
     public static final String TYPE = "scp-914";
 
     // todo: move to config somehow
     @NotNull
-    @Builder.Default
-    Duration preparingDuration = Duration.ofSeconds(5);
+    private Duration preparingDuration = Duration.ofSeconds(5);
     @NotNull
-    @Builder.Default
-    Duration workingDuration = Duration.ofSeconds(10);
+    private Duration workingDuration = Duration.ofSeconds(10);
 
     @NotNull
-    Area inputDoor;
+    private Area inputDoor;
     @NotNull
-    Area inputArea;
+    private Area inputArea;
     @NotNull
-    Label inputLabel;
+    private Label inputLabel;
 
     @NotNull
-    Area outputDoor;
+    private Area outputDoor;
     @NotNull
-    Area outputArea;
+    private Area outputArea;
     @NotNull
-    Label outputLabel;
+    private Label outputLabel;
 
     @NotNull
-    Control control;
+    private Control control;
 
     @Override
     public String getObjectType() {

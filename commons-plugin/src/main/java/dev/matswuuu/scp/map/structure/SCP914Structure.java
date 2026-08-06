@@ -11,42 +11,31 @@ import dev.matswuuu.scp.util.HashUtil;
 import dev.matswuuu.scp.util.WorldUtil;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
-import lombok.AccessLevel;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.FieldDefaults;
-import lombok.experimental.NonFinal;
-import lombok.experimental.SuperBuilder;
-import lombok.extern.jackson.Jacksonized;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.util.*;
 
-@Jacksonized
-@SuperBuilder
 @Getter
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCP914Structure extends MapStructure<SCP914Scheme> {
 
-    final Map<UUID, SCP914Mode> modeMap = new HashMap<>();
-    final Multimap<UUID, ItemStack> inputItemMap = ArrayListMultimap.create();
+    private final Map<UUID, SCP914Mode> modeMap = new HashMap<>();
+    private final Multimap<UUID, ItemStack> inputItemMap = ArrayListMultimap.create();
 
-    List<Location> inputDoor;
-    List<Location> outputDoor;
-    Vector minInputPos;
-    Vector maxInputPos;
-    Location outputLocation;
-
-    @Setter
-    @Builder.Default
-    SCP914State state = SCP914State.WAITING;
+    private List<Location> inputDoor;
+    private List<Location> outputDoor;
+    private Vector minInputPos;
+    private Vector maxInputPos;
+    private Location outputLocation;
 
     @Setter
-    @NonFinal
-    long nextUpdate;
+    private SCP914State state = SCP914State.WAITING;
+
+    @Setter
+    private long nextUpdate;
 
     private List<Location> getArea(Area area) {
         var pivot = scheme.getPivot();

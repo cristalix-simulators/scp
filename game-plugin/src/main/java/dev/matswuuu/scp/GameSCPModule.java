@@ -246,6 +246,9 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(scp035Manager);
         lifecycleManager.registerLifecycle(scp207Manager);
         lifecycleManager.registerLifecycle(scp428VManager);
+        lifecycleManager.registerLifecycle(gameChatService);
+        lifecycleManager.registerLifecycle(mapItemService);
+        lifecycleManager.registerLifecycle((GameRoleService) roleService);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
                 roleService,

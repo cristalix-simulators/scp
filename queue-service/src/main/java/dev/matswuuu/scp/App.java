@@ -27,12 +27,15 @@ public class App {
         MicroserviceBootstrap.bootstrap(platform);
         ISocketClient socketClient = coreApi.getSocketClient();
         EventBus<Class<?>> eventBus = coreApi.bus();
-        coreApi.registerService(IRealmService.class, new RealmService(eventBus, socketClient));
-        coreApi.registerService(ITransferService.class, new TransferService(socketClient));
-        coreApi.registerService(IMultiArenaService.class, new MultiArenaService(socketClient));
+        RealmService realmService = new RealmService(eventBus, socketClient);
+        coreApi.registerService(IRealmService.class, realmService);
+        TransferService transferService = new TransferService(socketClient);
+        coreApi.registerService(ITransferService.class, transferService);
+        MultiArenaService multiArenaService = new MultiArenaService(socketClient);
+        coreApi.registerService(IMultiArenaService.class, multiArenaService);
 
         QueueServiceImpl queueService = new QueueServiceImpl(
-                socketClient, IRealmService.get(), ITransferService.get(), IMultiArenaService.get());
+                socketClient, realmService, transferService, multiArenaService);
         queueService.init();
     }
 
