@@ -46,13 +46,15 @@ public class GunService implements Bean {
 
             if ((BlockUtil.isSolid(block) || id > 3_000) && !Constant.BULLET_IGNORE.contains(id)) {
                 iterator.remove();
-                entity.remove();
+                world.removeEntity(entity);
+//                entity.remove();
                 continue;
             }
 
             if (start.squaredDistance(currentPos) > maxDistance) {
                 iterator.remove();
-                entity.remove();
+                world.removeEntity(entity);
+//                entity.remove();
                 continue;
             }
 
@@ -65,7 +67,8 @@ public class GunService implements Bean {
                 if (!e.getEntityBoundingBox().intersects(bulletBB)) continue;
 
                 iterator.remove();
-                entity.remove();
+                world.removeEntity(entity);
+//                entity.remove();
                 break;
             }
         }
@@ -78,11 +81,13 @@ public class GunService implements Bean {
         val direction = new MutableV3(vec3d.getX(), vec3d.getY(), vec3d.getZ()).multiply(7);
 
         val world = Enginex.getWorld();
-        val entity = Enginex.getClientApi().entityProvider().newFakeEntity(EntityProvider.EGG, world);
+        val entity = Enginex.getClientApi().entityProvider().newEntity(EntityProvider.EGG, world);
         entity.teleport(start.getX(), start.getY(), start.getZ());
         entity.setMotion(direction.getX(), direction.getY(), direction.getZ());
         entity.setNoGravity(true);
-        entity.spawn();
+        Enginex.sendChatMessage(entity);
+//        entity.spawn();
+        world.spawnEntity(entity);
 
         val bullet = new ShotBullet(shooter.getUniqueID(), entity, maxDistance, start);
         shotBullets.add(bullet);
@@ -123,7 +128,7 @@ public class GunService implements Bean {
                     MessageService.get().sendJson(SCPChannel.MICRO_HID_STOP, null), 1, TimeUnit.SECONDS);
         });
 
-        MessageService.registerListener(gg.cristalix.enginex.transfer.ModTransfer.class, SCPChannel.GUN_SHOOT, data -> {
+        ModTransfer.registerChannel(SCPChannel.GUN_SHOOT, data -> {
             val entityId = data.readInt();
             val maxDistance = Math.pow(data.readDouble(), 2);
             shoot(entityId, maxDistance);

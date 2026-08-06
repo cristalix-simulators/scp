@@ -24,7 +24,7 @@ public class GlowService implements Bean {
 
     @Override
     public void init() {
-        MessageService.registerListener(ModTransfer.class, SCPChannel.GLOW, data -> {
+        ModTransfer.registerChannel(SCPChannel.GLOW, data -> {
             val entityId = data.readInt();
             val seconds = data.readLong() / 1_000;
             val entity = (EntityPlayer) Enginex.getWorld().getEntity(entityId);

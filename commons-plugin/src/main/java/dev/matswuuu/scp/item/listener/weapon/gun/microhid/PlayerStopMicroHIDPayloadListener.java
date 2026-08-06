@@ -1,7 +1,6 @@
 package dev.matswuuu.scp.item.listener.weapon.gun.microhid;
 
 import dev.matswuuu.message.PayloadListener;
-import dev.matswuuu.scp.item.payload.MicroHIDStopPayload;
 import dev.matswuuu.scp.item.service.weapon.gun.MicroHIDManager;
 import dev.matswuuu.scp.util.SCPChannel;
 import lombok.AccessLevel;
@@ -12,7 +11,7 @@ import org.bukkit.entity.Player;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class PlayerStopMicroHIDPayloadListener
-        implements PayloadListener<MicroHIDStopPayload> {
+        implements PayloadListener<Void> {
 
     MicroHIDManager microHIDManager;
 
@@ -22,7 +21,7 @@ public class PlayerStopMicroHIDPayloadListener
     }
 
     @Override
-    public void onMessage(Player player, MicroHIDStopPayload message) {
+    public void onMessage(Player player, Void message) {
         microHIDManager.stopMicroHID(player);
     }
 

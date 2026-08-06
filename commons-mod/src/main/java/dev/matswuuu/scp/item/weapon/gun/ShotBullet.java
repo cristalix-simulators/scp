@@ -14,7 +14,7 @@ import java.util.UUID;
 public class ShotBullet {
 
     UUID shooter;
-    FakeEntity entity;
+    Entity entity;
     double maxDistance;
     V3 startPos;
 

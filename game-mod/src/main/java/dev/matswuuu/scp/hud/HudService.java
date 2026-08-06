@@ -25,23 +25,20 @@ public class HudService implements Bean {
     public void init() {
         Overlay.add(hud);
 
-        MessageService.registerListener(ModTransfer.class, SCPChannel.ITEM_USE, data -> {
+        ModTransfer.registerChannel(SCPChannel.ITEM_USE, data -> {
             val nbt = data.readString();
             val text = data.readString();
             val duration = data.readLong();
             addUsingItem(nbt, text, duration);
         });
-
-        MessageService.registerListener(ModTransfer.class, SCPChannel.ITEM_REMOVE, data -> {
+        ModTransfer.registerChannel(SCPChannel.ITEM_REMOVE, data -> {
             val nbt = data.readString();
             removeUsingItem(nbt);
         });
-
-        MessageService.registerListener(ModTransfer.class, SCPChannel.ADD_CORROSION, data -> {
+        ModTransfer.registerChannel(SCPChannel.ADD_CORROSION, data -> {
             hud.getStaminaBar().getBar().setColor(Palette.BLACK);
         });
-
-        MessageService.registerListener(ModTransfer.class, SCPChannel.REMOVE_CORROSION, data -> {
+        ModTransfer.registerChannel(SCPChannel.REMOVE_CORROSION, data -> {
             hud.getStaminaBar().getBar().setColor(Palette.YELLOW);
         });
     }

@@ -74,7 +74,7 @@ public class GameTimerService implements Bean {
         val spectate = playerInfo.getGameProfile().getProperties().containsKey("spectate");
         setTimerState(!spectate);
 
-        MessageService.registerListener(ModTransfer.class, SCPChannel.TIMER_UPDATE, data -> {
+        ModTransfer.registerChannel(SCPChannel.TIMER_UPDATE, data -> {
             val waiting = data.readInt();
             val required = data.readInt();
             val start = data.readLong();
