@@ -26,12 +26,16 @@ import ru.cristalix.core.multiarena.IArenaController;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class GameChatService implements GameLifecycle {
 
-    IArenaController<IArena> arenaController;
-    ConfigSupplier<ChatConfig> chatConfig;
+    private final IArenaController<IArena> arenaController;
+    private final ConfigSupplier<ChatConfig> chatConfig;
+
+    public GameChatService(IArenaController<IArena> arenaController,
+                           ConfigSupplier<ChatConfig> chatConfig) {
+        this.arenaController = arenaController;
+        this.chatConfig = chatConfig;
+    }
 
     @Override
     public void preinitialize(GameSCPArena arena) {

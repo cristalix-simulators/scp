@@ -30,57 +30,59 @@ public class AdminService {
     }
 
     public void openPanel(Player player) {
-        var targetPlayers = player.hasPermission("scp.admin-panel") ? Bukkit.getOnlinePlayers() : List.of(player);
+        var targetPlayers = player.hasPermission("scp.admin-panel")
+                ? Bukkit.getOnlinePlayers() : List.of(player);
         var ids = targetPlayers.stream()
                 .map(Entity::getUniqueId)
                 .toList();
 
-        permissionService.getPermissionContextList(ids).thenAccept(list -> {
-            var dataList = new ArrayList<PlayerGameData>();
-            for (var context : list) {
-                Player onlinePlayer = Bukkit.getPlayer(context.getId());
-                if (onlinePlayer == null) continue;
+        permissionService.getPermissionContextList(ids)
+                .thenAccept(list -> {
+                    var dataList = new ArrayList<PlayerGameData>();
+                    for (var context : list) {
+                        Player onlinePlayer = Bukkit.getPlayer(context.getId());
+                        if (onlinePlayer == null) continue;
 
-                SCPGamePlayer gamePlayer = onlinePlayer.getBungeePlayer();
-                var availableRoles = roleService.getAvailableRoles(gamePlayer).stream()
-                        .map(Role::getName)
-                        .toList();
-                var possibleRoles = roleService.getSortedRoles(gamePlayer);
+                        SCPGamePlayer gamePlayer = onlinePlayer.getBungeePlayer();
+                        var availableRoles = roleService.getAvailableRoles(gamePlayer).stream()
+                                .map(Role::getName)
+                                .toList();
+                        var possibleRoles = roleService.getSortedRoles(gamePlayer);
 
-                var gameDataList = new ArrayList<RoleData>();
-                var roleDataMap = gamePlayer.getRoleDataMap();
-                for (var roleName : availableRoles) {
-                    var role = roleService.getRole(roleName);
-                    var roleData = roleDataMap.computeIfAbsent(roleName, _ -> new dev.matswuuu.scp.player.data.RoleData());
-                    var data = RoleData.builder()
-                            .roleGroup(role.getGroup())
-                            .roleName(role.getName())
-                            .wins(roleData.getWins())
-                            .loses(roleData.getLoses())
-                            .draws(roleData.getDraws())
-                            .quits(roleData.getQuits())
-                            .build();
-                    gameDataList.add(data);
-                }
+                        var gameDataList = new ArrayList<RoleData>();
+                        var roleDataMap = gamePlayer.getRoleDataMap();
+                        for (var roleName : availableRoles) {
+                            var role = roleService.getRole(roleName);
+                            var roleData = roleDataMap.computeIfAbsent(roleName, _ -> new dev.matswuuu.scp.player.data.RoleData());
+                            var data = RoleData.builder()
+                                    .roleGroup(role.getGroup())
+                                    .roleName(role.getName())
+                                    .wins(roleData.getWins())
+                                    .loses(roleData.getLoses())
+                                    .draws(roleData.getDraws())
+                                    .quits(roleData.getQuits())
+                                    .build();
+                            gameDataList.add(data);
+                        }
 
-                var playerData = PlayerGameData.builder()
-                        .playerName(context.getUsername())
-                        .displayName(context.toDisplayName())
-                        .roleDataList(gameDataList)
-                        .availableRoles(availableRoles)
-                        .possibleRoles(possibleRoles)
-                        .chosenRole(gamePlayer.getChosenRole())
-                        .chosenMap(gamePlayer.getChosenMap())
-                        .build();
-                dataList.add(playerData);
-            }
+                        var playerData = PlayerGameData.builder()
+                                .playerName(context.getUsername())
+                                .displayName(context.toDisplayName())
+                                .roleDataList(gameDataList)
+                                .availableRoles(availableRoles)
+                                .possibleRoles(possibleRoles)
+                                .chosenRole(gamePlayer.getChosenRole())
+                                .chosenMap(gamePlayer.getChosenMap())
+                                .build();
+                        dataList.add(playerData);
+                    }
 
-            var payload = new AdminPanelOpenPayload(dataList);
-            messageService.send(player, SCPChannel.ADMIN_PANEL_OPEN, payload);
-        }).exceptionally(e -> {
-            log.error("Failed to open panel", e);
-            return null;
-        });
+                    var payload = new AdminPanelOpenPayload(dataList);
+                    messageService.send(player, SCPChannel.ADMIN_PANEL_OPEN, payload);
+                }).exceptionally(e -> {
+                    log.error("Failed to open panel", e);
+                    return null;
+                });
     }
 
 }

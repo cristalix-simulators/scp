@@ -80,6 +80,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
+        context.every(10, _ -> update());
         context.subscribe(PlayerFlexibleNpcInteractEvent.class, this::onPlayerRightClickNpc);
     }
 

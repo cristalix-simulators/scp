@@ -4,16 +4,16 @@ import com.destroystokyo.paper.event.block.BeaconEffectEvent;
 import com.destroystokyo.paper.event.entity.*;
 import com.destroystokyo.paper.event.player.*;
 import com.destroystokyo.paper.loottable.LootableInventoryReplenishEvent;
+import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.damage.DamageService;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import net.diamondden.api.event.PlayerFertilizePlantEvent;
 import net.diamondden.api.event.PlayerSaveEvent;
 import org.bukkit.GameMode;
 import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlockEntityState;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.enchantment.EnchantItemEvent;
 import org.bukkit.event.enchantment.PrepareItemEnchantEvent;
@@ -31,7 +31,7 @@ import org.spigotmc.event.entity.EntityMountEvent;
 import java.util.EnumSet;
 import java.util.Set;
 
-public class CancellableEventListener implements Listener {
+public class CancellableEventListener implements GameLifecycle {
 
     private static final double FALL_DAMAGE_MULTIPLIER = 1.5;
     private static final Set<EntityDamageEvent.DamageCause> ENABLED_CAUSES = EnumSet.of(
@@ -43,580 +43,150 @@ public class CancellableEventListener implements Listener {
             EntityDamageEvent.DamageCause.ENTITY_ATTACK
     );
 
-    @EventHandler
-    public void on(EndermanAttackPlayerEvent event) {
-        event.setCancelled(true);
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.cancel(EndermanAttackPlayerEvent.class);
+        context.cancel(EndermanEscapeEvent.class);
+        context.cancel(EntityPathfindEvent.class);
+        context.cancel(EntityTeleportEndGatewayEvent.class);
+        context.cancel(EntityZapEvent.class);
+        context.cancel(ExperienceOrbMergeEvent.class);
+        context.cancel(ProjectileCollideEvent.class);
+        context.cancel(WitchConsumePotionEvent.class);
+        context.cancel(WitchReadyPotionEvent.class);
+        context.cancel(WitchThrowPotionEvent.class);
+        context.cancel(CreeperPowerEvent.class);
+        context.cancel(EnderDragonChangePhaseEvent.class);
+        context.cancel(EntityAirChangeEvent.class);
+        context.cancel(EntityBreakDoorEvent.class);
+        context.cancel(EntityBreedEvent.class);
+        context.cancel(EntityChangeBlockEvent.class);
+        context.cancel(EntityCombustByBlockEvent.class);
+        context.cancel(EntityCombustByEntityEvent.class);
+        context.cancel(EntityCombustEvent.class);
+        context.cancel(EntityCreatePortalEvent.class);
+        context.cancel(EntityExplodeEvent.class);
+        context.cancel(EntityInteractEvent.class);
+        context.cancel(EntityPortalEvent.class);
+        context.cancel(EntityPortalExitEvent.class);
+        context.cancel(EntityRegainHealthEvent.class);
+        context.cancel(EntityResurrectEvent.class);
+        context.cancel(EntityShootBowEvent.class);
+        context.cancel(EntityTameEvent.class);
+        context.cancel(EntityTargetEvent.class);
+        context.cancel(EntityTargetLivingEntityEvent.class);
+        context.cancel(EntityTeleportEvent.class);
+        context.cancel(EntityToggleGlideEvent.class);
+        context.cancel(ExpBottleEvent.class);
+        context.cancel(ExplosionPrimeEvent.class);
+        context.cancel(FireworkExplodeEvent.class);
+        context.cancel(FoodLevelChangeEvent.class);
+        context.cancel(LingeringPotionSplashEvent.class);
+        context.cancel(PigZapEvent.class);
+        context.cancel(PotionSplashEvent.class);
+        context.cancel(ProjectileHitEvent.class);
+        context.cancel(ProjectileLaunchEvent.class);
+        context.cancel(SheepDyeWoolEvent.class);
+        context.cancel(SheepRegrowWoolEvent.class);
+        context.cancel(SlimeSplitEvent.class);
+        context.cancel(SpawnerSpawnEvent.class);
+        context.cancel(VillagerAcquireTradeEvent.class);
+        context.cancel(VillagerReplenishTradeEvent.class);
+        context.cancel(PlayerUnleashEntityEvent.class);
+        context.cancel(EntityDismountEvent.class);
+        context.cancel(EntityMountEvent.class);
+        context.cancel(HangingBreakByEntityEvent.class);
+        context.cancel(HangingBreakEvent.class);
+        context.cancel(HangingPlaceEvent.class);
+        context.cancel(BeaconEffectEvent.class);
+        context.cancel(BlockBurnEvent.class);
+        context.cancel(BlockDamageEvent.class);
+        context.cancel(BlockDispenseEvent.class);
+        context.cancel(BlockExplodeEvent.class);
+        context.cancel(BlockFadeEvent.class);
+        context.cancel(BlockFormEvent.class);
+        context.cancel(BlockFromToEvent.class);
+        context.cancel(BlockGrowEvent.class);
+        context.cancel(BlockIgniteEvent.class);
+        context.cancel(BlockMultiPlaceEvent.class);
+        context.cancel(BlockPhysicsEvent.class);
+        context.cancel(BlockPistonEvent.class);
+        context.cancel(BlockPistonExtendEvent.class);
+        context.cancel(BlockPistonRetractEvent.class);
+        context.cancel(BlockSpreadEvent.class);
+        context.cancel(CauldronLevelChangeEvent.class);
+        context.cancel(EntityBlockFormEvent.class);
+        context.cancel(LeavesDecayEvent.class);
+        context.cancel(NotePlayEvent.class);
+        context.cancel(SignChangeEvent.class);
+        context.cancel(BrewEvent.class);
+        context.cancel(BrewingStandFuelEvent.class);
+        context.cancel(FurnaceBurnEvent.class);
+        context.cancel(FurnaceSmeltEvent.class);
+
+        context.filter(PlayerAdvancementCriterionGrantEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerPickupExperienceEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerReadyArrowEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerTeleportEndGatewayEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(LootableInventoryReplenishEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerFertilizePlantEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerSaveEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerArmorStandManipulateEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerBedEnterEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerBucketEmptyEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerBucketFillEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerEditBookEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerFishEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerItemConsumeEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerItemDamageEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerItemMendEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerPickupArrowEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerPortalEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerShearEntityEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerSwapHandItemsEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PlayerStatisticIncrementEvent.class, EventPriority.MONITOR,
+                e -> e.getPlayer().getGameMode() == GameMode.CREATIVE);
+
+        context.filter(CraftItemEvent.class,
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(EnchantItemEvent.class,
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(InventoryOpenEvent.class,
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE);
+        context.filter(PrepareItemEnchantEvent.class,
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE);
+
+        context.filter(InventoryClickEvent.class,
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE || e.getSlot() != 40);
+
+        context.subscribe(EntityDamageEvent.class, this::on);
+        context.subscribe(PlayerInteractEvent.class, this::on);
     }
 
-    @EventHandler
-    public void on(EndermanEscapeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityPathfindEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityTeleportEndGatewayEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityZapEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ExperienceOrbMergeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ProjectileCollideEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(WitchConsumePotionEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(WitchReadyPotionEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(WitchThrowPotionEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(CreeperPowerEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EnderDragonChangePhaseEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityAirChangeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityBreakDoorEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityBreedEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityChangeBlockEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityCombustByBlockEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityCombustByEntityEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityCombustEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityCreatePortalEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityExplodeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityInteractEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityPortalEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityPortalExitEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityRegainHealthEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityResurrectEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityShootBowEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityTameEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityTargetEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityTargetLivingEntityEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityTeleportEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityToggleGlideEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ExpBottleEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ExplosionPrimeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(FireworkExplodeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(FoodLevelChangeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(LingeringPotionSplashEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(PigZapEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(PotionSplashEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ProjectileHitEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(ProjectileLaunchEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(SheepDyeWoolEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(SheepRegrowWoolEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(SlimeSplitEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(SpawnerSpawnEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(VillagerAcquireTradeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(VillagerReplenishTradeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(PlayerUnleashEntityEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityDismountEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityMountEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(HangingBreakByEntityEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(HangingBreakEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(HangingPlaceEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BeaconEffectEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockBurnEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockDamageEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockDispenseEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockExplodeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockFadeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockFormEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockFromToEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockGrowEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockIgniteEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockMultiPlaceEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockPhysicsEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockPistonEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockPistonExtendEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockPistonRetractEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BlockSpreadEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(CauldronLevelChangeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(EntityBlockFormEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(LeavesDecayEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(NotePlayEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(SignChangeEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BrewEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(BrewingStandFuelEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(FurnaceBurnEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void on(FurnaceSmeltEvent event) {
-        event.setCancelled(true);
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerAdvancementCriterionGrantEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerPickupExperienceEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerReadyArrowEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerTeleportEndGatewayEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(LootableInventoryReplenishEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerFertilizePlantEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerSaveEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerArmorStandManipulateEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerBedEnterEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerBucketEmptyEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerBucketFillEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerEditBookEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerFishEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerItemConsumeEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerItemDamageEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerItemMendEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerPickupArrowEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerPortalEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerShearEntityEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerSwapHandItemsEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void on(PlayerStatisticIncrementEvent event) {
-        if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void on(CraftItemEvent event) {
-        if (event.getView().getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void on(EnchantItemEvent event) {
-        if (event.getView().getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void on(InventoryOpenEvent event) {
-        if (event.getView().getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void on(PrepareItemEnchantEvent event) {
-        if (event.getView().getPlayer().getGameMode() != GameMode.CREATIVE) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler
-    public void on(InventoryClickEvent event) {
-        if (event.getView().getPlayer().getGameMode() != GameMode.CREATIVE && event.getSlot() == 40) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(ignoreCancelled = true)
     public void on(EntityDamageEvent event) {
+        if (event.isCancelled()) return;
+
         var cause = event.getCause();
         var cancelled = !ENABLED_CAUSES.contains(cause);
         if (cancelled) {  // Set only if cancelled
@@ -663,7 +233,6 @@ public class CancellableEventListener implements Listener {
         }
     }
 
-    @EventHandler
     public void on(PlayerInteractEvent event) {
         var player = event.getPlayer();
         if (player.getGameMode() == GameMode.CREATIVE) return;

@@ -74,40 +74,8 @@ public class GameSCPArena extends Arena implements SCPArena {
         return maps.values().iterator().next();
     }
 
-    private Multimap<String, String> getWorldsSettings(JsonObject settings) {
-        if (!settings.has("maps")) return HashMultimap.create();
-        Map<String, Map<Integer, String>> map = GlobalSerializers.fromJson(settings.get("maps"),
-                new TypeToken<Map<String, Map<Integer, String>>>(){}.getType());
-
-        var multimap = HashMultimap.<String, String>create();
-        for (var e : map.entrySet()) {
-            var group = e.getKey();
-            var maps = e.getValue().values();
-            multimap.putAll(group, maps);
-        }
-
-        return multimap;
-    }
-
-    private Multimap<String, BaseWorld> loadWorlds(Multimap<String, String> worldSettings) {
-        var worldMaps = HashMultimap.<String, BaseWorld>create();
-
-        for (var e : worldSettings.entries()) {
-            var mapType = e.getKey();
-            var mapName = e.getValue();
-            BaseWorld map = BaseWorld.loadLatest(IMapService.get(), mapType, mapName).join();
-            worldMaps.put(mapType, map);
-        }
-
-        return worldMaps;
-    }
-
     @Override
     public void initialize() {
-        var settings = getData().getInfo().getSettings();
-        var worlds = loadWorlds(getWorldsSettings(settings));
-        maps.putAll(worlds);
-        worlds.values().forEach(map -> addWorld(map.getWorld()));
     }
 
     public Collection<SCPSessionPlayer> getSCPPlayers() {

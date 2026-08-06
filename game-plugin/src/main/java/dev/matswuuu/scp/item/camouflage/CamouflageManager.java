@@ -11,6 +11,7 @@ import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.player.SessionPlayerService;
 import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.util.ItemUtil;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -19,7 +20,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import net.minecraft.server.v1_12_R1.NBTTagString;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
@@ -27,7 +27,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.event.EventContext;
 
 import java.util.Arrays;
@@ -38,11 +37,10 @@ public class CamouflageManager implements GameLifecycle {
 
     private static final String CAMOUFLAGE_ENABLED = "camouflage-enabled";
 
-    GameRoleService roleService;
-    SessionPlayerService playerService;
-    ItemCooldownService itemCooldownService;
-    MessageService messageService;
-    Plugin plugin;
+    private final GameRoleService roleService;
+    private final SessionPlayerService playerService;
+    private final ItemCooldownService itemCooldownService;
+    private final MessageService messageService;
 
     public void open(SCPPlayer player, ItemStack itemStack) {
         var roles = NBTUtils.getNbtTag(itemStack).getList(SCPNBT.CAMOUFLAGE_ROLES, 8).list.stream()
@@ -71,7 +69,8 @@ public class CamouflageManager implements GameLifecycle {
         itemStack = ItemUtil.setNbt(player, itemStack, SCPNBT.TEXTURE_KEY, SCPNBT.CAMOUFLAGE_DISABLED);
 
         var actionDuration = NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
-        Bukkit.getScheduler().runTaskLater(plugin, () -> disable(scpPlayer), actionDuration / 50);
+        ((SCPSessionPlayer) scpPlayer).getArena().getContext()
+                .after(actionDuration / 50, _ -> disable(scpPlayer));
     }
 
     public void disable(SCPPlayer scpPlayer) {

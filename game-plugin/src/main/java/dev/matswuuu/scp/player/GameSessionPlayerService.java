@@ -16,13 +16,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class GameSessionPlayerService implements SessionPlayerService {
 
-    IArenaController<IArena> arenaController;
-    ITabService tabService;
-    Wada wada;
+    private final IArenaController<IArena> arenaController;
+    private final ITabService tabService;
+
+    public GameSessionPlayerService(IArenaController<IArena> arenaController,
+                                    ITabService tabService) {
+        this.arenaController = arenaController;
+        this.tabService = tabService;
+    }
 
     @Override
     public SCPPlayer getSessionPlayer(UUID playerId) {
@@ -42,7 +45,7 @@ public class GameSessionPlayerService implements SessionPlayerService {
 
         var playerId = target.getId();
         tabService.getTabView(playerId).getFormattedComponent(playerId).thenAccept(component -> {
-            var nameProvider = wada.getNameTagManager().getEntityNameProvider();
+            var nameProvider = Wada.get().getNameTagManager().getEntityNameProvider();
             var teammateName = isEnemy(viewer, target) ?
                     SCPi18n.SCP_GAME_PLAYER_NAME_ENEMY : SCPi18n.SCP_GAME_PLAYER_NAME_FRIEND;
 

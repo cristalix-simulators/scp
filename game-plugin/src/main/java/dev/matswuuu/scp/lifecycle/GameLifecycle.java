@@ -1,9 +1,8 @@
 package dev.matswuuu.scp.lifecycle;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
-import org.bukkit.event.Listener;
 
-public interface GameLifecycle extends Listener {
+public interface GameLifecycle {
 
     default void preinitialize(GameSCPArena arena) {
 

@@ -16,34 +16,33 @@ import org.bukkit.entity.Player;
 import java.util.*;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCPSessionPlayer implements SCPPlayer {
 
     private UUID id;
-    CosmeticsData cosmetics = new CosmeticsData();
-    Map<String, Long> cooldownMap = new HashMap<>();
-    Map<StatisticsKey, Long> statisticsMap = new EnumMap<>(StatisticsKey.class);
-    StateMap stateMap = new StateMap();
-    Role role;
-    List<String> availableRoles = Collections.emptyList();
+    private CosmeticsData cosmetics = new CosmeticsData();
+    private Map<String, Long> cooldownMap = new HashMap<>();
+    private Map<StatisticsKey, Long> statisticsMap = new EnumMap<>(StatisticsKey.class);
+    private StateMap stateMap = new StateMap();
+    private Role role;
+    private List<String> availableRoles = Collections.emptyList();
     /**
      * Все роли игрока, которые назначались ему за игру
      */
-    List<String> allRoles = new ArrayList<>();
-    Map<String, Object> metadata = new HashMap<>();
+    private List<String> allRoles = new ArrayList<>();
+    private Map<String, Object> metadata = new HashMap<>();
 
-    int stamina;
-    int revivalCount;
-    List<String> tags = Collections.emptyList();
+    private int stamina;
+    private int revivalCount;
+    private List<String> tags = Collections.emptyList();
 
     /**
      * Результат, с которым игрок завершил игру
      */
-    MatchResult result;
+    private MatchResult result;
 
     // Cache
-    GameSCPArena arena;
-    MapStructure<?> currentStructure;
+    private GameSCPArena arena;
+    private MapStructure<?> currentStructure;
 
     public SCPSessionPlayer(UUID id) {
         this.id = id;

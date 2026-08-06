@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.corpse;
 
+import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.flexiblenpc.common.FlexibleNPC;
@@ -14,7 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.event.EventContext;
 import ru.cristalix.core.p13n.IP13nService;
 import ru.cristalix.core.permissions.IPermissionService;
 
@@ -25,7 +27,7 @@ import java.util.UUID;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class CorpseService {
+public class CorpseService implements GameLifecycle {
 
     private static final UUID TITS = UUID.fromString("1872be06-e3a0-4e30-9f11-38944c4389de");
     private static final Map<Integer, Duration> CORPSE_LIFETIME = Map.of(
@@ -35,8 +37,15 @@ public class CorpseService {
     );
 
     Map<UUID, CorpseData> corpseMap = new HashMap<>();
-    Plugin plugin;
     IPermissionService permissionService;
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.every(20, _ -> clear());
+        context.subscribe(PlayerQuitEvent.class, this::onPlayerQuit);
+        context.subscribe(PlayerDeathEvent.class, this::onPlayerDeath);
+    }
 
     public void clear() {
         var current = System.currentTimeMillis();
@@ -100,9 +109,8 @@ public class CorpseService {
     }
 
     public void reviveCorpse(CorpseData corpse) {
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            var scpPlayer = Bukkit.getPlayer(corpse.getOwnerId()).<SCPSessionPlayer>getBungeePlayer();
-
+        var scpPlayer = Bukkit.getPlayer(corpse.getOwnerId()).<SCPSessionPlayer>getBungeePlayer();
+        scpPlayer.getArena().getContext().after(_ -> {
             var revivalCount = scpPlayer.getRevivalCount();
             scpPlayer.setRevivalCount(revivalCount + 1);
 

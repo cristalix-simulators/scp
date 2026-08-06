@@ -4,6 +4,8 @@ import com.google.common.reflect.TypeToken;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.arena.SCPArenaCreator;
 import dev.matswuuu.scp.arena.command.ArenaTpAllCommand;
+import dev.matswuuu.scp.arena.timer.TimerService;
+import dev.matswuuu.scp.chat.GameChatService;
 import dev.matswuuu.scp.condition.ConditionService;
 import dev.matswuuu.scp.condition.RoleConditionValidator;
 import dev.matswuuu.scp.config.GameConfigModule;
@@ -24,12 +26,16 @@ import dev.matswuuu.scp.item.scp.SCP428VManagerImpl;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.item.service.scp.SCP268Manager;
 import dev.matswuuu.scp.item.service.scp.SCP428VManager;
+import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.map.GameSCPMapService;
 import dev.matswuuu.scp.map.SCPMapService;
 import dev.matswuuu.scp.map.command.MapCommand;
+import dev.matswuuu.scp.map.door.DoorService;
 import dev.matswuuu.scp.map.item.MapItemMenu;
 import dev.matswuuu.scp.map.item.MapItemService;
+import dev.matswuuu.scp.map.permission.ObjectPermissionService;
+import dev.matswuuu.scp.map.scp914.SCP914Manager;
 import dev.matswuuu.scp.match.GameMatchService;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.player.SessionPlayerService;
@@ -41,8 +47,16 @@ import dev.matswuuu.scp.player.listener.StatisticsListener;
 import dev.matswuuu.scp.player.listener.item.PlayerItemEventListener;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
 import dev.matswuuu.scp.role.GameRoleService;
+import dev.matswuuu.scp.role.PointRoleSpawnLocationProvider;
 import dev.matswuuu.scp.role.RoleService;
 import dev.matswuuu.scp.role.reborn.RebornService;
+import dev.matswuuu.scp.role.scp.SCP049Manager;
+import dev.matswuuu.scp.role.scp.SCP096Manager;
+import dev.matswuuu.scp.role.scp.SCP106Manager;
+import dev.matswuuu.scp.role.scp.SCP173Manager;
+import dev.matswuuu.scp.role.scp.SCP343Manager;
+import dev.matswuuu.scp.role.scp.SCP939Manager;
+import dev.matswuuu.scp.role.scp.scp035.SCP035Manager;
 import dev.matswuuu.scp.util.MetadataKey;
 import dev.matswuuu.scp.util.SCPChannel;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
@@ -78,11 +92,26 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private MapItemService mapItemService;
     private RebornService rebornService;
     private GameService gameService;
+    private LifecycleManager lifecycleManager;
+    private GameChatService gameChatService;
 
     private MapItemMenu mapItemMenu;
     private CamouflageManager camouflageManager;
     private CosmeticsService cosmeticsService;
     private RejoinService rejoinService;
+
+    private DoorService doorService;
+    private TimerService timerService;
+    private SCP914Manager scp914Manager;
+    private SCP939Manager scp939Manager;
+    private SCP343Manager scp343Manager;
+    private SCP096Manager scp096Manager;
+    private SCP173Manager scp173Manager;
+    private SCP049Manager scp049Manager;
+    private SCP106Manager scp106Manager;
+    private SCP035Manager scp035Manager;
+    private SCP207ManagerImpl scp207Manager;
+    private SCP428VManagerImpl scp428VManager;
 
     public GameSCPModule(Plugin plugin,
                          ObjectMapper objectMapper,
@@ -91,9 +120,13 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     }
 
     @Override
+    protected void registerControllers() {
+        this.arenaController = IMultiArenaService.get().getArenaController();
+        this.gameChatService = new GameChatService(arenaController, configModule.getChatConfig());
+    }
+
+    @Override
     protected void registerBeans() {
-        IMultiArenaService multiArenaService = IMultiArenaService.get();
-        this.arenaController = multiArenaService.getArenaController();
         arenaController.setCreateHandler("SCP_NEW", new SCPArenaCreator(plugin, (GameSCPMapService) mapService, configModule.getMapConfig()));
 
         this.conditionService = new ConditionService();
@@ -120,14 +153,13 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 (GameRoleService) roleService,
                 playerService,
                 itemCooldownService,
-                messageService,
-                plugin
+                messageService
         );
         messageService.registerListener(SCPChannel.CAMOUFLAGE_SELECTION_CHOOSE,
                 CamouflageSelectionChoosePayload.class,
                 camouflageManager::onCamouflageSelectionChoose);
 
-        this.rejoinService = new RejoinService(ISocketClient.get(), configModule.getMapConfig());
+        this.rejoinService = new RejoinService(ISocketClient.get(), configModule.getRejoinConfig());
 
         this.cosmeticsService = new CosmeticsService(configModule.getCosmeticsConfig());
         var particleService = new CosmeticsParticleService(cosmeticsService, messageService);
@@ -138,16 +170,38 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 CoreApi.get().getService(IChatService.class)
         ));
 
-        this.corpseService = new CorpseService(plugin, IPermissionService.get());
+        this.corpseService = new CorpseService(IPermissionService.get());
         this.mapItemService = new MapItemService(itemService, conditionService);
         this.rebornService = new RebornService(
                 arenaController,
                 gameService,
                 (GameRoleService) roleService,
                 corpseService,
-                configModule.getRebornConfig().get(),
+                configModule.getRebornConfig(),
                 mapItemService
         );
+        this.lifecycleManager = new LifecycleManager(gameService);
+        gameService.setLifecycleManager(lifecycleManager);
+
+        var scpMapService = (GameSCPMapService) mapService;
+        scpMapService.setRebornService(rebornService);
+        scpMapService.setLifecycleManager(lifecycleManager);
+
+        this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService());
+        this.timerService = new TimerService(gameService, configModule.getMapConfig());
+        this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig());
+        this.scp939Manager = new SCP939Manager(plugin, gameChatService);
+        this.scp343Manager = new SCP343Manager();
+        this.scp096Manager = new SCP096Manager();
+        this.scp173Manager = new SCP173Manager(damageService);
+        this.scp049Manager = new SCP049Manager(corpseService, (GameRoleService) roleService);
+        this.scp106Manager = new SCP106Manager(damageService, plugin, doorService, arenaController);
+        this.scp035Manager = new SCP035Manager(damageService, configModule.getMapConfig());
+        this.scp207Manager = new SCP207ManagerImpl(damageService);
+        this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);
+
+        ((GameRoleService) roleService).registerLocationProvider(scp035Manager);
+        ((GameRoleService) roleService).registerLocationProvider(new PointRoleSpawnLocationProvider());
 
         gameService.addKeyBinding(
                 KeyBinding.builder()
@@ -171,41 +225,66 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     @Override
     protected void registerEventListeners(PluginManager pluginManager) {
         super.registerEventListeners(pluginManager);
-        pluginManager.registerEvents(new CancellableEventListener(), plugin);
-        pluginManager.registerEvents(new PlayerItemEventListener(), plugin);
-        pluginManager.registerEvents(new SpectateListener(gameService), plugin);
-        pluginManager.registerEvents(new StatisticsListener(), plugin);
-        pluginManager.registerEvents(new PlayerJoinArenaDataEventListener(
+
+        pluginManager.registerEvents(lifecycleManager, plugin);
+
+        lifecycleManager.registerLifecycle(new CancellableEventListener());
+        lifecycleManager.registerLifecycle(new PlayerItemEventListener());
+        lifecycleManager.registerLifecycle(new SpectateListener(gameService));
+        lifecycleManager.registerLifecycle(new StatisticsListener());
+        lifecycleManager.registerLifecycle(doorService);
+        lifecycleManager.registerLifecycle(corpseService);
+        lifecycleManager.registerLifecycle(rebornService);
+        lifecycleManager.registerLifecycle(timerService);
+        lifecycleManager.registerLifecycle(scp914Manager);
+        lifecycleManager.registerLifecycle(scp939Manager);
+        lifecycleManager.registerLifecycle(scp343Manager);
+        lifecycleManager.registerLifecycle(scp096Manager);
+        lifecycleManager.registerLifecycle(scp173Manager);
+        lifecycleManager.registerLifecycle(scp049Manager);
+        lifecycleManager.registerLifecycle(scp106Manager);
+        lifecycleManager.registerLifecycle(scp035Manager);
+        lifecycleManager.registerLifecycle(scp207Manager);
+        lifecycleManager.registerLifecycle(scp428VManager);
+
+        var joinDataEventListener = new PlayerJoinArenaDataEventListener(
                 roleService,
                 cosmeticsService,
                 rejoinService,
                 IPermissionService.get()
-        ), plugin);
+        );
+        pluginManager.registerEvents(joinDataEventListener, plugin);
+        lifecycleManager.registerLifecycle(joinDataEventListener);
     }
 
     @Override
     protected SessionPlayerService getPlayerService() {
-        return null;
+        return new GameSessionPlayerService(arenaController, ITabService.get());
     }
 
     @Override
     protected RoleService getRoleService() {
-        return null;
+        return new GameRoleService(
+                configModule.getRoleConfig(),
+                itemService,
+                gameChatService,
+                IDisplayService.get()
+        );
     }
 
     @Override
     protected SCP207Manager getSCP207Manager() {
-        return new SCP207ManagerImpl(damageService);
+        return scp207Manager;
     }
 
     @Override
     protected SCP268Manager getSCP268Manager() {
-        return new SCP268ManagerImpl(itemCooldownService, plugin);
+        return new SCP268ManagerImpl(itemCooldownService);
     }
 
     @Override
     protected SCP428VManager getSCP428VManager() {
-        return new SCP428VManagerImpl(itemCooldownService);
+        return scp428VManager;
     }
 
     @Override
@@ -213,7 +292,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         return new GameSCPMapService(
                 objectMapper,
                 IMapService.get(),
-
+                arenaController,
+                ISocketClient.get()
         );
     }
 

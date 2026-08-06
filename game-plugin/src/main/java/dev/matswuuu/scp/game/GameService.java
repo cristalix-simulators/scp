@@ -15,6 +15,7 @@ import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.TimeFormatter;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
+import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.endscreen.data.EndScreen;
@@ -41,18 +42,35 @@ import ru.cristalix.core.transfer.ITransferService;
 import java.util.*;
 
 @Slf4j
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class GameService implements PlayerGameLifecycle {
 
     private final Set<KeyBinding> keyBindings = new HashSet<>();
 
-    GameRoleService roleService;
-    GameSessionPlayerService playerService;
-    MessageService messageService;
-    GameMatchService matchService;
-    ConfigSupplier<MapConfig> mapConfig;
-    IDisplayService displayService;
+    private final GameRoleService roleService;
+    private final GameSessionPlayerService playerService;
+    private final MessageService messageService;
+    private final GameMatchService matchService;
+    private final ConfigSupplier<MapConfig> mapConfig;
+    private final IDisplayService displayService;
+    private LifecycleManager lifecycleManager;
+
+    public GameService(GameRoleService roleService,
+                       GameSessionPlayerService playerService,
+                       MessageService messageService,
+                       GameMatchService matchService,
+                       ConfigSupplier<MapConfig> mapConfig,
+                       IDisplayService displayService) {
+        this.roleService = roleService;
+        this.playerService = playerService;
+        this.messageService = messageService;
+        this.matchService = matchService;
+        this.mapConfig = mapConfig;
+        this.displayService = displayService;
+    }
+
+    public void setLifecycleManager(LifecycleManager lifecycleManager) {
+        this.lifecycleManager = lifecycleManager;
+    }
 
     public void addKeyBinding(KeyBinding keyBinding) {
         keyBindings.add(keyBinding);
@@ -149,6 +167,7 @@ public class GameService implements PlayerGameLifecycle {
             playerService.setNameTags(player, Collections.emptyList());
         }
         roleService.teleportToSpawn(arena, players);
+        lifecycleManager.onGameStart(arena);
 
         updatePlayers(arena, arena.getPlayers());    }
 

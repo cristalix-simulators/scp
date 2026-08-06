@@ -2,8 +2,8 @@
   "scp": {
     "chat": {
       "maxDistance": {
-        "human": 32,
-        "scp": -1
+        "HUMAN": 32,
+        "SCP": -1
       }
     }
   }

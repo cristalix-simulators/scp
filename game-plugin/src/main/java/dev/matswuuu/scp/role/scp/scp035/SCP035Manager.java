@@ -21,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import gg.cristalix.wada.Wada;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
 
@@ -39,8 +40,13 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
 
     Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
-    Wada wada;
     ConfigSupplier<MapConfig> mapConfig;
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.every(20, _ -> damage());
+    }
 
     public void damage() {
         for (var playerId : players.keySet()) {
@@ -54,7 +60,7 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
                     .alpha(0.86)
                     .duration(1.2)
                     .build();
-            wada.getVignetteHighlighter().show(vignette, player);
+            Wada.get().getVignetteHighlighter().show(vignette, player);
             damageService.damage(player, player, DAMAGE, false);
         }
     }
@@ -64,7 +70,7 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
         var scp035Properties = mapConfig.get().getScp035();
         var duration = scp035Properties.getMarkerDuration().toSeconds();
         var markers = scp035Properties.getMarkers();
-        var markerManager = wada.getWorldMarkerManager();
+        var markerManager = Wada.get().getWorldMarkerManager();
 
         for (var e : markers.entrySet()) {
             var color = e.getKey().getColor();

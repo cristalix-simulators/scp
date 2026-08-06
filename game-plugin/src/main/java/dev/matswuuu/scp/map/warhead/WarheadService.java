@@ -25,7 +25,8 @@ public class WarheadService implements GameLifecycle {
     private final DamageService damageService;
     private final ConfigSupplier<MapConfig> mapConfig;
 
-    public WarheadService(DamageService damageService, ConfigSupplier<MapConfig> mapConfig) {
+    public WarheadService(DamageService damageService,
+                          ConfigSupplier<MapConfig> mapConfig) {
         this.damageService = damageService;
         this.mapConfig = mapConfig;
     }

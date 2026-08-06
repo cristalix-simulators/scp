@@ -3,34 +3,32 @@ package dev.matswuuu.scp.arena.timer;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.util.SCPChannel;
 import gg.cristalix.wada.transfer.ModTransfer;
-import ru.cristalix.core.multiarena.ArenaController;
+import ru.cristalix.core.event.EventContext;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
-public class TimerService {
+public class TimerService implements GameLifecycle {
 
-    private final ArenaController arenaController;
     private final GameService gameService;
     private final ConfigSupplier<MapConfig> mapConfig;
 
-    public TimerService(ArenaController arenaController,
-                        GameService gameService,
+    public TimerService(GameService gameService,
                         ConfigSupplier<MapConfig> mapConfig) {
-        this.arenaController = arenaController;
         this.gameService = gameService;
         this.mapConfig = mapConfig;
     }
 
-    public void updateArenaStatus() {
-        for (var a : arenaController.getActiveArenas()) {
-            var arena = (GameSCPArena) a;
-            if (arena.getStatus() != ArenaStatus.WAITING_PLAYERS) continue;
-
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.every(20, _ -> {
+            if (arena.getStatus() != ArenaStatus.WAITING_PLAYERS) return;
             updateTimer(arena);
             updateArenaStatus(arena);
-        }
+        });
     }
 
     private void updateArenaStatus(GameSCPArena arena) {

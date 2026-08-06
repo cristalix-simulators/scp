@@ -4,13 +4,12 @@ import dev.matswuuu.scp.item.ItemCooldownService;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.service.scp.SCP268Manager;
 import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.NBTUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -19,7 +18,6 @@ import org.bukkit.potion.PotionEffectType;
 public class SCP268ManagerImpl implements SCP268Manager {
 
     ItemCooldownService itemCooldownService;
-    Plugin plugin;
 
     @Override
     public void activate(SCPPlayer scpPlayer, ItemStack itemStack) {
@@ -29,8 +27,8 @@ public class SCP268ManagerImpl implements SCP268Manager {
             player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, duration, 1, false, false));
 
             NBTUtils.setBoolean(player, SCPNBT.SCP_268, true);
-            Bukkit.getScheduler().runTaskLater(plugin,
-                    () -> NBTUtils.setBoolean(player, SCPNBT.SCP_268, false), duration);
+            ((SCPSessionPlayer) scpPlayer).getArena().getContext()
+                    .after(duration, _ -> NBTUtils.setBoolean(player, SCPNBT.SCP_268, false));
         }
     }
 

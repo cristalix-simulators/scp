@@ -104,6 +104,8 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
 
     protected abstract void registerBeans();
 
+    protected abstract void registerControllers();
+
     protected abstract SessionPlayerService getPlayerService();
 
     protected abstract RoleService getRoleService();
@@ -197,11 +199,12 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
 
         this.resourcePackService = new ResourcePackService(configModule.getResourcePackConfig());
         this.permissionService = new PermissionService(configModule.getPermissionConfig());
+        registerControllers();
         this.mapService = getMapService();
         this.playerService = getPlayerService();
-        this.roleService = getRoleService();
 
         registerItemServices();
+        this.roleService = getRoleService();
         registerBeans();
 
         Bukkit.getScheduler().runTaskTimer(plugin, this.mapService::unloadIdleTmpMaps, 0, 12000);

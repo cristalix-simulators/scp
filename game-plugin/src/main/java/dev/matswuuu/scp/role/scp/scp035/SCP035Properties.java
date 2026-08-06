@@ -1,18 +1,21 @@
 package dev.matswuuu.scp.role.scp.scp035;
 
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import org.hibernate.validator.constraints.time.DurationMin;
 
 import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class SCP035Properties {
 
-    Duration markerDuration;
-    Map<SCP035MarkerColor, Set<String>> markers;
+    @DurationMin(seconds = 1)
+    private Duration markerDuration;
+    @NotEmpty
+    private Map<SCP035MarkerColor, Set<String>> markers;
 
 }

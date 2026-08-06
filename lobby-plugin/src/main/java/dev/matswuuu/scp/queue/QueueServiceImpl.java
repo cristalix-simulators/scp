@@ -2,6 +2,7 @@ package dev.matswuuu.scp.queue;
 
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.multiarena.data.arena.ArenaProperties;
 import dev.matswuuu.multiarena.data.queue.QueueData;
 import dev.matswuuu.multiarena.data.queue.QueueProperties;
@@ -37,7 +38,7 @@ public class QueueServiceImpl implements QueueService {
     private final IPartyService partyService;
     private final QueueHudService queueBannerService;
     private final ISocketClient socketClient;
-    private final MultiArenaConfig arenaConfig;
+    private final ConfigSupplier<MultiArenaConfig> arenaConfig;
 
     private double total;
     private final Function<ArenaProperties, QueueProperties> queuePropertiesProvider = arenaProperties -> {
@@ -67,7 +68,7 @@ public class QueueServiceImpl implements QueueService {
                             IPartyService partyService,
                             QueueHudService queueHudService,
                             ISocketClient socketClient,
-                            MultiArenaConfig arenaConfig) {
+                            ConfigSupplier<MultiArenaConfig> arenaConfig) {
         this.queueBanService = queueBanService;
         this.partyService = partyService;
         this.queueBannerService = queueHudService;
@@ -177,7 +178,7 @@ public class QueueServiceImpl implements QueueService {
                 playerData.put(id, event.getTransferMetadata());
             }
 
-            var arenaProperties = this.arenaConfig.getTags().get(name).get(type);
+            var arenaProperties = this.arenaConfig.get().getTags().get(name).get(type);
             var event = PlayersJoinQueueEvent.builder()
                     .queueId("%s-%s".formatted(name, type))
                     .queueProperties(queuePropertiesProvider.apply(arenaProperties))

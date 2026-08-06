@@ -1,13 +1,14 @@
 package dev.matswuuu.scp.game.configuration;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class GameProperties {
 
-    String loadingImageUrl;
+    @NotBlank
+    private String loadingImageUrl;
 
 }

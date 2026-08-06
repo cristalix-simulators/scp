@@ -33,6 +33,7 @@ services:
       SERVER_PORT: 48101
       REALM_TYPE: SCPG
       REALM_ID: 0
+      MULTIARENA_SERVER: true
       PROFILE: prod
       SCP_NAMESPACE: scp-prod
       JVM_OPTS: >

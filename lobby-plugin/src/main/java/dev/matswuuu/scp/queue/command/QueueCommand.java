@@ -13,9 +13,9 @@ public class QueueCommand extends BukkitCommand {
                         ConfigSupplier<MultiArenaConfig> arenaConfig) {
         super("queue");
 
-        QueueNameCompleter nameCompleter = new QueueNameCompleter(arenaConfig.get());
-        QueueTypeCompleter typeCompleter = new QueueTypeCompleter(arenaConfig.get());
-        addSubCommand(new JoinQueueCommand(arenaConfig.get(), queueService, nameCompleter, typeCompleter));
+        QueueNameCompleter nameCompleter = new QueueNameCompleter(arenaConfig);
+        QueueTypeCompleter typeCompleter = new QueueTypeCompleter(arenaConfig);
+        addSubCommand(new JoinQueueCommand(arenaConfig, queueService, nameCompleter, typeCompleter));
         addSubCommand(new LeaveQueueCommand(queueService));
         addSubCommand(new GetQueueListCommand(queueService, nameCompleter, typeCompleter));
     }

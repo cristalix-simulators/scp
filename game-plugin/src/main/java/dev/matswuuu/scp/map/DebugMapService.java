@@ -1,6 +1,5 @@
 package dev.matswuuu.scp.map;
 
-import gg.cristalix.wada.Wada;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,7 +10,6 @@ import org.bukkit.Bukkit;
 public class DebugMapService {
 
     GameSCPMapService gameMapService;
-    Wada wada;
 
 //    @BukkitSync
 //    @Scheduled(fixedRate = 1, timeUnit = TimeUnit.SECONDS)

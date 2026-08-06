@@ -13,11 +13,9 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang.ArrayUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
@@ -37,7 +35,6 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private static final float RAGE_SPEED = 0.4F;
 
     Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
-    Plugin plugin;
 
     public void checkPlayersInCone() {
         for (var e : players.entrySet()) {
@@ -80,8 +77,9 @@ public class SCP096Manager implements PlayerGameLifecycle {
                 NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
 
                 scp096.setWalkSpeed(0);
-                Bukkit.getScheduler().runTaskLater(plugin, () -> scp096.setWalkSpeed(RAGE_SPEED), 3 * 20); // 3 - Animation duration
-                Bukkit.getScheduler().runTaskLater(plugin, () -> calmDown(scp096), RAGE_DURATION.toSeconds() * 20);
+                var arena = players.get(scp096);
+                arena.getContext().after(3 * 20, _ -> scp096.setWalkSpeed(RAGE_SPEED)); // 3 - Animation duration
+                arena.getContext().after(RAGE_DURATION.toSeconds() * 20, _ -> calmDown(scp096));
             }, RAGE_DURATION.toMillis() + RAGE_COOLDOWN.toMillis(), TimeUnit.MILLISECONDS);
         }
     }
@@ -97,6 +95,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
+        context.every(10, _ -> checkPlayersInCone());
         context.subscribe(PlayerShootEntityEvent.class, this::onPlayerShootEntity);
         context.subscribe(EntityDamageByEntityEvent.class, EventPriority.LOWEST, this::onEntityDamageByEntity);
     }

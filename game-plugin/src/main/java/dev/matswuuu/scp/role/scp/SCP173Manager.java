@@ -35,7 +35,6 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
     Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
-    Wada wada;
 
     public void blink() {
         for (var playerId : players.keySet()) {
@@ -49,7 +48,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
                     .color(Palette.BLACK)
                     .displayTime(BLINK_TIME.toSeconds())
                     .build();
-            wada.getScreenDimmerManager().show(screenDimmer, players);
+            Wada.get().getScreenDimmerManager().show(screenDimmer, players);
 
             for (var p : players) {
                 var nearbyPlayer = p.<SCPSessionPlayer>getBungeePlayer();
@@ -91,6 +90,9 @@ public class SCP173Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
+        context.every(5, _ -> blink());
+        context.every(10, _ -> damage());
+        context.every(10, _ -> updateWalkSpeed());
         context.subscribe(EntityDamageByEntityEvent.class, this::onEntityDamageByEntity);
     }
 

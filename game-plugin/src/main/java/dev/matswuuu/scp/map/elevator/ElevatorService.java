@@ -55,7 +55,6 @@ public class ElevatorService implements GameLifecycle {
     GameSCPMapService gameMapService;
     DoorService doorService;
     MessageService messageService;
-    Wada wada;
 
     private void spawnElevators(GameSCPArena arena, Collection<Elevator> elevators) {
         var payloadElevators = new HashSet<ElevatorsSpawnPayload.Elevator>();
@@ -144,7 +143,7 @@ public class ElevatorService implements GameLifecycle {
         var structure = elevator.getCurrentStructure();
         var elevatorPlayers = elevator.getPlayers();
 
-        wada.getScreenDimmerManager().show(TELEPORT_SCREEN_DIMMER, elevatorPlayers);
+        Wada.get().getScreenDimmerManager().show(TELEPORT_SCREEN_DIMMER, elevatorPlayers);
 
         var location = structure.getLocation().clone().add(0, 1, 0);
         for (var player : elevatorPlayers) {

@@ -22,7 +22,7 @@ public class MongoModule implements AppModule {
 
     private final Plugin plugin;
     private final ObjectMapper objectMapper;
-    private final MongoConfig mongoConfig;
+    private final ConfigSupplier<MongoConfig> mongoConfig;
 
     private MongoDatabase c7xDatabase;
 
@@ -31,7 +31,7 @@ public class MongoModule implements AppModule {
                        ConfigSupplier<MongoConfig> mongoConfig) {
         this.plugin = plugin;
         this.objectMapper = objectMapper;
-        this.mongoConfig = mongoConfig.get();
+        this.mongoConfig = mongoConfig;
     }
 
     private String serialize(UUID playerId) {
@@ -55,16 +55,16 @@ public class MongoModule implements AppModule {
 
     @Override
     public void init() {
-        String user = mongoConfig.getUser();
-        String password = mongoConfig.getPassword();
-        String databaseName = mongoConfig.getDatabase();
-        String hosts = String.join(",", mongoConfig.getHosts());
+        String user = mongoConfig.get().getUser();
+        String password = mongoConfig.get().getPassword();
+        String databaseName = mongoConfig.get().getDatabase();
+        String hosts = String.join(",", mongoConfig.get().getHosts());
         String connectionString = String.format(STRING, user, password, hosts, databaseName);
 
         this.c7xDatabase = new MongoDatabase();
         c7xDatabase.connect(connectionString).join();
 
-        String playerCollection = mongoConfig.getPlayerCollection();
+        String playerCollection = mongoConfig.get().getPlayerCollection();
         PlayerDataService playerDataService = new PlayerDataService(c7xDatabase, playerCollection);
         playerDataService.setCacheUpdateHandler(playerId -> {
             String json = serialize(playerId);

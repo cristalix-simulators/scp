@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.queue.command;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.util.SprukkitTranslate;
 import dev.matswuuu.sprukkit.multiarena.arena.configuration.MultiArenaConfig;
 import dev.matswuuu.scp.queue.QueueService;
@@ -17,13 +18,13 @@ import java.util.List;
 
 public class JoinQueueCommand extends BukkitCommand {
 
-    private final MultiArenaConfig arenaConfig;
+    private final ConfigSupplier<MultiArenaConfig> arenaConfig;
     private final QueueService queueService;
     private final StringArgument nameArgument = new StringArgument("name");
     private final StringArgument typeArgument = new StringArgument("type");
     private final StringArgument withPartyArgument = new StringArgument("withParty");
 
-    public JoinQueueCommand(MultiArenaConfig arenaConfig,
+    public JoinQueueCommand(ConfigSupplier<MultiArenaConfig> arenaConfig,
                             QueueService queueService,
                             QueueNameCompleter nameCompleter,
                             QueueTypeCompleter typeCompleter) {
@@ -46,7 +47,7 @@ public class JoinQueueCommand extends BukkitCommand {
     @Override
     protected void onHandle(BukkitCommandExecution execution) {
         var sender = execution.getSender().getPlayer();
-        var tags = arenaConfig.getTags();
+        var tags = arenaConfig.get().getTags();
 
         var name = execution.getArgumentValue(nameArgument);
         var type = execution.getArgumentValue(typeArgument);

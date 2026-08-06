@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
 import dev.matswuuu.scp.role.RoleService;
@@ -24,7 +25,7 @@ import ru.cristalix.core.util.ProfileUtil;
 import java.util.List;
 
 @Slf4j
-public class PlayerJoinArenaDataEventListener implements Listener {
+public class PlayerJoinArenaDataEventListener implements GameLifecycle, Listener {
 
     private final RoleService roleService;
     private final CosmeticsService cosmeticsService;
@@ -39,6 +40,11 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         this.cosmeticsService = cosmeticsService;
         this.rejoinService = rejoinService;
         this.permissionService = permissionService;
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        arena.getContext().subscribe(PlayerJoinArenaEvent.class, EventPriority.MONITOR, this::onJoin);
     }
 
     private void setRole(SCPSessionPlayer scpPlayer, PlayerProfile profile) {
@@ -74,7 +80,6 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         profile.setProperty(new ProfileProperty("group.priority", String.valueOf(priority)));
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinArenaEvent event) {
         if (!(event.getArena() instanceof GameSCPArena arena)) return;
 

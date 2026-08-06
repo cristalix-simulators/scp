@@ -110,6 +110,11 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     }
 
     @Override
+    protected void registerControllers() {
+        this.donateService = new DonateService();
+    }
+
+    @Override
     protected void registerBeans() {
         CoreApi coreApi = CoreApi.get();
         ISocketClient socketClient = coreApi.getSocketClient();
@@ -143,7 +148,6 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.leaderboardService = new LeaderboardService(permissionService, playerDataService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);
 
-        this.donateService = new DonateService();
         Bukkit.getScheduler().runTaskTimer(plugin, ((LobbyPlayerService) playerService)::incrementPlaytime, 0, 60 * 20);
 
         this.arenaService = new ArenaService(socketClient, realmService, multiArenaService, configModule.getArenaConfig());
@@ -155,7 +159,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 partyService,
                 queueHudService,
                 socketClient,
-                configModule.getArenaConfig().get()
+                configModule.getArenaConfig()
         );
         Bukkit.getScheduler().runTaskTimer(plugin, queueService::updateTotalOnline, 0, 60 * 20);
 
@@ -174,6 +178,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
         this.playerFactory = new SCPPlayerFactory();
         this.playerInitializer = new SCPPlayerInitializer(
+                resourcePackService,
                 (LobbyPlayerService) playerService,
                 cosmeticsService
         );

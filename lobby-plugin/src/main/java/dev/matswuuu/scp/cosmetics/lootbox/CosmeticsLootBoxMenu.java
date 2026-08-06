@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.cosmetics.lootbox;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.configuration.LootBoxReward;
@@ -26,13 +27,13 @@ public class CosmeticsLootBoxMenu {
     private final CosmeticsService cosmeticsService;
     private final DonateService donateService;
     private final IInvoiceService invoiceService;
-    private final CosmeticsConfig cosmeticsConfig;
+    private final ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
 
     public CosmeticsLootBoxMenu(MessageService messageService,
                                 CosmeticsService cosmeticsService,
                                 DonateService donateService,
                                 IInvoiceService invoiceService,
-                                CosmeticsConfig cosmeticsConfig) {
+                                ConfigSupplier<CosmeticsConfig> cosmeticsConfig) {
         this.messageService = messageService;
         this.cosmeticsService = cosmeticsService;
         this.donateService = donateService;
@@ -41,7 +42,7 @@ public class CosmeticsLootBoxMenu {
     }
 
     public void init() {
-        for (var lootBoxProperties : cosmeticsConfig.getLootBoxes().values()) {
+        for (var lootBoxProperties : cosmeticsConfig.get().getLootBoxes().values()) {
             var rewards = lootBoxProperties.getRewards();
             for (var reward : rewards) {
                 var id = reward.getId();

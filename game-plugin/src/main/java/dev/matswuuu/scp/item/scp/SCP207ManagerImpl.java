@@ -17,7 +17,6 @@ import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -86,7 +85,11 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         }
     }
 
-    @EventHandler
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        arena.getContext().subscribe(PlayerMoveEvent.class, this::onPlayerMove);
+    }
+
     public void onPlayerMove(PlayerMoveEvent event) {
         var from = event.getFrom();
         var to = event.getTo();

@@ -12,6 +12,7 @@ import dev.matswuuu.scp.map.structure.door.DoorState;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
 import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.*;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
@@ -28,7 +29,6 @@ import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.event.EventContext;
 
@@ -42,10 +42,8 @@ public class SCP914Manager implements GameLifecycle {
 
     Map<UUID, SCP914Structure> structureMap = new HashMap<>();
     Set<SCP914Structure> workingStructures = new HashSet<>();
-    Plugin plugin;
     ItemService itemService;
     MessageService messageService;
-    Wada wada;
     ConfigSupplier<MapConfig> mapConfig;
 
     private static void setType(Iterable<Location> blocks, Material material) {
@@ -121,7 +119,7 @@ public class SCP914Manager implements GameLifecycle {
                 .lookAtPlayer(false, false)
                 .scale(3)
                 .build();
-        var worldTextManager = wada.getWorldTextManager();
+        var worldTextManager = Wada.get().getWorldTextManager();
         worldTextManager.add(inputWorldText);
         worldTextManager.add(outputWorldText);
 
@@ -289,7 +287,8 @@ public class SCP914Manager implements GameLifecycle {
         item.setPickupDelay(Short.MAX_VALUE);
 
         // Wait until item lands
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        var arena = event.getPlayer().<SCPSessionPlayer>getBungeePlayer().getArena();
+        arena.getContext().after(20, _ -> {
             item.setPickupDelay(10);
 
             var itemStack = item.getItemStack();
@@ -311,12 +310,13 @@ public class SCP914Manager implements GameLifecycle {
                 NBTUtils.setUUID(item, SCPNBT.SCP_914_PLAYER, playerId);
                 break;
             }
-        }, 20);
+        });
     }
 
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
+        context.every(10, _ -> update());
         context.subscribe(ItemMergeEvent.class, this::onItemMerge);
         context.subscribe(PlayerAttemptPickupItemEvent.class, this::onPlayerAttemptPickupItem);
         context.subscribe(PlayerDropItemEvent.class, this::onPlayerDropItem);

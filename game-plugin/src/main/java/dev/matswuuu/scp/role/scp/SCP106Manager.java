@@ -19,7 +19,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.*;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -29,6 +28,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.event.EventContext;
 import ru.cristalix.core.math.V3;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
@@ -69,6 +69,11 @@ public class SCP106Manager implements GameLifecycle {
         ProtocolInjector.getInstance().register(PacketPlayOutBlockChange.class, this::onPacketBlockChange, 0);
     }
 
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        arena.getContext().every(20, _ -> damage());
+    }
+
     public void damage() {
         playersInDimension.entries().removeIf(e -> {
             var scpPlayer = e.getValue();
@@ -98,8 +103,8 @@ public class SCP106Manager implements GameLifecycle {
             var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
             var scp106 = e.getKey();
-            Bukkit.getScheduler().runTask(plugin, () -> {
-                var scp106Arena = players.get(scp106.getId());
+            var scp106Arena = players.get(scp106.getId());
+            scp106Arena.getContext().after(_ -> {
                 GameUtil.showPlayers(plugin, scp106Arena, player);
 
                 if (escaped) {

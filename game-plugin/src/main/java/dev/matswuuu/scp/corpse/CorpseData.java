@@ -9,23 +9,21 @@ import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Data
 public class CorpseData {
 
     private static final int MAX_DISTANCE = 2;
 
-    UUID ownerId;
-    UUID killer;
-    FlexibleNPC npc;
-    long spawnTime = System.currentTimeMillis();
-    long removeTime;
+    private final UUID ownerId;
+    private final UUID killer;
+    private final FlexibleNPC npc;
+    private final long spawnTime = System.currentTimeMillis();
+    private final long removeTime;
 
     /**
      * Время, когда другой игрок начал возрождать труп
      */
-    @NonFinal
-    long revivalTime;
+    private long revivalTime;
 
     public boolean isNear(Player player) {
         var distance = player.getLocation().distanceSquared(npc.getLocation());

@@ -7,6 +7,7 @@ import dev.matswuuu.scp.util.GameUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -20,6 +21,12 @@ public class SCP343Manager implements PlayerGameLifecycle {
     private static final int HEAL = 3;
 
     Set<UUID> players = new HashSet<>();
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        EventContext context = arena.getContext();
+        context.every(20, _ -> healPlayers());
+    }
 
     public void healPlayers() {
         for (var playerId : players) {

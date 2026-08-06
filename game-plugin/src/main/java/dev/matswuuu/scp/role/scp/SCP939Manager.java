@@ -40,7 +40,8 @@ public class SCP939Manager implements PlayerGameLifecycle {
                 hidden == NBTUtils.getBoolean(targetPlayer, SCP_939)) return;
 
         NBTUtils.setBoolean(targetPlayer, SCP_939, hidden);
-        Bukkit.getScheduler().runTask(plugin, () -> {
+        var arena = scp.<SCPSessionPlayer>getBungeePlayer().getArena();
+        arena.getContext().after(_ -> {
             if (hidden) {
                 scp.hidePlayer(plugin, targetPlayer);
             } else {
@@ -85,6 +86,7 @@ public class SCP939Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
+        context.every(10, _ -> glow());
         context.subscribe(PlayerMultiChatEvent.class, this::onPlayerMultiChat);
         context.subscribe(PlayerDeathEvent.class, this::onPlayerDeath);
     }

@@ -13,6 +13,7 @@ import dev.matswuuu.scp.util.WorldUtil;
 import dev.matswuuu.world.BaseWorld;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.Validate;
@@ -21,7 +22,6 @@ import org.bukkit.WorldCreator;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,29 +36,23 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.UUID;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameSCPMapService extends SCPMapService {
 
-    RebornService rebornService;
+    @NonFinal RebornService rebornService;
     IArenaController<IArena> arenaController;
     ISocketClient socketClient;
-    LifecycleManager lifecycleManager;
+    @NonFinal LifecycleManager lifecycleManager;
 
     public GameSCPMapService(ObjectMapper objectMapper,
                              IMapService mapService,
-                             RebornService rebornService,
                              IArenaController<IArena> arenaController,
-                             ISocketClient socketClient,
-                             LifecycleManager lifecycleManager,
-                             Plugin plugin) {
+                             ISocketClient socketClient) {
         super(objectMapper, mapService);
-        this.rebornService = rebornService;
         this.arenaController = arenaController;
         this.socketClient = socketClient;
-        this.lifecycleManager = lifecycleManager;
 
         init();
         socketClient.registerCapabilities(
@@ -68,11 +62,25 @@ public class GameSCPMapService extends SCPMapService {
                         .build()
         );
         socketClient.addListener(LoadGameMapPackage.class, (_, packet) -> {
-            var arenaId = packet.getArenaId();
             var worldName = packet.getWorldName();
             var offset = packet.getOffset();
-            Bukkit.getScheduler().runTask(plugin, () -> loadMap(arenaId, worldName, offset));
+
+            var arena = (GameSCPArena) arenaController.getActiveArenas().stream()
+                    .filter(a -> a.getData().getId().equals(packet.getArenaId()))
+                    .findFirst()
+                    .orElse(null);
+            if (arena == null) return;
+
+            arena.getContext().after(_ -> loadMap(arena, worldName, offset));
         });
+    }
+
+    public void setRebornService(RebornService rebornService) {
+        this.rebornService = rebornService;
+    }
+
+    public void setLifecycleManager(LifecycleManager lifecycleManager) {
+        this.lifecycleManager = lifecycleManager;
     }
 
     public void updatePlayerStructures() {
@@ -137,15 +145,9 @@ public class GameSCPMapService extends SCPMapService {
         socketClient.write(packet);
     }
 
-    public void loadMap(UUID arenaId,
+    public void loadMap(GameSCPArena arena,
                         String worldName,
                         Vector offset) {
-        var arena = (GameSCPArena) arenaController.getActiveArenas().stream()
-                .filter(a -> a.getData().getId().equals(arenaId))
-                .findFirst()
-                .orElse(null);
-        if (arena == null) return;
-
         var world = Bukkit.createWorld(new WorldCreator("arena/" + worldName));
         var gameWorld = new BaseWorld(world, new BuildWorldState());
         arena.getMaps().put(worldName, gameWorld);

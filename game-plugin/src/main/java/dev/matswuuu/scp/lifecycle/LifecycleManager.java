@@ -8,6 +8,7 @@ import dev.matswuuu.scp.player.SCPSessionPlayer;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
@@ -15,28 +16,20 @@ import ru.cristalix.core.multiarena.event.ArenaTerminateEvent;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
 import ru.cristalix.core.multiarena.event.PlayerLeaveArenaEvent;
 
+import java.util.HashSet;
 import java.util.Set;
 
-public class LifecycleManager {
+public class LifecycleManager implements Listener {
 
-    private final IArenaController<IArena> arenaController;
+    private final Set<GameLifecycle> gameLifecycles = new HashSet<>();
     private final GameService gameService;
-    private final GameSCPMapService mapService;
-    private final Set<GameLifecycle> gameLifecycles;
 
-    public LifecycleManager(IArenaController<IArena> arenaController,
-                            GameService gameService,
-                            GameSCPMapService mapService,
-                            Set<GameLifecycle> gameLifecycles) {
-        this.arenaController = arenaController;
+    public LifecycleManager(GameService gameService) {
         this.gameService = gameService;
-        this.mapService = mapService;
-        this.gameLifecycles = gameLifecycles;
     }
 
-    public void start(GameSCPArena arena) {
-        var gameMap = arena.getGameMap();
-        gameService.setLoadingState(arena, LoadingState.LOADING_MAP);
+    public void registerLifecycle(GameLifecycle lifecycle) {
+        this.gameLifecycles.add(lifecycle);
     }
 
     public void onMapLoaded(GameSCPArena arena) {
@@ -44,6 +37,12 @@ public class LifecycleManager {
             gameLifecycle.preinitialize(arena);
         }
         gameService.setLoadingState(arena, null);
+    }
+
+    public void onGameStart(GameSCPArena arena) {
+        for (var gameLifecycle : gameLifecycles) {
+            gameLifecycle.initialize(arena);
+        }
     }
 
     @EventHandler

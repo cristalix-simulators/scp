@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.cosmetics.lootbox;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.cosmetics.config.CosmeticsConfig;
@@ -20,11 +21,11 @@ public class LootBoxService {
 
     private final BaseWorld map;
     private final CosmeticsLootBoxMenu lootBoxMenu;
-    private final CosmeticsConfig cosmeticsConfig;
+    private final ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
 
     public LootBoxService(BaseWorld map,
                           CosmeticsLootBoxMenu lootBoxMenu,
-                          CosmeticsConfig cosmeticsConfig) {
+                          ConfigSupplier<CosmeticsConfig> cosmeticsConfig) {
         this.map = map;
         this.lootBoxMenu = lootBoxMenu;
         this.cosmeticsConfig = cosmeticsConfig;
@@ -73,7 +74,7 @@ public class LootBoxService {
     }
 
     public void init() {
-        for (var e : cosmeticsConfig.getLootBoxes().entrySet()) {
+        for (var e : cosmeticsConfig.get().getLootBoxes().entrySet()) {
             var id = e.getKey();
             var lootBoxProperties = e.getValue();
             WorldPoint point = map.requirePoint(lootBoxProperties.getLocation());
@@ -86,7 +87,7 @@ public class LootBoxService {
     }
 
     public LootBoxProperties getLootBoxProperties(String id) {
-        return cosmeticsConfig.getLootBoxes().get(id);
+        return cosmeticsConfig.get().getLootBoxes().get(id);
     }
 
 }

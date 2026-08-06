@@ -7,9 +7,8 @@ import lombok.experimental.FieldDefaults;
 import java.time.Duration;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class RejoinProperties {
+public class RejoinConfig {
 
-    Duration rejoinTime;
+    private Duration rejoinTime;
 
 }

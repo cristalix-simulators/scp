@@ -25,26 +25,26 @@ import ru.cristalix.core.display.IDisplayService;
 import java.util.*;
 
 @Slf4j
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class GameRoleService extends RoleService implements PlayerGameLifecycle {
 
-    ItemService itemService;
-    GameChatService chatService;
-    IDisplayService displayService;
-    List<RoleSpawnLocationProvider> spawnLocationProviders;
+    private final List<RoleSpawnLocationProvider> spawnLocationProviders = new ArrayList<>();
+    private final ItemService itemService;
+    private final GameChatService chatService;
+    private final IDisplayService displayService;
 
     public GameRoleService(ConfigSupplier<RoleConfig> roleConfig,
                            ItemService itemService,
                            GameChatService chatService,
-                           IDisplayService displayService,
-                           List<RoleSpawnLocationProvider> spawnLocationProviders) {
+                           IDisplayService displayService) {
         super(roleConfig);
         this.itemService = itemService;
         this.chatService = chatService;
         this.displayService = displayService;
-        this.spawnLocationProviders = spawnLocationProviders.stream()
-                .sorted(Comparator.comparingInt(RoleSpawnLocationProvider::getOrder))
-                .toList();
+    }
+
+    public void registerLocationProvider(RoleSpawnLocationProvider provider) {
+        spawnLocationProviders.add(provider);
+        spawnLocationProviders.sort(Comparator.comparingInt(RoleSpawnLocationProvider::getOrder));
     }
 
     public void setModel(Player player, Model model) {

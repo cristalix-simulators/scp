@@ -28,6 +28,11 @@ public class SCP428VManagerImpl implements SCP428VManager, PlayerGameLifecycle {
     Map<UUID, NavigableMap<Long, Data>> pointMap = new HashMap<>();
     ItemCooldownService itemCooldownService;
 
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        arena.getContext().every(20, _ -> savePoints());
+    }
+
     public void savePoints() {
         var iterator = pointMap.entrySet().iterator();
         while (iterator.hasNext()) {
