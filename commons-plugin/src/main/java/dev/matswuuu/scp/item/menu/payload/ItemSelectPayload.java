@@ -5,10 +5,9 @@ import lombok.Data;
 import lombok.Value;
 import lombok.experimental.FieldDefaults;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
 @Data
 public class ItemSelectPayload {
 
-    String itemName;
+    private String itemName;
 
 }

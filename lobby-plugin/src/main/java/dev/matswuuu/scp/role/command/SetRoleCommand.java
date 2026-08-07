@@ -20,7 +20,7 @@ public class SetRoleCommand extends BukkitCommand {
     public SetRoleCommand(LobbyRoleService roleService, RoleCompleter roleCompleter) {
         super("set");
         this.roleService = roleService;
-        setPermission(PERMISSION);
+//        setPermission(PERMISSION);
         target.setRequired(false);
         role.setTabCompleter((sender, lastWord) -> roleCompleter.complete());
         setArguments(target, role);

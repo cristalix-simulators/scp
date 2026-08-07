@@ -45,6 +45,7 @@ import dev.matswuuu.scp.map.scp914.listener.SCP914StartPayloadListener;
 import dev.matswuuu.scp.match.GameMatchService;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.player.SessionPlayerService;
+import dev.matswuuu.scp.player.StaminaService;
 import dev.matswuuu.scp.player.command.ScaleCommand;
 import dev.matswuuu.scp.player.command.WalkSpeedCommand;
 import dev.matswuuu.scp.player.listener.PlayerJoinArenaDataEventListener;
@@ -245,6 +246,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(new PlayerItemEventListener());
         lifecycleManager.registerLifecycle(new SpectateListener(gameService));
         lifecycleManager.registerLifecycle(new StatisticsListener());
+        lifecycleManager.registerLifecycle(new StaminaService());
         lifecycleManager.registerLifecycle(doorService);
         lifecycleManager.registerLifecycle(elevatorService);
         lifecycleManager.registerLifecycle(corpseService);

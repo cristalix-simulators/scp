@@ -4,6 +4,7 @@ import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.item.ItemGroup;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.menu.payload.ItemSelectMenuOpenPayload;
+import dev.matswuuu.scp.item.menu.payload.ItemSelectPayload;
 import dev.matswuuu.scp.tooltip.ItemTooltip;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
@@ -108,7 +109,7 @@ public class ItemSelectMenu extends GuiScreenResize<CarvedRectangle> {
                 .addChild(itemRender);
         button.registerEvent(ButtonLeftActionEvent.class, event -> {
             val name = itemStack.getTagCompound().getString(SCPNBT.NAME);
-            MessageService.get().sendJson(SCPChannel.ITEM_SELECT, name);
+            MessageService.get().sendJson(SCPChannel.ITEM_SELECT, new ItemSelectPayload(name));
         });
         button.registerEvent(PreRenderEvent.class, event -> {
             if (button.isHover()) {

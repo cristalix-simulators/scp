@@ -11,7 +11,7 @@ public class RoleCommand extends BukkitCommand {
 
     public RoleCommand(LobbyRoleService roleService, ConfigSupplier<RoleConfig> roleConfig) {
         super("role");
-        setPermission(PERMISSION);
+//        setPermission(PERMISSION);
         RoleCompleter roleCompleter = new RoleCompleter(roleConfig);
         addSubCommand(new GetRoleCommand(roleService));
         addSubCommand(new SetRoleCommand(roleService, roleCompleter));

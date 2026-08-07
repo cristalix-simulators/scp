@@ -214,7 +214,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         lobbyService.setItem(
                 3,
                 items.get(3).getItemStack(),
-                player -> player.hasPermission("scp.test-panel"),
+//                player -> player.hasPermission("scp.test-panel"),
+                player -> true,
                 player -> adminService.openPanel(player)
         );
 //        lobbyService.setItem(

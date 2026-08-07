@@ -37,7 +37,7 @@ public class MongoModule implements AppModule {
     private String serialize(UUID playerId) {
         Player player = Bukkit.getPlayer(playerId);
         if (player == null || !player.isOnline()) {
-            throw new IllegalStateException("Player not found");
+            return null;
         }
 
         SCPGamePlayer scpPlayer = player.getBungeePlayer();
@@ -68,7 +68,7 @@ public class MongoModule implements AppModule {
         PlayerDataService playerDataService = new PlayerDataService(c7xDatabase, playerCollection);
         playerDataService.setCacheUpdateHandler(playerId -> {
             String json = serialize(playerId);
-            return c7xDatabase.createDocument().fromJson(json);
+            return json == null ? null : c7xDatabase.createDocument().fromJson(json);
         });
         CoreApi.get().registerService(IPlayerDataService.class, playerDataService);
 

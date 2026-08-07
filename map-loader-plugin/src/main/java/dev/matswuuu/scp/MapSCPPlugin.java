@@ -13,6 +13,8 @@ import org.spigotmc.AsyncCatcher;
 import org.spigotmc.SpigotConfig;
 import ru.cristalix.core.map.MapService;
 
+import java.io.File;
+
 public class MapSCPPlugin extends SCPPlugin {
 
     @Override

@@ -18,7 +18,7 @@ public class GetRoleCommand extends BukkitCommand {
     public GetRoleCommand(LobbyRoleService roleService) {
         super("get");
         this.roleService = roleService;
-        setPermission(PERMISSION);
+//        setPermission(PERMISSION);
         target.setRequired(false);
         setArguments(target);
     }

@@ -11,6 +11,7 @@ import dev.matswuuu.scp.map.WorldButton;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorControlMenuOpenPayload;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorUpdatePayload;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
+import dev.matswuuu.scp.map.elevator.payload.PlayerSelectElevatorFloorPayload;
 import dev.matswuuu.scp.util.BlockUtil;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.entity.EntityPlayer;
@@ -111,7 +112,7 @@ public class ElevatorService implements Bean {
                         val floorIndex = i;
                         button.registerEvent(ButtonLeftActionEvent.class, event -> {
                             screen.close();
-                            MessageService.get().sendJson(SCPChannel.ELEVATOR_MENU_SELECT_TARGET, floorIndex);
+                            MessageService.get().sendJson(SCPChannel.ELEVATOR_MENU_SELECT_TARGET, new PlayerSelectElevatorFloorPayload(floorIndex));
                         });
 
                         layout.addChild(button);

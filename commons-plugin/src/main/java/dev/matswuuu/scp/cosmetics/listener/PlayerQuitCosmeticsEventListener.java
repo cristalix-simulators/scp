@@ -9,16 +9,20 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class PlayerQuitCosmeticsEventListener implements Listener {
 
-    CosmeticsService cosmeticsService;
+    private final CosmeticsService cosmeticsService;
+
+    public PlayerQuitCosmeticsEventListener(CosmeticsService cosmeticsService) {
+        this.cosmeticsService = cosmeticsService;
+    }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        SCPPlayer scpPlayer = event.getPlayer().<SCPPlayer>getBungeePlayer();
-        cosmeticsService.handlePlayerLeft(scpPlayer);
+        SCPPlayer scpPlayer = event.getPlayer().getBungeePlayer();
+        if (scpPlayer != null) {
+            cosmeticsService.handlePlayerLeft(scpPlayer);
+        }
     }
 
 }

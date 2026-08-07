@@ -65,12 +65,13 @@ public class Schematic {
     }
 
     @SneakyThrows
-    public void saveSelection(World world,
+    public boolean saveSelection(World world,
                               int loc1X, int loc1Y, int loc1Z,
                               int loc2X, int loc2Y, int loc2Z,
                               int rotation,
                               int pivotX, int pivotY, int pivotZ,
                               File file) {
+        boolean anyBlocks = false;
         try (var out = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
             int minX = Math.min(loc1X, loc2X);
             int minY = Math.min(loc1Y, loc2Y);
@@ -134,6 +135,8 @@ public class Schematic {
                             out.writeByte(0);
                             continue;
                         }
+
+                        anyBlocks = true;
                         out.writeByte(1);
 
                         // Get tile entity nbt
@@ -151,9 +154,8 @@ public class Schematic {
                 }
             }
         }
+        return anyBlocks;
     }
-
-
 
     private void writeBlock(DataOutputStream output,
                             int x, int y, int z,
@@ -446,6 +448,7 @@ public class Schematic {
         int pivotY = pivot.getBlockY();
         int pivotZ = pivot.getBlockZ();
 
+        boolean anyBlocks = false;
         for (var x = minX; x <= maxX; x += CHUNK_SIZE) {
             for (var y = minY; y <= maxY; y += CHUNK_SIZE) {
                 for (var z = minZ; z <= maxZ; z += CHUNK_SIZE) {
@@ -454,7 +457,7 @@ public class Schematic {
                     int z2 = Math.min(z + CHUNK_SIZE - 1, maxZ);
 
                     var out = new File(directory, getFileName(x, y, z));
-                    saveSelection(
+                    anyBlocks = saveSelection(
                             world,
                             x, y, z,
                             x2, y2, z2,
@@ -464,6 +467,10 @@ public class Schematic {
                     );
                 }
             }
+        }
+
+        if (!anyBlocks) {
+            throw new IllegalStateException("No blocks");
         }
     }
 

@@ -8,7 +8,7 @@ public class MapCommand extends BukkitCommand {
 
     public MapCommand() {
         super("map");
-        setPermission(PERMISSION);
+//        setPermission(PERMISSION);
         addSubCommand(new SetMapCommand());
     }
 

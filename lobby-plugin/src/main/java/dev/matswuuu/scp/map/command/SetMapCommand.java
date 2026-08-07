@@ -15,7 +15,6 @@ import java.net.UnknownHostException;
 public class SetMapCommand extends BukkitCommand {
 
     private static final String REGEX = "^(https://|http://|classpath:).+\\.json$";
-    public static final String PERMISSION = "%s.set".formatted(MapCommand.PERMISSION);
 
     private final PlayerArgument target = new PlayerArgument("target");
     private final StringArgument mapPath = new StringArgument("mapPath");

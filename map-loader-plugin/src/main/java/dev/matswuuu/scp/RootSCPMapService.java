@@ -9,9 +9,11 @@ import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.util.WorldUtil;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.Main;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.map.IMapService;
@@ -56,24 +58,32 @@ public class RootSCPMapService extends SCPMapService {
 
             Bukkit.getScheduler().runTask(plugin, () -> {
                 var offset = packet.getOffset();
-                var worldName = String.valueOf(jsonMap.hashCode());
+                var worldName = "arena-" + jsonMap.hashCode();
                 UUID arenaId = packet.getArenaId();
                 String worldPath = packet.getWorldPath();
 
-                if (Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName))) {
-                    copyWorld(arenaId, worldPath, worldName, offset);
-                } else {
+                boolean exists = Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName));
+                log.info("Existence state for {}: {}", worldName, exists);
+                if (!exists) {
                     var world = UtilWorld.createWorld(null, worldName, false, false);
                     var targetLocation = WorldUtil.getLocation(world, offset);
-                    loadMap(gameMap, targetLocation)
-                            .exceptionally(e -> {
-                                log.error("Failed to load map {}", jsonMap, e);
-                                return null;
-                            })
-                            .join();
+                    try {
+                        loadMap(gameMap, targetLocation).join();
+                    } catch (Exception e) {
+                        log.error("Failed to load map {}, aborting arena {}", jsonMap, arenaId, e);
+                        Bukkit.unloadWorld(world, false);
+                        try {
+                            FileUtils.deleteDirectory(world.getWorldFolder());
+                        } catch (IOException ex) {
+                            log.error("Failed to delete world folder '{}'", world.getWorldFolder(), ex);
+                        }
+                        return;
+                    }
                     world.save();
                     Bukkit.unloadWorld(world, true);
                 }
+
+                copyWorld(arenaId, "/server/arena", worldName, offset);
             });
         });
 
@@ -84,13 +94,14 @@ public class RootSCPMapService extends SCPMapService {
     private void copyWorld(UUID arenaId, String worldPath,
                            String sourceWorld, Vector offset) {
         String targetWorldName = arenaId.toString();
-        File sourceDir = new File(Bukkit.getWorldContainer(), sourceWorld);
+        File sourceDir = new File("/server/" + sourceWorld);
         File targetDir = new File(worldPath, targetWorldName);
 
         Files.createDirectories(Paths.get(worldPath));
         FileUtils.deleteDirectory(targetDir);
         FileUtils.copyDirectory(sourceDir, targetDir);
         Files.deleteIfExists(targetDir.toPath().resolve("session.lock"));
+        Files.deleteIfExists(targetDir.toPath().resolve("uid.dat"));
 
         log.info("Copied world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
         socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, targetWorldName, offset));
@@ -106,7 +117,8 @@ public class RootSCPMapService extends SCPMapService {
             throw new RuntimeException(e);
         }
 
-        var worldDirs = Bukkit.getWorldContainer().listFiles(File::isDirectory);
+        var worldDirs = Bukkit.getWorldContainer()
+                .listFiles(file -> file.isDirectory() && file.getName().startsWith("arena-"));
         if (worldDirs != null) {
             for (var worldDir : worldDirs) {
                 try {
@@ -120,14 +132,17 @@ public class RootSCPMapService extends SCPMapService {
         }
     }
 
-    private Path getSchemesDir(String schemePath) {
-        var hash = schemePath.hashCode();
-        return Paths.get(CACHE_PATH, String.valueOf(hash));
+    private long getCacheKey(String schemePath) {
+        return Integer.toUnsignedLong(read(schemePath).hashCode());
+    }
+
+    private Path getSchemesDir(long cacheKey) {
+        return Paths.get(CACHE_PATH, String.valueOf(cacheKey));
     }
 
     @SneakyThrows
-    private File getSchemeDir(String schemePath, String schemeId, int rotation) {
-        var directory = getSchemesDir(schemePath);
+    private File getSchemeDir(long cacheKey, String schemeId, int rotation) {
+        var directory = getSchemesDir(cacheKey);
         var schemeDir = directory.resolve("%s-%s".formatted(schemeId, rotation));
         if (!Files.exists(schemeDir)) {
             Files.createDirectories(schemeDir);
@@ -137,7 +152,8 @@ public class RootSCPMapService extends SCPMapService {
     }
 
     private CompletableFuture<?> loadScheme(String schemePath, GameScheme gameScheme) {
-        var schemesDir = getSchemesDir(schemePath);
+        var cacheKey = getCacheKey(schemePath);
+        var schemesDir = getSchemesDir(cacheKey);
         if (Files.exists(schemesDir)) return CompletableFuture.completedFuture(null);
 
         var mapGroup = gameScheme.getMapGroup();
@@ -146,6 +162,7 @@ public class RootSCPMapService extends SCPMapService {
             var sourceWorld = loadedMap.getWorld();
             var schemeMap = gameScheme.getSchemes();
 
+            var schematic = new Schematic();
             for (var e : schemeMap.entrySet()) {
                 var schemeId = e.getKey();
                 var scheme = e.getValue();
@@ -154,9 +171,7 @@ public class RootSCPMapService extends SCPMapService {
                     var start = System.currentTimeMillis();
                     log.info("Loading schematic for scheme {} (rotation {})", schemeId, rotation);
 
-                    var schemeDir = getSchemeDir(schemePath, schemeId, rotation);
-                    var schematic = new Schematic();
-
+                    var schemeDir = getSchemeDir(cacheKey, schemeId, rotation);
                     var pivot = WorldUtil.getLocation(sourceWorld, scheme.getPivot());
                     var loc1 = WorldUtil.getLocation(sourceWorld, scheme.getPos1());
                     var loc2 = WorldUtil.getLocation(sourceWorld, scheme.getPos2());
@@ -190,6 +205,7 @@ public class RootSCPMapService extends SCPMapService {
             var schematic = new Schematic();
             var world = targetLocation.getWorld();
             var offset = targetLocation.toVector();
+            var cacheKey = getCacheKey(schemePath);
 
             for (var structure : gameMap.getSourceStructures()) {
                 structure.getPos().add(offset.toBlockVector());
@@ -197,8 +213,10 @@ public class RootSCPMapService extends SCPMapService {
                 var schemeId = structure.getSchemeId();
                 var rotation = structure.getRotation();
 
+                log.info("Loading structure {}. pos={}, rotation={}", schemeId, structure.getPos(), rotation);
+
                 try {
-                    var schemeDir = getSchemeDir(schemePath, schemeId, rotation);
+                    var schemeDir = getSchemeDir(cacheKey, schemeId, rotation);
                     var location = WorldUtil.getLocation(world, structure.getPos(), structure.getFace());
                     schematic.loadLargeSchematic(world, location, schemeDir);
                 } catch (IOException e) {

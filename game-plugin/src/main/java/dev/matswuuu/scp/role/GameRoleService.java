@@ -144,6 +144,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
             }
 
             if (scpPlayer.getRole() == null) {
+                scpPlayer.getPlayer().kickPlayer("Could not assign any role");
                 log.error("Could not assign any role for player {}, possible roles {}",
                         scpPlayer.getId(), scpPlayer.getAvailableRoles());
             }

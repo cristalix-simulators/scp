@@ -24,7 +24,10 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class QueueServiceImpl implements QueueService {
 
+    private static final long CREATION_TIMEOUT_MS = 30_000L;
+
     private final Map<String, QueueData> queueMap = new HashMap<>();
+    private final Map<String, Long> creatingArenas = new HashMap<>();
     private final ISocketClient socketClient;
     private final IRealmService realmService;
     private final ITransferService transferService;
@@ -42,11 +45,6 @@ public class QueueServiceImpl implements QueueService {
 
     public void init() {
         realmService.forceUpdate();
-
-        System.out.println(App.NAMESPACE);
-        System.out.println(App.NAMESPACE);
-        System.out.println(App.NAMESPACE);
-
         socketClient.registerCapability(
                 Capability.builder()
                         .className(PlayersJoinQueueEvent.class.getName())
@@ -90,14 +88,17 @@ public class QueueServiceImpl implements QueueService {
         var updatedQueues = removePlayers(ids);
         var arenaName = queueProperties.arenaName();
         var arenaType = queueProperties.arenaType();
+        var arenaKey = arenaName + ":" + arenaType;
 
-        arenaService.getArenas(arenaName).get(5, TimeUnit.SECONDS).stream()
+        var arenas = arenaService.getArenas(arenaName).get(5, TimeUnit.SECONDS);
+        arenas.stream()
                 .filter(arena -> arena.getStatus() == ArenaStatus.WAITING_PLAYERS)
                 .filter(arena -> arena.getInfo().getType().equals(arenaType))
                 .filter(arena -> arena.getCurrentPlayers() + players.size() <= arena.getInfo().getMaxPlayers())
                 .findFirst()
                 .ifPresentOrElse(
                         arena -> {
+                            creatingArenas.remove(arenaKey);
                             var realmId = arena.getRealmId();
                             log.info("Sending players {} to existing not started game with realm {}", players, realmId);
                             transferService.transferBatch(
@@ -108,15 +109,34 @@ public class QueueServiceImpl implements QueueService {
                             );
                         },
                         () -> {
+                            var usable = arenas.stream().anyMatch(arena ->
+                                    arena.getInfo().getType().equals(arenaType)
+                                            && (arena.getStatus() == ArenaStatus.STARTED
+                                            || (arena.getStatus() == ArenaStatus.WAITING_PLAYERS && arena.getCurrentPlayers() > 0)));
+                            if (usable) creatingArenas.remove(arenaKey);
+
+                            var sentAt = creatingArenas.get(arenaKey);
+                            var inProgress = sentAt != null
+                                    && System.currentTimeMillis() - sentAt < CREATION_TIMEOUT_MS;
+                            if (!inProgress) creatingArenas.remove(arenaKey);
+
                             var queue = queueMap.computeIfAbsent(queueId, k -> new QueueData(queueId, queueProperties));
                             var waitingPlayers = queue.getPlayers();
                             var playersCount = Math.min(queueProperties.maxPlayers() - waitingPlayers.size(), players.size());
                             var joiningPlayers = new ArrayList<>(ids).subList(0, playersCount);
                             waitingPlayers.addAll(joiningPlayers);
+                            for (var id : joiningPlayers) {
+                                var metadata = players.get(id);
+                                if (metadata != null) queue.getPlayerMetadata().put(id, metadata);
+                            }
 
-                            if (waitingPlayers.size() >= queueProperties.initPlayers()) {
+                            if (inProgress) {
+                                log.info("Arena creation for {} is in progress, keeping players {} waiting", arenaKey, waitingPlayers);
+                                updatedQueues.add(queue);
+                            } else if (waitingPlayers.size() >= queueProperties.initPlayers()) {
                                 log.info("Starting game with arena name {}, type {}, players {}", arenaName, arenaType, players);
-                                socketClient.write(App.NAMESPACE, new ArenaCreatePacket(arenaName, arenaType, waitingPlayers, players));
+                                creatingArenas.put(arenaKey, System.currentTimeMillis());
+                                socketClient.write(App.NAMESPACE, new ArenaCreatePacket(arenaName, arenaType, waitingPlayers, queue.getPlayerMetadata()));
                                 queueMap.remove(queueId);
                             } else {
                                 log.info("Players {} joined queue name: {}, type: {}", waitingPlayers, arenaName, arenaType);
@@ -140,6 +160,7 @@ public class QueueServiceImpl implements QueueService {
             var queue = entry.getValue();
             var waitingPlayers = queue.getPlayers();
             if (waitingPlayers.removeAll(players)) {
+                queue.getPlayerMetadata().keySet().removeAll(players);
                 updatedQueues.add(queue);
             }
             if (waitingPlayers.isEmpty()) {
