@@ -157,7 +157,7 @@
           "hitboxHeight": 0.6,
           "entityScale": {
             "x": 1,
-            "y": 0.7,
+            "y": 1.2,
             "z": 1
           },
           "metadata": {
