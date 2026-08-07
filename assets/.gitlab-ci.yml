@@ -1,0 +1,59 @@
+image: python:3.11-slim
+
+stages:
+  - build
+  - deploy
+
+variables:
+  STORAGE_SOURCE_DIR: "storage"
+  # Set in the GitLab project: DEPLOY_USER, DEPLOY_HOST, SSH_PRIVATE_KEY.
+  # DEPLOY_PATH must target the storage root, e.g.
+  #   storage.c7x.dev/matswuuu/scp/v0.0.1/resources
+  # Deployed layout:
+  #   $DEPLOY_PATH/<branch>/rp/<sha1hex>.zip   (resource pack)
+  #   $DEPLOY_PATH/<branch>/<storage payloads>
+
+.ssh_setup:
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends openssh-client rsync
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - printf '%s' "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/deploy_key
+    - chmod 600 ~/.ssh/deploy_key
+
+build_resourcepack:
+  stage: build
+  script:
+    - python builder.py --output-dir build/resourcepack --output-name sha1hex
+  artifacts:
+    name: "$CI_PROJECT_NAME-resourcepack-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - build/resourcepack/*.zip
+    expire_in: 7 days
+
+deploy_resourcepack:
+  stage: deploy
+  extends: .ssh_setup
+  needs:
+    - job: build_resourcepack
+      artifacts: true
+  script:
+    - PACK_SOURCE="$(find build/resourcepack -maxdepth 1 -type f -name '*.zip' | head -n 1)"
+    - test -n "$PACK_SOURCE"
+    - PACK_NAME="$(basename "$PACK_SOURCE")"
+    - REMOTE_STORAGE_PATH="${DEPLOY_PATH%/}/$CI_COMMIT_BRANCH/rp"
+    - |
+      sftp -o StrictHostKeyChecking=no -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" <<EOF
+      put "$PACK_SOURCE" "$REMOTE_STORAGE_PATH/$PACK_NAME"
+      EOF
+
+deploy_storage:
+  stage: deploy
+  extends: .ssh_setup
+  script:
+    - test -d "$STORAGE_SOURCE_DIR"
+    - test -n "$DEPLOY_PATH"
+    - REMOTE_STORAGE_PATH="${DEPLOY_PATH%/}/$CI_COMMIT_BRANCH"
+    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$REMOTE_STORAGE_PATH'"
+    - rsync -az -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/deploy_key" "$STORAGE_SOURCE_DIR/" "$DEPLOY_USER@$DEPLOY_HOST:$REMOTE_STORAGE_PATH/"
