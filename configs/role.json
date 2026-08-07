@@ -731,6 +731,9 @@
           "group": "scp",
           "subgroup": "scp-343",
           "health": 200,
+          "model": {
+            "path": "${scp.storage}/textures/skin/scp-343.png"
+          },
           "chats": [
             "HUMAN",
             "SCP"

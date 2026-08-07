@@ -154,10 +154,10 @@
           "modelResourcePath": "bedrock/scp-939/scp-939.model",
           "modelVersion": "bedrockModel2",
           "hitboxWidth": 1,
-          "hitboxHeight": 0.6,
+          "hitboxHeight": 1,
           "entityScale": {
             "x": 1,
-            "y": 1.2,
+            "y": 1,
             "z": 1
           },
           "metadata": {
@@ -225,6 +225,9 @@
           "location": "scp-343",
           "customName": "scp.util.press-rmb",
           "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-343.png"
+          },
           "metadata": {
             "role": "scp-343"
           }
