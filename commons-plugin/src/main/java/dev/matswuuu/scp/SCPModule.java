@@ -193,8 +193,6 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
         coreApi.registerService(IMapService.class, mapService);
 
         IRealmService realmService = coreApi.getService(IRealmService.class);
-        IPermissionService permissionService = coreApi.getService(IPermissionService.class);
-        ITabService tabService = coreApi.getService(ITabService.class);
         IBukkitCommanderService commanderService = coreApi.getService(IBukkitCommanderService.class);
 
         this.messageService = new MessageServiceImpl(plugin, objectMapper);

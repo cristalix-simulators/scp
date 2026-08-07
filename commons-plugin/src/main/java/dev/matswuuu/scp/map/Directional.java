@@ -16,11 +16,16 @@ public interface Directional {
     Vector getRotatedPos(Vector pivot, BlockFace face);
 
     default Location getLocation(MapStructure<?> structure) {
+        return getLocation(structure, 0);
+    }
+
+    default Location getLocation(MapStructure<?> structure, int extraRotation) {
+        var rotation = WorldUtil.normalizeYaw(structure.getRotation() + extraRotation);
         var pivot = structure.getScheme().getPivot();
         var structurePos = structure.getPos();
-        var structureFace = structure.getFace();
+        var structureFace = WorldUtil.getYawDirection(rotation).getOppositeFace();
         var pos = getRotatedPos(pivot, structureFace).add(structurePos);
-        var face = WorldUtil.yawToBlockFace(getYaw() + structure.getYaw());
+        var face = WorldUtil.yawToBlockFace(getYaw() + rotation);
         return WorldUtil.getLocation(structure.getWorld(), pos, face);
     }
 

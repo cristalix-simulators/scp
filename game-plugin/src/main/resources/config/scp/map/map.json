@@ -1,7 +1,0 @@
-{
-  "scp": {
-    "map": {
-      "defaultMap": "classpath:///config/rooms/test-map.json"
-    }
-  }
-}

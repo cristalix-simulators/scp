@@ -1,7 +1,0 @@
-{
-  "scp": {
-    "game": {
-      "loadingImageUrl": "${scp.textures}/icon.png"
-    }
-  }
-}

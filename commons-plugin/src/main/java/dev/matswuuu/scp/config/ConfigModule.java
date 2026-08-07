@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.config.format.ConfigFormatRegistry;
 import dev.matswuuu.config.provider.ClasspathConfigProvider;
+import dev.matswuuu.config.provider.GitConfigProvider;
 import dev.matswuuu.config.wada.WadaConfigModule;
 import dev.matswuuu.config.wada.addons.WadaAddonsConfigModule;
 import dev.matswuuu.scp.AppModule;
@@ -17,6 +18,9 @@ import dev.matswuuu.scp.resourcepack.ResourcePackConfig;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 import lombok.Getter;
 import tools.jackson.databind.ObjectMapper;
+
+import java.nio.file.Path;
+import java.util.stream.StreamSupport;
 
 public abstract class ConfigModule implements AppModule {
 
@@ -67,6 +71,8 @@ public abstract class ConfigModule implements AppModule {
         );
     }
 
+    protected abstract String getDir();
+
     protected void registerConfigs(ConfigurationService service) {
         this.wadaConfigModule = new WadaConfigModule();
         wadaConfigModule.register(service);
@@ -87,6 +93,19 @@ public abstract class ConfigModule implements AppModule {
         ConfigFormatRegistry formatRegistry = ConfigFormatRegistry.defaultRegistry();
         this.configService = new ConfigurationService(objectMapper, formatRegistry);
         configService.registerProvider(new ClasspathConfigProvider("config", formatRegistry));
+        configService.registerProvider(
+                GitConfigProvider.builder()
+                        .formatRegistry(formatRegistry)
+                        .token(token)
+                        .gitUrl(gitUrl)
+                        .branch(branch)
+                        .filter(path ->
+                                path.getNameCount() == 3 ||
+                                        (getDir().equals(path.getName(2).toString()) ||
+                                                "common".equals(path.getName(2).toString()))
+                        )
+                        .build()
+        );
         configService.setProfiles(SCPPlugin.PROFILE);
         registerConfigs(configService);
         configService.reload();

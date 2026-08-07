@@ -58,7 +58,7 @@ public class TargetEventListener implements Listener {
         if (!NBTUtils.getBoolean(entity, "target")) return;
 
         var player = event.getPlayer();
-        itemSelectMenu.open(player, Set.of(ItemGroup.GRENADE, ItemGroup.GUN));
+        itemSelectMenu.open(player, Set.of(ItemGroup.GUN));
     }
 
     @EventHandler

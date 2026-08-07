@@ -32,7 +32,7 @@ public class TargetEntityService {
 
     public void spawnTarget(TargetEntityProperties entityProperties) {
         var point = map.requirePoint(entityProperties.getLocation());
-        Location location = point.getLocation();
+        Location location = point.getAdjustedLocation();
         var entityType = entityProperties.getEntityType();
 
         var targetEntity = (LivingEntity) point.getWorld().spawnEntity(location, entityType);

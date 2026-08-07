@@ -31,6 +31,11 @@ public class GameConfigModule extends ConfigModule {
     }
 
     @Override
+    protected String getDir() {
+        return "game";
+    }
+
+    @Override
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
         this.gameConfig = service.registerConfig(GameConfig.class, "scp.game");

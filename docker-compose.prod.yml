@@ -11,8 +11,8 @@ services:
       PROFILE: prod
       SCP_NAMESPACE: scp-prod
       MONGO_PLAYER_COLLECTION: players-prod_data2
-      #CONFIG_REPO: https://gitlab.com/Cristalix/butowka/matswuuu/nnnights/configs.git
-      #CONFIG_BRANCH: dev
+      CONFIG_GIT_URL: https://git.c7x.dev/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
       JVM_OPTS: >
         -Xms2G
         -Xmx2G
@@ -36,6 +36,8 @@ services:
       MULTIARENA_SERVER: true
       PROFILE: prod
       SCP_NAMESPACE: scp-prod
+      CONFIG_GIT_URL: https://git.c7x.dev/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
       JVM_OPTS: >
         -Xms2G
         -Xmx2G

@@ -130,7 +130,9 @@ public class GameChatService implements GameLifecycle {
         var maxDistance = getMaxDistance(chatType);
         if (maxDistance > 0) {
             return recipients.stream()
-                    .filter(recipient -> recipient.getLocation().distanceSquared(senderLoc) <= maxDistance)
+                    .filter(recipient ->
+                            recipient.getLocation().getWorld() == senderLoc.getWorld() &&
+                                    recipient.getLocation().distanceSquared(senderLoc) <= maxDistance)
                     .toList();
         } else {
             return recipients;

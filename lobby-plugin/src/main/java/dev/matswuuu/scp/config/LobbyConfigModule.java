@@ -28,6 +28,11 @@ public class LobbyConfigModule extends ConfigModule {
     }
 
     @Override
+    protected String getDir() {
+        return "lobby";
+    }
+
+    @Override
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
         this.mongoConfig = service.registerConfig(MongoConfig.class, "scp.database.mongo");

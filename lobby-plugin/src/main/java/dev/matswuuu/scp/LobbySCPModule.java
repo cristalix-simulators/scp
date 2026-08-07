@@ -44,6 +44,7 @@ import dev.matswuuu.scp.target.InventoryService;
 import dev.matswuuu.scp.target.TargetEntityService;
 import dev.matswuuu.scp.target.listener.TargetEventListener;
 import dev.matswuuu.scp.map.SCPMapService;
+import dev.matswuuu.scp.map.SpeedZoneService;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.player.SessionPlayerService;
 import dev.matswuuu.scp.role.RoleService;
@@ -133,7 +134,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         ICouponsService couponsService = new CouponsService(socketClient);
         coreApi.registerService(ICouponsService.class, couponsService);
 
-        BaseWorld map = BaseWorld.loadLatest(IMapService.get(), "SCP", "old-lobby").join();
+        BaseWorld map = BaseWorld.loadLatest(IMapService.get(), "SCP", "lobby").join();
 
         LocationProvider locationProvider = worldObjectProperties ->
                 map.requirePoint(worldObjectProperties.getLocation()).getAdjustedLocation();
@@ -184,6 +185,9 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.inventoryService = new InventoryService();
         this.targetEntityService = new TargetEntityService(map, configModule.getTargetEntityConfig());
         this.adminService = new AdminService((LobbyRoleService) roleService, permissionService, messageService);
+
+        SpeedZoneService speedZoneService = new SpeedZoneService(map, configModule.getLobbyConfig());
+        Bukkit.getScheduler().runTaskTimer(plugin, speedZoneService::tick, 0, 10);
 
         this.playerFactory = new SCPPlayerFactory();
         this.playerInitializer = new SCPPlayerInitializer(
