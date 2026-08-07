@@ -57,7 +57,7 @@ public class SCPMapService {
     private static final String HTTP = "http";
     private static final long TMP_MAP_MAX_IDLE_MILLIS = TimeUnit.HOURS.toMillis(1);
 
-    Map<String, TmpLoadedMap> loadedMaps = new ConcurrentHashMap<>();
+    Map<String, CompletableFuture<TmpLoadedMap>> loadedMaps = new ConcurrentHashMap<>();
     ObjectMapper objectMapper;
     IMapService mapService;
 
@@ -128,8 +128,8 @@ public class SCPMapService {
 
     protected void touchTmpMap(String mapGroup, String mapName) {
         var loadedMap = loadedMaps.get(getTmpMapKey(mapGroup, mapName));
-        if (loadedMap != null) {
-            loadedMap.touch();
+        if (loadedMap != null && loadedMap.isDone() && !loadedMap.isCompletedExceptionally()) {
+            loadedMap.getNow(null).touch();
         }
     }
 
@@ -138,25 +138,23 @@ public class SCPMapService {
         log.info("Loading temporal map {}:{}", mapGroup, mapName);
 
         var key = getTmpMapKey(mapGroup, mapName);
-        CompletableFuture<LoadedMap<World>> future;
-        var tmpLoadedMap = loadedMaps.get(key);
-        if (tmpLoadedMap != null) {
-            log.info("Using existing loaded map {}:{}", mapGroup, mapName);
-            tmpLoadedMap.touch();
-            future = CompletableFuture.completedFuture(tmpLoadedMap.getLoadedMap());
-        } else {
+        var tmpMapFuture = loadedMaps.computeIfAbsent(key, _ -> {
             var map = mapService.getLatestMapByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
                     new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
 
-            future = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {
-                loadedMaps.put(key, new TmpLoadedMap(loadedMap));
-                return loadedMap;
-            });
-        }
+            return mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE)
+                    .thenApply(TmpLoadedMap::new);
+        });
+        tmpMapFuture.whenComplete((_, error) -> {
+            if (error != null) {
+                loadedMaps.remove(key, tmpMapFuture);
+            }
+        });
 
-        return future.thenApply(loadedMap -> {
+        return tmpMapFuture.thenApply(tmpLoadedMap -> {
+            tmpLoadedMap.touch();
             try {
-                return function.applyWithException(loadedMap);
+                return function.applyWithException(tmpLoadedMap.getLoadedMap());
             } catch (Exception e) {
                 log.error("Error while loading temporal map {}:{}", mapGroup, mapName, e);
                 throw new RuntimeException(e);
@@ -166,9 +164,12 @@ public class SCPMapService {
 
     protected void unloadTmpMap(String mapGroup, String mapName, World world) {
         var key = getTmpMapKey(mapGroup, mapName);
-        var loadedMap = loadedMaps.get(key);
-        if (loadedMap == null) return;
+        var loadedMapFuture = loadedMaps.get(key);
+        if (loadedMapFuture == null || !loadedMapFuture.isDone() || loadedMapFuture.isCompletedExceptionally()) {
+            return;
+        }
 
+        var loadedMap = loadedMapFuture.getNow(null);
         var loadedWorld = loadedMap.getLoadedMap().getWorld();
         if (world != null && loadedWorld != null && !loadedWorld.getName().equals(world.getName())) {
             return;
@@ -188,7 +189,12 @@ public class SCPMapService {
     public void unloadIdleTmpMaps() {
         var now = System.currentTimeMillis();
         loadedMaps.entrySet().removeIf(entry -> {
-            var tmpLoadedMap = entry.getValue();
+            var tmpMapFuture = entry.getValue();
+            if (!tmpMapFuture.isDone() || tmpMapFuture.isCompletedExceptionally()) {
+                return false;
+            }
+
+            var tmpLoadedMap = tmpMapFuture.getNow(null);
             if (now - tmpLoadedMap.getLastAccess() < TMP_MAP_MAX_IDLE_MILLIS) {
                 return false;
             }

@@ -29,8 +29,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 public class RootSCPMapService extends SCPMapService {
@@ -40,6 +42,7 @@ public class RootSCPMapService extends SCPMapService {
     private static final String CACHE_PATH = "/server/scheme-cache";
 
     private final ISocketClient socketClient;
+    private final Map<Long, CompletableFuture<?>> schemeLoads = new ConcurrentHashMap<>();
 
     public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin) {
         super(objectMapper, mapService);
@@ -160,6 +163,21 @@ public class RootSCPMapService extends SCPMapService {
             return CompletableFuture.completedFuture(null);
         }
 
+        var future = schemeLoads.computeIfAbsent(cacheKey, _ -> {
+            if (Files.exists(schemesDir)) {
+                return CompletableFuture.completedFuture(null);
+            }
+            return loadSchemeInternal(schemePath, gameScheme);
+        });
+        future.whenComplete((_, error) -> {
+            if (error != null) {
+                schemeLoads.remove(cacheKey, future);
+            }
+        });
+        return future;
+    }
+
+    private CompletableFuture<?> loadSchemeInternal(String schemePath, GameScheme gameScheme) {
         log.info("Loading scheme '{}'", schemePath);
 
         var mapGroup = gameScheme.getMapGroup();
@@ -170,6 +188,7 @@ public class RootSCPMapService extends SCPMapService {
             log.info("Total schemes: {}", schemeMap.size());
 
             var schematic = new Schematic();
+            var cacheKey = getCacheKey(schemePath);
             for (var e : schemeMap.entrySet()) {
                 var schemeId = e.getKey();
                 var scheme = e.getValue();
