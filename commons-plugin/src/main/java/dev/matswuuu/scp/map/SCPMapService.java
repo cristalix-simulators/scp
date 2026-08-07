@@ -141,10 +141,11 @@ public class SCPMapService {
         CompletableFuture<LoadedMap<World>> future;
         var tmpLoadedMap = loadedMaps.get(key);
         if (tmpLoadedMap != null) {
+            log.info("Using existing loaded map {}:{}", mapGroup, mapName);
             tmpLoadedMap.touch();
             future = CompletableFuture.completedFuture(tmpLoadedMap.getLoadedMap());
         } else {
-            var map = mapService.getAllMapsByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
+            var map = mapService.getLatestMapByGameTypeAndMapName(mapGroup, mapName).orElseThrow(() ->
                     new IllegalArgumentException("No map found with group '%s' and name '%s'".formatted(mapGroup, mapName)));
 
             future = mapService.loadMap(map.getLatest(), BukkitWorldLoader.INSTANCE).thenApply(loadedMap -> {

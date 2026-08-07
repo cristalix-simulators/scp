@@ -19,6 +19,7 @@ import org.bukkit.util.Vector;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
+import ru.cristalix.core.p13n.request.P13nGiveRequest;
 import ru.cristalix.core.util.UtilWorld;
 import tools.jackson.databind.ObjectMapper;
 
@@ -154,13 +155,19 @@ public class RootSCPMapService extends SCPMapService {
     private CompletableFuture<?> loadScheme(String schemePath, GameScheme gameScheme) {
         var cacheKey = getCacheKey(schemePath);
         var schemesDir = getSchemesDir(cacheKey);
-        if (Files.exists(schemesDir)) return CompletableFuture.completedFuture(null);
+        if (Files.exists(schemesDir)) {
+            log.info("Scheme '{}' already exists", schemePath);
+            return CompletableFuture.completedFuture(null);
+        }
+
+        log.info("Loading scheme '{}'", schemePath);
 
         var mapGroup = gameScheme.getMapGroup();
         var mapName = gameScheme.getMapName();
         return loadTmpMap(mapGroup, mapName, loadedMap -> {
             var sourceWorld = loadedMap.getWorld();
             var schemeMap = gameScheme.getSchemes();
+            log.info("Total schemes: {}", schemeMap.size());
 
             var schematic = new Schematic();
             for (var e : schemeMap.entrySet()) {
@@ -195,13 +202,13 @@ public class RootSCPMapService extends SCPMapService {
     }
 
     @SneakyThrows
-    public CompletableFuture<GameMap> loadMap(GameMap gameMap, Location targetLocation) {
+    public CompletableFuture<Void> loadMap(GameMap gameMap, Location targetLocation) {
         var start = System.currentTimeMillis();
 
         var schemePath = gameMap.getSchemePath();
         var gameScheme = getGameScheme(schemePath);
         gameMap.setScheme(gameScheme);
-        return loadScheme(schemePath, gameScheme).thenApply(_ -> {
+        return loadScheme(schemePath, gameScheme).thenRun(() -> {
             var schematic = new Schematic();
             var world = targetLocation.getWorld();
             var offset = targetLocation.toVector();
@@ -211,7 +218,7 @@ public class RootSCPMapService extends SCPMapService {
                 structure.getPos().add(offset.toBlockVector());
 
                 var schemeId = structure.getSchemeId();
-                var rotation = structure.getRotation();
+                var rotation = (structure.getRotation() + 180) % 360;
 
                 log.info("Loading structure {}. pos={}, rotation={}", schemeId, structure.getPos(), rotation);
 
@@ -226,8 +233,6 @@ public class RootSCPMapService extends SCPMapService {
 
             var end = System.currentTimeMillis();
             log.info("Loaded map in {} ms", end - start);
-
-            return gameMap;
         });
     }
 

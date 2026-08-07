@@ -2,6 +2,7 @@ package dev.matswuuu.scp.map;
 
 import dev.matswuuu.scp.util.WorldUtil;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.*;
 import org.apache.commons.lang3.RandomUtils;
 import org.bukkit.Location;
@@ -20,6 +21,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 import java.util.Map;
 
+@Slf4j
 @SuppressWarnings("deprecation")
 public class Schematic {
 
@@ -469,9 +471,11 @@ public class Schematic {
             }
         }
 
-        if (!anyBlocks) {
-            throw new IllegalStateException("No blocks");
-        }
+        log.info("Blocks for {} -> {}: {}", pos1.toVector(), pos2.toVector(), anyBlocks);
+
+//        if (!anyBlocks) {
+//            throw new IllegalStateException("No blocks");
+//        }
     }
 
     public void loadLargeSchematic(World world, Location pastePivot, File directory) throws IOException {

@@ -4,9 +4,11 @@ import dev.matswuuu.scp.Bean;
 import dev.matswuuu.scp.util.Constant;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.message.MessageService;
+import dev.xdark.clientapi.entity.EntityPlayerSP;
 import dev.xdark.clientapi.event.block.BlockRightClick;
 import dev.xdark.clientapi.event.entity.PlayerJump;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
+import dev.xdark.clientapi.event.entity.Travel;
 import dev.xdark.clientapi.event.inventory.WindowClick;
 import dev.xdark.clientapi.event.lifecycle.GameTickPre;
 import dev.xdark.clientapi.event.render.RecipeBookRender;
@@ -41,6 +43,12 @@ public class PlayerManager implements Bean {
 
         Enginex.registerEvent(GameTickPre.class, event -> {
             if (System.currentTimeMillis() > unconfusedTime) unconfusedTime = 0;
+        });
+        Enginex.registerEvent(Travel.class, event -> {
+            EntityPlayerSP player = Enginex.getPlayer();
+            if (player != null && event.getEntity() == player && player.isOnLadder()) {
+                event.setY(0);
+            }
         });
         Enginex.registerEvent(PlayerJump.class, event ->
                 event.setCancelled(unconfusedTime > 0)

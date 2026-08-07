@@ -85,7 +85,6 @@ public class GunService implements Bean {
         entity.teleport(start.getX(), start.getY(), start.getZ());
         entity.setMotion(direction.getX(), direction.getY(), direction.getZ());
         entity.setNoGravity(true);
-        Enginex.sendChatMessage(entity);
 //        entity.spawn();
         world.spawnEntity(entity);
 
