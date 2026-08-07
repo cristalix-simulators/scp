@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "dev": {
+      "scp": {
+        "storage": "https://rustorage.c7x.dev/matswuuu/scp/dev"
+      }
+    },
+    "test": {
+      "scp": {
+        "storage": "https://rustorage.c7x.dev/matswuuu/scp/test"
+      }
+    },
+    "prod": {
+      "scp": {
+        "storage": "https://rustorage.c7x.dev/matswuuu/scp/prod"
+      }
+    }
+  }
+}

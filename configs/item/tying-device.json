@@ -1,0 +1,16 @@
+{
+  "scp": {
+    "item": {
+      "items": [
+        {
+          "name": "tying-device",
+          "group": "OTHER",
+          "linkDuration": "pt5s",
+          "maxDistance": 5,
+          "slowness": 0.75,
+          "type": "tying-device"
+        }
+      ]
+    }
+  }
+}
