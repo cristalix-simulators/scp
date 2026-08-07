@@ -243,6 +243,7 @@
             "Текст еще текст и еще текст",
             "еще и еще, нет еще"
           ],
+          "font": "Minecraft Five",
           "scale": 1.7,
           "lookAtPlayerX": false,
           "lookAtPlayerY": false
