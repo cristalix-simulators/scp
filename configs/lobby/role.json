@@ -154,7 +154,7 @@
           "modelResourcePath": "bedrock/scp-939/scp-939.model",
           "modelVersion": "bedrockModel2",
           "hitboxWidth": 1,
-          "hitboxHeight": 1,
+          "hitboxHeight": 1.2,
           "entityScale": {
             "x": 1,
             "y": 1,
