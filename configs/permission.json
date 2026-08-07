@@ -37,7 +37,8 @@
               "leaderboard.update",
               "scp.role",
               "scp.role.get",
-              "scp.role.set"
+              "scp.role.set",
+              "scp.test-panel"
             ]
           }
         }
@@ -61,7 +62,8 @@
               "scp.donate.bypass",
               "scp.role",
               "scp.role.get",
-              "scp.role.set"
+              "scp.role.set",
+              "scp.test-panel"
             ]
           }
         }
@@ -85,7 +87,8 @@
               "scp.donate.bypass",
               "scp.role",
               "scp.role.get",
-              "scp.role.set"
+              "scp.role.set",
+              "scp.test-panel"
             ]
           }
         }
