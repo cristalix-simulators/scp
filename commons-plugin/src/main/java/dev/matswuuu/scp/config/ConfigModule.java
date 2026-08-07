@@ -74,9 +74,9 @@ public abstract class ConfigModule implements AppModule {
         wadaAddonsConfigModule.register(service);
 
         this.realmConfig = service.registerConfig(RealmConfig.class, "core.realm");
-        this.permissionConfig = service.registerConfig(PermissionConfig.class, "sprukkit.core.permission");
-        this.resourcePackConfig = service.registerConfig(ResourcePackConfig.class, "sprukkit.resourcePack");
-        this.donateConfig = service.registerConfig(DonateConfig.class, "sprukkit.core.donate");
+        this.permissionConfig = service.registerConfig(PermissionConfig.class, "scp.core.permission");
+        this.resourcePackConfig = service.registerConfig(ResourcePackConfig.class, "scp.resourcePack");
+        this.donateConfig = service.registerConfig(DonateConfig.class, "scp.core.donate");
         this.roleConfig = service.registerConfig(RoleConfig.class, "scp.role");
         this.itemConfig = service.registerConfig(ItemConfig.class, "scp.item");
         this.cosmeticsConfig = service.registerConfig(CosmeticsConfig.class, "scp.cosmetics");

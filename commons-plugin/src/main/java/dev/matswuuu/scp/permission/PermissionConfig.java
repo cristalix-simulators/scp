@@ -12,4 +12,6 @@ public class PermissionConfig {
 
     private Map<UUID, Set<String>> permissions = Collections.emptyMap();
 
+    private Set<String> globalPermissions = Collections.emptySet();
+
 }

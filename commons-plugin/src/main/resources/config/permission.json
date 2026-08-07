@@ -1,5 +1,5 @@
 {
-  "sprukkit": {
+  "scp": {
     "core": {
       "permission": {
         "permissions": {
@@ -14,12 +14,82 @@
     }
   },
   "profiles": {
-    "test": {
-      "sprukkit": {
+    "dev": {
+      "scp": {
         "core": {
           "permission": {
-            "permissions": [
-              "TODO: эээ права на гм и чо там еще для тестов им надо"
+            "globalPermissions": [
+              "scp.admin-panel",
+              "scp.admin.nbt",
+              "scp.coins",
+              "scp.coins.get",
+              "scp.coins.add",
+              "scp.map",
+              "scp.scale",
+              "scp.walk-speed",
+              "scp.xp",
+              "scp.xp.get",
+              "scp.xp.add",
+              "scp.multi-arena.command.queue.list",
+              "scp.donate.bypass",
+              "lobby.fly",
+              "scp.config.reload",
+              "leaderboard.update",
+              "scp.role",
+              "scp.role.get",
+              "scp.role.set"
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "scp": {
+        "core": {
+          "permission": {
+            "globalPermissions": [
+              "scp.admin-panel",
+              "scp.admin.nbt",
+              "scp.coins",
+              "scp.coins.get",
+              "scp.coins.add",
+              "scp.map",
+              "scp.scale",
+              "scp.walk-speed",
+              "scp.xp",
+              "scp.xp.get",
+              "scp.xp.add",
+              "scp.multi-arena.command.queue.list",
+              "scp.donate.bypass",
+              "scp.role",
+              "scp.role.get",
+              "scp.role.set"
+            ]
+          }
+        }
+      }
+    },
+    "prod": {
+      "scp": {
+        "core": {
+          "permission": {
+            "globalPermissions": [
+              "scp.admin-panel",
+              "scp.admin.nbt",
+              "scp.coins",
+              "scp.coins.get",
+              "scp.coins.add",
+              "scp.map",
+              "scp.scale",
+              "scp.walk-speed",
+              "scp.xp",
+              "scp.xp.get",
+              "scp.xp.add",
+              "scp.multi-arena.command.queue.list",
+              "scp.donate.bypass",
+              "scp.role",
+              "scp.role.get",
+              "scp.role.set"
             ]
           }
         }

@@ -279,15 +279,17 @@ public class SCPMapService {
                 var minLocation = new Location(world, min.getX(), min.getY(), min.getZ());
                 var maxLocation = new Location(world, max.getX(), max.getY(), max.getZ());
 
-                var occupiedBlocks = BlockUtils.getVolume(minLocation, maxLocation).stream()
-                        .filter(location -> location.getBlock().getType() != Material.AIR)
-                        .map(location -> location.subtract(pivot).toVector())
-                        .map(vector -> new Pos(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ()))
-                        .collect(Collectors.toSet());
-                Validate.notEmpty(occupiedBlocks, "No occupied blocks for scheme with id '%s'".formatted(id));
+                if (!scheme.isEmptyBlocks()) {
+                    var occupiedBlocks = BlockUtils.getVolume(minLocation, maxLocation).stream()
+                            .filter(location -> location.getBlock().getType() != Material.AIR)
+                            .map(location -> location.subtract(pivot).toVector())
+                            .map(vector -> new Pos(vector.getBlockX(), vector.getBlockY(), vector.getBlockZ()))
+                            .collect(Collectors.toSet());
+                    Validate.notEmpty(occupiedBlocks, "No occupied blocks for scheme with id '%s'".formatted(id));
+                    scheme.setOccupiedBlocks(occupiedBlocks);
+                }
 
                 var metadataFields = getMetadataFields(scheme.getClass());
-                scheme.setOccupiedBlocks(occupiedBlocks);
                 scheme.setMetadataFields(metadataFields);
 
                 map.put(id, scheme);

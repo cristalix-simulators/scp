@@ -27,6 +27,8 @@ public class EquipCosmeticsPayloadListener implements PayloadListener<EquipCosme
     public void onMessage(Player player, EquipCosmeticsPayload payload) {
         SCPGamePlayer gamePlayer = player.getBungeePlayer();
         var itemName = payload.getItemName();
+        if (cosmeticsService.getItem(itemName) == null) return;
+
         cosmeticsService.equipItem(gamePlayer, itemName);
         cosmeticsMenu.update(gamePlayer);
     }

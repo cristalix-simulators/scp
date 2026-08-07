@@ -27,6 +27,11 @@ public class UnboxLootBoxPayloadListener implements PayloadListener<UnboxLootBox
         var lootBoxId = payload.getLootBoxId();
         var amount = payload.getAmount();
         var lootBoxProperties = lootBoxService.getLootBoxProperties(lootBoxId);
+        if (lootBoxProperties == null) return;
+
+        var priceMap = lootBoxProperties.getPriceMap();
+        if (amount < 1 || !priceMap.containsKey(amount)) return;
+
         lootBoxMenu.unbox(gamePlayer, lootBoxProperties, amount);
     }
 

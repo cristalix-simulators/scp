@@ -30,6 +30,7 @@ import org.bukkit.inventory.ItemStack;
 import ru.cristalix.core.event.EventContext;
 
 import java.util.Arrays;
+import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -43,8 +44,7 @@ public class CamouflageManager implements GameLifecycle {
     private final MessageService messageService;
 
     public void open(SCPPlayer player, ItemStack itemStack) {
-        var roles = NBTUtils.getNbtTag(itemStack).getList(SCPNBT.CAMOUFLAGE_ROLES, 8).list.stream()
-                .map(v -> ((NBTTagString) v).data)
+        var roles = getAllowedRoles(itemStack).stream()
                 .map(roleService::getRole)
                 .toList();
         var data = roles.stream()
@@ -137,8 +137,23 @@ public class CamouflageManager implements GameLifecycle {
     public void onCamouflageSelectionChoose(Player player, CamouflageSelectionChoosePayload message) {
         var scpPlayer = playerService.getSessionPlayer(player);
         var roleName = message.getRoleName();
+
+        var itemStack = player.getInventory().getItemInMainHand();
+        if (!ItemUtil.getItemType(itemStack).equals(SCPNBT.CAMOUFLAGE_TYPE)) return;
+
+        var allowedRoles = getAllowedRoles(itemStack);
+        if (!allowedRoles.contains(roleName)) return;
+
         var role = roleService.getRole(roleName);
+        if (role == null) return;
+
         enable(scpPlayer, role);
+    }
+
+    private List<String> getAllowedRoles(ItemStack itemStack) {
+        return NBTUtils.getNbtTag(itemStack).getList(SCPNBT.CAMOUFLAGE_ROLES, 8).list.stream()
+                .map(v -> ((NBTTagString) v).data)
+                .toList();
     }
 
 }

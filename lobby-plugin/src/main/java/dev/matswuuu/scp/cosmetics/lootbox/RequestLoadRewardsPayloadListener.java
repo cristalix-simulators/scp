@@ -29,6 +29,11 @@ public class RequestLoadRewardsPayloadListener
         var lootBoxId = payload.getId();
         var loadedCount = payload.getLoadedCount();
         var lootBoxProperties = lootBoxService.getLootBoxProperties(lootBoxId);
+        if (lootBoxProperties == null) return;
+
+        var rewardsCount = lootBoxProperties.getRewards().size();
+        if (loadedCount < 0 || loadedCount >= rewardsCount) return;
+
         lootBoxMenu.loadRewards(gamePlayer, lootBoxProperties, loadedCount);
     }
 

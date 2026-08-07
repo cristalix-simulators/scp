@@ -11,8 +11,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.entity.Player;
 
-import java.util.Objects;
-
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class LoadCosmeticsCategoryRequestPayloadListener
@@ -29,9 +27,10 @@ public class LoadCosmeticsCategoryRequestPayloadListener
     @Override
     public void onMessage(Player player, LoadCosmeticsCategoryRequestPayload payload) {
         var category = cosmeticsService.getCategory(payload.getCategoryName());
-        Objects.requireNonNull(category);
+        if (category == null) return;
+
         var propertiesMap = cosmeticsService.getCosmeticsProperties(category.getType());
-        Objects.requireNonNull(propertiesMap);
+        if (propertiesMap == null) return;
 
         var sendPayload = new LoadCosmeticsCategoryPayload(category, propertiesMap);
         messageService.send(player, SCPChannel.COSMETICS_CATEGORY_LOAD, sendPayload);

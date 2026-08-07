@@ -140,7 +140,7 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
     protected void registerMessageListeners(MessageService messageService) {
         messageService.registerListener(new PlayerRechargeGunPayloadListener(playerService, gunService));
         messageService.registerListener(new PlayerStopMicroHIDPayloadListener(microHIDManager));
-        messageService.registerListener(new ItemSelectPayloadListener(itemService));
+        messageService.registerListener(new ItemSelectPayloadListener(itemService, itemSelectMenu));
     }
 
     protected void registerItemServices() {

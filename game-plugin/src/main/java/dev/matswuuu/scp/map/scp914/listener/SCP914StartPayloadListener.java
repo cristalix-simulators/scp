@@ -22,8 +22,8 @@ public class SCP914StartPayloadListener implements PayloadListener<SCP914StartPa
 
     @Override
     public void onMessage(Player player, SCP914StartPayload message) {
-        var id = message.getId();
-        var structure = scp914Manager.getStructure(id);
+        var structure = scp914Manager.getInteractableStructure(player, message.getId());
+        if (structure == null) return;
         scp914Manager.prepareMachine(structure);
     }
 

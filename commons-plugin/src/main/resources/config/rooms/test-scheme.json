@@ -3,16 +3,17 @@
   "mapName": "jungled-complex",
   "schemes": {
     "item-holder": {
-        "type": "item-holder",
-        "pos1": [0, 0, 0],
-        "pos2": [0, 0, 0],
-        "pivot": [0, 0, 0],
-        "anchors": [
-          {
-            "pos": [0, 0, 0]
-          }
-        ],
-        "allowIntersection": true
+      "type": "item-holder",
+      "pos1": [0, 0, 0],
+      "pos2": [0, 0, 0],
+      "pivot": [0, 0, 0],
+      "anchors": [
+        {
+          "pos": [0, 0, 0]
+        }
+      ],
+      "allowIntersection": true,
+      "emptyBlocks": true
     },
     "hard-armory-0": {
       "anchors": [
@@ -10584,6 +10585,26 @@
         ],
         "face": "WEST"
       }
+    },
+    "scp106-dimension": {
+      "type": "scp106-dimension",
+      "anchors": [],
+      "pivot": [
+        46,
+        105,
+        -23
+      ],
+      "pos1": [
+        65,
+        103,
+        -41
+      ],
+      "pos2": [
+        28,
+        117,
+        -4
+      ],
+      "zone": "scp106-dimension"
     }
   }
 }

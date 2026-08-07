@@ -28,6 +28,9 @@ public class PlayerSelectElevatorFloorPayloadListener
         if (elevator == null) return;
 
         var targetFloor = payload.getFloor();
+        var maxFloor = elevator.getStructures().size();
+        if (targetFloor < 0 || targetFloor >= maxFloor) return;
+
         elevatorService.moveElevator(elevator, targetFloor);
     }
 

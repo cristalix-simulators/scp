@@ -109,6 +109,7 @@ public class CosmeticsService {
         cosmeticsData.getSelected().remove(type);
 
         CosmeticsHandler handler = handlers.get(type);
+        if (handler == null) return;
         handler.onRemove(gamePlayer, type);
     }
 

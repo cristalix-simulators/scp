@@ -11,7 +11,7 @@ import ru.cristalix.core.commander.function.TabCompleter;
 
 public class GetQueueListCommand extends BukkitCommand {
 
-    public static final String PERMISSION = "sprukkit.multi-arena.command.queue.list";
+    public static final String PERMISSION = "scp.multi-arena.command.queue.list";
 
     private final QueueService queueService;
     private final StringArgument nameArgument = new StringArgument("name");

@@ -31,6 +31,7 @@ public class BuyCosmeticsPayloadListener implements PayloadListener<BuyCosmetics
     public void onMessage(Player player, BuyCosmeticsPayload payload) {
         SCPGamePlayer gamePlayer = player.getBungeePlayer();
         var itemName = payload.getItemName();
+        if (cosmeticsService.getItem(itemName) == null) return;
 
         // TODO: add donate and coins logic
         gamePlayer.getCosmetics().getPurchased().add(itemName);

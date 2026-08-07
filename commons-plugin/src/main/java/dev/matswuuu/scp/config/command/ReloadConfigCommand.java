@@ -11,7 +11,7 @@ public class ReloadConfigCommand extends BukkitCommand {
     public ReloadConfigCommand(ConfigurationService configService) {
         super("config");
         this.configService = configService;
-        setPermission("simulator.config.reload");
+        setPermission("scp.config.reload");
     }
 
     @Override

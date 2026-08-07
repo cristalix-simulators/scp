@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.map.scp914.listener;
 
 import dev.matswuuu.scp.map.scp914.SCP914Manager;
+import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.payload.SCP914SetModePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.message.PayloadListener;
@@ -25,9 +26,16 @@ public class SCP914SetModePayloadListener
 
     @Override
     public void onMessage(Player player, SCP914SetModePayload message) {
-        var id = message.getId();
-        var mode = message.getMode();
-        var structure = scp914Manager.getStructure(id);
+        var structure = scp914Manager.getInteractableStructure(player, message.getId());
+        if (structure == null) return;
+
+        SCP914Mode mode;
+        try {
+            mode = message.getMode();
+        } catch (IllegalArgumentException ignored) {
+            return;
+        }
+
         scp914Manager.setMode(structure, player, mode);
     }
 

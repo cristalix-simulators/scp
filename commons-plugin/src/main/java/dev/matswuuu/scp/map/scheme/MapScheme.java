@@ -67,6 +67,7 @@ public class MapScheme {
     protected Set<MapStructure<?>> presetStructures = Collections.emptySet();
 
     protected boolean allowIntersection;
+    protected boolean emptyBlocks;
 
     // Utils fields that are used only for serialization
     protected Set<Pos> occupiedBlocks = new HashSet<>();

@@ -4,8 +4,8 @@ import dev.matswuuu.config.ConfigSupplier;
 import ru.cristalix.core.permissions.IPermissionContext;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
-import java.util.UUID;
 
 public class PermissionService {
 
@@ -17,8 +17,8 @@ public class PermissionService {
 
     public void loadPermissions(IPermissionContext context) {
         PermissionConfig config = permissionConfig.get();
-        UUID playerId = context.getId();
-        Set<String> permissions = config.getPermissions().getOrDefault(playerId, Collections.emptySet());
+        Set<String> permissions = new HashSet<>(config.getGlobalPermissions());
+        permissions.addAll(config.getPermissions().getOrDefault(context.getId(), Collections.emptySet()));
         context.addPermissions(permissions);
     }
 

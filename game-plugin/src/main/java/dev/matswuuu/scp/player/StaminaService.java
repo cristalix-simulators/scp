@@ -75,12 +75,12 @@ public class StaminaService implements GameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
+        for (var player : arena.getSCPPlayers()) {
             player.setStamina(SCPPlayer.MAX_STAMINA);
         }
 
         arena.getContext().every(20, _ -> {
-            for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
+            for (var player : arena.getSCPPlayers()) {
                 regainStamina(player, 16);
             }
         });

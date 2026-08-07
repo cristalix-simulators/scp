@@ -46,6 +46,8 @@ public class SCP914Manager implements GameLifecycle {
     MessageService messageService;
     ConfigSupplier<MapConfig> mapConfig;
 
+    private static final double INTERACTION_RADIUS = 6.0;
+
     private static void setType(Iterable<Location> blocks, Material material) {
         for (var location : blocks) {
             location.getBlock().setType(material);
@@ -74,6 +76,16 @@ public class SCP914Manager implements GameLifecycle {
 
     public SCP914Structure getStructure(UUID id) {
         return structureMap.get(id);
+    }
+
+    public SCP914Structure getInteractableStructure(Player player, UUID id) {
+        var structure = structureMap.get(id);
+        if (structure == null) return null;
+        if (!structure.getWorld().equals(player.getWorld())) return null;
+
+        var controlLocation = structure.getScheme().getControl().getLocation(structure);
+        return player.getLocation().distanceSquared(controlLocation) <= INTERACTION_RADIUS * INTERACTION_RADIUS
+                ? structure : null;
     }
 
     public Collection<SCP914Structure> getStructures() {

@@ -55,7 +55,7 @@ public class CosmeticsLootBoxMenu {
 
     private List<LootBoxReward> getRewards(LootBoxProperties lootBoxProperties, int loadedCount) {
         var rewards = lootBoxProperties.getRewards();
-        return rewards.subList(loadedCount, Math.min(loadedCount + 40, rewards.size() - 1));
+        return rewards.subList(loadedCount, Math.min(loadedCount + 40, rewards.size()));
     }
 
     private CompletableFuture<Integer> getBalance(SCPGamePlayer gamePlayer,
@@ -100,7 +100,7 @@ public class CosmeticsLootBoxMenu {
                 .toList();
 
         getBalance(gamePlayer, lootBoxProperties).thenCompose(balance -> {
-            if (gamePlayer.getPlayer().hasPermission("sprukkit.donate.bypass")) {
+            if (gamePlayer.getPlayer().hasPermission("scp.donate.bypass")) {
                 return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
             }
 
