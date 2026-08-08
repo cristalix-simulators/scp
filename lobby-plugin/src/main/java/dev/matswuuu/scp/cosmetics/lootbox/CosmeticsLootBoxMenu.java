@@ -92,6 +92,7 @@ public class CosmeticsLootBoxMenu {
     }
 
     public void unbox(SCPGamePlayer gamePlayer,
+                      String lootBoxId,
                       LootBoxProperties lootBoxProperties,
                       int amount) {
         var probabilityMap = lootBoxProperties.getProbabilityMap();
@@ -112,16 +113,10 @@ public class CosmeticsLootBoxMenu {
             }
 
             if (lootBoxProperties.isDonate()) {
-                return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
-
-                // TODO: Uncomment later
-//                return donateService.buy(gamePlayer.getPlayer(), "loot-box", amount).thenApply(invoiceResult -> {
-//                    if (invoiceResult == null || invoiceResult.isSuccess()) {
-//                        return new UnboxLootBoxResponsePayload(rewards);
-//                    } else {
-//                        return new UnboxLootBoxResponsePayload(invoiceResult.getErrorMessage());
-//                    }
-//                });
+                return donateService.proceedPurchase(gamePlayer, lootBoxId, amount)
+                        .thenApply(invoiceResult -> invoiceResult.isSuccess() ?
+                                new UnboxLootBoxResponsePayload(rewards) :
+                                new UnboxLootBoxResponsePayload(invoiceResult.getErrorMessage()));
             } else {
                 gamePlayer.setCoins(gamePlayer.getCoins() - price);
                 return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));

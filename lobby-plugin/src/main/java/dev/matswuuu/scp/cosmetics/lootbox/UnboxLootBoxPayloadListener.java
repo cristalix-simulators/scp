@@ -32,7 +32,7 @@ public class UnboxLootBoxPayloadListener implements PayloadListener<UnboxLootBox
         var priceMap = lootBoxProperties.getPriceMap();
         if (amount < 1 || !priceMap.containsKey(amount)) return;
 
-        lootBoxMenu.unbox(gamePlayer, lootBoxProperties, amount);
+        lootBoxMenu.unbox(gamePlayer, lootBoxId, lootBoxProperties, amount);
     }
 
 }

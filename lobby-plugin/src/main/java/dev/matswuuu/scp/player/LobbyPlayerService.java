@@ -7,13 +7,17 @@ import gg.cristalix.wada.component.hud.data.LobbyHud;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import ru.cristalix.core.CoreApi;
+import ru.cristalix.core.statistic.IPlayerStatisticService;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class LobbyPlayerService implements SessionPlayerService {
@@ -34,7 +38,13 @@ public class LobbyPlayerService implements SessionPlayerService {
         if (value == 0) return;
         var topData = gamePlayer.getTopData();
         topData.merge(key, value, Long::sum);
-//        statisticService.addStatistics(gamePlayer.getId(), key, value);
+
+        var statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
+        statisticService.addStatistic(gamePlayer.getId(), key.name(), value)
+                .exceptionally(error -> {
+                    log.error("Failed to add statistic '{}' for player '{}'", key, gamePlayer.getId(), error);
+                    return null;
+                });
     }
 
     @Override

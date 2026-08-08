@@ -17,6 +17,8 @@ import org.bukkit.entity.Player;
 @RequiredArgsConstructor
 public class BuyCosmeticsPayloadListener implements PayloadListener<BuyCosmeticsPayload> {
 
+    private static final String COINS_KEY = "coins";
+
     CosmeticsService cosmeticsService;
     CosmeticsMenu cosmeticsMenu;
     LobbyPlayerService playerService;
@@ -31,15 +33,30 @@ public class BuyCosmeticsPayloadListener implements PayloadListener<BuyCosmetics
     public void onMessage(Player player, BuyCosmeticsPayload payload) {
         SCPGamePlayer gamePlayer = player.getBungeePlayer();
         var itemName = payload.getItemName();
-        if (cosmeticsService.getItem(itemName) == null) return;
+        var cosmeticsItem = cosmeticsService.getItem(itemName);
+        if (cosmeticsItem == null) return;
 
-        // TODO: add donate and coins logic
+        var currency = payload.getCurrency();
+        if (DonateService.DONATE_KEY.equals(currency)) {
+            donateService.proceedPurchase(gamePlayer, itemName, 1);
+            return;
+        }
+
+        var price = cosmeticsItem.getPriceMap().get(COINS_KEY);
+        if (price == null || gamePlayer.getCoins() < price) {
+            cosmeticsMenu.update(gamePlayer);
+            return;
+        }
+
+        playerService.addCoins(gamePlayer, -price);
+        grant(gamePlayer, itemName);
+        playerService.updateHud(gamePlayer);
+    }
+
+    private void grant(SCPGamePlayer gamePlayer, String itemName) {
         gamePlayer.getCosmetics().getPurchased().add(itemName);
         cosmeticsService.equipItem(gamePlayer, itemName);
         cosmeticsMenu.update(gamePlayer);
-        // Update coins
-        playerService.updateHud(gamePlayer);
-//        donateService.buy()
     }
 
 }

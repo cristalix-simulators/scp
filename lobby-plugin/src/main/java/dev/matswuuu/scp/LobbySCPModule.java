@@ -1,6 +1,7 @@
 package dev.matswuuu.scp;
 
 import dev.matswuuu.config.bukkit.itemstack.ItemStackProperties;
+import dev.matswuuu.config.wada.topmenu.TopMenuCustomizer;
 import dev.matswuuu.config.wada.world.LocationProvider;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.cosmetics.CosmeticsType;
@@ -9,6 +10,14 @@ import dev.matswuuu.scp.config.LobbyConfigModule;
 import dev.matswuuu.scp.cosmetics.CosmeticsMenu;
 import dev.matswuuu.scp.database.MongoModule;
 import dev.matswuuu.scp.donate.DonateService;
+import dev.matswuuu.scp.donate.PlayerDonateEventListener;
+import dev.matswuuu.scp.donate.SCPBalanceProvider;
+import dev.matswuuu.scp.donate.SCPDonateCustomizer;
+import dev.matswuuu.scp.donate.command.OpenDonateMenuCommand;
+import dev.matswuuu.scp.donate.processor.CoinDonateProcessor;
+import dev.matswuuu.scp.donate.processor.CosmeticsDonateProcessor;
+import dev.matswuuu.scp.donate.processor.LootBoxDonateProcessor;
+import dev.matswuuu.scp.donate.processor.RoleDonateProcessor;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.leaderboard.LeaderboardService;
 import dev.matswuuu.scp.map.command.MapCommand;
@@ -57,9 +66,14 @@ import dev.matswuuu.scp.queue.banner.QueueBannerServiceImpl;
 import dev.matswuuu.scp.queue.command.QueueCommand;
 import dev.matswuuu.scp.queue.hud.QueueHudService;
 import dev.matswuuu.scp.queue.hud.QueueHudServiceImpl;
+import dev.matswuuu.scp.wada.top.PlayerFlexibleNpcInteractTopMenuEventListener;
+import dev.matswuuu.scp.wada.top.TopMenuDataProvider;
+import dev.matswuuu.scp.season.PendingStatistics;
+import dev.matswuuu.scp.season.SeasonService;
 import dev.matswuuu.multiarena.ArenaService;
 import dev.matswuuu.multiarena.configuration.LobbyConfig;
 import dev.matswuuu.wada.WadaAddons;
+import dev.matswuuu.wada.menu.donate.IDonateMenuModule;
 import dev.matswuuu.world.BaseWorld;
 import gg.cristalix.wada.Wada;
 import org.bukkit.Bukkit;
@@ -85,6 +99,7 @@ import ru.cristalix.core.party.IPartyService;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmId;
+import ru.cristalix.core.statistic.IPlayerStatisticService;
 import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.core.transfer.ITransferService;
 import ru.cristalix.core.transfer.TransferService;
@@ -97,6 +112,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     private LeaderboardService leaderboardService;
     private DonateService donateService;
+    private IInvoiceService invoiceService;
+    private ICouponsService couponsService;
     private ArenaService arenaService;
     private QueueBannerServiceImpl queueBannerService;
     private QueueHudService queueHudService;
@@ -109,9 +126,13 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     private InventoryService inventoryService;
     private TargetEntityService targetEntityService;
     private AdminService adminService;
+    private TopMenuCustomizer topMenuCustomizer;
 
     private SCPPlayerFactory playerFactory;
     private SCPPlayerInitializer playerInitializer;
+
+    private SeasonService seasonService;
+    private PendingStatistics pendingStatistics;
 
     private CosmeticsMenu cosmeticsMenu;
 
@@ -127,18 +148,21 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     @Override
     protected void registerControllers() {
-        this.donateService = new DonateService();
+        CoreApi coreApi = CoreApi.get();
+        ISocketClient socketClient = coreApi.getSocketClient();
+
+        this.invoiceService = new InvoiceService(socketClient);
+        coreApi.registerService(IInvoiceService.class, invoiceService);
+        this.couponsService = new CouponsService(socketClient);
+        coreApi.registerService(ICouponsService.class, couponsService);
+
+        this.donateService = new DonateService(invoiceService, couponsService, configModule.getDonateConfig());
     }
 
     @Override
     protected void registerBeans() {
         CoreApi coreApi = CoreApi.get();
         ISocketClient socketClient = coreApi.getSocketClient();
-
-        IInvoiceService invoiceService = new InvoiceService(socketClient);
-        coreApi.registerService(IInvoiceService.class, invoiceService);
-        ICouponsService couponsService = new CouponsService(socketClient);
-        coreApi.registerService(ICouponsService.class, couponsService);
 
         BaseWorld map = BaseWorld.loadLatest(IMapService.get(), "SCP", "lobby").join();
 
@@ -152,6 +176,10 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         ITabService tabService = CoreApi.get().getService(ITabService.class);
         IChatService chatService = CoreApi.get().getService(IChatService.class);
         IPlayerDataService playerDataService = coreApi.getService(IPlayerDataService.class);
+
+        this.topMenuCustomizer = configModule.getWadaConfigModule().getTopMenuCustomizer();
+        topMenuCustomizer.setDataProvider(new TopMenuDataProvider(playerDataService, permissionService));
+
         IPartyService partyService = new BukkitPartyService(socketClient);
         coreApi.registerService(IPartyService.class, partyService);
         ITransferService transferService = new TransferService(socketClient);
@@ -161,10 +189,13 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         LobbyService lobbyService = new LobbyService();
         coreApi.registerService(ILobbyService.class, lobbyService);
 
-        new MatchService(socketClient, mongoModule, objectMapper);
-
         this.leaderboardService = new LeaderboardService(permissionService, playerDataService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);
+
+        IPlayerStatisticService statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
+        this.seasonService = new SeasonService(configModule.getSeasonConfig(), statisticService);
+        this.pendingStatistics = new PendingStatistics(playerDataService, statisticService);
+        new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics);
 
         Bukkit.getScheduler().runTaskTimer(plugin, ((LobbyPlayerService) playerService)::incrementPlaytime, 0, 60 * 20);
 
@@ -216,6 +247,15 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         lootBoxMenu.init();
         this.lootBoxService = new LootBoxService(map, lootBoxMenu, configModule.getCosmeticsConfig());
 
+        IDonateMenuModule donateMenu = WadaAddons.get().getMenuManager().getDonateMenu();
+        donateMenu.setBalanceProvider(new SCPBalanceProvider(invoiceService));
+        donateMenu.setDonateCustomizer(new SCPDonateCustomizer(donateService));
+
+        donateService.registerProcessor(new RoleDonateProcessor(roleService));
+        donateService.registerProcessor(new CoinDonateProcessor((LobbyPlayerService) playerService));
+        donateService.registerProcessor(new LootBoxDonateProcessor(configModule.getCosmeticsConfig()));
+        donateService.registerProcessor(new CosmeticsDonateProcessor(cosmeticsService, cosmeticsMenu));
+
         Wada.get().getProfileManager().setEnabled(true);
 
         LobbyConfig lobbyConfig = configModule.getLobbyConfig().get();
@@ -235,6 +275,12 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 //                _ -> true,
 //                player -> cosmeticsMenu.open(player.getBungeePlayer())
 //        );
+        lobbyService.setItem(
+                7,
+                items.get(7).getItemStack(),
+                _ -> true,
+                player -> donateMenu.open(player)
+        );
         lobbyService.setItem(
                 8,
                 items.get(8).getItemStack(),
@@ -296,6 +342,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         pluginManager.registerEvents(new QueueEventListener(queueService, (LobbyRoleService) roleService), plugin);
         pluginManager.registerEvents(new CancellableEventListener(), plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractRoleInventoryEventListener(roleService, itemService, messageService), plugin);
+        pluginManager.registerEvents(new PlayerFlexibleNpcInteractTopMenuEventListener(topMenuCustomizer), plugin);
+        pluginManager.registerEvents(new PlayerDonateEventListener(donateService), plugin);
         pluginManager.registerEvents(new TargetEventListener(inventoryService, targetEntityService, itemSelectMenu), plugin);
     }
 
@@ -322,6 +370,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         commanderService.registerCommand(new XpCommand((LobbyPlayerService) playerService));
         commanderService.registerCommand(new QueueCommand(queueService, configModule.getArenaConfig()));
         commanderService.registerCommand(new RoleCommand((LobbyRoleService) roleService, configModule.getRoleConfig()));
+        commanderService.registerCommand(new OpenDonateMenuCommand());
         commanderService.registerCommand(new MapCommand());
     }
 

@@ -1,17 +1,17 @@
 package dev.matswuuu.scp.config.donate;
 
-import lombok.AccessLevel;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.Data;
-import lombok.experimental.FieldDefaults;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Set;
 
 @Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class DonateConfig {
 
-//    Map<String, DonateItemProperties> items = new HashMap<>();
-//    double globalDiscount;
+    @Min(0)
+    @Max(1)
+    private double globalDiscount;
+    private Set<DonateProductProperties> products;
 
 }

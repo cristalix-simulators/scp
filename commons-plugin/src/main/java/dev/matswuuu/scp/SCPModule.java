@@ -211,10 +211,6 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
 
         new RealmInitializer(realmService, configModule.getRealmConfig());
 
-//        IDonateMenuModule donateMenu = WadaAddons.get().getMenuManager().getDonateMenu();
-//        donateMenu.setBalanceProvider(new SimulatorBalanceProvider(invoiceService));
-//        donateMenu.setDonateCustomizer(new SimulatorDonateCustomizer(donateService));
-//
         PluginManager pluginManager = plugin.getServer().getPluginManager();
         registerEventListeners(pluginManager);
         registerMessageListeners(messageService);
