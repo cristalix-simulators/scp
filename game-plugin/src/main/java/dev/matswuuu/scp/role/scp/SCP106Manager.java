@@ -22,7 +22,6 @@ import net.minecraft.server.v1_12_R1.*;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -54,23 +53,26 @@ public class SCP106Manager implements GameLifecycle {
     DamageService damageService;
     Plugin plugin;
     DoorService doorService;
-    IArenaController<IArena> arenaController;
 
     public SCP106Manager(DamageService damageService,
                          Plugin plugin,
-                         DoorService doorService,
-                         IArenaController<IArena> arenaController) {
+                         DoorService doorService) {
         this.damageService = damageService;
         this.plugin = plugin;
         this.doorService = doorService;
-        this.arenaController = arenaController;
 
         ProtocolInjector.getInstance().register(PacketPlayOutBlockChange.class, this::onPacketBlockChange, 0);
     }
 
     @Override
     public void preinitialize(GameSCPArena arena) {
-        arena.getContext().every(20, _ -> damage());
+        EventContext context = arena.getContext();
+        context.every(20, _ -> damage());
+        context.subscribe(EntityDamageByEntityEvent.class, EventPriority.LOWEST, this::onEntityDamageByEntity);
+        context.subscribe(PlayerDeathEvent.class, EventPriority.LOWEST, this::onPlayerDeath);
+        context.subscribe(PlayerTeleportEvent.class, this::onPlayerTeleport);
+        context.subscribe(PlayerAttemptTeleportEvent.class, this::onPlayerAttemptTeleport);
+        context.subscribe(PlayerUseHealingItemEvent.class, this::onPlayerUseHealingItem);
     }
 
     public void damage() {
@@ -199,7 +201,6 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player damagerPlayer)) return;
         if (!players.containsKey(damagerPlayer.getUniqueId())) return;
@@ -251,7 +252,6 @@ public class SCP106Manager implements GameLifecycle {
         });
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerDeath(PlayerDeathEvent event) {
         var player = event.getEntity();
 
@@ -266,7 +266,6 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @EventHandler
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
 
@@ -285,10 +284,10 @@ public class SCP106Manager implements GameLifecycle {
         }
     }
 
-    @EventHandler
     public void onPlayerAttemptTeleport(PlayerAttemptTeleportEvent event) {
-        var id = event.getPlayer().getUniqueId();
-        var arena = (GameSCPArena) arenaController.getArenaByPlayer(id);
+        Player player = event.getPlayer();
+        SCPSessionPlayer scpPlayer = player.getBungeePlayer();
+        GameSCPArena arena = scpPlayer.getArena();
         var structure = getDimensionStructure(arena);
         if (structure == null) return;
 
@@ -309,7 +308,6 @@ public class SCP106Manager implements GameLifecycle {
                 });
     }
 
-    @EventHandler
     public void onPlayerUseHealingItem(PlayerUseHealingItemEvent event) {
         var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
         if (!scpPlayer.getStateMap().containsKey(PlayerState.SCP_106_CORROSION)) return;

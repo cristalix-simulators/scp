@@ -79,7 +79,9 @@ public class MapScheme {
 
     // Serialization getter
     public Set<Pos> getOccupiedBlocks() {
-        Validate.notEmpty(occupiedBlocks, "Occupied blocks are not loaded");
+        if (!emptyBlocks) {
+            Validate.notEmpty(occupiedBlocks, "Occupied blocks are not loaded");
+        }
         return occupiedBlocks;
     }
 

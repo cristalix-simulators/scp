@@ -43,6 +43,11 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
     ConfigSupplier<MapConfig> mapConfig;
 
     @Override
+    public int getOrder() {
+        return Integer.MIN_VALUE;
+    }
+
+    @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
         context.every(20, _ -> damage());

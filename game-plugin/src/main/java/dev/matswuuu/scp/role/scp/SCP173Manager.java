@@ -28,7 +28,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
     private static final String SCP_173 = "scp-173";
     private static final int BLINK_RADIUS = 32;
-    private static final int BLINK_PERIOD = 5;
+    private static final int BLINK_PERIOD = 5 * 20;
     private static final Duration BLINK_TIME = Duration.ofSeconds(1);
 
     private static final double DAMAGE_RADIUS = 0.2;
@@ -90,7 +90,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        context.every(5, _ -> blink());
+        context.every(BLINK_PERIOD, _ -> blink());
         context.every(10, _ -> damage());
         context.every(10, _ -> updateWalkSpeed());
         context.subscribe(EntityDamageByEntityEvent.class, this::onEntityDamageByEntity);

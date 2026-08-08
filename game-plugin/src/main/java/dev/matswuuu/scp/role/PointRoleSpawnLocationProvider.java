@@ -9,11 +9,6 @@ import java.util.Collection;
 public class PointRoleSpawnLocationProvider implements RoleSpawnLocationProvider {
 
     @Override
-    public int getOrder() {
-        return Integer.MIN_VALUE;
-    }
-
-    @Override
     public Collection<Location> getSpawnLocations(GameSCPArena arena, Role role) {
         var map = arena.getGameMap();
         return map.getSpawnLocations().get(role.getSubgroup());

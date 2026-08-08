@@ -27,6 +27,7 @@ import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.display.IDisplayService;
 import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.util.ProfileUtil;
@@ -129,6 +130,10 @@ public class PlayerJoinArenaDataEventListener implements Listener {
             JsonObject playerMetadata = arena.getPlayerMetadata().getOrDefault(playerId, new JsonObject());
             setRole(scpPlayer, playerMetadata);
             setCosmetics(scpPlayer, playerMetadata);
+        }
+
+        if (arena.getStatus() == ArenaStatus.STARTED) {
+            gameService.sendGameStarted(arena, Set.of(player));
         }
     }
 

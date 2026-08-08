@@ -15,6 +15,7 @@ public class SCPChannel {
     public final String CLIENT_INFO = registerChannel("mtsw:info");
 
     public final String TIMER_UPDATE = registerChannel(DELIMITER + "timer-update");
+    public final String GAME_STARTED = registerChannel(DELIMITER + "game-started");
 
     public final String GUN_SHOOT = registerChannel(DELIMITER + "gun-shoot");
     public final String GUN_RELOAD = registerChannel(DELIMITER + "gun-recharge");

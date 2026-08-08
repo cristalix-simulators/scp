@@ -33,6 +33,7 @@ public class HealingItemService {
 
         var gamePlayer = playerService.getSessionPlayer(consumingItem.getPlayerId());
         if (gamePlayer == null) return true;
+        if (gamePlayer.getPlayer().isDead()) return true;
 
         gamePlayer.setHealth(gamePlayer.getHealth() + consumingItem.getHealthRegeneration());
         gamePlayer.setStamina(gamePlayer.getStamina() + (int) (SCPPlayer.MAX_STAMINA * consumingItem.getStaminaRegeneration()));

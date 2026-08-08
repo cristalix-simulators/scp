@@ -209,7 +209,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.scp096Manager = new SCP096Manager();
         this.scp173Manager = new SCP173Manager(damageService);
         this.scp049Manager = new SCP049Manager(corpseService, (GameRoleService) roleService);
-        this.scp106Manager = new SCP106Manager(damageService, plugin, doorService, arenaController);
+        this.scp106Manager = new SCP106Manager(damageService, plugin, doorService);
         this.scp035Manager = new SCP035Manager(damageService, configModule.getMapConfig());
         this.scp207Manager = new SCP207ManagerImpl(damageService);
         this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);

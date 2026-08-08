@@ -22,6 +22,7 @@ import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.endscreen.data.EndScreen;
 import gg.cristalix.wada.component.endscreen.data.EndStatus;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
+import gg.cristalix.wada.transfer.ModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -151,6 +152,11 @@ public class GameService implements PlayerGameLifecycle {
         lifecycleManager.onGameStart(arena);
 
         updatePlayers(arena, arena.getPlayers());
+        sendGameStarted(arena, arena.getPlayers());
+    }
+
+    public void sendGameStarted(GameSCPArena arena, Collection<? extends Player> players) {
+        ModTransfer.sendEmptyBuffer(SCPChannel.GAME_STARTED, players);
     }
 
     public void endGame(GameSCPArena arena) {

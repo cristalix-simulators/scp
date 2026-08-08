@@ -13,6 +13,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.apache.commons.lang.ArrayUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -34,20 +35,20 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private static final Duration RAGE_COOLDOWN = Duration.ofSeconds(20);
     private static final float RAGE_SPEED = 0.4F;
 
-    Map<SCPSessionPlayer, GameSCPArena> players = new HashMap<>();
+    public void checkPlayersInCone(Set<UUID> uuids) {
+        for (var id : uuids) {
+            var player = Bukkit.getPlayer(id);
+            if (player == null) continue;
 
-    public void checkPlayersInCone() {
-        for (var e : players.entrySet()) {
-            var scpPlayer = e.getKey();
-            if (!scpPlayer.isAlive()) continue;
+            var scp096 = player.<SCPSessionPlayer>getBungeePlayer();
+            if (!scp096.isAlive()) continue;
 
-            var player = scpPlayer.getPlayer();
-            var arena = e.getValue();
+            var arena = scp096.getArena();
             GameUtil.getPlayersInCone(arena, player, RAGE_DISTANCE).stream()
                     .filter(GameUtil::isHumanOr343)
                     .filter(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING))
                     .findFirst()
-                    .ifPresent(target -> tryRage(scpPlayer, target));
+                    .ifPresent(target -> tryRage(scp096, target));
         }
     }
 
@@ -77,7 +78,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
                 NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
 
                 scp096.setWalkSpeed(0);
-                var arena = players.get(scp096);
+                var arena = scp096.getArena();
                 arena.getContext().after(3 * 20, _ -> scp096.setWalkSpeed(RAGE_SPEED)); // 3 - Animation duration
                 arena.getContext().after(RAGE_DURATION.toSeconds() * 20, _ -> calmDown(scp096));
             }, RAGE_DURATION.toMillis() + RAGE_COOLDOWN.toMillis(), TimeUnit.MILLISECONDS);
@@ -95,31 +96,19 @@ public class SCP096Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        context.every(10, _ -> checkPlayersInCone());
         context.subscribe(PlayerShootEntityEvent.class, this::onPlayerShootEntity);
         context.subscribe(EntityDamageByEntityEvent.class, EventPriority.LOWEST, this::onEntityDamageByEntity);
     }
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var playerRole = scpPlayer.getRole().getName();
-            if (playerRole.equals(SCP_096)) {
-                players.put(scpPlayer, arena);
+        var uuids = new HashSet<UUID>();
+        for (var scpPlayer : arena.getSCPPlayers()) {
+            if (scpPlayer.getRole().getName().equals(SCP_096)) {
+                uuids.add(scpPlayer.getId());
             }
         }
-    }
-
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            players.remove(scpPlayer);
-        }
-    }
-
-    @Override
-    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
-        players.remove(player);
+        arena.getContext().every(10, _ -> checkPlayersInCone(uuids));
     }
 
     private void onPlayerShootEntity(PlayerShootEntityEvent event) {
@@ -127,7 +116,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
         if (!(targetEntity instanceof Player player)) return;
 
         SCPSessionPlayer target = player.getBungeePlayer();
-        if (!players.containsKey(target)) return;
+        if (!target.getRole().getName().equals(SCP_096)) return;
 
         var shooter = event.getGamePlayer();
 
@@ -142,7 +131,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
     private void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player)) return;
         SCPSessionPlayer damager = player.getBungeePlayer();
-        if (!players.containsKey(damager)) return;
+        if (!damager.getRole().getName().equals(SCP_096)) return;
 
         var targetId = event.getEntity().getEntityId();
         var targets = NBTUtils.getIntArray(player, TARGETS_KEY);

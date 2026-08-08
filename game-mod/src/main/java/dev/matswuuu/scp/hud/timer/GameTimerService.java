@@ -81,6 +81,7 @@ public class GameTimerService implements Bean {
             val end = data.readLong();
             updateTimer(waiting, required, start, end);
         });
+        ModTransfer.registerChannel(SCPChannel.GAME_STARTED, data -> setTimerState(false));
     }
 
     public void setTimerState(boolean enabled) {
