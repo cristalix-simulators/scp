@@ -31,6 +31,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
 import java.util.*;
@@ -260,8 +261,14 @@ public class ElevatorService implements GameLifecycle {
         handleInteract(scpPlayer, block, face);
     }
 
+    private static final int ELEVATOR_UPDATE_TICKS = 20;
+
     @Override
     public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.every(ELEVATOR_UPDATE_TICKS, _ -> updateElevators());
+        context.subscribe(PlayerInteractEvent.class, this::onPlayerInteract);
+
         var map = arena.getGameMap();
         var world = arena.getMap().getWorld();
         var structures = map.getStructures(ElevatorStructure.class);

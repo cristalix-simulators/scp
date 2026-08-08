@@ -62,8 +62,18 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         var chosenRole = playerMetadata.get(MetadataKey.CHOSEN_ROLE);
         if (chosenRole == null) {
             JsonElement jsonRoles = playerMetadata.get(MetadataKey.ROLES);
+            if (jsonRoles == null) {
+                scpPlayer.getPlayer().kickPlayer("Could not assign any role");
+                log.error("Could not assign any role for player {}", scpPlayer.getId());
+                return;
+            }
             List<String> roles = GlobalSerializers.fromJson(jsonRoles.getAsString(),
                     TypeToken.getParameterized(List.class, String.class).getType());
+            if (roles == null || roles.isEmpty()) {
+                scpPlayer.getPlayer().kickPlayer("Could not assign any role");
+                log.error("Could not assign any role for player {}", scpPlayer.getId());
+                return;
+            }
             scpPlayer.setAvailableRoles(roles);
             log.info("Possible roles for {} are {}", scpPlayer.getId(), roles);
         } else {

@@ -237,7 +237,7 @@ public class RootSCPMapService extends SCPMapService {
                 structure.getPos().add(offset.toBlockVector());
 
                 var schemeId = structure.getSchemeId();
-                var rotation = (structure.getRotation() + 180) % 360;
+                var rotation = structure.getRotation();
 
                 log.info("Loading structure {}. pos={}, rotation={}", schemeId, structure.getPos(), rotation);
 

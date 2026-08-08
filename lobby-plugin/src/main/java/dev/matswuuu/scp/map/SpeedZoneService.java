@@ -21,7 +21,7 @@ public class SpeedZoneService {
     public void tick() {
         float speed = Math.clamp(lobbyConfig.get().getSpeed(), 0, 1);
         for (Player player : map.getWorld().getPlayers()) {
-            player.setWalkSpeed(noSpeedZone.contains(player) ? 0.1F : speed);
+            player.setWalkSpeed(noSpeedZone.contains(player) ? 0.2F : speed);
         }
     }
 

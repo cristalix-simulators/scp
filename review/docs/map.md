@@ -161,11 +161,13 @@ public void preinitialize(GameSCPArena arena) {
 
 `DoorService` подключён, но:
 
-1. **`DoorService.update()` никто не вызывает.** Метод ([`DoorService.java:56-94`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)) продвигает анимацию и в конце рассылает `scp:upd-door`; `handleDoor` ([`:147-153`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)) кладёт структуру в `updatingDoors` и меняет логическое состояние. Поскольку `preinitialize` не заводит `context.every(...)` ([`:194-208`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)), очередь `updatingDoors` не разбирается — блоки остаются в состоянии, выставленном `updateInstantly`.
-2. **`DoorService.onPlayerInteract` ни к чему не подписан.** Класс не `Listener`, а `context.subscribe(PlayerInteractEvent.class, …)` для него нет. То же у `ElevatorService.onPlayerInteract` ([`:248`](../game-plugin/src/main/java/dev/matswuuu/scp/map/elevator/ElevatorService.java)) и `ContainerService.onPlayerInteract`. Сравни с `CamouflageManager`, который подписывается явно ([`CamouflageManager.java:103`](../game-plugin/src/main/java/dev/matswuuu/scp/item/camouflage/CamouflageManager.java)).
-3. **`ElevatorService.updateElevators()`** ([`:93`](../game-plugin/src/main/java/dev/matswuuu/scp/map/elevator/ElevatorService.java)) тоже без вызывающего.
+1. **`DoorService.update()` никто не вызывал.** Метод ([`DoorService.java:56-94`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)) продвигает анимацию и в конце рассылает `scp:upd-door`; `handleDoor` ([`:147-153`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)) кладёт структуру в `updatingDoors` и меняет логическое состояние. Поскольку `preinitialize` не заводил `context.every(...)` ([`:194-208`](../game-plugin/src/main/java/dev/matswuuu/scp/map/door/DoorService.java)), очередь `updatingDoors` не разбиралась — блоки оставались в состоянии, выставленном `updateInstantly`.
+2. **`DoorService.onPlayerInteract` ни к чему не был подписан.** Класс не `Listener`, а `context.subscribe(PlayerInteractEvent.class, …)` для него не было. То же у `ElevatorService.onPlayerInteract` ([`:248`](../game-plugin/src/main/java/dev/matswuuu/scp/map/elevator/ElevatorService.java)). Сравни с `CamouflageManager`, который подписывается явно ([`CamouflageManager.java:103`](../game-plugin/src/main/java/dev/matswuuu/scp/item/camouflage/CamouflageManager.java)).
+3. **`ElevatorService.updateElevators()`** ([`:93`](../game-plugin/src/main/java/dev/matswuuu/scp/map/elevator/ElevatorService.java)) тоже был без вызывающего.
 
-Что при этом работает: `preinitialize` ставит двери в `CLOSED` и заполняет `doorBlocks`, `initialize` рассылает клиенту `scp:spawn-doors` с баннерами и кнопками, лифты создаются и первый этаж открывается. Открывание руками — нет.
+Исправлено: в `preinitialize` обоих сервисов заведены `context.every(...)` (двери — каждые 3 тика, лифты — каждые 20) и `context.subscribe(PlayerInteractEvent.class, …)`. Тикер лифтов вызывает `updateElevatorPlayers`, который заменяет `elevator.players` игроками из области кабины — благодаря этому `getElevator(player)` и выбор этажа в `PlayerSelectElevatorFloorPayloadListener` работают.
+
+Что работает: `preinitialize` ставит двери в `CLOSED` и заполняет `doorBlocks`, `initialize` рассылает клиенту `scp:spawn-doors` с баннерами и кнопками, лифты создаются и первый этаж открывается. Открывание руками — да.
 
 ## Уровни доступа
 

@@ -3,7 +3,7 @@
     "schemeData": {
       "name": "test",
       "path": "classpath:///config/rooms/test-scheme.json",
-      "previewImagePath": "${scp.storage}/textures/map/test-map-preview.png"
+      "previewImagePath": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/map/test-map-preview.png"
     }
   },
   "sourceStructures": [
@@ -15,7 +15,7 @@
         0,
         22
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door-empty",
@@ -25,7 +25,7 @@
         0,
         7
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-t-like-1",
@@ -35,57 +35,57 @@
         0,
         -3
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -14,
         0,
         -6
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         13,
         0,
         -6
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         7
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         -20
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         29
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-warhead-activation",
@@ -95,27 +95,27 @@
         0,
         40
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         20,
         0,
         41
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         50
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-door-empty",
@@ -125,7 +125,7 @@
         0,
         41
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-road-0",
@@ -135,7 +135,7 @@
         0,
         41
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door-empty",
@@ -145,37 +145,37 @@
         0,
         41
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -8,
         0,
         40
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -21,
         0,
         54
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -21,
         0,
         27
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-crossroads-2",
@@ -185,27 +185,27 @@
         0,
         40
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -35,
         0,
         41
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -48,
         0,
         27
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-crossroads-1",
@@ -215,7 +215,7 @@
         0,
         -6
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-corner-1",
@@ -225,17 +225,17 @@
         0,
         17
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -35,
         0,
         13
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door-wall",
@@ -245,7 +245,7 @@
         0,
         7
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-t-like-2",
@@ -255,7 +255,7 @@
         0,
         17
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-scp096",
@@ -265,27 +265,27 @@
         0,
         12
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -62,
         0,
         13
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -41,
         0,
         -7
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-corner-0",
@@ -295,17 +295,17 @@
         0,
         -10
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -54,
         0,
         -20
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-elevator-zone-0",
@@ -315,27 +315,27 @@
         0,
         -35
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-elevator-0",
-      "type": "default",
+      "type": "elevator",
       "pos": [
         -64,
         0,
         -45
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-elevator-0",
-      "type": "default",
+      "type": "elevator",
       "pos": [
         -46,
         0,
         -44
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-scp106",
@@ -345,7 +345,7 @@
         0,
         66
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-armory-1",
@@ -355,17 +355,17 @@
         0,
         65
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         13,
         0,
         -34
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-t-like-2",
@@ -375,7 +375,7 @@
         0,
         -37
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-t-like-0",
@@ -385,27 +385,27 @@
         0,
         -34
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -27,
         0,
         -20
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -14,
         0,
         -33
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-crossroads-0",
@@ -415,7 +415,7 @@
         0,
         40
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door-wall",
@@ -425,7 +425,7 @@
         0,
         54
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-micro-hid",
@@ -435,17 +435,17 @@
         0,
         37
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -62,
         0,
         40
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door-wall",
@@ -455,7 +455,7 @@
         0,
         27
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-checkpoint",
@@ -465,7 +465,7 @@
         0,
         -60
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door-empty",
@@ -475,27 +475,27 @@
         0,
         -47
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -10,
         0,
         -60
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         10,
         0,
         -60
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-scp939",
@@ -505,17 +505,17 @@
         0,
         -60
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -27,
         0,
         -47
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-crossroads-0",
@@ -525,17 +525,17 @@
         0,
         -7
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         40,
         0,
         -6
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-elevator-zone-1",
@@ -545,27 +545,27 @@
         0,
         -7
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "hard-elevator-1",
-      "type": "default",
+      "type": "elevator",
       "pos": [
         65,
         0,
         3
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-elevator-1",
-      "type": "default",
+      "type": "elevator",
       "pos": [
         64,
         0,
         -17
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "hard-road-1",
@@ -575,7 +575,7 @@
         0,
         18
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door-empty",
@@ -585,7 +585,7 @@
         0,
         -74
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-crossroads-2",
@@ -595,37 +595,37 @@
         0,
         -88
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         13,
         0,
         -88
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -14,
         0,
         -88
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         0,
         0,
         -101
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-corner-1",
@@ -635,17 +635,17 @@
         0,
         -84
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         -74
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-room-0",
@@ -655,7 +655,7 @@
         0,
         -62
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-t-like-1",
@@ -665,27 +665,27 @@
         0,
         -111
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         13,
         0,
         -114
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         26,
         0,
         -128
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-door-wall",
@@ -695,7 +695,7 @@
         0,
         -101
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-crossroads-0",
@@ -705,7 +705,7 @@
         0,
         -114
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-door-wall",
@@ -715,17 +715,17 @@
         0,
         -101
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -14,
         0,
         -115
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-crossroads-1",
@@ -735,7 +735,7 @@
         0,
         -141
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-gate-a",
@@ -745,37 +745,37 @@
         0,
         -169
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         0,
         0,
         -155
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         13,
         0,
         -141
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -14,
         0,
         -141
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door-wall",
@@ -785,7 +785,7 @@
         0,
         -128
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-t-like-0",
@@ -795,37 +795,37 @@
         0,
         -142
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -27,
         0,
         -128
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -27,
         0,
         -155
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -41,
         0,
         -115
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-t-like-2",
@@ -835,7 +835,7 @@
         0,
         -91
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-door-wall",
@@ -845,7 +845,7 @@
         0,
         -87
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-crossroads-1",
@@ -855,17 +855,17 @@
         0,
         -115
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         40,
         0,
         -114
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-road-0",
@@ -875,17 +875,17 @@
         0,
         -166
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -28,
         0,
         -177
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-room-2",
@@ -895,7 +895,7 @@
         0,
         -187
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-t-like-1",
@@ -905,17 +905,17 @@
         0,
         -138
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         40,
         0,
         -141
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-corner-2",
@@ -925,7 +925,7 @@
         0,
         -145
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-room-1",
@@ -935,7 +935,7 @@
         0,
         -110
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-gate-b",
@@ -945,7 +945,7 @@
         0,
         -119
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-gate-elevator",
@@ -955,7 +955,7 @@
         0,
         -137
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "office-gate-elevator",
@@ -965,7 +965,7 @@
         0,
         -176
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-road-1",
@@ -975,7 +975,7 @@
         0,
         -87
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-scp173",
@@ -985,7 +985,7 @@
         0,
         5
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-t-like-0",
@@ -995,57 +995,57 @@
         0,
         4
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -135,
         0,
         1
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -149,
         0,
         14
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -162,
         0,
         0
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -135,
         0,
         27
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -148,
         0,
         41
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-glass-box",
@@ -1055,7 +1055,7 @@
         0,
         33
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-t-like-2",
@@ -1065,37 +1065,37 @@
         0,
         55
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -162,
         0,
         55
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -149,
         0,
         68
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -135,
         0,
         81
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-elevator-zone-0",
@@ -1105,7 +1105,7 @@
         0,
         81
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-elevator-0",
@@ -1115,7 +1115,7 @@
         0,
         72
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-elevator-0",
@@ -1125,7 +1125,7 @@
         0,
         90
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door-empty",
@@ -1135,7 +1135,7 @@
         0,
         81
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-crossroads-0",
@@ -1145,47 +1145,47 @@
         0,
         55
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -175,
         0,
         68
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -189,
         0,
         55
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -203,
         0,
         41
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -203,
         0,
         68
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-dormitory",
@@ -1195,7 +1195,7 @@
         0,
         96
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-t-like-2",
@@ -1205,7 +1205,7 @@
         0,
         81
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-toilet",
@@ -1215,47 +1215,47 @@
         0,
         102
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -176,
         0,
         95
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -175,
         0,
         41
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -216,
         0,
         27
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -202,
         0,
         14
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-corner-0",
@@ -1265,17 +1265,17 @@
         0,
         -3
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -175,
         0,
         -13
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-elevator-zone-1",
@@ -1285,7 +1285,7 @@
         0,
         -28
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-elevator-1",
@@ -1295,7 +1295,7 @@
         0,
         -37
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-elevator-1",
@@ -1305,7 +1305,7 @@
         0,
         -38
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-armory-0",
@@ -1315,7 +1315,7 @@
         0,
         26
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-t-like-2",
@@ -1325,7 +1325,7 @@
         0,
         27
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-crossroads-1",
@@ -1335,17 +1335,17 @@
         0,
         54
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -216,
         0,
         54
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-corner-2",
@@ -1355,7 +1355,7 @@
         0,
         58
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "light-canteen",
@@ -1365,17 +1365,17 @@
         0,
         82
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -230,
         0,
         68
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-corner-1",
@@ -1385,27 +1385,17 @@
         0,
         4
       ],
-      "rotation": 90
-    },
-    {
-      "schemeId": "light-scp914",
-      "type": "default",
-      "pos": [
-        -227,
-        0,
-        -2
-      ],
-      "rotation": 180
+      "rotation": 270
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -216,
         0,
         0
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-road-1",
@@ -1415,27 +1405,17 @@
         0,
         27
       ],
-      "rotation": 270
+      "rotation": 90
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -238,
         0,
         28
       ],
-      "rotation": 90
-    },
-    {
-      "schemeId": "light-warehouse",
-      "type": "default",
-      "pos": [
-        -253,
-        0,
-        37
-      ],
-      "rotation": 180
+      "rotation": 270
     },
     {
       "schemeId": "light-crossroads-2",
@@ -1445,17 +1425,17 @@
         0,
         82
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -149,
         0,
         95
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-road-0",
@@ -1465,7 +1445,7 @@
         0,
         106
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-door-wall",
@@ -1475,7 +1455,7 @@
         0,
         117
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "light-t-like-1",
@@ -1485,7 +1465,7 @@
         0,
         28
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "hard-corner-2",
@@ -1495,7 +1475,7 @@
         0,
         -30
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-corner-0",
@@ -1505,27 +1485,27 @@
         0,
         -84
       ],
-      "rotation": 0
+      "rotation": 180
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -63,
         0,
         -87
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         -77,
         0,
         -74
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-room-0",
@@ -1535,7 +1515,7 @@
         0,
         -62
       ],
-      "rotation": 90
+      "rotation": 270
     },
     {
       "schemeId": "office-room-2",
@@ -1545,17 +1525,57 @@
         0,
         -165
       ],
-      "rotation": 180
+      "rotation": 0
     },
     {
       "schemeId": "office-door",
-      "type": "default",
+      "type": "door",
       "pos": [
         53,
         0,
         -155
       ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "scp106-dimension",
+      "type": "scp106-dimension",
+      "pos": [
+        159,
+        0,
+        -17
+      ],
       "rotation": 180
+    },
+    {
+      "schemeId": "street",
+      "type": "street",
+      "pos": [
+        353,
+        0,
+        -56
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-scp914",
+      "type": "scp-914",
+      "pos": [
+        -232,
+        0,
+        1
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-warehouse",
+      "type": "default",
+      "pos": [
+        -249,
+        0,
+        25
+      ],
+      "rotation": 0
     }
   ]
 }

@@ -27,11 +27,14 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.util.Vector;
+import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class DoorService implements GameLifecycle {
+
+    private static final int DOOR_UPDATE_PERIOD = 3;
 
     private final Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
     private final LongSet doorBlocks = new LongOpenHashSet();
@@ -193,6 +196,10 @@ public class DoorService implements GameLifecycle {
 
     @Override
     public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.every(DOOR_UPDATE_PERIOD, _ -> update());
+        context.subscribe(PlayerInteractEvent.class, this::onPlayerInteract);
+
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         for (var structure : structures) {
