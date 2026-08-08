@@ -25,7 +25,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 249
                       }
                     }
@@ -53,7 +53,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 199
                       }
                     }
@@ -81,7 +81,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 399
                       }
                     }
@@ -114,7 +114,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 29
                       }
                     }
@@ -147,7 +147,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 29
                       }
                     }
@@ -175,7 +175,7 @@
                   "price": {
                     "type": "dynamic",
                     "price": {
-                      "crystals": {
+                      "donate": {
                         "1": 89
                       }
                     }
