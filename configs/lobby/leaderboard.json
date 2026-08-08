@@ -73,6 +73,7 @@
           "criterion": "SEASON_WINS",
           "entriesLimit": 100,
           "updateInterval": "${scp.leaderboard.updateInterval}",
+          "format": "NUMBER_WITH_DOT",
           "boardKey": "lb-wins"
         },
         {
@@ -81,6 +82,7 @@
           "criterion": "SEASON_KILLS",
           "entriesLimit": 100,
           "updateInterval": "${scp.leaderboard.updateInterval}",
+          "format": "NUMBER_WITH_DOT",
           "boardKey": "lb-kills"
         },
         {
@@ -89,6 +91,7 @@
           "criterion": "LOBBY_PLAYTIME",
           "entriesLimit": 100,
           "updateInterval": "${scp.leaderboard.updateInterval}",
+          "format": "TIME",
           "boardKey": "lb-lobby-playtime"
         }
       ]
