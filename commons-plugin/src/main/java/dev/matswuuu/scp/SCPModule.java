@@ -164,14 +164,13 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
 
         this.damageService = new DamageService(playerService);
 
-        this.gunService = new GunService(playerService, plugin, damageService);
+        this.gunService = new GunService(plugin, damageService);
         this.grenadeService = new GrenadeService(playerService, Wada.get());
         this.healingItemService = new HealingItemService(playerService);
         this.microHIDManager = new MicroHIDManager(playerService, gunService);
 
         Bukkit.getScheduler().runTaskTimer(plugin, healingItemService::activate, 0, 20);
         Bukkit.getScheduler().runTaskTimer(plugin, grenadeService::explode, 0, 2);
-        Bukkit.getScheduler().runTaskTimer(plugin, gunService::tick, 0, 2);
         Bukkit.getScheduler().runTaskTimer(plugin, microHIDManager::shoot, 0, 2);
     }
 

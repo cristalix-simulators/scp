@@ -12,19 +12,22 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import ru.cristalix.core.CoreApi;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
+import ru.cristalix.core.statistic.PlayerStatisticService;
 
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@RequiredArgsConstructor
 public class LobbyPlayerService implements SessionPlayerService {
 
     private static final double MULTIPLIER = 100;
 
-//    PlayerStatisticService statisticService;
+    private final IPlayerStatisticService statisticService;
+
+    public LobbyPlayerService(IPlayerStatisticService statisticService) {
+        this.statisticService = statisticService;
+    }
 
     public void incrementPlaytime() {
         long millis = TimeUnit.MINUTES.toMillis(1);
@@ -38,8 +41,6 @@ public class LobbyPlayerService implements SessionPlayerService {
         if (value == 0) return;
         var topData = gamePlayer.getTopData();
         topData.merge(key, value, Long::sum);
-
-        var statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
         statisticService.addStatistic(gamePlayer.getId(), key.name(), value)
                 .exceptionally(error -> {
                     log.error("Failed to add statistic '{}' for player '{}'", key, gamePlayer.getId(), error);

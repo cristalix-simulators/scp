@@ -741,5 +741,53 @@
         "millisecond": "%sмс"
       }
     }
+  },
+  "time": {
+    "unit": {
+      "nanosecond": "наносекунда",
+      "nanoseconds": "наносекунды",
+      "nanosecond_plural": "наносекунд",
+      "nanosecond_short": "нс",
+
+      "millisecond": "милисекунда",
+      "milliseconds": "милисекунды",
+      "millisecond_plural": "милисекунд",
+      "millisecond_short": "мс",
+
+      "tick": "тик",
+      "ticks": "тика",
+      "tick_plural": "тиков",
+      "tick_short": "т",
+
+      "second": "секунда",
+      "seconds": "секунды",
+      "second_plural": "секунд",
+      "second_short": "с",
+
+      "minute": "минута",
+      "minutes": "минуты",
+      "minute_plural": "минут",
+      "minute_short": "м",
+
+      "hour": "час",
+      "hours": "часа",
+      "hour_plural": "часов",
+      "hour_short": "ч",
+
+      "day": "день",
+      "days": "дня",
+      "day_plural": "дней",
+      "day_short": "д",
+
+      "month": "месяц",
+      "months": "месяца",
+      "month_plural": "месяцев",
+      "month_short": "мес",
+
+      "year": "год",
+      "years": "года",
+      "year_plural": "лет",
+      "year_short": "г"
+    }
   }
 }

@@ -9,6 +9,8 @@ import gg.cristalix.wada.component.menu.top.data.player.PlayerDataTop;
 import gg.cristalix.wada.component.menu.top.data.player.PlayerStatisticData;
 import gg.cristalix.wada.component.menu.top.event.GlobalTopRequestEvent;
 import gg.cristalix.wada.component.menu.top.event.PlayerStatsRequestEvent;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
@@ -32,6 +34,8 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -44,6 +48,8 @@ public class TopMenuDataProvider implements TopDataProvider {
     private static final Pattern DATE = Pattern.compile("\\$date\\((.*?)\\)");
 
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
+
+    private static final long TOP_CACHE_MINUTES = 5;
 
     private static final long MINUTE = 60_000;
     private static final long HOUR = 60 * MINUTE;
@@ -63,6 +69,11 @@ public class TopMenuDataProvider implements TopDataProvider {
     private final IPlayerDataService playerDataService;
     private final IPermissionService permissionService;
 
+    private final Cache<String, CompletableFuture<Collection<IDocument>>> topDocumentsCache =
+            CacheBuilder.newBuilder()
+                    .expireAfterWrite(TOP_CACHE_MINUTES, TimeUnit.MINUTES)
+                    .build();
+
     @Override
     public void loadTopData(GlobalTopRequestEvent event, TopMenuRequest request) {
         TopMenuSettingsProperties settings = request.getSettings();
@@ -72,12 +83,22 @@ public class TopMenuDataProvider implements TopDataProvider {
             return;
         }
 
-        findTopDocuments(settings.getCollectionName(), path, settings.getLimit())
-                .whenComplete((documents, error) -> {
-                    if (error != null) {
-                        log.error("Failed to load top documents", error);
-                        return;
-                    }
+        String cacheKey = topCacheKey(settings.getCollectionName(), path, settings.getLimit());
+        CompletableFuture<Collection<IDocument>> future;
+        try {
+            future = topDocumentsCache.get(cacheKey,
+                    () -> findTopDocuments(settings.getCollectionName(), path, settings.getLimit()));
+        } catch (ExecutionException e) {
+            log.error("Failed to load top documents", e);
+            return;
+        }
+
+        future.whenComplete((documents, error) -> {
+            if (error != null) {
+                topDocumentsCache.invalidate(cacheKey);
+                log.error("Failed to load top documents", error);
+                return;
+            }
 
                     Map<UUID, IDocument> documentMap = filterDocuments(documents, settings.getHiddenPlayers());
                     permissionService.getPermissionContextList(new ArrayList<>(documentMap.keySet()))
@@ -129,6 +150,10 @@ public class TopMenuDataProvider implements TopDataProvider {
                                 MinecraftServer.SERVER.postToMainThread(() -> request.getTopMenu().sendStatsData(playerData, player));
                             });
                 });
+    }
+
+    private String topCacheKey(String collectionName, String path, int limit) {
+        return collectionName + "|" + path + "|" + limit;
     }
 
     private CompletableFuture<Collection<IDocument>> findTopDocuments(String collectionName,

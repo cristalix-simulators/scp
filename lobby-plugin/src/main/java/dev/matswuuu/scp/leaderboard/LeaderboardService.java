@@ -29,11 +29,10 @@ public class LeaderboardService {
     private final IPlayerStatisticService statisticService;
 
     public LeaderboardService(IPermissionService permissionService,
-                              IPlayerDataService playerDataService,
+                              IPlayerStatisticService statisticService,
                               ConfigSupplier<LeaderboardConfig> leaderboardConfig) {
         this.permissionService = permissionService;
-        this.statisticService = new MongoPlayerStatisticService(playerDataService);
-        CoreApi.get().registerService(IPlayerStatisticService.class, statisticService);
+        this.statisticService = statisticService;
 
         addLeaderboards(leaderboardConfig.get());
         leaderboardConfig.onReload(this::removeLeaderboards, this::addLeaderboards);
@@ -70,6 +69,9 @@ public class LeaderboardService {
         String criterion = leaderboard.getCriterion();
         LeaderboardFormat format = leaderboard.getFormat();
         Number value = document.get(criterion, Number.class);
+        if (value == null) {
+            value = 0;
+        }
         return new String[]{
                 context.toDisplayName(),
                 format.format(value)

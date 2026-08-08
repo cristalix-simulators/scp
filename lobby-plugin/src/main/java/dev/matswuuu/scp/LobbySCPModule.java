@@ -100,6 +100,7 @@ import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.realm.RealmId;
 import ru.cristalix.core.statistic.IPlayerStatisticService;
+import ru.cristalix.core.statistic.MongoPlayerStatisticService;
 import ru.cristalix.core.tab.ITabService;
 import ru.cristalix.core.transfer.ITransferService;
 import ru.cristalix.core.transfer.TransferService;
@@ -156,6 +157,10 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.couponsService = new CouponsService(socketClient);
         coreApi.registerService(ICouponsService.class, couponsService);
 
+        IPlayerDataService playerDataService = coreApi.getService(IPlayerDataService.class);
+        IPlayerStatisticService statisticService = new MongoPlayerStatisticService(playerDataService);
+        coreApi.registerService(IPlayerStatisticService.class, statisticService);
+
         this.donateService = new DonateService(invoiceService, couponsService, configModule.getDonateConfig());
     }
 
@@ -188,11 +193,11 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         coreApi.registerService(IMultiArenaService.class, multiArenaService);
         LobbyService lobbyService = new LobbyService();
         coreApi.registerService(ILobbyService.class, lobbyService);
+        IPlayerStatisticService statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
 
-        this.leaderboardService = new LeaderboardService(permissionService, playerDataService, configModule.getLeaderboardConfig());
+        this.leaderboardService = new LeaderboardService(permissionService, statisticService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);
 
-        IPlayerStatisticService statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
         this.seasonService = new SeasonService(configModule.getSeasonConfig(), statisticService);
         this.pendingStatistics = new PendingStatistics(playerDataService, statisticService);
         new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics);
@@ -279,7 +284,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 7,
                 items.get(7).getItemStack(),
                 _ -> true,
-                player -> donateMenu.open(player)
+                donateMenu::open
         );
         lobbyService.setItem(
                 8,
@@ -294,7 +299,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     @Override
     protected SessionPlayerService getPlayerService() {
-        return new LobbyPlayerService();
+        return new LobbyPlayerService(CoreApi.get().getService(IPlayerStatisticService.class));
     }
 
     @Override

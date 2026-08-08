@@ -6,15 +6,14 @@ import dev.matswuuu.scp.item.event.item.weapon.PlayerShootEvent;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.damage.DamageService;
-import dev.matswuuu.scp.item.data.weapon.gun.ShotBullet;
 import dev.matswuuu.scp.item.event.item.weapon.PlayerShootEntityEvent;
-import dev.matswuuu.scp.player.SessionPlayerService;
 import dev.matswuuu.scp.util.*;
 import gg.cristalix.wada.transfer.ModTransfer;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.AxisAlignedBB;
 import net.minecraft.server.v1_12_R1.Entity;
 import net.minecraft.server.v1_12_R1.Vec3D;
 import org.bukkit.*;
@@ -23,12 +22,10 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.util.Vector;
 
-import java.util.Collection;
 import java.util.EnumSet;
-import java.util.NoSuchElementException;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -42,8 +39,6 @@ public class GunService {
             PlayerState.GUN_RECHARGING
     );
 
-    Collection<ShotBullet> shotBullets = ConcurrentHashMap.newKeySet();
-    SessionPlayerService playerService;
     Plugin plugin;
     DamageService damageService;
 
@@ -55,50 +50,108 @@ public class GunService {
         return (!blockType.isSolid() && id < 3_000) || Constant.BULLET_IGNORE.contains(id);
     }
 
-    public void tick() {
+    private void processShot(SCPPlayer gamePlayer, ItemStack gun,
+                             Vector direction, Location startLocation) {
         try {
-            for (var bullet : shotBullets) {
-                try {
-                    var shooter = bullet.getShooter();
-                    var gun = bullet.getGun();
-                    var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
-                    var maxDistance = Math.pow(NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE), 2);
-                    var direction = bullet.getDirection();
-                    var stepSize = direction.length() / 10;
-                    if (stepSize <= 0) continue;
+            var shooter = gamePlayer.getId();
+            var radius = NBTUtils.getDouble(gun, SCPNBT.GUN_BULLET_RADIUS);
+            var maxDist = NBTUtils.getDouble(gun, SCPNBT.MAX_DISTANCE);
+            var stepSize = direction.length() / 10;
+            if (stepSize <= 0) return;
+            var dir = direction.clone().normalize();
 
-                    var startLocation = bullet.getLocation();
-                    var location = startLocation.clone();
+            var world = startLocation.getWorld();
+            var candidates = world.getNearbyEntities(startLocation, maxDist, maxDist, maxDist);
+            var blockDist = blockStopDistance(world, startLocation, dir, maxDist);
 
-                    while (canPass(location) &&
-                            startLocation.distanceSquared(location) < maxDistance) {
-                        location.add(direction.clone().normalize().multiply(stepSize));
+            var location = startLocation.clone();
+            var travelled = 0.0;
+            while (travelled < blockDist) {
+                location.add(dir.clone().multiply(stepSize));
+                travelled += stepSize;
 
-                        try {
-                            var target = location.getNearbyEntitiesByType(LivingEntity.class, radius).stream()
-                                    .filter(p -> !p.getUniqueId().equals(shooter))
-                                    .filter(p -> hasLineOfSight(((CraftLivingEntity) p).getHandle(), location))
-                                    .findFirst()
-                                    .orElse(null);
-                            if (target != null) {
-                                var gamePlayer = playerService.getSessionPlayer(shooter);
-                                if (gamePlayer == null) break;
+                for (var entity : candidates) {
+                    if (!(entity instanceof LivingEntity) || entity.getUniqueId().equals(shooter)) continue;
 
-                                var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
-                                event.callEvent();
-                                damageService.damage(target, gamePlayer, event.getDamage());
-                                break;
-                            }
-                        } catch (NoSuchElementException ignored) {
-                        }
-                    }
-                } catch (Exception e) {
-                    log.error("Failed to process shot bullet", e);
+                    var handle = ((CraftLivingEntity) entity).getHandle();
+                    var box = handle.getBoundingBox().grow(radius, radius, radius);
+                    if (!containsPoint(box, location)) continue;
+                    if (!hasLineOfSight(handle, location)) continue;
+
+                    var target = (LivingEntity) entity;
+                    var event = new PlayerShootEntityEvent(gamePlayer, target, gun);
+                    event.callEvent();
+                    damageService.damage(target, gamePlayer, event.getDamage());
+                    return;
                 }
             }
-        } finally {
-            shotBullets.clear();
+        } catch (Exception e) {
+            log.error("Failed to process shot bullet", e);
         }
+    }
+
+    private boolean containsPoint(AxisAlignedBB box, Location location) {
+        var x = location.getX();
+        var y = location.getY();
+        var z = location.getZ();
+        return x >= box.getMinX() && x <= box.getMaxX()
+                && y >= box.getMinY() && y <= box.getMaxY()
+                && z >= box.getMinZ() && z <= box.getMaxZ();
+    }
+
+    private double blockStopDistance(World world, Location startLocation, Vector dir, double maxDist) {
+        if (!canPass(startLocation)) return 0;
+
+        var x = Math.floor(startLocation.getX());
+        var y = Math.floor(startLocation.getY());
+        var z = Math.floor(startLocation.getZ());
+
+        var stepX = (int) Math.signum(dir.getX());
+        var stepY = (int) Math.signum(dir.getY());
+        var stepZ = (int) Math.signum(dir.getZ());
+
+        var tDeltaX = stepX != 0 ? Math.abs(1 / dir.getX()) : Double.POSITIVE_INFINITY;
+        var tDeltaY = stepY != 0 ? Math.abs(1 / dir.getY()) : Double.POSITIVE_INFINITY;
+        var tDeltaZ = stepZ != 0 ? Math.abs(1 / dir.getZ()) : Double.POSITIVE_INFINITY;
+
+        var tMaxX = stepX > 0 ? (x + 1 - startLocation.getX()) * tDeltaX
+                : stepX < 0 ? (startLocation.getX() - x) * tDeltaX
+                : Double.POSITIVE_INFINITY;
+        var tMaxY = stepY > 0 ? (y + 1 - startLocation.getY()) * tDeltaY
+                : stepY < 0 ? (startLocation.getY() - y) * tDeltaY
+                : Double.POSITIVE_INFINITY;
+        var tMaxZ = stepZ > 0 ? (z + 1 - startLocation.getZ()) * tDeltaZ
+                : stepZ < 0 ? (startLocation.getZ() - z) * tDeltaZ
+                : Double.POSITIVE_INFINITY;
+
+        var t = 0.0;
+        while (t <= maxDist) {
+            if (tMaxX < tMaxY) {
+                if (tMaxX < tMaxZ) {
+                    t = tMaxX;
+                    tMaxX += tDeltaX;
+                    x += stepX;
+                } else {
+                    t = tMaxZ;
+                    tMaxZ += tDeltaZ;
+                    z += stepZ;
+                }
+            } else {
+                if (tMaxY < tMaxZ) {
+                    t = tMaxY;
+                    tMaxY += tDeltaY;
+                    y += stepY;
+                } else {
+                    t = tMaxZ;
+                    tMaxZ += tDeltaZ;
+                    z += stepZ;
+                }
+            }
+
+            if (t > maxDist) return maxDist;
+            if (!canPass(new Location(world, x, y, z))) return t;
+        }
+        return maxDist;
     }
 
     private boolean hasLineOfSight(Entity entity, Location location) {
@@ -126,10 +179,6 @@ public class GunService {
         var location = player.getLocation().clone().add(0, 1.25, 0);
         var direction = player.getEyeLocation().getDirection().multiply(3);
 
-        var clone = ItemUtil.clone(gun, itemStack -> itemStack.setAmount(1));
-        var bullet = new ShotBullet(gamePlayer.getId(), clone, direction, location);
-        shotBullets.add(bullet);
-
         var stateMap = gamePlayer.getStateMap();
         stateMap.put(PlayerState.SHOT_RECENTLY, System.currentTimeMillis() + 3_000);
 
@@ -139,6 +188,8 @@ public class GunService {
                 .writeInt(player.getEntityId())
                 .writeDouble(maxDistance)
                 .send(SCPChannel.GUN_SHOOT, player.getWorld().getPlayers());
+
+        processShot(gamePlayer, gun, direction, location);
     }
 
     public void shoot(SCPPlayer scpPlayer, ItemStack gun) {
