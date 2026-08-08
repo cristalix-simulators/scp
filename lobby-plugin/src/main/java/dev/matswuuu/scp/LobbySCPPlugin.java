@@ -19,9 +19,9 @@ public class LobbySCPPlugin extends SCPPlugin {
         ObjectMapper objectMapper = objectMapperModule.buildMapper();
 
         LobbyConfigModule configModule = registerModule(new LobbyConfigModule(objectMapper));
-        registerModule(new MongoModule(this, objectMapper, configModule.getMongoConfig()));
+        MongoModule mongoModule = registerModule(new MongoModule(this, objectMapper, configModule.getMongoConfig()));
         registerModule(new WadaModule(this));
-        registerModule(new LobbySCPModule(this, objectMapper, configModule));
+        registerModule(new LobbySCPModule(this, objectMapper, configModule, mongoModule));
 
         Bukkit.setDefaultGameMode(GameMode.ADVENTURE);
         WorldUtil.disableWorld("world");

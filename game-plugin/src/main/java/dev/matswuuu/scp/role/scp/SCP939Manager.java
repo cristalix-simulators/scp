@@ -22,6 +22,7 @@ import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -30,7 +31,6 @@ public class SCP939Manager implements PlayerGameLifecycle {
     private static final String SCP_939 = "scp-939";
     private static final int GLOW_DISTANCE = 2;
 
-    Set<UUID> players = new HashSet<>();
     Map<UUID, Role> killedRoles = new HashMap<>();
     Plugin plugin;
     GameChatService chatService;
@@ -52,9 +52,11 @@ public class SCP939Manager implements PlayerGameLifecycle {
         });
     }
 
-    public void glow() {
-        for (var playerId : players) {
-            var scp = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
+    public void glow(Set<UUID> uuids) {
+        for (var playerId : uuids) {
+            var bukkitPlayer = Bukkit.getPlayer(playerId);
+            if (bukkitPlayer == null) continue;
+            var scp = bukkitPlayer.<SCPSessionPlayer>getBungeePlayer();
             var scpPlayer = scp.getPlayer();
             var scpLocation = scpPlayer.getPlayer().getLocation();
 
@@ -86,33 +88,22 @@ public class SCP939Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        context.every(10, _ -> glow());
         context.subscribe(PlayerMultiChatEvent.class, this::onPlayerMultiChat);
         context.subscribe(PlayerDeathEvent.class, this::onPlayerDeath);
     }
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var playerRole = scpPlayer.getRole().getName();
-            if (playerRole.equals(SCP_939)) {
-                players.add(scpPlayer.getId());
-            }
-        }
-    }
-
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var playerId : arena.getPlayersIds()) {
-            players.remove(playerId);
-        }
+        var uuids = arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_939))
+                .map(SCPSessionPlayer::getId)
+                .collect(Collectors.toSet());
+        arena.getContext().every(10, _ -> glow(uuids));
     }
 
     @Override
     public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
-        var playerId = player.getId();
-        players.remove(playerId);
-        killedRoles.remove(playerId);
+        killedRoles.remove(player.getId());
     }
 
     private void onPlayerDeath(PlayerDeathEvent event) {
@@ -124,14 +115,14 @@ public class SCP939Manager implements PlayerGameLifecycle {
         var scpKiller = killer.<SCPSessionPlayer>getBungeePlayer();
 
         var killerId = scpKiller.getId();
-        if (players.contains(killerId)) {
+        if (scpKiller.getRole().getName().equals(SCP_939)) {
             killedRoles.put(killerId, scpPlayer.getRole());
         }
     }
 
     private void onPlayerMultiChat(PlayerMultiChatEvent event) {
         var player = event.getPlayer();
-        if (!players.contains(player.getUniqueId())) return;
+        if (!player.<SCPSessionPlayer>getBungeePlayer().getRole().getName().equals(SCP_939)) return;
 
         var chatData = event.getChatData();
         var chatType = ChatType.valueOf(chatData.getTag());

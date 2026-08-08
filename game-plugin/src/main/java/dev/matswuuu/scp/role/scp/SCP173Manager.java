@@ -18,9 +18,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import ru.cristalix.core.event.EventContext;
 
 import java.time.Duration;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -33,12 +33,13 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
     private static final double DAMAGE_RADIUS = 0.2;
 
-    Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
 
-    public void blink() {
-        for (var playerId : players.keySet()) {
-            var scpPlayer = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
+    public void blink(Set<UUID> uuids) {
+        for (var playerId : uuids) {
+            var player = Bukkit.getPlayer(playerId);
+            if (player == null) continue;
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
             var scpLocation = scpPlayer.getPlayer().getLocation();
@@ -58,9 +59,11 @@ public class SCP173Manager implements PlayerGameLifecycle {
         }
     }
 
-    public void damage() {
-        for (var playerId : players.keySet()) {
-            var scpPlayer = Bukkit.getPlayer(playerId).<SCPSessionPlayer>getBungeePlayer();
+    public void damage(Set<UUID> uuids) {
+        for (var playerId : uuids) {
+            var player = Bukkit.getPlayer(playerId);
+            if (player == null) continue;
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
             var damage = scpPlayer.getRole().getDamage();
@@ -73,13 +76,14 @@ public class SCP173Manager implements PlayerGameLifecycle {
         }
     }
 
-    public void updateWalkSpeed() {
-        for (var e : players.entrySet()) {
-            var scpPlayer = Bukkit.getPlayer(e.getKey()).<SCPSessionPlayer>getBungeePlayer();
+    public void updateWalkSpeed(Set<UUID> uuids) {
+        for (var playerId : uuids) {
+            var player = Bukkit.getPlayer(playerId);
+            if (player == null) continue;
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
-            var player = scpPlayer.getPlayer();
-            var arena = e.getValue();
+            var arena = scpPlayer.getArena();
             var seen = GameUtil.getPlayersInCone(arena, player, BLINK_RADIUS).stream()
                     .filter(GameUtil::isHumanOr343)
                     .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
@@ -90,32 +94,18 @@ public class SCP173Manager implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        context.every(BLINK_PERIOD, _ -> blink());
-        context.every(10, _ -> damage());
-        context.every(10, _ -> updateWalkSpeed());
         context.subscribe(EntityDamageByEntityEvent.class, this::onEntityDamageByEntity);
     }
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var playerRole = scpPlayer.getRole().getName();
-            if (playerRole.equals(SCP_173)) {
-                players.put(scpPlayer.getId(), arena);
-            }
-        }
-    }
-
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var playerId : arena.getPlayersIds()) {
-            players.remove(playerId);
-        }
-    }
-
-    @Override
-    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
-        players.remove(player.getId());
+        var uuids = arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_173))
+                .map(SCPSessionPlayer::getId)
+                .collect(Collectors.toSet());
+        arena.getContext().every(BLINK_PERIOD, _ -> blink(uuids));
+        arena.getContext().every(10, _ -> damage(uuids));
+        arena.getContext().every(10, _ -> updateWalkSpeed(uuids));
     }
 
     private void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
@@ -132,7 +122,9 @@ public class SCP173Manager implements PlayerGameLifecycle {
             return;
         }
 
-        var arena = players.get(damager.getId());
+        var arena = damager.getArena();
+        if (arena == null) return;
+
         var seen = GameUtil.getPlayersInCone(arena, damagerPlayer, BLINK_RADIUS).stream()
                 .filter(GameUtil::isHumanOr343)
                 .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));

@@ -11,6 +11,7 @@ services:
       PROFILE: prod
       SCP_NAMESPACE: scp-prod
       MONGO_PLAYER_COLLECTION: players-prod_data2
+      MONGO_MATCH_COLLECTION: matches-prod
       CONFIG_GIT_URL: https://git.c7x.dev/scp/configs.git
       CONFIG_GIT_BRANCH: prod
       JVM_OPTS: >

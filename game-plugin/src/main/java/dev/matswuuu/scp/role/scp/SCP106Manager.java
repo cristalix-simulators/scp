@@ -48,7 +48,6 @@ public class SCP106Manager implements GameLifecycle {
     private static final int DAMAGE = 5;
     private static final double ESCAPE_PLACES = 0.375;
 
-    Map<UUID, GameSCPArena> players = new HashMap<>();
     Multimap<SCPSessionPlayer, SCPSessionPlayer> playersInDimension = HashMultimap.create();
     DamageService damageService;
     Plugin plugin;
@@ -67,7 +66,6 @@ public class SCP106Manager implements GameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        context.every(20, _ -> damage());
         context.subscribe(EntityDamageByEntityEvent.class, EventPriority.LOWEST, this::onEntityDamageByEntity);
         context.subscribe(PlayerDeathEvent.class, EventPriority.LOWEST, this::onPlayerDeath);
         context.subscribe(PlayerTeleportEvent.class, this::onPlayerTeleport);
@@ -88,7 +86,7 @@ public class SCP106Manager implements GameLifecycle {
 
             damageService.damage(player, null, DAMAGE, false);
 
-            var arena = players.get(e.getKey().getId());
+            var arena = e.getKey().getArena();
             var structure = getDimensionStructure(arena);
             if (structure == null) return false;
 
@@ -104,7 +102,7 @@ public class SCP106Manager implements GameLifecycle {
             var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
             var scp106 = e.getKey();
-            var scp106Arena = players.get(scp106.getId());
+            var scp106Arena = scp106.getArena();
             scp106Arena.getContext().after(_ -> {
                 GameUtil.showPlayers(plugin, scp106Arena, player);
 
@@ -121,21 +119,19 @@ public class SCP106Manager implements GameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var playerRole = scpPlayer.getRole().getName();
-            if (!playerRole.equals(SCP_106)) continue;
-
-            var player = scpPlayer.getPlayer();
-            player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(1);
-            PlayerUtil.getEntity(player).checkMove = false;
-            players.put(scpPlayer.getId(), arena);
-        }
+        arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_106))
+                .forEach(scpPlayer -> {
+                    var player = scpPlayer.getPlayer();
+                    player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(1);
+                    PlayerUtil.getEntity(player).checkMove = false;
+                });
+        arena.getContext().every(20, _ -> damage());
     }
 
     @Override
     public void stop(GameSCPArena arena) {
         for (var scpPlayer : arena.getSCPPlayers()) {
-            players.remove(scpPlayer.getId());
             playersInDimension.removeAll(scpPlayer);
         }
     }
@@ -143,7 +139,7 @@ public class SCP106Manager implements GameLifecycle {
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
         playersInDimension.put(scp106, scpPlayer);
 
-        var arena = players.get(scp106.getId());
+        var arena = scp106.getArena();
         var player = scpPlayer.getPlayer();
 
         var playerLocation = player.getLocation();
@@ -169,13 +165,13 @@ public class SCP106Manager implements GameLifecycle {
 
         var player = scpPlayer.getPlayer();
         var lastZone = NBTUtils.getString(player, LAST_ZONE_KEY);
-        var arena = players.get(scp106.getId());
+        var arena = scp106.getArena();
         var structure = getDimensionStructure(arena);
         if (structure == null) return;
 
         var locations = structure.getEscapeLocations(lastZone);
         if (locations.isEmpty()) {
-            plugin.getLogger().warning("No escape locations for zone " + lastZone);
+            log.warn("No escape locations for zone {}", lastZone);
             return;
         }
         var location = CollectionRandomUtils.getRandomElement(locations);
@@ -190,7 +186,9 @@ public class SCP106Manager implements GameLifecycle {
 
     private void onPacketBlockChange(PacketEvent<PacketPlayOutBlockChange> event) {
         var player = event.getPlayer();
-        if (!players.containsKey(player.getUniqueId())) return;
+        var bungeePlayer = player.getBungeePlayer();
+        if (!(bungeePlayer instanceof SCPSessionPlayer scpPlayer)) return;
+        if (!scpPlayer.getRole().getName().equals(SCP_106)) return;
 
         var packet = event.getPacket();
         var blockPosition = BlockPosition.fromLong(packet.positionKey);
@@ -203,7 +201,8 @@ public class SCP106Manager implements GameLifecycle {
 
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player damagerPlayer)) return;
-        if (!players.containsKey(damagerPlayer.getUniqueId())) return;
+        var damager = damagerPlayer.<SCPSessionPlayer>getBungeePlayer();
+        if (!damager.getRole().getName().equals(SCP_106)) return;
 
         if (!(event.getEntity() instanceof Player targetPlayer)) return;
         if (NBTUtils.hasKey(targetPlayer, LAST_ZONE_KEY)) return; // Prevent StackOverflowException
@@ -211,7 +210,6 @@ public class SCP106Manager implements GameLifecycle {
         var target = targetPlayer.<SCPSessionPlayer>getBungeePlayer();
         if (!GameUtil.isHuman(target)) return;
 
-        var damager = damagerPlayer.<SCPSessionPlayer>getBungeePlayer();
         var id = "attack";
         if (CooldownUtils.hasCooldown(damager.getPlayer().getName(), id)) {
             event.setCancelled(true);
@@ -243,7 +241,7 @@ public class SCP106Manager implements GameLifecycle {
     private void removePlayer(SCPSessionPlayer scpPlayer) {
         playersInDimension.entries().removeIf(e -> {
             if (!(e.getValue().getPlayer().equals(scpPlayer))) return false;
-            var arena = players.get(e.getKey().getId());
+            var arena = e.getKey().getArena();
 
             var player = scpPlayer.getPlayer();
             GameUtil.showPlayers(plugin, arena, player);
@@ -275,7 +273,7 @@ public class SCP106Manager implements GameLifecycle {
                 .orElse(null);
         if (entry == null) return;
 
-        var arena = players.get(entry.getKey().getId());
+        var arena = entry.getKey().getArena();
         var structure = getDimensionStructure(arena);
         if (structure == null) return;
 
@@ -303,7 +301,7 @@ public class SCP106Manager implements GameLifecycle {
         return gameMap.getStructures(SCP106DimensionStructure.class).stream()
                 .findFirst()
                 .orElseGet(() -> {
-                    plugin.getLogger().warning("SCP-106 dimension structure is missing on map " + gameMap.getData().getPath());
+                    log.warn("SCP-106 dimension structure is missing on map {}", gameMap.getData().getPath());
                     return null;
                 });
     }

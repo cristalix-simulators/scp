@@ -7,6 +7,7 @@ import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.admin.AdminService;
 import dev.matswuuu.scp.config.LobbyConfigModule;
 import dev.matswuuu.scp.cosmetics.CosmeticsMenu;
+import dev.matswuuu.scp.database.MongoModule;
 import dev.matswuuu.scp.donate.DonateService;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.leaderboard.LeaderboardService;
@@ -45,6 +46,7 @@ import dev.matswuuu.scp.target.TargetEntityService;
 import dev.matswuuu.scp.target.listener.TargetEventListener;
 import dev.matswuuu.scp.map.SCPMapService;
 import dev.matswuuu.scp.map.SpeedZoneService;
+import dev.matswuuu.scp.match.MatchService;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.player.SessionPlayerService;
 import dev.matswuuu.scp.role.RoleService;
@@ -113,10 +115,14 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     private CosmeticsMenu cosmeticsMenu;
 
+    private final MongoModule mongoModule;
+
     public LobbySCPModule(Plugin plugin,
                           ObjectMapper objectMapper,
-                          LobbyConfigModule configModule) {
+                          LobbyConfigModule configModule,
+                          MongoModule mongoModule) {
         super(plugin, objectMapper, configModule);
+        this.mongoModule = mongoModule;
     }
 
     @Override
@@ -154,6 +160,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         coreApi.registerService(IMultiArenaService.class, multiArenaService);
         LobbyService lobbyService = new LobbyService();
         coreApi.registerService(ILobbyService.class, lobbyService);
+
+        new MatchService(socketClient, mongoModule, objectMapper);
 
         this.leaderboardService = new LeaderboardService(permissionService, playerDataService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);

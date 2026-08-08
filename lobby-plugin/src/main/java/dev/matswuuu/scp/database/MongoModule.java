@@ -49,6 +49,10 @@ public class MongoModule implements AppModule {
         return c7xDatabase;
     }
 
+    public String getMatchCollection() {
+        return mongoConfig.get().getMatchCollection();
+    }
+
     public com.mongodb.reactivestreams.client.MongoDatabase getDatabase() {
         return getC7xDatabase().getDatabase();
     }

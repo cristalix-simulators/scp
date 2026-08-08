@@ -13,6 +13,7 @@ services:
       CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/simulators/configs.git
       CONFIG_GIT_BRANCH: dev
       MONGO_PLAYER_COLLECTION: alien-players-dev
+      MONGO_MATCH_COLLECTION: matches-dev
       PROFILE: dev
       DISABLE_AUTO_HELPER: true
       JVM_OPTS: >

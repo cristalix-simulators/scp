@@ -22,6 +22,7 @@ import ru.cristalix.core.event.EventContext;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -102,12 +103,10 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
     @Override
     public void initialize(GameSCPArena arena) {
-        var uuids = new HashSet<UUID>();
-        for (var scpPlayer : arena.getSCPPlayers()) {
-            if (scpPlayer.getRole().getName().equals(SCP_096)) {
-                uuids.add(scpPlayer.getId());
-            }
-        }
+        var uuids = arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_096))
+                .map(SCPSessionPlayer::getId)
+                .collect(Collectors.toSet());
         arena.getContext().every(10, _ -> checkPlayersInCone(uuids));
     }
 

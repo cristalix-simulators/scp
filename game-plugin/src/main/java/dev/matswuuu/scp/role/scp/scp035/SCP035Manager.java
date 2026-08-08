@@ -21,9 +21,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import gg.cristalix.wada.Wada;
-import ru.cristalix.core.event.EventContext;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -38,7 +38,6 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
     );
     private static final int DAMAGE = 1;
 
-    Map<UUID, GameSCPArena> players = new HashMap<>();
     DamageService damageService;
     ConfigSupplier<MapConfig> mapConfig;
 
@@ -47,14 +46,8 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
         return Integer.MIN_VALUE;
     }
 
-    @Override
-    public void preinitialize(GameSCPArena arena) {
-        EventContext context = arena.getContext();
-        context.every(20, _ -> damage());
-    }
-
-    public void damage() {
-        for (var playerId : players.keySet()) {
+    public void damage(Set<UUID> uuids) {
+        for (var playerId : uuids) {
             var player = Bukkit.getPlayer(playerId);
             if (player == null) continue;
             SCPSessionPlayer scpPlayer = player.getBungeePlayer();
@@ -103,25 +96,12 @@ public class SCP035Manager implements PlayerGameLifecycle, RoleSpawnLocationProv
 
     @Override
     public void initialize(GameSCPArena arena) {
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var playerRole = scpPlayer.getRole().getName();
-            if (playerRole.equals(GameClass.SCP_035)) {
-                players.put(scpPlayer.getId(), arena);
-                showMarkers(arena, scpPlayer);
-            }
-        }
-    }
-
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var playerId : arena.getPlayersIds()) {
-            players.remove(playerId);
-        }
-    }
-
-    @Override
-    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
-        players.remove(player.getId());
+        var scp035 = arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(GameClass.SCP_035))
+                .toList();
+        var uuids = scp035.stream().map(SCPSessionPlayer::getId).collect(Collectors.toSet());
+        scp035.forEach(scpPlayer -> showMarkers(arena, scpPlayer));
+        arena.getContext().every(20, _ -> damage(uuids));
     }
 
     @Override

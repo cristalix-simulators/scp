@@ -22,6 +22,7 @@ import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.item.ItemCooldownService;
 import dev.matswuuu.scp.item.camouflage.CamouflageManager;
 import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionChoosePayload;
+import dev.matswuuu.scp.item.consumable.healing.FirstAidManager;
 import dev.matswuuu.scp.item.scp.SCP207ManagerImpl;
 import dev.matswuuu.scp.item.scp.SCP268ManagerImpl;
 import dev.matswuuu.scp.item.scp.SCP428VManagerImpl;
@@ -99,6 +100,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private ItemCooldownService itemCooldownService;
     private GameMatchService matchService;
     private CorpseService corpseService;
+    private FirstAidManager firstAidManager;
     private MapItemService mapItemService;
     private RebornService rebornService;
     private GameService gameService;
@@ -183,6 +185,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         cosmeticsService.registerHandler(CosmeticsType.TAG, new TagCosmeticsHandler(ITabService.get(), IChatService.get()));
 
         this.corpseService = new CorpseService(IPermissionService.get());
+        this.firstAidManager = new FirstAidManager(corpseService);
         this.mapItemService = new MapItemService(itemService, conditionService);
         this.rebornService = new RebornService(
                 arenaController,
@@ -250,6 +253,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(doorService);
         lifecycleManager.registerLifecycle(elevatorService);
         lifecycleManager.registerLifecycle(corpseService);
+        lifecycleManager.registerLifecycle(firstAidManager);
         lifecycleManager.registerLifecycle(rebornService);
         lifecycleManager.registerLifecycle(timerService);
         lifecycleManager.registerLifecycle(scp914Manager);

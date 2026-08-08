@@ -18,6 +18,8 @@ public class MongoConfig {
     private String database;
     @NotBlank
     private String playerCollection;
+    @NotBlank
+    private String matchCollection = "matches";
     @NotNull
     private Set<String> hosts = Collections.emptySet();
 
