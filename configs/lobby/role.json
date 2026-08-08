@@ -292,6 +292,261 @@
           "scale": 1.8,
           "lookAtPlayerX": false,
           "lookAtPlayerY": false
+        },
+        {
+          "location": "scientist-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "specialist-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "sergeant-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "captain-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "d-class-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "spy-chaos-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "marauder-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "rifleman-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "repressor-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-173-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-939-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-049-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-049-2-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-096-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-106-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-035-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-343-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
         }
       ]
     }
