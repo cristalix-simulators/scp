@@ -186,7 +186,7 @@
           }
         },
         {
-          "location": "scp-049=2",
+          "location": "scp-049-2",
           "customName": "scp.util.press-rmb",
           "shouldLookAtPlayer": false,
           "metadata": {
