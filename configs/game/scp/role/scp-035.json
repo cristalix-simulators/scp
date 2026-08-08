@@ -2,7 +2,7 @@
   "scp": {
     "role": {
       "scp035": {
-        "markerDuration": "2m",
+        "markerDuration": "pt2m",
         "markers": {
           "red": [
             "hard-scp096"
@@ -10,7 +10,18 @@
           "blue": [
             "hard-armory-0"
           ]
-        }
+        },
+        "damage": 1,
+        "vignetteAlpha": 0.86,
+        "vignetteDurationSeconds": 1.2,
+        "markerHideDistance": 6,
+        "updateIntervalTicks": 20,
+        "spawnLocationsRoles": [
+          "scp-049",
+          "scp-096",
+          "scp-106",
+          "scp-939"
+        ]
       }
     }
   }

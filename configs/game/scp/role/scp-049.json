@@ -1,0 +1,10 @@
+{
+  "scp": {
+    "role": {
+      "scp049": {
+        "reviveDuration": "pt5s",
+        "updateIntervalTicks": 10
+      }
+    }
+  }
+}
