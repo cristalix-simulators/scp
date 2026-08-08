@@ -15,6 +15,36 @@
     "board": {
       "boards": [
         {
+          "key": "lb-wins",
+          "location": "lb-wins",
+          "title": "Топ по победам",
+          "columns": [
+            {
+              "name": "Игрок",
+              "size": 35
+            },
+            {
+              "name": "Времени",
+              "size": 35
+            }
+          ]
+        },
+        {
+          "key": "lb-kills",
+          "location": "lb-kills",
+          "title": "Топ по убийствам",
+          "columns": [
+            {
+              "name": "Игрок",
+              "size": 35
+            },
+            {
+              "name": "Времени",
+              "size": 35
+            }
+          ]
+        },
+        {
           "key": "lb-lobby-playtime",
           "location": "total-playtime",
           "title": "Топ по времени в лобби",
@@ -40,7 +70,23 @@
         {
           "hiddenPlayers": "${scp.leaderboard.hiddenPlayers}",
           "statisticPeriod": "ALL",
-          "criterion": "wins",
+          "criterion": "SEASON_WINS",
+          "entriesLimit": 100,
+          "updateInterval": "${scp.leaderboard.updateInterval}",
+          "boardKey": "lb-wins"
+        },
+        {
+          "hiddenPlayers": "${scp.leaderboard.hiddenPlayers}",
+          "statisticPeriod": "ALL",
+          "criterion": "SEASON_KILLS",
+          "entriesLimit": 100,
+          "updateInterval": "${scp.leaderboard.updateInterval}",
+          "boardKey": "lb-kills"
+        },
+        {
+          "hiddenPlayers": "${scp.leaderboard.hiddenPlayers}",
+          "statisticPeriod": "ALL",
+          "criterion": "LOBBY_PLAYTIME",
           "entriesLimit": 100,
           "updateInterval": "${scp.leaderboard.updateInterval}",
           "boardKey": "lb-lobby-playtime"
