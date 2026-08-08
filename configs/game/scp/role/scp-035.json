@@ -4,10 +4,10 @@
       "scp035": {
         "markerDuration": "pt2m",
         "markers": {
-          "red": [
+          "RED": [
             "hard-scp096"
           ],
-          "blue": [
+          "BLUE": [
             "hard-armory-0"
           ]
         },
