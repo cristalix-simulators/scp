@@ -47,6 +47,9 @@ public class AdminService {
                         var availableRoles = roleService.getAvailableRoles(gamePlayer).stream()
                                 .map(Role::getName)
                                 .toList();
+                        var allRoles = roleService.getAllRoles().stream()
+                                .map(Role::getName)
+                                .toList();
                         var possibleRoles = roleService.getSortedRoles(gamePlayer);
 
                         var gameDataList = new ArrayList<RoleData>();
@@ -69,7 +72,7 @@ public class AdminService {
                                 .playerName(context.getUsername())
                                 .displayName(context.toDisplayName())
                                 .roleDataList(gameDataList)
-                                .availableRoles(availableRoles)
+                                .availableRoles(allRoles)
                                 .possibleRoles(possibleRoles)
                                 .chosenRole(gamePlayer.getChosenRole())
                                 .chosenMap(gamePlayer.getChosenMap())

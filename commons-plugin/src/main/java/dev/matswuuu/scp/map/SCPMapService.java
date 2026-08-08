@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.map;
 
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParser;
 import dev.matswuuu.scp.map.annotation.MetadataValue;
 import dev.matswuuu.scp.map.annotation.StructureType;
 import dev.matswuuu.scp.map.scheme.GameScheme;
@@ -20,6 +22,7 @@ import org.apache.commons.lang3.reflect.FieldUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.map.BukkitWorldLoader;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -67,6 +70,7 @@ public class SCPMapService {
 
     public GameScheme getGameScheme(String path) {
         var json = read(path);
+        log.info("Scheme '{}': {}", path, new GsonBuilder().setPrettyPrinting().create().toJson(JsonParser.parseString(json)));
         return load(json, GameScheme.class);
     }
 

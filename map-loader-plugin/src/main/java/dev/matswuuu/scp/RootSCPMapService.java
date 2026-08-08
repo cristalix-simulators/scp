@@ -64,7 +64,6 @@ public class RootSCPMapService extends SCPMapService {
                 var offset = packet.getOffset();
                 var worldName = "arena-" + jsonMap.hashCode();
                 UUID arenaId = packet.getArenaId();
-                String worldPath = packet.getWorldPath();
 
                 boolean exists = Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName));
                 log.info("Existence state for {}: {}", worldName, exists);

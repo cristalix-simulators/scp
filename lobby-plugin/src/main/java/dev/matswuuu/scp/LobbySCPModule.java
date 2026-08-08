@@ -157,10 +157,6 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.couponsService = new CouponsService(socketClient);
         coreApi.registerService(ICouponsService.class, couponsService);
 
-        IPlayerDataService playerDataService = coreApi.getService(IPlayerDataService.class);
-        IPlayerStatisticService statisticService = new MongoPlayerStatisticService(playerDataService);
-        coreApi.registerService(IPlayerStatisticService.class, statisticService);
-
         this.donateService = new DonateService(invoiceService, couponsService, configModule.getDonateConfig());
     }
 
@@ -193,7 +189,9 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         coreApi.registerService(IMultiArenaService.class, multiArenaService);
         LobbyService lobbyService = new LobbyService();
         coreApi.registerService(ILobbyService.class, lobbyService);
-        IPlayerStatisticService statisticService = CoreApi.get().getService(IPlayerStatisticService.class);
+        IPlayerStatisticService statisticService = new MongoPlayerStatisticService(playerDataService);
+
+        CoreApi.get().registerService(IPlayerStatisticService.class, statisticService);
 
         this.leaderboardService = new LeaderboardService(permissionService, statisticService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);

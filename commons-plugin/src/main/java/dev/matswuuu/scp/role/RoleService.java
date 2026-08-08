@@ -7,12 +7,18 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Collection;
+
 public class RoleService {
 
     protected final ConfigSupplier<RoleConfig> roleConfig;
 
     public RoleService(ConfigSupplier<RoleConfig> roleConfig) {
         this.roleConfig = roleConfig;
+    }
+
+    public Collection<Role> getAllRoles() {
+        return roleConfig.get().getRoles();
     }
 
     public Role getRole(String name) {
