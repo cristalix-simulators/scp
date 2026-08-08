@@ -1,0 +1,203 @@
+{
+  "wada": {
+    "addons": {
+      "donateMenu": {
+        "settings": {
+          "title": "Донат-магазин",
+          "currencies": [
+            {
+              "key": "donate",
+              "emoji": "",
+              "tooltip": "Донат-валюта"
+            }
+          ],
+          "categories": [
+            {
+              "name": "Роли",
+              "items": [
+                {
+                  "key": "complex-guard",
+                  "name": "Комплексный охранник",
+                  "description": "Разблокировка роли Комплексный охранник",
+                  "itemStack": {
+                    "material": "IRON_INGOT"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 249
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "key": "scientist",
+                  "name": "Учёный",
+                  "description": "Разблокировка роли Учёный",
+                  "itemStack": {
+                    "material": "GLASS_BOTTLE"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 199
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "key": "scp-096",
+                  "name": "SCP-096",
+                  "description": "Разблокировка роли SCP-096",
+                  "itemStack": {
+                    "material": "BONE"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 399
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Валюта",
+              "items": [
+                {
+                  "key": "coin",
+                  "name": "Монеты",
+                  "description": "Внутриигровая валюта для покупок",
+                  "itemStack": {
+                    "material": "GOLD_INGOT"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 29
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Косметика",
+              "items": [
+                {
+                  "key": "0-tag",
+                  "name": "Тег",
+                  "description": "Косметический тег",
+                  "itemStack": {
+                    "material": "NAME_TAG"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 29
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                },
+                {
+                  "key": "resin_droplet-particle",
+                  "name": "Частицы",
+                  "description": "Косметические частицы",
+                  "itemStack": {
+                    "material": "REDSTONE"
+                  },
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "crystals": {
+                        "1": 89
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  },
+                  "rarityColor": [
+                    255,
+                    255,
+                    255,
+                    255
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
