@@ -45,8 +45,14 @@ public class MapItemMenu extends AbstractMenu {
             itemScroll.addChild(new MapItemElement(mapItem));
         }
 
-        getRootElement()
+        VerticalLayout layout = new VerticalLayout()
+                .setInset(14)
+                .setSpacing(14)
+                .setColor(AbstractMenu.BACKGROUND_COLOR)
                 .addChild(infoContainer, itemScrollWrapper);
+
+        getRootElement()
+                .addChild(layout);
         setHeader(SCPi18n.SCP_GAME_ITEM_TITLE);
     }
 
