@@ -169,9 +169,6 @@
           "location": "scp-049",
           "customName": "scp.util.press-rmb",
           "shouldLookAtPlayer": false,
-          "skin": {
-            "url": "${scp.storage}/textures/skin/scp-049-2.png"
-          },
           "modelResourcePath": "bedrock/scp-049/scp-049.model",
           "modelVersion": "bedrockModel2",
           "hitboxWidth": 1,
@@ -188,9 +185,12 @@
         {
           "location": "scp-049-2",
           "customName": "scp.util.press-rmb",
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-049-2.png"
+          },
           "shouldLookAtPlayer": false,
           "metadata": {
-            "role": "scp-049-2"
+            "role": "scp-049-2-0"
           }
         },
         {
