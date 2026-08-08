@@ -6,9 +6,17 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 
 public enum StatisticsKey {
-    GAMES,
-    WINS,
-    LOSES,
+    TOTAL_GAMES,
+    TOTAL_WINS,
+    TOTAL_LOSES,
+    TOTAL_KILLS,
+    TOTAL_DEATHS,
+
+    SEASON_GAMES,
+    SEASON_WINS,
+    SEASON_LOSES,
+    SEASON_KILLS,
+    SEASON_DEATHS,
 
     // Game
     KILLS,
