@@ -169,6 +169,9 @@
           "location": "scp-049",
           "customName": "scp.util.press-rmb",
           "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-049-2.png"
+          },
           "modelResourcePath": "bedrock/scp-049/scp-049.model",
           "modelVersion": "bedrockModel2",
           "hitboxWidth": 1,
@@ -180,6 +183,14 @@
           },
           "metadata": {
             "role": "scp-049"
+          }
+        },
+        {
+          "location": "scp-049=2",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "metadata": {
+            "role": "scp-049-2"
           }
         },
         {
@@ -239,6 +250,36 @@
       "worldTexts": [
         {
           "location": "private-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "complex-g-info",
+          "text": [
+            "§9Рядовой",
+            "Расходники Фонда.",
+            "Не обладают никакими",
+            "способностями или вещами.",
+            "Текст еще текст и еще текст",
+            "еще и еще, нет еще"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "time-trav-info",
           "text": [
             "§9Рядовой",
             "Расходники Фонда.",
