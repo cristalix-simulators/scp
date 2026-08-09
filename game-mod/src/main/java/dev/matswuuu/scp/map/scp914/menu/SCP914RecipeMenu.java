@@ -21,7 +21,6 @@ import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
-import gg.cristalix.enginex.element.button.AbstractButton;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.carved.CarvedRectangle;
 import gg.cristalix.enginex.element.item.ItemRender;
@@ -34,13 +33,7 @@ import gg.cristalix.enginex.event.input.MouseWheelEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import dev.xdark.clientapi.opengl.GlStateManager;
-import dev.xdark.clientapi.render.BufferBuilder;
-import dev.xdark.clientapi.render.DefaultVertexFormats;
-import dev.xdark.clientapi.render.Tessellator;
-import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.render.util.GLUtils;
-import org.lwjgl.opengl.GL11;
 
 import java.util.*;
 
@@ -62,6 +55,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
 
     private static final Color LINE_COLOR_UPGRADE = new Color(0xFF49DF74);
     private static final Color LINE_COLOR_DOWNGRADE = new Color(0xFFE73D4B);
+    private static final double LINE_THICKNESS = 2;
 
     final SCP914RecipeMenuPayload payload;
 
@@ -77,7 +71,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private V3 dragStart = new V3(0, 0, 0);
     private V3 dragOffset = new V3(0, 0, 0);
     private boolean dragging;
-    private double lineOffset = 1;
 
     public SCP914RecipeMenu(SCP914RecipeMenuPayload payload) {
         this.payload = payload;
@@ -123,7 +116,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 selectedTab = tab;
                 selectedTab.setActiveInstant(false);
                 Animation.stop(selectedTab);
-                selectedTab.setOutlineColor(Palette.BLUE_LIGHT);
+                selectedTab.setOutlineColor(Palette.BLUE);
                 selectTab(index);
             });
             tabBar.addChild(tab);
@@ -155,14 +148,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
             } else {
                 dragging = false;
             }
-
-            lineOffset -= 0.02 * Enginex.getPartialTicks();
-            if (lineOffset <= 0) lineOffset++;
-            for (int i = 0; i < treeContainer.getChildCount(); i++) {
-                if (treeContainer.getChild(i) instanceof RecipeNode) {
-                    ((RecipeNode) treeContainer.getChild(i)).renderParentLines(lineOffset);
-                }
-            }
         });
 
         treeContainer.registerEvent(MouseWheelEvent.class, event -> {
@@ -192,14 +177,12 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 .addChild(previewRender);
 
         itemNameText = new Text()
+                .setScale(1.16)
                 .setFont(Font.MINECRAFT_FIVE)
                 .setOriginAndAlign(Relative.CENTER);
         Container nameContainer = new Container()
                 .setSize(new V3(312, 16))
                 .addChild(itemNameText);
-
-        VerticalLayout nameBlock = new VerticalLayout()
-                .addChild(separator.clone(), nameContainer, separator.clone());
 
         statsLayout = new VerticalLayout()
                 .setSpacing(14);
@@ -207,7 +190,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         VerticalLayout innerLayout = new VerticalLayout()
                 .setSpacing(14)
                 .setInset(14)
-                .addChild(itemContainer, nameBlock, statsLayout);
+                .addChild(itemContainer, separator.clone(), nameContainer, separator.clone(), statsLayout);
 
         detailsPanel = new CarvedRectangle()
                 .setCarveCorners(false, true, true, false)
@@ -244,6 +227,37 @@ public class SCP914RecipeMenu extends AbstractMenu {
             entryMap.put(getTemplateName(entry.getInputItem()), entry);
         }
 
+        double half = NODE_SIZE.getX() / 2.0;
+
+        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
+            V3 parentPos = positions.get(e.getKey());
+            if (parentPos == null) continue;
+            for (Edge edge : e.getValue()) {
+                V3 childPos = positions.get(edge.name);
+                if (childPos == null) continue;
+
+                double ccX = childPos.getX() + half;
+                double ccY = childPos.getY() + half;
+                double pcX = parentPos.getX() + half;
+                double pcY = parentPos.getY() + half;
+                double dx = pcX - ccX;
+                double dy = pcY - ccY;
+                double dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 2) continue;
+                double angle = Math.toDegrees(Math.atan2(dy, dx));
+
+                Color lineColor = edge.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
+                Rectangle line = new Rectangle()
+                        .setSize(new V3(dist, LINE_THICKNESS))
+                        .setOrigin(new V3(0, 0.5))
+                        .setPos(new V3(ccX, ccY))
+                        .setRotation(new V3(0, 0, angle))
+                        .setColor(lineColor.alpha(0.9))
+                        .setInteractive(false);
+                treeContainer.addChild(line);
+            }
+        }
+
         Map<String, RecipeNode> nodeMap = new HashMap<>();
         for (Map.Entry<String, V3> e : positions.entrySet()) {
             String name = e.getKey();
@@ -272,16 +286,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
 
             nodeMap.put(name, node);
             treeContainer.addChild(node);
-        }
-
-        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
-            RecipeNode parentNode = nodeMap.get(e.getKey());
-            if (parentNode == null) continue;
-            for (Edge edge : e.getValue()) {
-                RecipeNode childNode = nodeMap.get(edge.name);
-                if (childNode == null) continue;
-                childNode.parents.add(new ParentLink(parentNode, edge.upgrade));
-            }
         }
 
         for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
@@ -319,82 +323,13 @@ public class SCP914RecipeMenu extends AbstractMenu {
         }
     }
 
-    private static class ParentLink {
-        final RecipeNode parent;
-        final boolean upgrade;
-
-        ParentLink(RecipeNode parent, boolean upgrade) {
-            this.parent = parent;
-            this.upgrade = upgrade;
-        }
-    }
-
     private static class RecipeNode extends Button {
         final String name;
         final RecipeEntry entry;
-        final List<ParentLink> parents = new ArrayList<>();
 
         RecipeNode(String name, RecipeEntry entry) {
             this.name = name;
             this.entry = entry;
-        }
-
-        void renderParentLines(double lineOffset) {
-            for (ParentLink link : parents) {
-                RecipeNode parent = link.parent;
-                double segmentSize = 3;
-                V3 vector = parent.getPos().clone().subtract(getPos());
-                int count = (int) (vector.getLength() / (link.upgrade ? 12 : 15.0));
-                if (count <= 0) continue;
-                V3 step = vector.clone().divide(count);
-
-                GlStateManager.enableBlend();
-                GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-                GlStateManager.disableTexture2D();
-
-                Color color = link.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
-                color.alpha(getAbsoluteAlpha()).apply();
-
-                GlStateManager.pushMatrix();
-                GlStateManager.translate(getPos().getX(), getPos().getY(), 0);
-
-                boolean hasParallel = false;
-                for (ParentLink other : parents) {
-                    if (other.parent == parent && other.upgrade != link.upgrade) {
-                        hasParallel = true;
-                        break;
-                    }
-                }
-                if (hasParallel) {
-                    double length = vector.getLength();
-                    if (length > 0) {
-                        double offset = link.upgrade ? -4 : 4;
-                        double px = -vector.getY() / length * offset;
-                        double py = vector.getX() / length * offset;
-                        GlStateManager.translate(px, py, 0);
-                    }
-                }
-
-                GlStateManager.translate(step.getX() * lineOffset, step.getY() * lineOffset, 0);
-
-                Tessellator tessellator = Enginex.getTessellator();
-                BufferBuilder buffer = tessellator.getBufferBuilder();
-                buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION);
-                for (int i = 0; i < count; i++) {
-                    double x = step.getX() * i;
-                    double y = step.getY() * i;
-                    buffer.pos(x - segmentSize, y + segmentSize, 0).endVertex();
-                    buffer.pos(x + segmentSize, y + segmentSize, 0).endVertex();
-                    buffer.pos(x + segmentSize, y - segmentSize, 0).endVertex();
-                    buffer.pos(x - segmentSize, y - segmentSize, 0).endVertex();
-                }
-                tessellator.draw();
-
-                GlStateManager.popMatrix();
-                GlStateManager.enableTexture2D();
-                GlStateManager.disableBlend();
-                GlStateManager.color(1, 1, 1, 1);
-            }
         }
     }
 
@@ -513,7 +448,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         statsLayout.clearChildren();
         List<String> lore = ItemTooltip.getLore(itemStack);
         for (String line : lore) {
-            statsLayout.addChild(new Text(line));
+            statsLayout.addChild(new Text(line).setClientAutoSkip(312 / 2D));
         }
     }
 

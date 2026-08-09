@@ -16,7 +16,6 @@ import dev.matswuuu.scp.donate.SCPDonateCustomizer;
 import dev.matswuuu.scp.donate.command.OpenDonateMenuCommand;
 import dev.matswuuu.scp.donate.processor.CoinDonateProcessor;
 import dev.matswuuu.scp.donate.processor.CosmeticsDonateProcessor;
-import dev.matswuuu.scp.donate.processor.LootBoxDonateProcessor;
 import dev.matswuuu.scp.donate.processor.RoleDonateProcessor;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.leaderboard.LeaderboardService;
@@ -254,8 +253,6 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.lootBoxMenu = new CosmeticsLootBoxMenu(
                 messageService,
                 cosmeticsService,
-                donateService,
-                invoiceService,
                 configModule.getCosmeticsConfig()
         );
         lootBoxMenu.init();
@@ -267,7 +264,6 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
         donateService.registerProcessor(new RoleDonateProcessor(roleService));
         donateService.registerProcessor(new CoinDonateProcessor((LobbyPlayerService) playerService));
-        donateService.registerProcessor(new LootBoxDonateProcessor(configModule.getCosmeticsConfig()));
         donateService.registerProcessor(new CosmeticsDonateProcessor(cosmeticsService, cosmeticsMenu));
 
         Wada.get().getProfileManager().setEnabled(true);

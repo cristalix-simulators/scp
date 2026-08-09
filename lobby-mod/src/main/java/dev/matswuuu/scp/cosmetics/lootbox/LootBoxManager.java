@@ -47,7 +47,7 @@ public class LootBoxManager implements Bean {
                 .setTitle("Лутбокс с косметикой")
                 .setRollSpeeds(speeds)
                 .setAmounts(amounts)
-                .setCurrencyEmoji("\uE03D")
+                .setCurrencyEmoji("\uE03C")
                 .setRarityColorProvider((Function<RewardElement, Color>) lootBoxReward ->
                         rarityColors.floorEntry(lootBoxReward.getProbability()).getValue());
 

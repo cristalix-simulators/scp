@@ -7,14 +7,12 @@ import dev.matswuuu.scp.cosmetics.configuration.LootBoxReward;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.LoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.OpenCosmeticsLootBoxMenuPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.UnboxLootBoxResponsePayload;
-import dev.matswuuu.scp.donate.DonateService;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.config.CosmeticsConfig;
 import dev.matswuuu.scp.cosmetics.config.LootBoxProperties;
 import dev.matswuuu.scp.util.SCPChannel;
 import lombok.extern.slf4j.Slf4j;
-import ru.cristalix.core.invoice.IInvoiceService;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -25,19 +23,13 @@ public class CosmeticsLootBoxMenu {
 
     private final MessageService messageService;
     private final CosmeticsService cosmeticsService;
-    private final DonateService donateService;
-    private final IInvoiceService invoiceService;
     private final ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
 
     public CosmeticsLootBoxMenu(MessageService messageService,
                                 CosmeticsService cosmeticsService,
-                                DonateService donateService,
-                                IInvoiceService invoiceService,
                                 ConfigSupplier<CosmeticsConfig> cosmeticsConfig) {
         this.messageService = messageService;
         this.cosmeticsService = cosmeticsService;
-        this.donateService = donateService;
-        this.invoiceService = invoiceService;
         this.cosmeticsConfig = cosmeticsConfig;
     }
 
@@ -60,25 +52,19 @@ public class CosmeticsLootBoxMenu {
 
     private CompletableFuture<Integer> getBalance(SCPGamePlayer gamePlayer,
                                                   LootBoxProperties lootBoxProperties) {
-        if (lootBoxProperties.isDonate()) {
-            return invoiceService.getBalanceData(gamePlayer.getId())
-                    .thenApply(balanceData -> balanceData.getCrystals() + balanceData.getCoins());
-        } else {
-            return CompletableFuture.completedFuture(gamePlayer.getCoins());
-        }
+        return CompletableFuture.completedFuture(gamePlayer.getCoins());
     }
 
     public void open(SCPGamePlayer gamePlayer,
                      String id,
                      LootBoxProperties lootBoxProperties) {
         var priceMap = lootBoxProperties.getPriceMap();
-        var discount = donateService.getDiscount(gamePlayer.getId());
         var rewards = getRewards(lootBoxProperties, 0);
         var rewardsCount = lootBoxProperties.getRewards().size();
 
         getBalance(gamePlayer, lootBoxProperties).thenAccept(balance -> {
             var payload = new OpenCosmeticsLootBoxMenuPayload(
-                    id, rewardsCount, rewards, priceMap, balance, discount);
+                    id, rewardsCount, rewards, priceMap, balance, 0);
             messageService.send(gamePlayer.getPlayer(), SCPChannel.COSMETICS_LOOT_BOX_OPEN, payload);
         });
     }
@@ -92,7 +78,6 @@ public class CosmeticsLootBoxMenu {
     }
 
     public void unbox(SCPGamePlayer gamePlayer,
-                      String lootBoxId,
                       LootBoxProperties lootBoxProperties,
                       int amount) {
         var probabilityMap = lootBoxProperties.getProbabilityMap();
@@ -101,26 +86,14 @@ public class CosmeticsLootBoxMenu {
                 .toList();
 
         getBalance(gamePlayer, lootBoxProperties).thenCompose(balance -> {
-            if (gamePlayer.getPlayer().hasPermission("scp.donate.bypass")) {
-                return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
-            }
-
-            var discount = donateService.getDiscount(gamePlayer.getId());
-            var price = (int) (lootBoxProperties.getPriceMap().get(amount) * (1 - discount));
+            var price = lootBoxProperties.getPriceMap().get(amount).intValue();
             if (price > balance) {
                 return CompletableFuture.completedFuture(
                         new UnboxLootBoxResponsePayload(SCPi18n.SCP_LOBBY_LOOT_CASE_ERROR_BALANCE));
             }
 
-            if (lootBoxProperties.isDonate()) {
-                return donateService.proceedPurchase(gamePlayer, lootBoxId, amount)
-                        .thenApply(invoiceResult -> invoiceResult.isSuccess() ?
-                                new UnboxLootBoxResponsePayload(rewards) :
-                                new UnboxLootBoxResponsePayload(invoiceResult.getErrorMessage()));
-            } else {
-                gamePlayer.setCoins(gamePlayer.getCoins() - price);
-                return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
-            }
+            gamePlayer.setCoins(gamePlayer.getCoins() - price);
+            return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
         }).thenAccept(payload ->
             getBalance(gamePlayer, lootBoxProperties).thenAccept(balance -> {
                 if (payload.getRewards() != null) {

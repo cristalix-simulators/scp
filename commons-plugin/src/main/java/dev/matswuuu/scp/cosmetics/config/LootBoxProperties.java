@@ -27,7 +27,6 @@ public class LootBoxProperties {
     String title;
     @NotNull
     Vector size;
-    boolean donate;
     @NotEmpty
     Map<Integer, Double> priceMap;
     @NotEmpty
