@@ -115,83 +115,20 @@
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 29
+                        "1500": 59,
+                        "5000": 109,
+                        "7500": 169
                       }
                     }
                   },
                   "amount": {
                     "type": "dropDown",
                     "amounts": [
-                      1
+                      1500,
+                      5000,
+                      7500
                     ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Косметика",
-              "items": [
-                {
-                  "key": "0-tag",
-                  "name": "Тег",
-                  "description": "Косметический тег",
-                  "itemStack": {
-                    "material": "NAME_TAG"
-                  },
-                  "price": {
-                    "type": "dynamic",
-                    "price": {
-                      "donate": {
-                        "1": 29
-                      }
-                    }
-                  },
-                  "amount": {
-                    "type": "dropDown",
-                    "amounts": [
-                      1
-                    ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
-                },
-                {
-                  "key": "resin_droplet-particle",
-                  "name": "Частицы",
-                  "description": "Косметические частицы",
-                  "itemStack": {
-                    "material": "REDSTONE"
-                  },
-                  "price": {
-                    "type": "dynamic",
-                    "price": {
-                      "donate": {
-                        "1": 89
-                      }
-                    }
-                  },
-                  "amount": {
-                    "type": "dropDown",
-                    "amounts": [
-                      1
-                    ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
+                  }
                 }
               ]
             }
