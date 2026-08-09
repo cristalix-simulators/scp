@@ -12,8 +12,8 @@
         {
           "location": "ds-banner",
           "texture": "${scp.storage}/banner/ds.png",
-          "width": 5,
-          "height": 5,
+          "width": 80,
+          "height": 80,
           "lookAtPlayer": false
         }
       ]
