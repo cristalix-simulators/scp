@@ -93,9 +93,7 @@
                   "key": "coin",
                   "name": "Монеты",
                   "description": "Внутриигровая валюта для покупок косметики и лутбоксов с косметикой",
-                  "itemStack": {
-                    "material": "GOLD_INGOT"
-                  },
+                  "image": "${scp.storage/donate/coin.png",
                   "price": {
                     "type": "dynamic",
                     "price": {

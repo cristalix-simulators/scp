@@ -12,19 +12,19 @@
             "glob": "navigator"
           }
         },
-        "1": {
-          "material": "CLAY_BALL",
-          "displayName": "scp.lobby.item.compass.localized-name",
-          "nbt": {
-            "skyblock": "settings",
-            "scp": "game-selection"
-          }
-        },
         "3": {
           "material": "COMMAND",
           "displayName": "scp.lobby.item.test-panel.localized-name",
           "nbt": {
             "glow_color": -1070080
+          }
+        },
+        "6": {
+          "material": "CLAY_BALL",
+          "displayName": "scp.lobby.item.special.localized-name",
+          "nbt": {
+            "other": "clothes",
+            "scp": "cosmetics"
           }
         },
         "7": {
