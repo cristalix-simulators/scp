@@ -5,6 +5,7 @@ import dev.matswuuu.config.ConfigurationService;
 import dev.matswuuu.scp.database.MongoConfig;
 import dev.matswuuu.scp.leaderboard.LeaderboardConfig;
 import dev.matswuuu.scp.season.SeasonConfig;
+import dev.matswuuu.scp.reward.WinRewardConfig;
 import dev.matswuuu.scp.target.configuration.TargetEntityConfig;
 import dev.matswuuu.multiarena.arena.configuration.MultiArenaConfig;
 import dev.matswuuu.multiarena.configuration.LobbyConfig;
@@ -25,6 +26,8 @@ public class LobbyConfigModule extends ConfigModule {
     private ConfigSupplier<LobbyConfig> lobbyConfig;
     @Getter
     private ConfigSupplier<MultiArenaConfig> arenaConfig;
+    @Getter
+    private ConfigSupplier<WinRewardConfig> winRewardConfig;
 
     public LobbyConfigModule(ObjectMapper objectMapper) {
         super(objectMapper);
@@ -44,6 +47,7 @@ public class LobbyConfigModule extends ConfigModule {
         this.targetEntityConfig = service.registerConfig(TargetEntityConfig.class, "scp.target");
         this.lobbyConfig = service.registerConfig(LobbyConfig.class, "scp.lobby");
         this.arenaConfig = service.registerConfig(MultiArenaConfig.class, "scp.arena");
+        this.winRewardConfig = service.registerConfig(WinRewardConfig.class, "scp.reward.win");
     }
 
 }

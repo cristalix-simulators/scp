@@ -121,8 +121,7 @@ public class TyingDeviceService implements GameLifecycle {
 
         // If target can be untied by teammate
         var tied = targetPlayer.getStateMap().containsKey(PlayerState.TIED);
-        var data = targetPlayer.<TyingData>getMetadata(SCPNBT.TIED_DATA);
-        var owner = data == null ? null : data.playerId();
+        var owner = targetPlayer.<UUID>getMetadata(SCPNBT.TIED_DATA);
 
         if (playerGroup.equals(targetGroup)) {
             if (tied) {
@@ -225,7 +224,7 @@ public class TyingDeviceService implements GameLifecycle {
         if (stateMap.containsKey(PlayerState.TIED)) {
             untie(targetPlayer);
         } else {
-            targetPlayer.putMetadata(SCPNBT.TIED_DATA, data);
+            targetPlayer.putMetadata(SCPNBT.TIED_DATA, data.playerId());
             stateMap.put(PlayerState.TIED, Long.MAX_VALUE);
             GameUtil.dropItems(targetPlayer.getPlayer());
             playerService.setNameTags(targetPlayer, List.of(SCPi18n.SCP_GAME_PLAYER_NAME_TIED));
@@ -235,6 +234,7 @@ public class TyingDeviceService implements GameLifecycle {
 
     private void untie(SCPSessionPlayer targetPlayer) {
         targetPlayer.getStateMap().remove(PlayerState.TIED);
+        targetPlayer.removeMetadata(SCPNBT.TIED_DATA);
         playerService.setNameTags(targetPlayer, Collections.emptyList());
         rebornService.changeTiedProbability(targetPlayer, false);
     }
@@ -243,9 +243,9 @@ public class TyingDeviceService implements GameLifecycle {
         var ownerId = ownerPlayer.getId();
 
         for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var data = scpPlayer.<TyingData>getMetadata(SCPNBT.TIED_DATA);
+            var data = scpPlayer.<UUID>getMetadata(SCPNBT.TIED_DATA);
             if (data == null) continue;
-            if (data.playerId().equals(ownerId)) {
+            if (data.equals(ownerId)) {
                 untie(scpPlayer);
             }
         }

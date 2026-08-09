@@ -34,6 +34,7 @@ import ru.cristalix.core.util.ProfileUtil;
 
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.logging.SocketHandler;
 
 @Slf4j
@@ -82,15 +83,32 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         }
     }
 
+    private JsonObject resolvePlayerMetadata(Player player, GameSCPArena arena, UUID playerId) {
+        JsonObject metadata = arena.getPlayerMetadata().get(playerId);
+        if (metadata != null && !metadata.isEmpty()) return metadata;
+
+        var profile = player.getPlayerProfile();
+        var fallback = new JsonObject();
+        putIfPresent(fallback, profile, MetadataKey.CHOSEN_ROLE);
+        putIfPresent(fallback, profile, MetadataKey.ROLES);
+        putIfPresent(fallback, profile, MetadataKey.COSMETICS);
+        return fallback;
+    }
+
+    private void putIfPresent(JsonObject target, PlayerProfile profile, String key) {
+        var value = ProfileUtil.getProperties(profile, key);
+        if (value != null) target.addProperty(key, value);
+    }
+
     private void setCosmetics(SCPSessionPlayer scpPlayer, JsonObject playerMetadata) {
         var json = playerMetadata.get(MetadataKey.COSMETICS);
-        var cosmetics = GlobalSerializers.fromJson(json, CosmeticsData.class);
-        if (cosmetics == null) cosmetics = new CosmeticsData();
-        scpPlayer.setCosmetics(cosmetics);
-
-        for (var itemName : cosmetics.getSelected().values()) {
-            cosmeticsService.equipItem(scpPlayer, itemName);
-        }
+//        var cosmetics = GlobalSerializers.fromJson(json, CosmeticsData.class);
+//        if (cosmetics == null) cosmetics = new CosmeticsData();
+//        scpPlayer.setCosmetics(cosmetics);
+//
+//        for (var itemName : cosmetics.getSelected().values()) {
+//            cosmeticsService.equipItem(scpPlayer, itemName);
+//        }
     }
 
     @SneakyThrows
@@ -137,7 +155,7 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         if (gamePlayer instanceof SCPSessionPlayer scpPlayer) {
             rejoinService.rejoin(playerId);
             scpPlayer.setArena(arena);
-            JsonObject playerMetadata = arena.getPlayerMetadata().getOrDefault(playerId, new JsonObject());
+            JsonObject playerMetadata = resolvePlayerMetadata(player, arena, playerId);
             setRole(scpPlayer, playerMetadata);
             setCosmetics(scpPlayer, playerMetadata);
         }

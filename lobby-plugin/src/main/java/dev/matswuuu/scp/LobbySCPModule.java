@@ -20,6 +20,8 @@ import dev.matswuuu.scp.donate.processor.LootBoxDonateProcessor;
 import dev.matswuuu.scp.donate.processor.RoleDonateProcessor;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.leaderboard.LeaderboardService;
+import dev.matswuuu.scp.leaderboard.command.LeaderboardCommand;
+import dev.matswuuu.scp.leaderboard.listener.PlayerJoinLeaderboardEventListener;
 import dev.matswuuu.scp.map.command.MapCommand;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
@@ -35,6 +37,7 @@ import dev.matswuuu.scp.cosmetics.lootbox.UnboxLootBoxPayloadListener;
 import dev.matswuuu.scp.cosmetics.handler.ParticleCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.handler.TagCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.listener.PlayerQuitCosmeticsEventListener;
+import dev.matswuuu.scp.cosmetics.listener.PlayerJoinQueueCosmeticsEventListener;
 import dev.matswuuu.scp.cosmetics.particle.CosmeticsParticleService;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.item.service.scp.SCP268Manager;
@@ -66,6 +69,7 @@ import dev.matswuuu.scp.queue.banner.QueueBannerServiceImpl;
 import dev.matswuuu.scp.queue.command.QueueCommand;
 import dev.matswuuu.scp.queue.hud.QueueHudService;
 import dev.matswuuu.scp.queue.hud.QueueHudServiceImpl;
+import dev.matswuuu.scp.reward.WinRewardService;
 import dev.matswuuu.scp.wada.top.PlayerFlexibleNpcInteractTopMenuEventListener;
 import dev.matswuuu.scp.wada.top.TopMenuDataProvider;
 import dev.matswuuu.scp.season.PendingStatistics;
@@ -157,6 +161,10 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.couponsService = new CouponsService(socketClient);
         coreApi.registerService(ICouponsService.class, couponsService);
 
+        IPlayerDataService playerDataService = coreApi.getService(IPlayerDataService.class);
+        IPlayerStatisticService statisticService = new MongoPlayerStatisticService(playerDataService);
+        CoreApi.get().registerService(IPlayerStatisticService.class, statisticService);
+
         this.donateService = new DonateService(invoiceService, couponsService, configModule.getDonateConfig());
     }
 
@@ -189,16 +197,19 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         coreApi.registerService(IMultiArenaService.class, multiArenaService);
         LobbyService lobbyService = new LobbyService();
         coreApi.registerService(ILobbyService.class, lobbyService);
-        IPlayerStatisticService statisticService = new MongoPlayerStatisticService(playerDataService);
-
-        CoreApi.get().registerService(IPlayerStatisticService.class, statisticService);
+        IPlayerStatisticService statisticService = coreApi.getService(IPlayerStatisticService.class);
 
         this.leaderboardService = new LeaderboardService(permissionService, statisticService, configModule.getLeaderboardConfig());
         executor.scheduleAtFixedRate(() -> leaderboardService.updateLeaderboards(false), 0, 1, TimeUnit.MINUTES);
 
         this.seasonService = new SeasonService(configModule.getSeasonConfig(), statisticService);
         this.pendingStatistics = new PendingStatistics(playerDataService, statisticService);
-        new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics);
+        WinRewardService winRewardService = new WinRewardService(
+                configModule.getWinRewardConfig(),
+                (LobbyPlayerService) playerService,
+                playerDataService
+        );
+        new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics, winRewardService);
 
         Bukkit.getScheduler().runTaskTimer(plugin, ((LobbyPlayerService) playerService)::incrementPlaytime, 0, 60 * 20);
 
@@ -297,7 +308,10 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     @Override
     protected SessionPlayerService getPlayerService() {
-        return new LobbyPlayerService(CoreApi.get().getService(IPlayerStatisticService.class));
+        return new LobbyPlayerService(
+                CoreApi.get().getService(IPlayerStatisticService.class),
+                configModule.getWinRewardConfig()
+        );
     }
 
     @Override
@@ -348,6 +362,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractTopMenuEventListener(topMenuCustomizer), plugin);
         pluginManager.registerEvents(new PlayerDonateEventListener(donateService), plugin);
         pluginManager.registerEvents(new TargetEventListener(inventoryService, targetEntityService, itemSelectMenu), plugin);
+        pluginManager.registerEvents(new PlayerJoinQueueCosmeticsEventListener(), plugin);
+        pluginManager.registerEvents(new PlayerJoinLeaderboardEventListener(leaderboardService), plugin);
     }
 
     @Override
@@ -375,6 +391,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         commanderService.registerCommand(new RoleCommand((LobbyRoleService) roleService, configModule.getRoleConfig()));
         commanderService.registerCommand(new OpenDonateMenuCommand());
         commanderService.registerCommand(new MapCommand());
+        commanderService.registerCommand(new LeaderboardCommand(leaderboardService));
     }
 
 }

@@ -17,6 +17,7 @@ public class SCPNBT {
 
     public final String NAME = registerNbt("name");
     public final String TYPE = registerNbt("type");
+    public final String ANTI_STACK = registerNbt("anti-stack");
     public final String CAN_BE_DROPPED = registerNbt("can-be-dropped");
     public final String MAX_DISTANCE = registerNbt("max-distance");
     public final String COOLDOWN = registerNbt("cooldown");

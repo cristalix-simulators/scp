@@ -29,6 +29,7 @@ import dev.matswuuu.scp.item.scp.SCP428VManagerImpl;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.item.service.scp.SCP268Manager;
 import dev.matswuuu.scp.item.service.scp.SCP428VManager;
+import dev.matswuuu.scp.item.tyingdevice.TyingDeviceService;
 import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.listener.cancellable.CancellableEventListener;
 import dev.matswuuu.scp.map.GameSCPMapService;
@@ -39,11 +40,15 @@ import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.map.elevator.listener.PlayerSelectElevatorFloorPayloadListener;
 import dev.matswuuu.scp.map.item.MapItemMenu;
 import dev.matswuuu.scp.map.item.MapItemService;
+import dev.matswuuu.scp.map.item.container.ContainerService;
 import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.map.scp914.SCP914Manager;
 import dev.matswuuu.scp.map.scp914.listener.SCP914SetModePayloadListener;
 import dev.matswuuu.scp.map.scp914.listener.SCP914StartPayloadListener;
+import dev.matswuuu.scp.map.tunnel.TunnelService;
+import dev.matswuuu.scp.map.warhead.WarheadService;
 import dev.matswuuu.scp.match.GameMatchService;
+import dev.matswuuu.scp.player.AnimationService;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.player.SessionPlayerService;
 import dev.matswuuu.scp.player.StaminaService;
@@ -67,6 +72,7 @@ import dev.matswuuu.scp.role.scp.scp939.SCP939Manager;
 import dev.matswuuu.scp.role.scp.scp035.SCP035Manager;
 import dev.matswuuu.scp.util.MetadataKey;
 import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.scp.wada.EndScreenCustomizer;
 import dev.matswuuu.wada.WadaAddons;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
@@ -88,6 +94,7 @@ import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.realm.IRealmService;
 import ru.cristalix.core.tab.ITabService;
+import ru.cristalix.core.transfer.ITransferService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
@@ -125,6 +132,11 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private SCP035Manager scp035Manager;
     private SCP207ManagerImpl scp207Manager;
     private SCP428VManagerImpl scp428VManager;
+    private AnimationService animationService;
+    private ContainerService containerService;
+    private TunnelService tunnelService;
+    private TyingDeviceService tyingDeviceService;
+    private WarheadService warheadService;
 
     public GameSCPModule(Plugin plugin,
                          ObjectMapper objectMapper,
@@ -203,7 +215,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         scpMapService.setRebornService(rebornService);
         scpMapService.setLifecycleManager(lifecycleManager);
 
-        this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService());
+        this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService(), configModule.getMapConfig());
         this.elevatorService = new ElevatorService(scpMapService, doorService, messageService);
         this.timerService = new TimerService(gameService, configModule.getTimerConfig());
         this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig());
@@ -216,6 +228,14 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.scp035Manager = new SCP035Manager(damageService, configModule.getScp035Config());
         this.scp207Manager = new SCP207ManagerImpl(damageService);
         this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);
+
+        this.animationService = new AnimationService();
+        this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService());
+        this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
+        this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
+        this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig());
+
+        new EndScreenCustomizer(arenaController, ITransferService.get()).init(Wada.get());
 
         ((GameRoleService) roleService).registerLocationProvider(scp035Manager);
         ((GameRoleService) roleService).registerLocationProvider(new PointRoleSpawnLocationProvider());
@@ -269,6 +289,11 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(gameChatService);
         lifecycleManager.registerLifecycle(mapItemService);
         lifecycleManager.registerLifecycle((GameRoleService) roleService);
+        lifecycleManager.registerLifecycle(animationService);
+        lifecycleManager.registerLifecycle(containerService);
+        lifecycleManager.registerLifecycle(tunnelService);
+        lifecycleManager.registerLifecycle(tyingDeviceService);
+        lifecycleManager.registerLifecycle(warheadService);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
                 gameService,

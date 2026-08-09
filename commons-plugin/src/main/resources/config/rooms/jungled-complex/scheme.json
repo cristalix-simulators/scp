@@ -2,6 +2,20 @@
   "mapGroup": "SCP",
   "mapName": "jungled-complex",
   "schemes": {
+    "item-holder": {
+      "type": "item-holder",
+      "pos1": [0, 0, 0],
+      "pos2": [0, 0, 0],
+      "pivot": [0, 0, 0],
+      "anchors": [
+        {
+          "pos": [0, 0, 0]
+        }
+      ],
+      "allowIntersection": true,
+      "emptyBlocks": true
+    },
+
     "hard-armory-0": {
       "anchors": [
         {
@@ -17,7 +31,58 @@
       "pivot": [-17, 100, -356],
       "pos1": [-4, 75, -369],
       "pos2": [-30, 125, -343],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-4, 0, -12],
+          "itemName": "shotgun",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-5, 0, -12],
+          "itemName": "1270-buckshot",
+          "amount": 16
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [12, 0, 10],
+          "itemName": "ak",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [11, 0, 10],
+          "itemName": "762x39mm",
+          "amount": 64
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [12, 0, -9],
+          "itemName": "cross-vector",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [11, 0, -10],
+          "itemName": "9x19mm",
+          "amount": 64
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-8, 0, 12],
+          "itemName": "flash-grenade",
+          "amount": 3
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-9, 0, 12],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "hard-armory-1": {
       "anchors": [
@@ -34,7 +99,58 @@
       "pivot": [-10, 100, -462],
       "pos1": [-4, 75, -473],
       "pos2": [-23, 125, -449],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-11, 0, 94],
+          "itemName": "shotgun",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-12, 0, 94],
+          "itemName": "1270-buckshot",
+          "amount": 16
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [5, 0, 116],
+          "itemName": "ak",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [4, 0, 116],
+          "itemName": "762x39mm",
+          "amount": 64
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [5, 0, 97],
+          "itemName": "cross-vector",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [4, 0, 96],
+          "itemName": "9x19mm",
+          "amount": 64
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-15, 0, 118],
+          "itemName": "flash-grenade",
+          "amount": 3
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-16, 0, 118],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "hard-checkpoint": {
       "anchors": [
@@ -106,7 +222,17 @@
       "pivot": [-12, 100, -154],
       "pos1": [-4, 75, -162],
       "pos2": [-20, 125, -146],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-12, 104, -153],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-corner-1": {
       "anchors": [
@@ -131,7 +257,17 @@
       "pivot": [-34, 100, -154],
       "pos1": [-26, 75, -162],
       "pos2": [-42, 125, -146],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-33, 104, -146],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-corner-2": {
       "anchors": [
@@ -156,7 +292,17 @@
       "pivot": [-56, 100, -154],
       "pos1": [-48, 75, -162],
       "pos2": [-64, 125, -146],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-56, 103, -152],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-crossroads-0": {
       "anchors": [
@@ -197,7 +343,17 @@
       "pivot": [-15, 100, -217],
       "pos1": [-4, 75, -229],
       "pos2": [-27, 125, -206],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-15, 101, -217],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-crossroads-1": {
       "anchors": [
@@ -238,7 +394,17 @@
       "pivot": [-45, 100, -217],
       "pos1": [-34, 75, -229],
       "pos2": [-57, 125, -206],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-48, 101, -211],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-crossroads-2": {
       "anchors": [
@@ -279,7 +445,17 @@
       "pivot": [-75, 100, -217],
       "pos1": [-64, 75, -229],
       "pos2": [-87, 125, -206],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-82, 102, -213],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-door": {
       "anchors": [
@@ -319,8 +495,8 @@
           "pos": [-22, 102, -130]
         }
       ],
-      "doorPos1": [-25, 101, -131],
-      "doorPos2": [-22, 104, -131],
+      "doorPos1": [-26, 101, -131],
+      "doorPos2": [-21, 104, -131],
       "pivot": [-24, 100, -131],
       "pos1": [-19, 75, -132],
       "pos2": [-28, 125, -130],
@@ -390,12 +566,12 @@
         }
       ],
       "callButton": {
-        "face": "NORTH",
-        "pos": [-7, 102, -42]
+        "face": "EAST",
+        "pos": [-8, 102, -38]
       },
       "controlButton": {
-        "face": "EAST",
-        "pos": [-9, 102, -41]
+        "face": "SOUTH",
+        "pos": [-9, 102, -42]
       },
       "doorPos1": [-8, 101, -39],
       "doorPos2": [-8, 103, -41],
@@ -420,12 +596,12 @@
         }
       ],
       "callButton": {
-        "face": "NORTH",
-        "pos": [-44, 102, -42]
+        "face": "EAST",
+        "pos": [-45, 102, -38]
       },
       "controlButton": {
-        "face": "EAST",
-        "pos": [-46, 102, -41]
+        "face": "SOUTH",
+        "pos": [-46, 102, -42]
       },
       "doorPos1": [-45, 101, -39],
       "doorPos2": [-45, 103, -41],
@@ -526,7 +702,16 @@
       "pivot": [-11, 100, -389],
       "pos1": [-4, 75, -397],
       "pos2": [-18, 125, -381],
-      "zone": "hard"
+      "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-5, 0, 0],
+          "itemName": "micro-hid",
+          "amount": 1
+        }
+      ]
     },
     "hard-scp096": {
       "anchors": [
@@ -545,13 +730,49 @@
       "pos2": [-28, 125, -485],
       "zone": "hard",
       "spawnPoints": {
-        "scp096": [
+        "scp-096": [
+          {
+            "pos": [-6.300000011920929, 101.0, -508.69999998807907],
+            "face": "NORTH"
+          }
+        ],
+        "scp-035": [
           {
             "pos": [-4.300000011920929, 101.0, -510.69999998807907],
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-25, 101, -501],
+          "item": {
+            "itemId": "card-4",
+            "amount": 1,
+            "probability": 1
+          }
+        }
+      ]
+    },
+    "scp106-dimension": {
+      "type": "scp106-dimension",
+      "anchors": [],
+      "pivot": [
+        46,
+        105,
+        -23
+      ],
+      "pos1": [
+        65,
+        103,
+        -41
+      ],
+      "pos2": [
+        28,
+        117,
+        -4
+      ],
+      "zone": "scp106-dimension"
     },
     "hard-scp106": {
       "anchors": [
@@ -578,14 +799,33 @@
             "pos": [-13.52548967207873, 101.0, -425.41851900348075],
             "face": "NORTH"
           }
-        ],
-        "scp096": [
-          {
-            "pos": [-4.300000011920929, 101.0, -510.69999998807907],
-            "face": "NORTH"
-          }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-8, 108, -418],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-9, 0, -5],
+          "itemName": "ak",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-8, 0, -5],
+          "itemName": "762x39mm",
+          "amount": 64
+        }
+      ]
     },
     "hard-scp939": {
       "anchors": [
@@ -609,8 +849,39 @@
             "pos": [-19.994401441250336, 101.0, -536.1177906715913],
             "face": "NORTH"
           }
+        ],
+        "scp-035": [
+          {
+            "pos": [-19.994401441250336, 101.0, -536.1177906715913],
+            "face": "NORTH"
+          }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-5, 104, -543],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [7, 0, 11],
+          "itemName": "mtf-e11-sr",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [7, 0, 10],
+          "itemName": "556x45mm",
+          "amount": 64
+        }
+      ]
     },
     "hard-t-like-0": {
       "anchors": [
@@ -643,7 +914,17 @@
       "pivot": [-16, 100, -184],
       "pos1": [-4, 75, -176],
       "pos2": [-27, 125, -192],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-13, 102, -177],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-t-like-1": {
       "anchors": [
@@ -676,7 +957,17 @@
       "pivot": [-45, 100, -184],
       "pos1": [-33, 75, -176],
       "pos2": [-56, 125, -192],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-40, 103, -183],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-t-like-2": {
       "anchors": [
@@ -709,7 +1000,17 @@
       "pivot": [-74, 100, -184],
       "pos1": [-62, 75, -176],
       "pos2": [-85, 125, -192],
-      "zone": "hard"
+      "zone": "hard",
+      "items": [
+        {
+          "pos": [-70, 103, -188],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-warhead-activation": {
       "anchors": [
@@ -748,8 +1049,29 @@
       },
       "type": "warhead-activation",
       "zone": "hard",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-9, 0, -4],
+          "itemName": "revolver",
+          "amount": 1
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-8, 0, -4],
+          "itemName": "44-mag-fmj",
+          "amount": 16
+        }
+      ],
       "spawnPoints": {
         "scp-049": [
+          {
+            "pos": [-15.445175309140973, 101.0, -275.5170133695996],
+            "face": "NORTH"
+          }
+        ],
+        "scp-035": [
           {
             "pos": [-15.445175309140973, 101.0, -275.5170133695996],
             "face": "NORTH"
@@ -772,7 +1094,52 @@
       "pivot": [-297, 100, -400],
       "pos1": [-284, 75, -416],
       "pos2": [-311, 125, -384],
-      "zone": "light"
+      "zone": "light",
+      "presetStructures": [
+        {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-13, 0, -3],
+          "itemName": "mtf-e11-sr",
+          "amount": 2
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-12, -1, -3],
+          "itemName": "556x45mm",
+          "amount": 128
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-13, 0, -9],
+          "itemName": "fsp-9",
+          "amount": 2
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [-12, -1, -9],
+          "itemName": "9x19mm",
+          "amount": 128
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [2, 0, 15],
+          "itemName": "adrenaline-syringe",
+          "amount": 2
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [3, 0, 15],
+          "itemName": "first-aid",
+          "amount": 2
+        }, {
+          "type": "item-holder",
+          "schemeId": "item-holder",
+          "pos": [12, 0, -4],
+          "itemName": "frag-grenade",
+          "amount": 3
+        }
+      ]
     },
     "light-canteen": {
       "anchors": [
@@ -789,7 +1156,17 @@
       "pivot": [-297, 100, -356],
       "pos1": [-284, 75, -372],
       "pos2": [-311, 125, -340],
-      "zone": "light"
+      "zone": "light",
+      "items": [
+        {
+          "pos": [-304, 102, -366],
+          "item": {
+            "itemId": "card-2",
+            "amount": 1,
+            "probability": 1
+          }
+        }
+      ]
     },
     "light-corner-0": {
       "anchors": [
@@ -825,7 +1202,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-292, 104, -153],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-corner-1": {
       "anchors": [
@@ -861,7 +1248,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-336, 103, -152],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-corner-2": {
       "anchors": [
@@ -955,7 +1352,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-295, 101, -217],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-crossroads-1": {
       "anchors": [
@@ -1013,7 +1420,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-328, 101, -211],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-crossroads-2": {
       "anchors": [
@@ -1071,7 +1488,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-362, 102, -213],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-door": {
       "anchors": [
@@ -1105,10 +1532,10 @@
       "buttons": [
         {
           "face": "EAST",
-          "pos": [-305, 102, -132]
+          "pos": [-306, 102, -132]
         }, {
           "face": "WEST",
-          "pos": [-302, 102, -130]
+          "pos": [-301, 102, -130]
         }
       ],
       "doorPos1": [-305, 101, -131],
@@ -1285,7 +1712,24 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-329, 102, -277],
+          "item": {
+            "itemId": "com-15",
+            "amount": 1,
+            "probability": 1
+          }
+        }, {
+          "pos": [-329, 102, -290],
+          "item": {
+            "itemId": "card-1",
+            "amount": 1,
+            "probability": 1
+          }
+        }
+      ]
     },
     "light-elevator-0": {
       "anchors": [
@@ -1302,7 +1746,19 @@
       "pivot": [-288, 100, -41],
       "pos1": [-284, 75, -44],
       "pos2": [-292, 125, -37],
-      "zone": "light"
+      "zone": "light",
+      "doorPos1": [-288, 101, -39],
+      "doorPos2": [-288, 103, -41],
+      "platformPos1": [-291, 100, -39],
+      "platformPos2": [-289, 100, -41],
+      "callButton": {
+        "pos": [-288, 102, -38],
+        "face": "EAST"
+      },
+      "controlButton": {
+        "pos": [-289, 102, -42],
+        "face": "SOUTH"
+      }
     },
     "light-elevator-1": {
       "anchors": [
@@ -1319,7 +1775,19 @@
       "pivot": [-326, 100, -40],
       "pos1": [-321, 75, -44],
       "pos2": [-329, 125, -37],
-      "zone": "light"
+      "zone": "light",
+      "doorPos1": [-325, 101, -39],
+      "doorPos2": [325, 103, -41],
+      "platformPos1": [-291, 100, -39],
+      "platformPos2": [-289, 100, -41],
+      "callButton": {
+        "pos": [-325, 102, -38],
+        "face": "EAST"
+      },
+      "controlButton": {
+        "pos": [-326, 102, -42],
+        "face": "SOUTH"
+      }
     },
     "light-elevator-zone-0": {
       "anchors": [
@@ -1402,7 +1870,38 @@
       ],
       "pivot": [-299, 100, -551],
       "pos2": [-314, 125, -538],
-      "zone": "light"
+      "zone": "light",
+      "items": [
+        {
+          "pos": [-308, 101, -544],
+          "item": {
+            "itemId": "com-15",
+            "amount": 1,
+            "probability": 1
+          }
+        }, {
+          "pos": [-290, 102, -538],
+          "item": {
+            "itemId": "card-1",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }, {
+          "pos": [-290, 102, -538],
+          "item": {
+            "itemId": "flash-grenade",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }, {
+          "pos": [-289, 102, -560],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ]
     },
     "light-scp173": {
       "pos1": [-284, 75, -596],
@@ -1427,10 +1926,45 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-314, 101, -593],
+          "item": {
+            "itemId": "card-2",
+            "amount": 1,
+            "probability": 1
+          },
+          "conditions": [
+            {
+              "type": "role",
+              "roleName": "scp-173",
+              "present": false
+            }
+          ]
+        }, {
+          "pos": [-314, 101, -593],
+          "item": {
+            "itemId": "card-3",
+            "amount": 1,
+            "probability": 1
+          },
+          "conditions": [
+            {
+              "type": "role",
+              "roleName": "scp-173",
+              "present": true
+            }
+          ]
+        }
+      ]
     },
     "light-scp914": {
+      "type": "scp-914",
       "pos1": [-284, 75, -503],
+      "pos2": [-306, 125, -472],
+      "pivot": [-298, 100, -488],
+      "zone": "light",
       "anchors": [
         {
           "pos": [-284, 100, -490]
@@ -1442,9 +1976,34 @@
           "pos": [-284, 100, -487]
         }
       ],
-      "pivot": [-298, 100, -488],
-      "pos2": [-306, 125, -472],
-      "zone": "light"
+      "inputArea": {
+        "pos1": [-305, 105, -478],
+        "pos2": [-302, 101, -481]
+      },
+      "outputArea": {
+        "pos1": [-305, 105, -495],
+        "pos2": [-302, 101, -498]
+      },
+      "inputDoor": {
+        "pos1": [-302, 104, -479],
+        "pos2": [-302, 101, -480]
+      },
+      "outputDoor": {
+        "pos1": [-302, 104, -496],
+        "pos2": [-302, 101, -497]
+      },
+      "inputLabel": {
+        "pos": [-300.98, 105, -479],
+        "face": "EAST"
+      },
+      "outputLabel": {
+        "pos": [-300.98, 105, -496],
+        "face": "EAST"
+      },
+      "control": {
+        "pos": [-300.98, 102, -488],
+        "face": "EAST"
+      }
     },
     "light-warehouse": {
       "anchors": [
@@ -1461,7 +2020,31 @@
       "pivot": [-293, 100, -439],
       "pos1": [-284, 75, -449],
       "pos2": [-303, 125, -428],
-      "zone": "light"
+      "zone": "light",
+      "items": [
+        {
+          "pos": [-299, 102, -428],
+          "item": {
+            "itemId": "com-15",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }, {
+          "pos": [-299, 102, -428],
+          "item": {
+            "itemId": "card-2",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }, {
+          "pos": [-292, 102, -428],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ]
     },
     "light-toilet": {
       "pos1": [-284, 75, -526],
@@ -1478,7 +2061,24 @@
       ],
       "pivot": [-289, 100, -520],
       "pos2": [-295, 125, -515],
-      "zone": "light"
+      "zone": "light",
+      "items": [
+        {
+          "pos": [-293, 101, -523],
+          "item": {
+            "itemId": "com-15",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }, {
+          "pos": [-293, 101, -523],
+          "item": {
+            "itemId": "card-1",
+            "amount": 1,
+            "probability": 0.5
+          }
+        }
+      ]
     },
     "light-t-like-0": {
       "anchors": [
@@ -1525,7 +2125,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-293, 103, -177],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-t-like-1": {
       "anchors": [
@@ -1572,7 +2182,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-320, 103, -183],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "light-t-like-2": {
       "anchors": [
@@ -1619,7 +2239,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-350, 103, -188],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-corner-0": {
       "anchors": [
@@ -1655,7 +2285,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-152, 104, -153],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-corner-1": {
       "anchors": [
@@ -1691,7 +2331,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-172, 104, -146],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-corner-2": {
       "anchors": [
@@ -1727,7 +2377,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-196, 103, -152],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-crossroads-0": {
       "anchors": [
@@ -1785,7 +2445,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-155, 101, -217],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-crossroads-1": {
       "anchors": [
@@ -1843,7 +2513,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-188, 101, -211],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-crossroads-2": {
       "anchors": [
@@ -1901,7 +2581,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-222, 102, -213],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-door": {
       "anchors": [
@@ -1941,8 +2631,8 @@
           "pos": [-162, 102, -130]
         }
       ],
-      "doorPos1": [-165, 101, -131],
-      "doorPos2": [-162, 104, -131],
+      "doorPos1": [-166, 101, -131],
+      "doorPos2": [-161, 104, -131],
       "pivot": [-164, 100, -131],
       "pos1": [-159, 75, -132],
       "pos2": [-168, 125, -130],
@@ -2065,7 +2755,19 @@
       "pos1": [-206, 75, -280],
       "pos2": [-214, 125, -273],
       "type": "elevator",
-      "zone": "office"
+      "zone": "office",
+      "doorPos1": [-210, 101, -275],
+      "doorPos2": [-210, 103, -277],
+      "platformPos1": [-213, 100, -275],
+      "platformPos2": [-211, 100, -277],
+      "callButton": {
+        "pos": [-209, 102, -274],
+        "face": "EAST"
+      },
+      "controlButton": {
+        "pos": [-211, 102, -277],
+        "face": "SOUTH"
+      }
     },
     "office-room-0": {
       "anchors": [
@@ -2082,7 +2784,17 @@
       "pivot": [-154, 100, -316],
       "pos1": [-144, 75, -324],
       "pos2": [-164, 125, -308],
-      "zone": "office"
+      "zone": "office",
+      "items": [
+        {
+          "pos": [-160, 104, -321],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ]
     },
     "office-room-1": {
       "anchors": [
@@ -2099,7 +2811,17 @@
       "pivot": [-178, 100, -316],
       "pos1": [-168, 75, -324],
       "pos2": [-188, 125, -308],
-      "zone": "office"
+      "zone": "office",
+      "items": [
+        {
+          "pos": [-170, 102, -308],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.25
+          }
+        }
+      ]
     },
     "office-room-2": {
       "anchors": [
@@ -2163,7 +2885,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-153, 103, -177],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-t-like-1": {
       "anchors": [
@@ -2210,7 +2942,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-180, 103, -183],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "office-t-like-2": {
       "anchors": [
@@ -2257,7 +2999,17 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "items": [
+        {
+          "pos": [-210, 103, -188],
+          "item": {
+            "itemId": "first-aid",
+            "amount": 1,
+            "probability": 0.1
+          }
+        }
+      ]
     },
     "hard-road-0": {
       "anchors": [
@@ -2713,6 +3465,1696 @@
         ]
       },
       "zone": "office"
+    },
+    "street": {
+      "type": "street",
+      "anchors": [],
+      "pivot": [
+        259,
+        92,
+        -112
+      ],
+      "pos1": [
+        142,
+        58,
+        157
+      ],
+      "pos2": [
+        461,
+        245,
+        -296
+      ],
+      "spawnPoints": {
+        "private": [
+          {
+            "pos": [
+              246,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              246,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              246,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              246,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              246,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              248,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              248,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              248,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              248,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              248,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "sergeant": [
+          {
+            "pos": [
+              245,
+              114,
+              -24
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -22
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -20
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -18
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -16
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -24
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -22
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -20
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -18
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -16
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -24
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -22
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -20
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -18
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -16
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -24
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -22
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -20
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -18
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -16
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -24
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -22
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -20
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -18
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -16
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "captain": [
+          {
+            "pos": [
+              245,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              245,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              247,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              249,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              251,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -25
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -23
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -21
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -19
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              253,
+              114,
+              -17
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "rifleman": [
+          {
+            "pos": [
+              250,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "repressor": [
+          {
+            "pos": [
+              250,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "conscript": [
+          {
+            "pos": [
+              250,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "spy-chaos": [
+          {
+            "pos": [
+              250,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          }
+        ],
+        "marauder": [
+          {
+            "pos": [
+              250,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              250,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              252,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              254,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              256,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -155
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -153
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -151
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -149
+            ],
+            "face": "NORTH"
+          },
+          {
+            "pos": [
+              258,
+              114,
+              -147
+            ],
+            "face": "NORTH"
+          }
+        ]
+      },
+      "zone": "street",
+      "presetStructures": [
+        {
+          "schemeId": "street-warhead-detonation",
+          "type": "warhead-detonation",
+          "pos": [
+            -30,
+            1,
+            -20
+          ],
+          "rotation": 0
+        }
+      ],
+      "rebornTunnelBox": {
+        "pos1": [
+          379,
+          96,
+          -48
+        ],
+        "pos2": [
+          383,
+          101,
+          -40
+        ]
+      }
+    },
+    "street-warhead-detonation": {
+      "type": "warhead-detonation",
+      "anchors": [],
+      "pivot": [
+        289,
+        93,
+        -92
+      ],
+      "pos1": [
+        289,
+        93,
+        -94
+      ],
+      "pos2": [
+        290,
+        96,
+        -90
+      ],
+      "zone": "street",
+      "screen": {
+        "pos": [
+          289,
+          95,
+          -92
+        ],
+        "face": "WEST"
+      }
     }
   }
 }

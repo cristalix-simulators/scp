@@ -3,6 +3,7 @@ package dev.matswuuu.scp.match;
 import dev.matswuuu.scp.database.MongoModule;
 import dev.matswuuu.scp.match.packet.SaveMatchDataPackage;
 import dev.matswuuu.scp.player.StatisticsKey;
+import dev.matswuuu.scp.reward.WinRewardService;
 import dev.matswuuu.scp.season.PendingStatistics;
 import lombok.extern.slf4j.Slf4j;
 import ru.cristalix.core.network.Capability;
@@ -18,15 +19,18 @@ public class MatchService {
     private final MongoModule mongoModule;
     private final ObjectMapper objectMapper;
     private final PendingStatistics pendingStatistics;
+    private final WinRewardService winRewardService;
 
     public MatchService(ISocketClient socketClient,
                         MongoModule mongoModule,
                         ObjectMapper objectMapper,
-                        PendingStatistics pendingStatistics) {
+                        PendingStatistics pendingStatistics,
+                        WinRewardService winRewardService) {
         this.socketClient = socketClient;
         this.mongoModule = mongoModule;
         this.objectMapper = objectMapper;
         this.pendingStatistics = pendingStatistics;
+        this.winRewardService = winRewardService;
 
         socketClient.registerCapabilities(
                 Capability.builder()
@@ -68,6 +72,7 @@ public class MatchService {
                 case WIN -> {
                     pendingStatistics.add(player.id(), StatisticsKey.TOTAL_WINS, 1);
                     pendingStatistics.add(player.id(), StatisticsKey.SEASON_WINS, 1);
+                    winRewardService.grant(player.id());
                 }
                 case LOSE -> {
                     pendingStatistics.add(player.id(), StatisticsKey.TOTAL_LOSES, 1);

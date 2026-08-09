@@ -1,9 +1,11 @@
 package dev.matswuuu.scp.map.door;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
+import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.map.structure.door.AbstractDoorStructure;
 import dev.matswuuu.scp.map.structure.door.DoorState;
 import dev.matswuuu.scp.map.structure.door.DoorStructure;
@@ -37,17 +39,29 @@ public class DoorService implements GameLifecycle {
     private static final int DOOR_UPDATE_PERIOD = 3;
 
     private final Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
+    private final Set<AbstractDoorStructure<?>> pendingDoors = new HashSet<>();
     private final LongSet doorBlocks = new LongOpenHashSet();
     private final GameSCPMapService gameMapService;
     private final MessageService messageService;
     private final ObjectPermissionService permissionService;
+    private final ConfigSupplier<MapConfig> mapConfig;
 
     public DoorService(GameSCPMapService gameMapService,
                        MessageService messageService,
-                       ObjectPermissionService permissionService) {
+                       ObjectPermissionService permissionService,
+                       ConfigSupplier<MapConfig> mapConfig) {
         this.gameMapService = gameMapService;
         this.messageService = messageService;
         this.permissionService = permissionService;
+        this.mapConfig = mapConfig;
+    }
+
+    private long openDelayMillis() {
+        return mapConfig.get().getDoor().getOpenDelay().toMillis();
+    }
+
+    private long cooldownMillis() {
+        return mapConfig.get().getDoor().getCooldown().toMillis();
     }
 
     private void setType(Iterable<Block> blocks, Material material) {
@@ -57,6 +71,8 @@ public class DoorService implements GameLifecycle {
     }
 
     public void update() {
+        var current = System.currentTimeMillis();
+
         updatingDoors.removeIf(structure -> {
             var state = structure.getState();
             var blocks = structure.getBlockPartitions();
@@ -89,10 +105,19 @@ public class DoorService implements GameLifecycle {
                 var players = arena.getPlayers();
                 var payload = new DoorUpdatePayload(structure.getId(), state.getText());
                 messageService.send(players, SCPChannel.UPDATE_DOOR, payload);
+                structure.setLockedUntil(current + cooldownMillis());
                 return true;
             } else {
                 return false;
             }
+        });
+
+        pendingDoors.removeIf(structure -> {
+            if (structure.getPendingUntil() > current) return false;
+
+            structure.setPendingUntil(0);
+            handleDoor(structure, structure.getPendingState());
+            return true;
         });
     }
 
@@ -155,22 +180,26 @@ public class DoorService implements GameLifecycle {
         updatingDoors.add(structure);
     }
 
-    public void handleDoor(AbstractDoorStructure<?> structure) {
-        var state = structure.getState() == DoorState.CLOSED ?
-                DoorState.OPEN : DoorState.CLOSED;
-        handleDoor(structure, state);
+    public void handleDoorDelayed(AbstractDoorStructure<?> structure) {
+        if (structure.isLocked() || updatingDoors.contains(structure)) return;
+
+        var current = System.currentTimeMillis();
+        structure.setPendingState(structure.getState() == DoorState.CLOSED ?
+                DoorState.OPEN : DoorState.CLOSED);
+        structure.setPendingUntil(current + openDelayMillis());
+        pendingDoors.add(structure);
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
         if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) return;
 
         var player = scpPlayer.getPlayer();
-        var structure = gameMapService.<DoorStructure>getStructure(player, block, face);
-        if (structure == null) return;
-        if (updatingDoors.contains(structure)) return;
+        var structure = gameMapService.getStructure(player, block, face);
+        if (!(structure instanceof DoorStructure door)) return;
+        if (door.isLocked() || updatingDoors.contains(door)) return;
 
-        if (permissionService.hasEnoughPermission(player, structure)) {
-            handleDoor(structure);
+        if (permissionService.hasEnoughPermission(player, door)) {
+            handleDoorDelayed(door);
         }
     }
 
@@ -226,6 +255,8 @@ public class DoorService implements GameLifecycle {
         var map = arena.getGameMap();
         var structures = map.getStructures(DoorStructure.class);
         for (var structure : structures) {
+            pendingDoors.remove(structure);
+            updatingDoors.remove(structure);
             for (var blocks : structure.getBlockPartitions()) {
                 for (var block : blocks) {
                     var hash = HashUtil.getHash(block);

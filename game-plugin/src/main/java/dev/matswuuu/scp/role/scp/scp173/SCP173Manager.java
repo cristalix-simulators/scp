@@ -16,6 +16,7 @@ import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import ru.cristalix.core.event.EventContext;
 
 import java.util.Set;
@@ -82,11 +83,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
             var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             if (!scpPlayer.isAlive()) continue;
 
-            var arena = scpPlayer.getArena();
-            var seen = GameUtil.getPlayersInCone(arena, player, props.getBlinkRadius()).stream()
-                    .filter(GameUtil::isHumanOr343)
-                    .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
-            scpPlayer.setWalkSpeed(seen ? 0 : scpPlayer.getRole().getWalkSpeed());
+            scpPlayer.setWalkSpeed(isSeen(scpPlayer) ? 0 : scpPlayer.getRole().getWalkSpeed());
         }
     }
 
@@ -94,6 +91,7 @@ public class SCP173Manager implements PlayerGameLifecycle {
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
         context.subscribe(EntityDamageByEntityEvent.class, this::onEntityDamageByEntity);
+        context.subscribe(PlayerMoveEvent.class, this::onPlayerMove);
     }
 
     @Override
@@ -122,15 +120,30 @@ public class SCP173Manager implements PlayerGameLifecycle {
             return;
         }
 
-        var arena = damager.getArena();
-        if (arena == null) return;
-
-        var seen = GameUtil.getPlayersInCone(arena, damagerPlayer, scp173Config.get().getBlinkRadius()).stream()
-                .filter(GameUtil::isHumanOr343)
-                .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
-        if (seen) {
+        if (isSeen(damager)) {
             event.setCancelled(true);
         }
+    }
+
+    private void onPlayerMove(PlayerMoveEvent event) {
+        var player = event.getPlayer();
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        if (scpPlayer == null) return;
+        if (!scpPlayer.getRole().getName().equals(SCP_173)) return;
+        if (!scpPlayer.isAlive()) return;
+        if (!isSeen(scpPlayer)) return;
+
+        event.setTo(event.getFrom());
+        scpPlayer.setWalkSpeed(0);
+    }
+
+    private boolean isSeen(SCPSessionPlayer scpPlayer) {
+        var arena = scpPlayer.getArena();
+        if (arena == null) return false;
+
+        return GameUtil.getPlayersInCone(arena, scpPlayer.getPlayer(), scp173Config.get().getBlinkRadius()).stream()
+                .filter(GameUtil::isHumanOr343)
+                .anyMatch(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING));
     }
 
 }

@@ -11,6 +11,7 @@ public class MapConfig {
     @NotBlank
     private String defaultMap;
     private ItemHolderProperties itemHolder;
+    private DoorProperties door;
     private SCP914Properties scp914;
     private TunnelProperties tunnel;
     private WarheadProperties warhead;

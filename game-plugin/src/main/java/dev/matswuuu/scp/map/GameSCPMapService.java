@@ -4,6 +4,7 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.game.LoadingState;
 import dev.matswuuu.scp.lifecycle.LifecycleManager;
+import dev.matswuuu.scp.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.reborn.RebornService;
 import dev.matswuuu.scp.arena.SCPArena;
@@ -135,7 +136,11 @@ public class GameSCPMapService extends SCPMapService {
         var schemeMap = gameScheme.getSchemes();
         var scheme = schemeMap.get(schemeId);
         Validate.notNull(scheme, "Scheme with id '%s' not found".formatted(schemeId));
-        structure.init(scheme, arena);
+        try {
+            structure.init(scheme, arena);
+        } catch (Exception e) {
+            log.error("Failed to initialize structure {}", structure.getSchemeId(), e);
+        }
 
         var rotation = structure.getRotation();
         for (var presetStructure : scheme.getPresetStructures()) {

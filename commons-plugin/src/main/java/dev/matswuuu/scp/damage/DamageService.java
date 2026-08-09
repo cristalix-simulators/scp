@@ -39,7 +39,7 @@ public class DamageService {
         var tied = target.getStateMap().containsKey(PlayerState.TIED);
         var owner = target.<UUID>getMetadata(SCPNBT.TIED_DATA);
         return damagerGroup.equals(GameClass.SCP) ||
-                (!tied || owner.equals(damager.getId()));
+                (!tied || (owner != null && owner.equals(damager.getId())));
     }
 
     @SuppressWarnings("deprecation")

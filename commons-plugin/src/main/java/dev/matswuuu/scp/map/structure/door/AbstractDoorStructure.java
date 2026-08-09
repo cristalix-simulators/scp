@@ -28,6 +28,18 @@ public abstract class AbstractDoorStructure<T extends AbstractDoorScheme> extend
      * Door width / 2
      */
     protected int progress;
+    /**
+     * Time when the pending action should start, 0 if none
+     */
+    protected long pendingUntil;
+    /**
+     * State to apply when the pending action starts
+     */
+    protected DoorState pendingState;
+    /**
+     * Interaction is blocked until this time
+     */
+    protected long lockedUntil;
 
     @Override
     public void init() {
@@ -47,6 +59,11 @@ public abstract class AbstractDoorStructure<T extends AbstractDoorScheme> extend
         blockPartitions = Lists.partition(blocks, height);
 
         width = blockPartitions.size();
+    }
+
+    public boolean isLocked() {
+        return pendingUntil > System.currentTimeMillis()
+                || lockedUntil > System.currentTimeMillis();
     }
 
 }

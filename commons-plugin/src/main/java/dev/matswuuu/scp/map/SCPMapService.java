@@ -70,7 +70,6 @@ public class SCPMapService {
 
     public GameScheme getGameScheme(String path) {
         var json = read(path);
-        log.info("Scheme '{}': {}", path, new GsonBuilder().setPrettyPrinting().create().toJson(JsonParser.parseString(json)));
         return load(json, GameScheme.class);
     }
 

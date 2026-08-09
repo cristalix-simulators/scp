@@ -231,16 +231,16 @@ public class ElevatorService implements GameLifecycle {
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
         var player = scpPlayer.getPlayer();
-        var structure = gameMapService.<ElevatorStructure>getStructure(player, block, face);
-        if (structure == null) return;
+        var structure = gameMapService.getStructure(player, block, face);
+        if (!(structure instanceof ElevatorStructure elevatorStructure)) return;
 
         var worldName = block.getWorld().getName();
-        var elevator = elevatorMap.get(structure.getLinkId() + worldName);
+        var elevator = elevatorMap.get(elevatorStructure.getLinkId() + worldName);
         var vector = block.getLocation().toVector();
 
-        var scheme = structure.getScheme();
-        if (scheme.getCallButton().getLocation(structure).toBlockLocation().toVector().equals(vector)) {
-            callElevator(elevator, structure);
+        var scheme = elevatorStructure.getScheme();
+        if (scheme.getCallButton().getLocation(elevatorStructure).toBlockLocation().toVector().equals(vector)) {
+            callElevator(elevator, elevatorStructure);
         } else {
             openControlMenu(player, elevator);
         }

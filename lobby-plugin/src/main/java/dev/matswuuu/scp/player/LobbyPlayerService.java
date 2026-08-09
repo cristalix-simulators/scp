@@ -1,6 +1,8 @@
 package dev.matswuuu.scp.player;
 
+import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
+import dev.matswuuu.scp.reward.WinRewardConfig;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.common.constant.C7xEmoji;
 import gg.cristalix.wada.component.hud.data.LobbyHud;
@@ -21,12 +23,13 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class LobbyPlayerService implements SessionPlayerService {
 
-    private static final double MULTIPLIER = 100;
-
     private final IPlayerStatisticService statisticService;
+    private final ConfigSupplier<WinRewardConfig> rewardConfig;
 
-    public LobbyPlayerService(IPlayerStatisticService statisticService) {
+    public LobbyPlayerService(IPlayerStatisticService statisticService,
+                              ConfigSupplier<WinRewardConfig> rewardConfig) {
         this.statisticService = statisticService;
+        this.rewardConfig = rewardConfig;
     }
 
     public void incrementPlaytime() {
@@ -69,12 +72,16 @@ public class LobbyPlayerService implements SessionPlayerService {
 
     }
 
+    private double getXpRequirement() {
+        return Math.max(1, rewardConfig.get().getXpRequirement());
+    }
+
     private int getLevel(int xp) {
-        return (int) Math.floor(Math.sqrt(xp / MULTIPLIER));
+        return (int) Math.floor(Math.sqrt(xp / getXpRequirement()));
     }
 
     private int getNextXp(int level) {
-        return (int) (MULTIPLIER * Math.pow(level, 2));
+        return (int) (getXpRequirement() * Math.pow(level, 2));
     }
 
     public void updateHud(SCPGamePlayer gamePlayer) {
