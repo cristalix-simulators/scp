@@ -2,6 +2,7 @@ package dev.matswuuu.scp.map.door;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
@@ -40,6 +41,7 @@ public class DoorService implements GameLifecycle {
 
     private final Set<AbstractDoorStructure<?>> updatingDoors = new HashSet<>();
     private final Set<AbstractDoorStructure<?>> pendingDoors = new HashSet<>();
+    private final Set<AbstractDoorStructure<?>> cooldownDoors = new HashSet<>();
     private final LongSet doorBlocks = new LongOpenHashSet();
     private final GameSCPMapService gameMapService;
     private final MessageService messageService;
@@ -62,6 +64,20 @@ public class DoorService implements GameLifecycle {
 
     private long cooldownMillis() {
         return mapConfig.get().getDoor().getCooldown().toMillis();
+    }
+
+    private String stateText(DoorState state) {
+        return switch (state) {
+            case CLOSED -> SCPi18n.SCP_GAME_MAP_DOOR_CLOSING;
+            case OPEN -> SCPi18n.SCP_GAME_MAP_DOOR_OPENING;
+        };
+    }
+
+    private void sendDoorUpdate(AbstractDoorStructure<?> structure, String text) {
+        var arena = (GameSCPArena) structure.getArena();
+        var players = arena.getPlayers();
+        var payload = new DoorUpdatePayload(structure.getId(), text);
+        messageService.send(players, SCPChannel.UPDATE_DOOR, payload);
     }
 
     private void setType(Iterable<Block> blocks, Material material) {
@@ -101,11 +117,9 @@ public class DoorService implements GameLifecycle {
 
             structure.setProgress(progress + 1);
             if (progress == maxProgress) {
-                var arena = (GameSCPArena) structure.getArena();
-                var players = arena.getPlayers();
-                var payload = new DoorUpdatePayload(structure.getId(), state.getText());
-                messageService.send(players, SCPChannel.UPDATE_DOOR, payload);
                 structure.setLockedUntil(current + cooldownMillis());
+                sendDoorUpdate(structure, SCPi18n.SCP_GAME_MAP_DOOR_COOLDOWN);
+                cooldownDoors.add(structure);
                 return true;
             } else {
                 return false;
@@ -117,6 +131,13 @@ public class DoorService implements GameLifecycle {
 
             structure.setPendingUntil(0);
             handleDoor(structure, structure.getPendingState());
+            return true;
+        });
+
+        cooldownDoors.removeIf(structure -> {
+            if (structure.getLockedUntil() > current) return false;
+
+            sendDoorUpdate(structure, structure.getState().getText());
             return true;
         });
     }
@@ -178,16 +199,19 @@ public class DoorService implements GameLifecycle {
         structure.setProgress(0);
         structure.setState(state);
         updatingDoors.add(structure);
+        sendDoorUpdate(structure, stateText(state));
     }
 
     public void handleDoorDelayed(AbstractDoorStructure<?> structure) {
         if (structure.isLocked() || updatingDoors.contains(structure)) return;
 
         var current = System.currentTimeMillis();
-        structure.setPendingState(structure.getState() == DoorState.CLOSED ?
-                DoorState.OPEN : DoorState.CLOSED);
+        var pendingState = structure.getState() == DoorState.CLOSED ?
+                DoorState.OPEN : DoorState.CLOSED;
+        structure.setPendingState(pendingState);
         structure.setPendingUntil(current + openDelayMillis());
         pendingDoors.add(structure);
+        sendDoorUpdate(structure, stateText(pendingState));
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
@@ -257,6 +281,7 @@ public class DoorService implements GameLifecycle {
         for (var structure : structures) {
             pendingDoors.remove(structure);
             updatingDoors.remove(structure);
+            cooldownDoors.remove(structure);
             for (var blocks : structure.getBlockPartitions()) {
                 for (var block : blocks) {
                     var hash = HashUtil.getHash(block);

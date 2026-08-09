@@ -104,7 +104,7 @@ public class GameMap {
             for (var e : scheme.getSpawnPoints().entrySet()) {
                 var roleName = e.getKey();
                 for (var point : e.getValue()) {
-                    var location = point.getLocation(structure, 180);
+                    var location = point.getLocation(structure);
                     spawnLocations.put(roleName, location);
                 }
             }

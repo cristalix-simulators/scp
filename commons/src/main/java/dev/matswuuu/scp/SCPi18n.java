@@ -163,6 +163,12 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_MAP_DOOR_CLOSE = "scp.game.map.door.close";
 
+    public static final String SCP_GAME_MAP_DOOR_OPENING = "scp.game.map.door.opening";
+
+    public static final String SCP_GAME_MAP_DOOR_CLOSING = "scp.game.map.door.closing";
+
+    public static final String SCP_GAME_MAP_DOOR_COOLDOWN = "scp.game.map.door.cooldown";
+
     public static final String SCP_GAME_MAP_DOOR_LOCKED = "scp.game.map.door.locked";
 
     public static final String SCP_GAME_MAP_DOOR_BROKEN = "scp.game.map.door.broken";

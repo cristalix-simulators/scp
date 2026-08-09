@@ -1,19 +1,18 @@
 package dev.matswuuu.scp.map.scp914.payload;
 
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@AllArgsConstructor
+@NoArgsConstructor
 @Data
 public class SCP914StartPayload {
 
-    UUID id;
-
-    public SCP914StartPayload(UUID id) {
-        this.id = id;
-    }
+    private UUID id;
 
 }
