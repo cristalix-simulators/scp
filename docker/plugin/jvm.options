@@ -21,6 +21,7 @@
 -XX:+CrashOnOutOfMemoryError
 -XX:OnOutOfMemoryError="kill -3 %p"
 -XX:ErrorFile=/server/crash_logs/hs_err_%p.log
+-XX:-OmitStackTraceInFastThrow
 -Dusing.aikars.flags=https://mcflags.emc.gs
 -Daikars.new.flags=true
 -DDISABLE_ALL_WORLDS=true

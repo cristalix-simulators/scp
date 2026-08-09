@@ -183,6 +183,8 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_ITEM_SPAWN_PROBABILITY = "scp.game.item.spawn-probability";
 
+    public static final String SCP_GAME_ITEM_LIMIT_REACHED = "scp.game.item.limit-reached";
+
     public static final String SCP_GAME_ITEM_HOLDER_AMOUNT = "scp.game.item-holder.amount";
 
     public static final String SCP_GAME_ITEM_HOLDER_TAKE = "scp.game.item-holder.take";

@@ -10,6 +10,7 @@ import dev.matswuuu.scp.role.configuration.Model;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.config.GameItem;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.util.NBTUtils;
 import dev.matswuuu.scp.util.PlayerUtil;
@@ -31,15 +32,18 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
     private final ItemService itemService;
     private final GameChatService chatService;
     private final IDisplayService displayService;
+    private final ItemLimitService itemLimitService;
 
     public GameRoleService(ConfigSupplier<RoleConfig> roleConfig,
                            ItemService itemService,
                            GameChatService chatService,
-                           IDisplayService displayService) {
+                           IDisplayService displayService,
+                           ItemLimitService itemLimitService) {
         super(roleConfig);
         this.itemService = itemService;
         this.chatService = chatService;
         this.displayService = displayService;
+        this.itemLimitService = itemLimitService;
     }
 
     public void registerLocationProvider(RoleSpawnLocationProvider provider) {
@@ -82,8 +86,10 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                 var stackSize = Math.min(amountLeft, 64);
                 var stackClone = itemStack.clone();
                 stackClone.setAmount(stackSize);
-                playerInventory.addItem(stackClone);
-                amountLeft -= stackSize;
+                var leftover = itemLimitService.addItem(player, stackClone, false);
+                if (leftover.getAmount() == stackSize) break;
+
+                amountLeft = leftover.getAmount();
             }
         }
     }

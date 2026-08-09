@@ -66,7 +66,9 @@ public class CosmeticsParticleService {
 
     public void removePlayer(SCPPlayer scpPlayer) {
         handledPlayers.remove(scpPlayer.getId());
-        var entityId = scpPlayer.getPlayer().getEntityId();
+        Player player = scpPlayer.getPlayer();
+        if (player == null) return;
+        var entityId = player.getEntityId();
         var players = WadaUtil.UUIDToPlayersCollection(handledPlayers.keySet());
         remove(players, entityId);
     }

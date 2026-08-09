@@ -85,6 +85,9 @@ public class LobbyPlayerService implements SessionPlayerService {
     }
 
     public void updateHud(SCPGamePlayer gamePlayer) {
+        Player player = gamePlayer.getPlayer();
+        if (player == null || !player.isOnline()) return;
+
         var xp = gamePlayer.getXp();
         var level = Math.max(1, getLevel(xp));
         var previousLevelXp = getNextXp(level - 1);
@@ -96,7 +99,7 @@ public class LobbyPlayerService implements SessionPlayerService {
                 .currentExp(xp - previousLevelXp)
                 .maxExp(nextLevelXp)
                 .build();
-        Wada.get().getHudManager().enableHudElement(lobbyHud, gamePlayer.getPlayer());
+        Wada.get().getHudManager().enableHudElement(lobbyHud, player);
     }
     
     public void addXp(SCPGamePlayer gamePlayer, int xp) {

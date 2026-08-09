@@ -52,6 +52,7 @@ public class SCPChannel {
     public final String SCP_914_SET_MODE = registerChannel(DELIMITER + "914-set-mode");
     public final String SCP_914_UPDATE = registerChannel(DELIMITER + "914-upd-mode");
     public final String SCP_914_START = registerChannel(DELIMITER + "914-start");
+    public final String SCP_914_RECIPE_MENU_OPEN = registerChannel(DELIMITER + "914-recipe-open");
 
     public final String ITEM_SELECT_MENU_OPEN = registerChannel(DELIMITER + "item-sel-open");
     public final String ITEM_SELECT = registerChannel(DELIMITER + "item-select");

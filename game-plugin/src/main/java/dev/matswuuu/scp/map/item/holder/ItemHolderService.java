@@ -13,6 +13,7 @@ import dev.matswuuu.scp.map.item.holder.payload.ItemHolderUpdatePayload;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.CooldownUtils;
 import dev.matswuuu.scp.util.GameUtil;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.util.HudUtil;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -34,6 +35,7 @@ public class ItemHolderService implements GameLifecycle {
     ItemService itemService;
     MessageService messageService;
     ConfigSupplier<MapConfig> mapConfig;
+    ItemLimitService itemLimitService;
 
     private ItemHolderData spawnHolder(ItemHolderStructure structure) {
         var location = structure.getLocation();
@@ -87,15 +89,17 @@ public class ItemHolderService implements GameLifecycle {
             var takeAmount = Math.min(mapConfig.get().getItemHolder().getItemsPerTake(itemName), amount);
             if (takeAmount == 0) return;
 
-            structure.setAmount(amount - takeAmount);
-
             var itemStack = itemService.getItemStack(itemName);
             itemStack.setAmount(takeAmount);
 
             var player = scpPlayer.getPlayer();
-            HudUtil.useItem(player, itemStack, SCPi18n.SCP_GAME_ITEM_HOLDER_COOLDOWN, cooldownTime);
-            player.getInventory().addItem(itemStack);
+            var leftover = itemLimitService.addItem(player, itemStack, true);
+            var added = takeAmount - leftover.getAmount();
+            if (added == 0) return;
 
+            structure.setAmount(amount - added);
+
+            HudUtil.useItem(player, itemStack, SCPi18n.SCP_GAME_ITEM_HOLDER_COOLDOWN, cooldownTime);
             updateHolderEntity(structure);
         }, cooldownTime, TimeUnit.MILLISECONDS);
     }

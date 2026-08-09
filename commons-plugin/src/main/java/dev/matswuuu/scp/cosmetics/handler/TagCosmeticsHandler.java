@@ -7,6 +7,7 @@ import dev.matswuuu.scp.cosmetics.CosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.tag.TagChatSuffix;
 import dev.matswuuu.scp.cosmetics.tag.TagTabSuffix;
 import dev.matswuuu.scp.player.SCPPlayer;
+import org.bukkit.entity.Player;
 import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.tab.ITabService;
 
@@ -42,8 +43,12 @@ public class TagCosmeticsHandler implements CosmeticsHandler {
     public void onRemove(SCPPlayer player, CosmeticsType type) {
         UUID playerId = player.getId();
         tabService.setTabView(playerId, tabService.getDefaultTabView());
-        tabService.update(player.getPlayer());
         chatService.setChatView(playerId, chatService.getDefaultChatView());
+
+        Player bukkitPlayer = player.getPlayer();
+        if (bukkitPlayer != null) {
+            tabService.update(bukkitPlayer);
+        }
     }
 
 }

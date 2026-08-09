@@ -9,6 +9,7 @@ import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.aura.data.Aura;
 import gg.cristalix.wada.component.aura.data.AuraTexture;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.bukkit.entity.Player;
 
 public class AuraCosmeticsHandler implements CosmeticsHandler {
 
@@ -35,7 +36,9 @@ public class AuraCosmeticsHandler implements CosmeticsHandler {
 
     @Override
     public void onRemove(SCPPlayer player, CosmeticsType type) {
-        Wada.get().getAuraManager().removeEntityAura(player.getPlayer().getEntityId());
+        Player bukkitPlayer = player.getPlayer();
+        if (bukkitPlayer == null) return;
+        Wada.get().getAuraManager().removeEntityAura(bukkitPlayer.getEntityId());
     }
 
 }

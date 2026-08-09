@@ -5,6 +5,7 @@ import dev.matswuuu.scp.map.WorldButton;
 import dev.matswuuu.scp.map.WorldObject;
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.SCP914State;
+import dev.matswuuu.scp.map.scp914.payload.SCP914RecipeMenuOpenPayload;
 import dev.matswuuu.scp.map.scp914.payload.SCP914SetModePayload;
 import dev.matswuuu.scp.map.scp914.payload.SCP914StartPayload;
 import dev.matswuuu.scp.util.SCPChannel;
@@ -26,19 +27,17 @@ import lombok.val;
 import java.util.Collections;
 import java.util.UUID;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class SCP914StructureControlElement extends VerticalLayout implements WorldObject {
 
-    Button downgradeButton;
-    Button upgradeButton;
-    Button startButton;
+    private final Button downgradeButton;
+    private final Button upgradeButton;
+    private final Button startButton;
+    private final Button openRecipeMenuButton;
 
-    Text modeText;
+    private final Text modeText;
 
-    @NonFinal
-    SCP914State state = SCP914State.WAITING;
-    @NonFinal
-    SCP914Mode mode;
+    private SCP914State state = SCP914State.WAITING;
+    private SCP914Mode mode;
 
     public SCP914StructureControlElement(UUID id, V3 pos, int rotation) {
         this.downgradeButton = new WorldButton(SCPi18n.SCP_GAME_MAP_SCP914_DOWNGRADE)
@@ -70,13 +69,18 @@ public class SCP914StructureControlElement extends VerticalLayout implements Wor
         startButton.registerEvent(ButtonRightActionEvent.class, event ->
                 MessageService.get().sendJson(SCPChannel.SCP_914_START, new SCP914StartPayload(id))
         );
+        this.openRecipeMenuButton = new WorldButton("Меню улучшений")
+                .setSize(new V3(48, 12));
+        openRecipeMenuButton.registerEvent(ButtonRightActionEvent.class, event -> {
+            MessageService.get().sendJson(SCPChannel.SCP_914_RECIPE_MENU_OPEN, new SCP914RecipeMenuOpenPayload(id));
+        });
 
         setMode(SCP914Mode.UPGRADE);
         setPos(pos.add(0, 0.5, 0), rotation);
         setSpacing(2);
         setRenderSize(new V3(48, 32, 48));
         setOrigin(new V3(0.5, 0.5, 0.5));
-        addChild(controlLayout, startButton);
+        addChild(controlLayout, startButton,openRecipeMenuButton);
     }
 
     public void setMode(SCP914Mode mode) {

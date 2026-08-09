@@ -23,6 +23,7 @@ import dev.matswuuu.scp.item.ItemCooldownService;
 import dev.matswuuu.scp.item.camouflage.CamouflageManager;
 import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionChoosePayload;
 import dev.matswuuu.scp.item.consumable.healing.FirstAidManager;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.scp.SCP207ManagerImpl;
 import dev.matswuuu.scp.item.scp.SCP268ManagerImpl;
 import dev.matswuuu.scp.item.scp.SCP428VManagerImpl;
@@ -45,6 +46,7 @@ import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.map.scp914.SCP914Manager;
 import dev.matswuuu.scp.map.scp914.listener.SCP914SetModePayloadListener;
 import dev.matswuuu.scp.map.scp914.listener.SCP914StartPayloadListener;
+import dev.matswuuu.scp.map.scp914.listener.SCP914RecipeMenuOpenListener;
 import dev.matswuuu.scp.map.tunnel.TunnelService;
 import dev.matswuuu.scp.map.warhead.WarheadService;
 import dev.matswuuu.scp.match.GameMatchService;
@@ -137,6 +139,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private TunnelService tunnelService;
     private TyingDeviceService tyingDeviceService;
     private WarheadService warheadService;
+    private ItemLimitService itemLimitService;
 
     public GameSCPModule(Plugin plugin,
                          ObjectMapper objectMapper,
@@ -148,6 +151,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     protected void registerControllers() {
         this.arenaController = IMultiArenaService.get().getArenaController();
         this.gameChatService = new GameChatService(arenaController, configModule.getChatConfig());
+        this.itemLimitService = new ItemLimitService(configModule.getItemLimitConfig());
     }
 
     @Override
@@ -218,7 +222,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService(), configModule.getMapConfig());
         this.elevatorService = new ElevatorService(scpMapService, doorService, messageService);
         this.timerService = new TimerService(gameService, configModule.getTimerConfig());
-        this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig());
+        this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.scp939Manager = new SCP939Manager(plugin, gameChatService, configModule.getScp939Config());
         this.scp343Manager = new SCP343Manager(configModule.getScp343Config());
         this.scp096Manager = new SCP096Manager(configModule.getScp096Config());
@@ -230,7 +234,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);
 
         this.animationService = new AnimationService();
-        this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService());
+        this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService(), itemLimitService);
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
         this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
         this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig());
@@ -267,7 +271,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
         lifecycleManager.registerLifecycle(gameService);
         lifecycleManager.registerLifecycle(new CancellableEventListener());
-        lifecycleManager.registerLifecycle(new PlayerItemEventListener());
+        lifecycleManager.registerLifecycle(new PlayerItemEventListener(itemLimitService));
         lifecycleManager.registerLifecycle(new SpectateListener(gameService));
         lifecycleManager.registerLifecycle(new StatisticsListener());
         lifecycleManager.registerLifecycle(new StaminaService());
@@ -312,6 +316,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         messageService.registerListener(new PlayerSelectElevatorFloorPayloadListener(elevatorService));
         messageService.registerListener(new SCP914StartPayloadListener(scp914Manager));
         messageService.registerListener(new SCP914SetModePayloadListener(scp914Manager));
+        messageService.registerListener(new SCP914RecipeMenuOpenListener(scp914Manager, itemService, messageService));
     }
 
     @Override
@@ -325,7 +330,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 configModule.getRoleConfig(),
                 itemService,
                 gameChatService,
-                IDisplayService.get()
+                IDisplayService.get(),
+                itemLimitService
         );
     }
 

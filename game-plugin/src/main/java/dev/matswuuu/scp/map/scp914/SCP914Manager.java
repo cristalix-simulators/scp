@@ -10,6 +10,7 @@ import dev.matswuuu.scp.map.scp914.payload.SCP914UpdatePayload;
 import dev.matswuuu.scp.map.structure.SCP914Structure;
 import dev.matswuuu.scp.map.structure.door.DoorState;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
 import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -45,6 +46,7 @@ public class SCP914Manager implements GameLifecycle {
     ItemService itemService;
     MessageService messageService;
     ConfigSupplier<MapConfig> mapConfig;
+    ItemLimitService itemLimitService;
 
     private static final double INTERACTION_RADIUS = 6.0;
 
@@ -260,7 +262,12 @@ public class SCP914Manager implements GameLifecycle {
                 NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
             } else {
                 player.teleport(outputLocation);
-                player.getInventory().addItem(outputItem);
+                var leftover = itemLimitService.addItem(player, outputItem, true);
+                if (leftover.getAmount() > 0) {
+                    var droppedItem = world.dropItem(outputLocation, leftover);
+                    droppedItem.setVelocity(new Vector());
+                    NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
+                }
             }
         }
         itemMap.clear();

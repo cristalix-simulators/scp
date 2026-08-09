@@ -305,7 +305,8 @@
         "info": " Предметы появляются в начале игры, а после каждую волную респавна",
         "spawn-amount": "%a - §a%sшт.",
         "spawn-location": "%a §7(%a)",
-        "spawn-probability": "Шанс появления §a%s\\%"
+        "spawn-probability": "Шанс появления §a%s\\%",
+        "limit-reached": "§cЛимит предметов данной категории достигнут"
       },
       "item-holder": {
         "amount": "%a - §a%sшт.",
@@ -327,7 +328,7 @@
       },
       "tab": {
         "roles": "§9§7 %s §2§7 %s §c§7 %s",
-        "tooltip": " §bCristalix §rSCP"
+        "tooltip": "\uE49F\uE4A0 §bCristalix §rSCP"
       },
       "timer": {
         "players-count": "§7[%s из %s]",

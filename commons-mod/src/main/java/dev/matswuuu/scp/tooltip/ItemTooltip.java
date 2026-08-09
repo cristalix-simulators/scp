@@ -100,7 +100,7 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
         INSTANCE.updateTooltipPosition(GLUtils.getMousePos());
     }
 
-    private List<String> getLore(ItemStack itemStack) {
+    public static List<String> getLore(ItemStack itemStack) {
         val nbt = itemStack.getTagCompound();
 
         if (nbt.hasKey("display") && nbt.getCompound("display").hasKey("Lore")) {

@@ -8,6 +8,7 @@ import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.NBTUtils;
@@ -36,6 +37,7 @@ public class ContainerService implements GameLifecycle {
     GameSCPMapService gameMapService;
     ItemService itemService;
     ObjectPermissionService permissionService;
+    ItemLimitService itemLimitService;
 
     private ArmorStand spawnEntity(Location location) {
         var mid = location.clone().add(0.5, 0, 0.5);
@@ -111,8 +113,10 @@ public class ContainerService implements GameLifecycle {
         var player = scpPlayer.getPlayer();
         if (permissionService.hasEnoughPermission(player, structure)) {
             var itemStack = itemEntity.getHelmet();
-            player.getInventory().addItem(itemStack);
-            itemEntity.remove();
+            var leftover = itemLimitService.addItem(player, itemStack, true);
+            if (leftover.getAmount() < itemStack.getAmount()) {
+                itemEntity.remove();
+            }
         }
     }
 

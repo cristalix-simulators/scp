@@ -2,6 +2,7 @@ package dev.matswuuu.scp.player.listener.item;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -13,6 +14,12 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PlayerItemEventListener implements GameLifecycle {
+
+    private final ItemLimitService itemLimitService;
+
+    public PlayerItemEventListener(ItemLimitService itemLimitService) {
+        this.itemLimitService = itemLimitService;
+    }
 
     @Override
     public void preinitialize(GameSCPArena arena) {
@@ -30,6 +37,19 @@ public class PlayerItemEventListener implements GameLifecycle {
         }
         if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) {
             event.setCancelled(true);
+        }
+
+        var item = event.getItem();
+        var itemStack = item.getItemStack();
+        var maxAddable = itemLimitService.getMaxAddable(event.getPlayer(), itemStack);
+        if (maxAddable >= itemStack.getAmount()) return;
+
+        event.setCancelled(true);
+        var leftover = itemLimitService.addItem(event.getPlayer(), itemStack, true);
+        if (leftover.getAmount() <= 0) {
+            item.remove();
+        } else {
+            item.setItemStack(leftover);
         }
     }
 

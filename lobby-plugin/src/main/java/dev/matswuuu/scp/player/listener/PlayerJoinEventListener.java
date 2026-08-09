@@ -19,6 +19,7 @@ public class PlayerJoinEventListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         SCPGamePlayer gamePlayer = player.getBungeePlayer();
+        if (gamePlayer == null) return;
         playerInitializer.initializePlayer(gamePlayer);
     }
 
