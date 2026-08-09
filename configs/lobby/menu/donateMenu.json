@@ -16,17 +16,15 @@
               "name": "Роли",
               "items": [
                 {
-                  "key": "complex-guard",
-                  "name": "Комплексный охранник",
+                  "key": "scp-035",
+                  "name": "SCP 035",
                   "description": "Разблокировка роли Комплексный охранник",
-                  "itemStack": {
-                    "material": "IRON_INGOT"
-                  },
+                  "image": "${scp.storage/donate/scp-035.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 249
+                        "1": 349
                       }
                     }
                   },
@@ -35,26 +33,18 @@
                     "amounts": [
                       1
                     ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
+                  }
                 },
                 {
-                  "key": "scientist",
-                  "name": "Учёный",
-                  "description": "Разблокировка роли Учёный",
-                  "itemStack": {
-                    "material": "GLASS_BOTTLE"
-                  },
+                  "key": "time-traveller",
+                  "name": "Путешественник",
+                  "description": "Разблокировка роли Комплексный охранник",
+                  "image": "${scp.storage/donate/time-traveller.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 199
+                        "1": 349
                       }
                     }
                   },
@@ -63,26 +53,18 @@
                     "amounts": [
                       1
                     ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
+                  }
                 },
                 {
-                  "key": "scp-096",
-                  "name": "SCP-096",
-                  "description": "Разблокировка роли SCP-096",
-                  "itemStack": {
-                    "material": "BONE"
-                  },
+                  "key": "spy-chaos",
+                  "name": "Путешественник",
+                  "description": "Разблокировка роли Комплексный охранник",
+                  "image": "${scp.storage/donate/spy-chaos.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 399
+                        "1": 349
                       }
                     }
                   },
@@ -91,13 +73,7 @@
                     "amounts": [
                       1
                     ]
-                  },
-                  "rarityColor": [
-                    255,
-                    255,
-                    255,
-                    255
-                  ]
+                  }
                 }
               ]
             },
