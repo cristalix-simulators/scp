@@ -265,6 +265,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
         pluginManager.registerEvents(lifecycleManager, plugin);
 
+        lifecycleManager.registerLifecycle(gameService);
         lifecycleManager.registerLifecycle(new CancellableEventListener());
         lifecycleManager.registerLifecycle(new PlayerItemEventListener());
         lifecycleManager.registerLifecycle(new SpectateListener(gameService));

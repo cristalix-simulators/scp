@@ -79,8 +79,8 @@ public class GameService implements PlayerGameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         var context = arena.getContext();
+        context.subscribe(PlayerDeathEvent.class, EventPriority.LOWEST, this::onPlayerDeathGameMode);
         context.subscribe(PlayerDeathEvent.class, _ -> updateState(arena));
-        context.subscribe(PlayerDeathEvent.class, EventPriority.MONITOR, this::onPlayerDeathGameMode);
     }
 
     private void onPlayerDeathGameMode(PlayerDeathEvent event) {

@@ -13,6 +13,7 @@ import dev.matswuuu.scp.map.door.DoorService;
 import dev.matswuuu.scp.player.PlayerManager;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import dev.matswuuu.scp.tooltip.ItemTooltip;
 import dev.matswuuu.scp.util.KeyBind;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.xdark.clientapi.event.chat.ChatSend;
@@ -88,6 +89,7 @@ public class SCPMod extends JavaMod {
     }
 
     public void init() {
+        ItemTooltip.init();
         ItemSelectMenu.init();
         CamouflageRoleSelectionMenu.init();
     }

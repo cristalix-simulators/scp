@@ -45,21 +45,6 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
     private static final V3 MIN_SIZE = new V3(300, 0);
     public static final ItemTooltip INSTANCE = new ItemTooltip();
 
-    static {
-        PostOverlay.add(INSTANCE.getElement());
-
-        Enginex.registerEvent(ItemTooltipRender.class, event -> {
-            val item = event.getStack();
-            val nbt = item.getTagCompound();
-            if (nbt == null) return;
-            if (!nbt.hasKey(SCPNBT.GAME)) return;
-
-            event.setCancelled(true);
-            ItemTooltip.INSTANCE.setItemStack(item);
-            ItemTooltip.INSTANCE.updateTooltipPosition(new V3(event.getX(), event.getY()));
-        });
-    }
-
     Text nameText;
     CarvedRectangle nameCarved;
     VerticalLayout characteristicsLayout;
@@ -93,6 +78,21 @@ public class ItemTooltip extends AbstractTooltip<VerticalLayout> {
                 .setColor(Palette.GREY_DARK)
                 .setEnabled(false)
                 .addChild(nameCarved, layout);
+    }
+
+    public static void init() {
+        PostOverlay.add(INSTANCE.getElement());
+
+        Enginex.registerEvent(ItemTooltipRender.class, event -> {
+            val item = event.getStack();
+            val nbt = item.getTagCompound();
+            if (nbt == null) return;
+            if (!nbt.hasKey(SCPNBT.GAME)) return;
+
+            event.setCancelled(true);
+            ItemTooltip.INSTANCE.setItemStack(item);
+            ItemTooltip.INSTANCE.updateTooltipPosition(new V3(event.getX(), event.getY()));
+        });
     }
 
     public static void update(ItemStack itemStack) {
