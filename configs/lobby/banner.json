@@ -1,0 +1,22 @@
+{
+  "wada": {
+    "banner": {
+      "banners": [
+        {
+          "location": "tg-banner",
+          "texture": "${scp.storage}/banner/tg.png",
+          "width": 5,
+          "height": 5,
+          "lookAtPlayer": false
+        },
+        {
+          "location": "ds-banner",
+          "texture": "${scp.storage}/banner/ds.png",
+          "width": 5,
+          "height": 5,
+          "lookAtPlayer": false
+        }
+      ]
+    }
+  }
+}
