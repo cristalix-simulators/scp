@@ -23,6 +23,7 @@ import dev.matswuuu.scp.leaderboard.command.LeaderboardCommand;
 import dev.matswuuu.scp.leaderboard.listener.PlayerJoinLeaderboardEventListener;
 import dev.matswuuu.scp.map.command.MapCommand;
 import dev.matswuuu.scp.player.LobbyPlayerService;
+import dev.matswuuu.scp.player.rejoin.PlayerCanRejoinEventListener;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.handler.AuraCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.listener.BuyCosmeticsPayloadListener;
@@ -350,6 +351,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     @Override
     protected void registerEventListeners(PluginManager pluginManager) {
         super.registerEventListeners(pluginManager);
+        var coreApi = CoreApi.get();
+        new PlayerCanRejoinEventListener(coreApi.getSocketClient(), coreApi.getService(ITransferService.class));
         pluginManager.registerEvents(new ModLoadedEventListener(playerInitializer), plugin);
         pluginManager.registerEvents(new PlayerDataLoadEventListener(playerFactory, playerInitializer, objectMapper), plugin);
         pluginManager.registerEvents(new PlayerJoinEventListener(playerInitializer), plugin);

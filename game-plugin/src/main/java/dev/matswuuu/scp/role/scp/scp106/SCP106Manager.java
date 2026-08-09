@@ -29,7 +29,6 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.event.EventContext;
-import ru.cristalix.core.math.V3;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
 import ru.cristalix.core.tinyprotocol.PacketEvent;
@@ -141,6 +140,7 @@ public class SCP106Manager implements GameLifecycle {
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
         var arena = scp106.getArena();
         var structure = getDimensionStructure(arena);
+        if (structure == null) return;
 
         var spawn = structure.getSpawnLocation();
         if (spawn == null) {
@@ -149,19 +149,25 @@ public class SCP106Manager implements GameLifecycle {
         }
 
         var player = scpPlayer.getPlayer();
-        var playerLocation = player.getLocation();
-        var playerV3 = new V3(playerLocation.getX(), playerLocation.getY(), playerLocation.getZ());
-        arena.getMap().getZones().entrySet().stream()
-                .filter(e -> e.getKey().startsWith("zone-"))
-                .filter(e -> e.getValue().contains(playerV3))
-                .map(Map.Entry::getKey)
+        var zone = getZone(arena, player.getLocation());
+        if (zone == null) {
+            log.warn("Zone for player {} not found", player.getUniqueId());
+            return;
+        }
+
+        NBTUtils.setString(player, LAST_ZONE_KEY, zone);
+        playersInDimension.put(scp106, scpPlayer);
+        GameUtil.hidePlayers(plugin, arena, player);
+        player.teleport(spawn);
+    }
+
+    private String getZone(GameSCPArena arena, Location location) {
+        var playerVector = location.toVector();
+        return arena.getGameMap().getStructures().stream()
+                .filter(structure -> playerVector.isInAABB(structure.getMinLoc().toVector(), structure.getMaxLoc().toVector()))
+                .map(structure -> "zone-" + structure.getScheme().getZone())
                 .findFirst()
-                .ifPresent(zone -> {
-                    NBTUtils.setString(player, LAST_ZONE_KEY, zone);
-                    playersInDimension.put(scp106, scpPlayer);
-                    GameUtil.hidePlayers(plugin, arena, player);
-                    player.teleport(spawn);
-                });
+                .orElse(null);
     }
 
     private void moveOutFromDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {

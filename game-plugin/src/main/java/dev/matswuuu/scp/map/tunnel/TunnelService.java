@@ -12,9 +12,7 @@ import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.role.configuration.Role;
-import dev.matswuuu.scp.util.WorldUtil;
-import dev.matswuuu.world.BaseWorld;
-import dev.matswuuu.world.zone.Cube;
+import dev.matswuuu.scp.map.structure.StreetStructure;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -73,20 +71,16 @@ public class TunnelService implements GameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
-        BaseWorld map = arena.getMap();
 
-        var tunnel = mapConfig.get().getTunnel();
-        Cube tunnelZone = new Cube(
-                "tunnel",
-                "",
-                WorldUtil.getLocation(map.getWorld(), tunnel.getPos1()),
-                WorldUtil.getLocation(map.getWorld(), tunnel.getPos2())
-        );
+        var streetStructures = arena.getGameMap().getStructures(StreetStructure.class);
         context.every(20, _ -> {
             for (SCPSessionPlayer scpPlayer : arena.getSCPPlayers()) {
                 Player player = scpPlayer.getPlayer();
-                if (tunnelZone.contains(player)) {
-                    reborn(scpPlayer);
+                for (var street : streetStructures) {
+                    if (street.getTunnelBox().contains(player)) {
+                        reborn(scpPlayer);
+                        break;
+                    }
                 }
             }
         });

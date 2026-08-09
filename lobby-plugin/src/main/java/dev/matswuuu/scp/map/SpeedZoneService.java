@@ -4,6 +4,8 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.multiarena.configuration.LobbyConfig;
 import dev.matswuuu.world.BaseWorld;
 import dev.matswuuu.world.zone.WorldZone;
+import net.minecraft.server.v1_12_R1.EntityPlayer;
+import org.bukkit.craftbukkit.v1_12_R1.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 public class SpeedZoneService {
@@ -21,7 +23,8 @@ public class SpeedZoneService {
     public void tick() {
         float speed = Math.clamp(lobbyConfig.get().getSpeed(), 0, 1);
         for (Player player : map.getWorld().getPlayers()) {
-            player.setWalkSpeed(noSpeedZone.contains(player) ? 0.2F : speed);
+            EntityPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+            nmsPlayer.abilities.walkSpeed = noSpeedZone.contains(player) ? 0.2F : speed;
         }
     }
 
