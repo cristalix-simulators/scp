@@ -5,17 +5,16 @@ import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Location;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Setter
 @Getter
 public class SCP106DimensionStructure extends MapStructure<SCP106DimensionScheme> {
 
     private Location spawnLocation;
-    private Map<String, List<Location>> escapeLocations = Collections.emptyMap();
+    private List<Location> portalInputLocations = Collections.emptyList();
 
     @Override
     protected void init() {
@@ -26,9 +25,9 @@ public class SCP106DimensionStructure extends MapStructure<SCP106DimensionScheme
             this.spawnLocation = spawn.getLocation(this);
         }
 
-        this.escapeLocations = getScheme().getEscapePoints().entrySet().stream()
-                .collect(Collectors.toMap(Map.Entry::getKey,
-                        entry -> entry.getValue().stream().map(point -> point.getLocation(this)).toList()));
+        this.portalInputLocations = getScheme().getPortalInputs().stream()
+                .map(point -> point.getLocation(this))
+                .toList();
     }
 
     public boolean contains(Location location) {
@@ -36,18 +35,25 @@ public class SCP106DimensionStructure extends MapStructure<SCP106DimensionScheme
         return location.toVector().isInAABB(getMinLoc().toVector(), getMaxLoc().toVector());
     }
 
-    public List<Location> getEscapeLocations(String zone) {
-        var locations = escapeLocations.get(zone);
-        if (locations == null) {
-            locations = escapeLocations.get(zone.replace("zone-", ""));
+    public List<Location> getEscapeLocations(GameMap gameMap, String zone) {
+        var zoneName = zone.replace("zone-", "");
+        var scheme = getScheme();
+        if (scheme.getEscapePoints().isEmpty()) return Collections.emptyList();
+
+        var locations = new ArrayList<Location>();
+        for (var structure : gameMap.getStructures()) {
+            var points = scheme.getEscapePoints().get(structure.getSchemeId());
+            if (points == null) continue;
+            if (!structure.getScheme().getZone().equals(zoneName)) continue;
+            for (var point : points) {
+                locations.add(point.getLocation(structure));
+            }
         }
-        return locations == null ? Collections.emptyList() : locations;
+        return locations;
     }
 
-    public List<Location> getAllEscapeLocations() {
-        return escapeLocations.values().stream()
-                .flatMap(List::stream)
-                .toList();
+    public List<Location> getAllPortalInputLocations() {
+        return portalInputLocations;
     }
 
 }

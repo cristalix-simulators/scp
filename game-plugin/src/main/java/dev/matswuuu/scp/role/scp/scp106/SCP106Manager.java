@@ -74,33 +74,33 @@ public class SCP106Manager implements GameLifecycle {
     }
 
     public void damage() {
-        var props = scp106Config.get();
+        var config = scp106Config.get();
         playersInDimension.entries().removeIf(e -> {
             var scpPlayer = e.getValue();
             var player = scpPlayer.getPlayer();
             if (player == null) return true;
 
-            if (player.getHealth() - props.getDamage() <= props.getMinHealthThreshold()) {
-                damageService.damage(player, null, props.getDamage(), false);
+            if (player.getHealth() - config.getDamage() <= config.getMinHealthThreshold()) {
+                damageService.damage(player, null, config.getDamage(), false);
                 return true;
             }
 
-            damageService.damage(player, null, props.getDamage(), false);
+            damageService.damage(player, null, config.getDamage(), false);
 
             var arena = e.getKey().getArena();
             var structure = getDimensionStructure(arena);
             if (structure == null) return false;
 
-            var escapePoints = structure.getAllEscapeLocations();
+            var escapePoints = structure.getAllPortalInputLocations();
             if (escapePoints.isEmpty()) return false;
 
             var playerLocation = player.getLocation();
-            var escapeRadiusSquared = props.getEscapeRadius() * props.getEscapeRadius();
+            var escapeRadiusSquared = config.getEscapeRadius() * config.getEscapeRadius();
             var nearEscape = escapePoints.stream()
                     .anyMatch(location -> location.distanceSquared(playerLocation) <= escapeRadiusSquared);
             if (!nearEscape) return false;
 
-            var safePlaces = (int) (escapePoints.size() * props.getEscapePlaces());
+            var safePlaces = (int) (escapePoints.size() * config.getEscapePlaces());
             var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
 
             var scp106 = e.getKey();
@@ -139,25 +139,29 @@ public class SCP106Manager implements GameLifecycle {
     }
 
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
-        playersInDimension.put(scp106, scpPlayer);
-
         var arena = scp106.getArena();
-        var player = scpPlayer.getPlayer();
+        var structure = getDimensionStructure(arena);
 
+        var spawn = structure.getSpawnLocation();
+        if (spawn == null) {
+            log.warn("SCP-106 dimension spawn is missing on map {}", arena.getGameMap().getData().getPath());
+            return;
+        }
+
+        var player = scpPlayer.getPlayer();
         var playerLocation = player.getLocation();
         var playerV3 = new V3(playerLocation.getX(), playerLocation.getY(), playerLocation.getZ());
-        var zone = arena.getMap().getZones().entrySet().stream()
+        arena.getMap().getZones().entrySet().stream()
                 .filter(e -> e.getKey().startsWith("zone-"))
                 .filter(e -> e.getValue().contains(playerV3))
                 .map(Map.Entry::getKey)
                 .findFirst()
-                .orElseThrow(() -> new IllegalStateException("Zone for player %s not found".formatted(player.getUniqueId())));
-        NBTUtils.setString(player, LAST_ZONE_KEY, zone);
-
-        GameUtil.hidePlayers(plugin, arena, player);
-        var structure = getDimensionStructure(arena);
-        if (structure == null) return;
-        player.teleport(structure.getSpawnLocation());
+                .ifPresent(zone -> {
+                    NBTUtils.setString(player, LAST_ZONE_KEY, zone);
+                    playersInDimension.put(scp106, scpPlayer);
+                    GameUtil.hidePlayers(plugin, arena, player);
+                    player.teleport(spawn);
+                });
     }
 
     private void moveOutFromDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
@@ -171,7 +175,7 @@ public class SCP106Manager implements GameLifecycle {
         var structure = getDimensionStructure(arena);
         if (structure == null) return;
 
-        var locations = structure.getEscapeLocations(lastZone);
+        var locations = structure.getEscapeLocations(arena.getGameMap(), lastZone);
         if (locations.isEmpty()) {
             log.warn("No escape locations for zone {}", lastZone);
             return;
