@@ -28,7 +28,7 @@
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 349
+                        "1": "${scp.donate.price.scp-035.1}"
                       }
                     }
                   },
@@ -50,7 +50,7 @@
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 349
+                        "1": "${scp.donate.price.time-traveller.1}"
                       }
                     }
                   },
@@ -73,7 +73,7 @@
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1": 349
+                        "1": "${scp.donate.price.spy-chaos.1}"
                       }
                     }
                   },
@@ -98,9 +98,9 @@
                     "type": "dynamic",
                     "price": {
                       "donate": {
-                        "1500": 59,
-                        "5000": 109,
-                        "7500": 169
+                        "1500": "${scp.donate.price.coin.1500}",
+                        "5000": "${scp.donate.price.coin.5000}",
+                        "7500": "${scp.donate.price.coin.7500}"
                       }
                     }
                   },

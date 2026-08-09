@@ -1,66 +1,60 @@
 {
   "scp": {
+    "donate": {
+      "price": {
+        "scp-035": {
+          "1": 349
+        },
+        "time-traveller": {
+          "1": 349
+        },
+        "spy-chaos": {
+          "1": 349
+        },
+        "coin": {
+          "1500": 59,
+          "5000": 109,
+          "7500": 169
+        }
+      }
+    },
     "core": {
       "donate": {
         "globalDiscount": 0,
         "products": [
           {
-            "id": "complex-guard",
+            "id": "scp-035",
             "price": {
-              "1": 249
+              "1": "${scp.donate.price.scp-035.1}"
             },
             "category": "GAME_CLASS",
-            "humanDescription": "Разблокировка роли Комплексный охранник"
+            "humanDescription": "Разблокировка роли SCP-035"
           },
           {
-            "id": "scientist",
+            "id": "time-traveller",
             "price": {
-              "1": 199
+              "1": "${scp.donate.price.time-traveller.1}"
             },
             "category": "GAME_CLASS",
-            "humanDescription": "Разблокировка роли Учёный"
+            "humanDescription": "Разблокировка роли Путешественник"
           },
           {
-            "id": "scp-096",
+            "id": "spy-chaos",
             "price": {
-              "1": 399
+              "1": "${scp.donate.price.spy-chaos.1}"
             },
             "category": "GAME_CLASS",
-            "humanDescription": "Разблокировка роли SCP-096"
+            "humanDescription": "Разблокировка роли Шпион Хаоса"
           },
           {
             "id": "coin",
             "price": {
-              "1": 29
+              "1500": "${scp.donate.price.coin.1500}",
+              "5000": "${scp.donate.price.coin.5000}",
+              "7500": "${scp.donate.price.coin.7500}"
             },
             "category": "GAME_CURRENCY",
             "humanDescription": "%s монет"
-          },
-          {
-            "id": "cosmetics-loot-box",
-            "price": {
-              "1": 49,
-              "3": 119,
-              "5": 199
-            },
-            "category": "LOOT_BOX",
-            "humanDescription": "Кейс косметики"
-          },
-          {
-            "id": "0-tag",
-            "price": {
-              "1": 29
-            },
-            "category": "OTHER",
-            "humanDescription": "Тег"
-          },
-          {
-            "id": "resin_droplet-particle",
-            "price": {
-              "1": 89
-            },
-            "category": "OTHER",
-            "humanDescription": "Частицы"
           }
         ]
       }
