@@ -3,6 +3,7 @@ package dev.matswuuu.scp.match;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.match.packet.GetActiveMatchesPackage;
 import dev.matswuuu.scp.match.packet.SaveMatchDataPackage;
+import dev.matswuuu.scp.util.GameUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import ru.cristalix.core.multiarena.IArena;
@@ -42,7 +43,7 @@ public class GameMatchService {
 
     public MatchData getMatchData(GameSCPArena arena) {
         var current = System.currentTimeMillis();
-        var players = arena.getSCPPlayers().stream()
+        var players = GameUtil.getAllPlayers(arena).stream()
                 .map(v -> new MatchPlayerData(v.getId(), v.getAllRoles(), v.getStatisticsMap(), v.getResult()))
                 .collect(Collectors.toMap(MatchPlayerData::id, v -> v));
 

@@ -87,9 +87,10 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                 var stackClone = itemStack.clone();
                 stackClone.setAmount(stackSize);
                 var leftover = itemLimitService.addItem(player, stackClone, false);
-                if (leftover.getAmount() == stackSize) break;
+                var added = stackSize - leftover.getAmount();
+                if (added <= 0) break;
 
-                amountLeft = leftover.getAmount();
+                amountLeft -= added;
             }
         }
     }

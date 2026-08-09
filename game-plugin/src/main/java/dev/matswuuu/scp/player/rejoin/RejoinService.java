@@ -33,10 +33,11 @@ public class RejoinService {
 
         var arenaId = arena.getId();
         var playerId = scpPlayer.getId();
+        var realmId = arena.getData().getRealmId().toString();
         waitingPlayers.put(playerId, scpPlayer);
 
         var time = System.currentTimeMillis() + rejoinConfig.get().getRejoinTime().toMillis();
-        var packet = new PlayerCanRejoinPackage(arenaId, playerId, time);
+        var packet = new PlayerCanRejoinPackage(arenaId, playerId, realmId, time);
         socketClient.write(packet);
     }
 

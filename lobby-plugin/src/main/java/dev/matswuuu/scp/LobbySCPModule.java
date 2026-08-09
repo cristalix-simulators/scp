@@ -79,6 +79,7 @@ import dev.matswuuu.wada.WadaAddons;
 import dev.matswuuu.wada.menu.donate.IDonateMenuModule;
 import dev.matswuuu.world.BaseWorld;
 import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.banner.data.Banner;
 import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -253,7 +254,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         this.lootBoxMenu = new CosmeticsLootBoxMenu(
                 messageService,
                 cosmeticsService,
-                configModule.getCosmeticsConfig()
+                configModule.getCosmeticsConfig(),
+                (LobbyPlayerService) playerService
         );
         lootBoxMenu.init();
         this.lootBoxService = new LootBoxService(map, lootBoxMenu, configModule.getCosmeticsConfig());
@@ -280,8 +282,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 player -> adminService.openPanel(player)
         );
         lobbyService.setItem(
-                4,
-                items.get(4).getItemStack(),
+                6,
+                items.get(6).getItemStack(),
                 _ -> true,
                 player -> cosmeticsMenu.open(player.getBungeePlayer())
         );

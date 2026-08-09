@@ -7,6 +7,7 @@ import dev.matswuuu.scp.cosmetics.configuration.LootBoxReward;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.LoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.OpenCosmeticsLootBoxMenuPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.UnboxLootBoxResponsePayload;
+import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.config.CosmeticsConfig;
@@ -24,13 +25,16 @@ public class CosmeticsLootBoxMenu {
     private final MessageService messageService;
     private final CosmeticsService cosmeticsService;
     private final ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
+    private final LobbyPlayerService playerService;
 
     public CosmeticsLootBoxMenu(MessageService messageService,
                                 CosmeticsService cosmeticsService,
-                                ConfigSupplier<CosmeticsConfig> cosmeticsConfig) {
+                                ConfigSupplier<CosmeticsConfig> cosmeticsConfig,
+                                LobbyPlayerService playerService) {
         this.messageService = messageService;
         this.cosmeticsService = cosmeticsService;
         this.cosmeticsConfig = cosmeticsConfig;
+        this.playerService = playerService;
     }
 
     public void init() {
@@ -93,6 +97,7 @@ public class CosmeticsLootBoxMenu {
             }
 
             gamePlayer.setCoins(gamePlayer.getCoins() - price);
+            playerService.updateHud(gamePlayer);
             return CompletableFuture.completedFuture(new UnboxLootBoxResponsePayload(rewards));
         }).thenAccept(payload ->
             getBalance(gamePlayer, lootBoxProperties).thenAccept(balance -> {

@@ -15,6 +15,7 @@ public class PlayerCanRejoinPackage extends CorePackage {
 
     UUID arenaId;
     UUID playerId;
+    String realmId;
     long untilTime;
 
 }

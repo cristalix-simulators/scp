@@ -153,8 +153,13 @@ public class PlayerJoinArenaDataEventListener implements Listener {
 
         Object gamePlayer = arena.addPlayer(player);
         if (gamePlayer instanceof SCPSessionPlayer scpPlayer) {
-            rejoinService.rejoin(playerId);
             scpPlayer.setArena(arena);
+
+            var rejoined = rejoinService.rejoin(playerId);
+            if (rejoined != null) {
+                return;
+            }
+
             JsonObject playerMetadata = resolvePlayerMetadata(player, arena, playerId);
             setRole(scpPlayer, playerMetadata);
             setCosmetics(scpPlayer, playerMetadata);

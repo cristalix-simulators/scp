@@ -11,7 +11,6 @@ import dev.matswuuu.scp.util.NBTUtils;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PlayerItemEventListener implements GameLifecycle {
 
@@ -27,7 +26,6 @@ public class PlayerItemEventListener implements GameLifecycle {
         context.subscribe(PlayerAttemptPickupItemEvent.class, this::on);
         context.subscribe(PlayerDeathEvent.class, this::on);
         context.subscribe(PlayerDropItemEvent.class, this::on);
-        context.subscribe(PlayerQuitEvent.class, this::on);
     }
 
     public void on(PlayerAttemptPickupItemEvent event) {
@@ -62,10 +60,6 @@ public class PlayerItemEventListener implements GameLifecycle {
         if (!NBTUtils.getBoolean(itemStack, SCPNBT.CAN_BE_DROPPED)) {
             event.setCancelled(true);
         }
-    }
-
-    public void on(PlayerQuitEvent event) {
-        GameUtil.dropItems(event.getPlayer());
     }
 
 }

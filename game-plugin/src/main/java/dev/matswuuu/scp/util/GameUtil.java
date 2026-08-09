@@ -12,6 +12,7 @@ import lombok.experimental.UtilityClass;
 import net.minecraft.server.v1_12_R1.EntityItem;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_12_R1.entity.CraftItem;
 import org.bukkit.craftbukkit.v1_12_R1.inventory.CraftItemStack;
 import org.bukkit.entity.Entity;
@@ -131,16 +132,16 @@ public class GameUtil {
     }
 
     public List<SCPSessionPlayer> getAlive(GameSCPArena arena, String group) {
-        return arena.<SCPSessionPlayer>getSCPPlayers().stream()
-                .filter(p -> isAlive(p.getPlayer()))
+        return getAllPlayers(arena).stream()
+                .filter(SCPSessionPlayer::isAlive)
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();
     }
 
     public Multimap<String, SCPSessionPlayer> getAlive(GameSCPArena arena) {
         var multimap = HashMultimap.<String, SCPSessionPlayer>create();
-        for (var player : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            if (!isAlive(player.getPlayer())) continue;
+        for (var player : getAllPlayers(arena)) {
+            if (!player.isAlive()) continue;
             var group = player.getRole().getGroup();
             multimap.put(group, player);
         }
@@ -148,10 +149,16 @@ public class GameUtil {
     }
 
     public List<SCPSessionPlayer> getDead(GameSCPArena arena, String group) {
-        return arena.<SCPSessionPlayer>getSCPPlayers().stream()
-                .filter(p -> !isAlive(p.getPlayer()))
+        return getAllPlayers(arena).stream()
+                .filter(p -> !p.isAlive())
                 .filter(p -> p.getRole().getGroup().equals(group))
                 .toList();
+    }
+
+    public Collection<SCPSessionPlayer> getAllPlayers(GameSCPArena arena) {
+        var players = new HashSet<SCPSessionPlayer>(arena.getSCPPlayers());
+        players.addAll(arena.getNpcPlayers());
+        return players;
     }
 
     public void dropItem(Player player, ItemStack itemStack) {
@@ -181,6 +188,18 @@ public class GameUtil {
 
         playerInventory.clear();
         playerInventory.setArmorContents(new ItemStack[4]);
+    }
+
+    public void dropItems(Location location, Collection<ItemStack> items) {
+        var world = WorldUtil.getNMSWorld(location);
+        for (var itemStack : items) {
+            if (itemStack == null || itemStack.getType() == Material.AIR) continue;
+
+            var entity = new EntityItem(world,
+                    location.getX(), location.getY(), location.getZ(), CraftItemStack.asNMSCopy(itemStack));
+            entity.pickupDelay = 10;
+            world.addEntity(entity, CreatureSpawnEvent.SpawnReason.CUSTOM);
+        }
     }
 
     public double[] pos(Location location) {

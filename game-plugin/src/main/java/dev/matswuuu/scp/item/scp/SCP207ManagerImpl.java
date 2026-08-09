@@ -57,7 +57,7 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
 
         var player = scpPlayer.getPlayer();
         var basicSpeed = scpPlayer.getRole().getWalkSpeed();
-        player.setWalkSpeed(player.getWalkSpeed() - basicSpeed * data.getCount() * BONUS_SPEED_PERCENT);
+        player.setWalkSpeed(Math.clamp(player.getWalkSpeed() - basicSpeed * data.getCount() * BONUS_SPEED_PERCENT, 0, 1));
 
         var stateMap = scpPlayer.getStateMap();
         stateMap.remove(PlayerState.UNLIMITED_STAMINA);

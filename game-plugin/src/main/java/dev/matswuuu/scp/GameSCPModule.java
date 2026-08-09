@@ -61,6 +61,7 @@ import dev.matswuuu.scp.player.listener.SpectateListener;
 import dev.matswuuu.scp.player.listener.StatisticsListener;
 import dev.matswuuu.scp.player.listener.item.PlayerItemEventListener;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
+import dev.matswuuu.scp.player.rejoin.DisconnectNpcService;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.PointRoleSpawnLocationProvider;
 import dev.matswuuu.scp.role.RoleService;
@@ -120,6 +121,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private CamouflageManager camouflageManager;
     private CosmeticsService cosmeticsService;
     private RejoinService rejoinService;
+    private DisconnectNpcService disconnectNpcService;
 
     private DoorService doorService;
     private ElevatorService elevatorService;
@@ -193,6 +195,12 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 camouflageManager::onCamouflageSelectionChoose);
 
         this.rejoinService = new RejoinService(ISocketClient.get(), configModule.getRejoinConfig());
+        this.disconnectNpcService = new DisconnectNpcService(
+                plugin,
+                rejoinService,
+                gameService,
+                configModule.getRejoinConfig()
+        );
 
         this.cosmeticsService = new CosmeticsService(configModule.getCosmeticsConfig());
         var particleService = new CosmeticsParticleService(cosmeticsService, messageService);
@@ -269,6 +277,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
         pluginManager.registerEvents(lifecycleManager, plugin);
 
+        lifecycleManager.registerLifecycle(disconnectNpcService);
         lifecycleManager.registerLifecycle(gameService);
         lifecycleManager.registerLifecycle(new CancellableEventListener());
         lifecycleManager.registerLifecycle(new PlayerItemEventListener(itemLimitService));

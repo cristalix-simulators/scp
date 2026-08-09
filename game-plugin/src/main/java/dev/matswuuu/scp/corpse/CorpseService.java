@@ -109,6 +109,10 @@ public class CorpseService implements GameLifecycle {
     }
 
     public void reviveCorpse(CorpseData corpse) {
+        reviveCorpse(corpse, corpse.getNpc().getLocation());
+    }
+
+    public void reviveCorpse(CorpseData corpse, Location location) {
         var scpPlayer = Bukkit.getPlayer(corpse.getOwnerId()).<SCPSessionPlayer>getBungeePlayer();
         scpPlayer.getArena().getContext().after(_ -> {
             var revivalCount = scpPlayer.getRevivalCount();
@@ -117,7 +121,7 @@ public class CorpseService implements GameLifecycle {
             var player = scpPlayer.getPlayer();
             player.spigot().respawn();
             player.setGameMode(GameMode.ADVENTURE);
-            player.teleport(corpse.getNpc().getLocation().clone().add(0, 1, 0));
+            player.teleport(location.clone().add(0, 1, 0));
         });
     }
 

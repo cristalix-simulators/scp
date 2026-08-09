@@ -41,6 +41,11 @@ public class SCPSessionPlayer implements SCPPlayer {
      */
     private MatchResult result;
 
+    /**
+     * Активен ли Npc-персонаж, заменяющий игрока, пока он в реджойне
+     */
+    private volatile boolean npcActive;
+
     // Cache
     private GameSCPArena arena;
     private MapStructure<?> currentStructure;
@@ -128,7 +133,8 @@ public class SCPSessionPlayer implements SCPPlayer {
 
     public boolean isAlive() {
         var player = getPlayer();
-        return GameUtil.isAlive(player);
+        if (player != null) return GameUtil.isAlive(player);
+        return npcActive;
     }
 
     public void setWalkSpeed(float speed) {

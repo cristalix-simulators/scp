@@ -72,11 +72,13 @@ public class TyingDeviceService implements GameLifecycle {
     public void update() {
         var current = System.currentTimeMillis();
         tyingPlayers.values().removeIf(tyingData -> {
-            var scpPlayer = Bukkit.getPlayer(tyingData.playerId()).<SCPSessionPlayer>getBungeePlayer();
+            Player player = Bukkit.getPlayer(tyingData.playerId());
+            if (player == null) return true;
+
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             var targetPlayer = Bukkit.getPlayer(tyingData.targetId()).<SCPSessionPlayer>getBungeePlayer();
             var itemStack = tyingData.itemStack();
 
-            var player = scpPlayer.getPlayer();
             var target = targetPlayer.getPlayer();
             if (!GameUtil.isAlive(player) || !GameUtil.isAlive(target)) {
                 stopTying(scpPlayer, targetPlayer, itemStack);

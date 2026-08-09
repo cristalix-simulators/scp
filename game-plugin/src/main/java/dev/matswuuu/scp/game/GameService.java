@@ -175,7 +175,7 @@ public class GameService implements PlayerGameLifecycle {
 
     public void updatePlayers(GameSCPArena arena, Collection<? extends Player> players) {
         var groups = new HashMap<String, Integer>();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
+        for (var scpPlayer : GameUtil.getAllPlayers(arena)) {
             if (!scpPlayer.isAlive()) continue;
             var group = scpPlayer.getRole().getGroup();
             groups.merge(group, 1, Integer::sum);

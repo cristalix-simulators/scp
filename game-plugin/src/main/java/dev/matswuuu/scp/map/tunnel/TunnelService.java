@@ -12,6 +12,7 @@ import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.role.configuration.Role;
+import dev.matswuuu.scp.util.WorldUtil;
 import dev.matswuuu.world.BaseWorld;
 import dev.matswuuu.world.zone.Cube;
 import lombok.AccessLevel;
@@ -78,8 +79,8 @@ public class TunnelService implements GameLifecycle {
         Cube tunnelZone = new Cube(
                 "tunnel",
                 "",
-                new Location(map.getWorld(), tunnel.getPos1().getX(), tunnel.getPos1().getY(), tunnel.getPos1().getZ()),
-                new Location(map.getWorld(), tunnel.getPos2().getX(), tunnel.getPos2().getY(), tunnel.getPos2().getZ())
+                WorldUtil.getLocation(map.getWorld(), tunnel.getPos1()),
+                WorldUtil.getLocation(map.getWorld(), tunnel.getPos2())
         );
         context.every(20, _ -> {
             for (SCPSessionPlayer scpPlayer : arena.getSCPPlayers()) {

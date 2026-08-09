@@ -37,7 +37,7 @@ public class ItemLimitService {
 
             var limit = config.getLimits().getOrDefault(groupId, Integer.MAX_VALUE);
             var current = currentAmounts.getOrDefault(groupId, 0);
-            maxAddable = Math.min(maxAddable, Math.max(0, limit - current));
+            maxAddable = Math.clamp(limit - current, 0, maxAddable);
         }
         return maxAddable;
     }

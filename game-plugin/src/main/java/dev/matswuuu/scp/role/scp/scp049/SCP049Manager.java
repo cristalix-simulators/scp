@@ -15,6 +15,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import ru.cristalix.core.event.EventContext;
 
 import java.util.HashMap;
@@ -54,7 +55,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
             }
 
             if (corpse.getRevivalTime() + reviveDuration < current) {
-                revive(corpse);
+                revive(corpse, rescuer.getLocation());
                 HudUtil.remove(rescuer, SCP_049_REVIVE);
                 return true;
             } else {
@@ -63,7 +64,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
         });
     }
 
-    private void revive(CorpseData corpse) {
+    private void revive(CorpseData corpse, Location rescuerLocation) {
         corpseService.removeCorpse(corpse);
 
         var player = Bukkit.getPlayer(corpse.getOwnerId());
@@ -75,7 +76,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
         var role = roleService.getRole(SCP_049_2.formatted(revivalCount));
         targetPlayer.setRole(role);
         roleService.initializePlayerRole(targetPlayer);
-        corpseService.reviveCorpse(corpse);
+        corpseService.reviveCorpse(corpse, rescuerLocation);
     }
 
     @Override

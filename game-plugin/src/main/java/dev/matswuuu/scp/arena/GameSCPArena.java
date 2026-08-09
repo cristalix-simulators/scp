@@ -35,6 +35,7 @@ public class GameSCPArena extends Arena implements SCPArena {
 
     private final Multimap<String, BaseWorld> maps = HashMultimap.create();
     private final Map<UUID, SCPSessionPlayer> scpPlayers = new HashMap<>();
+    private final Set<SCPSessionPlayer> npcPlayers = new HashSet<>();
     private final WaveRebornData rebornData = new WaveRebornData();
     private final Map<ChatType, ChatData> chats = new EnumMap<>(ChatType.class);
     private final GameMap gameMap;
@@ -93,6 +94,18 @@ public class GameSCPArena extends Arena implements SCPArena {
                 .filter(SCPSessionPlayer.class::isInstance)
                 .map(SCPSessionPlayer.class::cast)
                 .collect(Collectors.toSet());
+    }
+
+    public void addNpcPlayer(SCPSessionPlayer scpPlayer) {
+        npcPlayers.add(scpPlayer);
+    }
+
+    public void removeNpcPlayer(SCPSessionPlayer scpPlayer) {
+        npcPlayers.remove(scpPlayer);
+    }
+
+    public Set<SCPSessionPlayer> getNpcPlayers() {
+        return Collections.unmodifiableSet(npcPlayers);
     }
 
     public Map<UUID, JsonObject> getPlayerMetadata() {

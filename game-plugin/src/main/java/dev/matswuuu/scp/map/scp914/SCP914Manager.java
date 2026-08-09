@@ -13,6 +13,7 @@ import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.map.scp914.payload.SCP914AddStructure;
 import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.*;
 import gg.cristalix.wada.Wada;
@@ -240,6 +241,9 @@ public class SCP914Manager implements GameLifecycle {
             var player = Bukkit.getPlayer(playerId);
             if (player == null) continue; // If player left during processing
 
+            var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+            var tied = scpPlayer.getStateMap().containsKey(PlayerState.TIED);
+
             var mode = structure.getMode(playerId);
             var inputItem = e.getValue();
             var recipes = getRecipes(inputItem).get(mode);
@@ -256,12 +260,12 @@ public class SCP914Manager implements GameLifecycle {
             }
 
             var wasDropped = NBTUtils.hasKey(inputItem, SCPNBT.DROPPED_OWNER);
-            if (wasDropped) {
+            player.teleport(outputLocation);
+            if (wasDropped || tied) {
                 var droppedItem = world.dropItem(outputLocation, outputItem);
                 droppedItem.setVelocity(new Vector());
                 NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
             } else {
-                player.teleport(outputLocation);
                 var leftover = itemLimitService.addItem(player, outputItem, true);
                 if (leftover.getAmount() > 0) {
                     var droppedItem = world.dropItem(outputLocation, leftover);

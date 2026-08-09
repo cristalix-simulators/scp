@@ -9,6 +9,6 @@ import java.time.Duration;
 @Data
 public class RejoinConfig {
 
-    private Duration rejoinTime;
+    private Duration rejoinTime = Duration.ofMinutes(5);
 
 }

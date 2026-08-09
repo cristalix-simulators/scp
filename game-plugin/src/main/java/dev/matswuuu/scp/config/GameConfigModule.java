@@ -63,7 +63,7 @@ public class GameConfigModule extends ConfigModule {
     protected void registerConfigs(ConfigurationService service) {
         super.registerConfigs(service);
         this.gameConfig = service.registerConfig(GameConfig.class, "scp.game");
-        this.itemLimitConfig = service.registerConfig(ItemLimitConfig.class, "scp.game.item-limit");
+        this.itemLimitConfig = service.registerConfig(ItemLimitConfig.class, "scp.itemLimit");
         this.mapConfig = service.registerConfig(MapConfig.class, "scp.map");
         this.timerConfig = service.registerConfig(TimerConfig.class, "scp.timer");
         this.rebornConfig = service.registerConfig(RebornConfig.class, "scp.reborn");

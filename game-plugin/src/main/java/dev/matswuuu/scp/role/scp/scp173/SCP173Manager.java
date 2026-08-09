@@ -14,10 +14,12 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import ru.cristalix.core.event.EventContext;
+import ru.cristalix.core.mod.IModDeliveryService;
 
 import java.util.Set;
 import java.util.UUID;
@@ -76,7 +78,6 @@ public class SCP173Manager implements PlayerGameLifecycle {
     }
 
     public void updateWalkSpeed(Set<UUID> uuids) {
-        var props = scp173Config.get();
         for (var playerId : uuids) {
             var player = Bukkit.getPlayer(playerId);
             if (player == null) continue;
@@ -133,7 +134,15 @@ public class SCP173Manager implements PlayerGameLifecycle {
         if (!scpPlayer.isAlive()) return;
         if (!isSeen(scpPlayer)) return;
 
-        event.setTo(event.getFrom());
+        var from = event.getFrom();
+        var to = event.getTo();
+        if (to == null) return;
+
+        if (from.getYaw() != to.getYaw() || from.getPitch() != to.getPitch()) {
+            event.setTo(new Location(from.getWorld(), from.getX(), from.getY(), from.getZ(), to.getYaw(), to.getPitch()));
+        } else {
+            event.setTo(from);
+        }
         scpPlayer.setWalkSpeed(0);
     }
 
