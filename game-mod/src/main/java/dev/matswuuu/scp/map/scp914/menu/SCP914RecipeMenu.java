@@ -33,6 +33,7 @@ import gg.cristalix.enginex.event.input.MouseWheelEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.render.LayeredFrameBuffer;
 import gg.cristalix.enginex.render.util.GLUtils;
 
 import java.util.*;
@@ -47,11 +48,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private static final int TREE_PANEL_HEIGHT = 526;
     private static final int DETAILS_PANEL_WIDTH = 340;
     private static final int DETAILS_PANEL_HEIGHT = 592;
-
-    private static final ButtonColor TAB_ACTIVE_COLOR = new ButtonColor(
-            C7xColor.WHITE_0, C7xColor.BLUE_DARK, C7xColor.BLUE, C7xColor.BLUE_DARK);
-    private static final ButtonColor NODE_COLOR = new ButtonColor(
-            C7xColor.WHITE_0, C7xColor.GRAY_DARK_86, C7xColor.GRAY_MIDDLE_62, C7xColor.GRAY_28);
 
     private static final Color LINE_COLOR_UPGRADE = new Color(0xFF49DF74);
     private static final Color LINE_COLOR_DOWNGRADE = new Color(0xFFE73D4B);
@@ -151,7 +147,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         });
 
         treeContainer.registerEvent(MouseWheelEvent.class, event -> {
-            double factor = event.getDWheel() > 0 ? 0.9 : 1.1;
+            double factor = event.getDWheel() < 0 ? 0.9 : 1.1;
             double currentScale = treeContainer.getScale().getX();
             double newScale = Math.max(0.3, Math.min(3.0, currentScale * factor));
             treeContainer.setScale(new V3(newScale, newScale, 1));
@@ -228,6 +224,8 @@ public class SCP914RecipeMenu extends AbstractMenu {
 
         double half = NODE_SIZE.getX() / 2.0;
 
+        Map<String, List<Edge>> pairEdges = buildPairEdges(graph);
+
         for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
             V3 parentPos = positions.get(e.getKey());
             if (parentPos == null) continue;
@@ -244,18 +242,9 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 double dist = Math.sqrt(dx * dx + dy * dy);
                 if (dist < 2) continue;
 
-                boolean hasParallel = false;
-                for (Edge other : e.getValue()) {
-                    if (other.name.equals(edge.name) && other.upgrade != edge.upgrade) {
-                        hasParallel = true;
-                        break;
-                    }
-                }
-                if (hasParallel) {
-                    double offset = edge.upgrade ? -4 : 4;
-                    ccX += -dy / dist * offset;
-                    ccY += dx / dist * offset;
-                }
+                V3 shift = parallelShift(e.getKey(), edge, positions, pairEdges);
+                ccX += shift.getX();
+                ccY += shift.getY();
 
                 double angle = Math.toDegrees(Math.atan2(pcY - ccY, pcX - ccX));
 
@@ -278,7 +267,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
             RecipeEntry entry = entryMap.get(name);
 
             RecipeNode node = new RecipeNode(name, entry);
-            node.setButtonColor(NODE_COLOR);
+            node.setButtonColor(ButtonColor.GRAY_62);
             node.setSize(NODE_SIZE);
             node.setPos(pos);
 
@@ -308,16 +297,26 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 V3 childPos = positions.get(edge.name);
                 if (childPos == null) continue;
 
-                double dx = parentPos.getX() - childPos.getX();
-                double dy = parentPos.getY() - childPos.getY();
+                double ccX = childPos.getX() + half;
+                double ccY = childPos.getY() + half;
+                double pcX = parentPos.getX() + half;
+                double pcY = parentPos.getY() + half;
+                double dx = pcX - ccX;
+                double dy = pcY - ccY;
                 double len = Math.sqrt(dx * dx + dy * dy);
                 if (len < 1) continue;
                 double nx = dx / len;
                 double ny = dy / len;
-                double arrowX = childPos.getX() + nx * NODE_SIZE.getX() / 2;
-                double arrowY = childPos.getY() + ny * NODE_SIZE.getY() / 2;
 
-                drawArrow(arrowX, arrowY, parentPos.getX(), parentPos.getY());
+                V3 shift = parallelShift(e.getKey(), edge, positions, pairEdges);
+                ccX += shift.getX();
+                ccY += shift.getY();
+
+                double arrowX = ccX + nx * NODE_SIZE.getX() / 2;
+                double arrowY = ccY + ny * NODE_SIZE.getY() / 2;
+
+                Color arrowColor = edge.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
+                drawArrow(arrowX, arrowY, pcX, pcY, arrowColor.alpha(0.9));
             }
         }
 
@@ -344,6 +343,38 @@ public class SCP914RecipeMenu extends AbstractMenu {
             this.name = name;
             this.entry = entry;
         }
+    }
+
+    private static String pairKey(String a, String b) {
+        return a.compareTo(b) <= 0 ? a + "\u0000" + b : b + "\u0000" + a;
+    }
+
+    private static Map<String, List<Edge>> buildPairEdges(Map<String, List<Edge>> graph) {
+        Map<String, List<Edge>> pairEdges = new HashMap<>();
+        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
+            for (Edge edge : e.getValue()) {
+                String key = pairKey(e.getKey(), edge.name);
+                pairEdges.computeIfAbsent(key, k -> new ArrayList<>()).add(edge);
+            }
+        }
+        return pairEdges;
+    }
+
+    private V3 parallelShift(String parent, Edge edge, Map<String, V3> positions, Map<String, List<Edge>> pairEdges) {
+        String key = pairKey(parent, edge.name);
+        List<Edge> pair = pairEdges.get(key);
+        if (pair == null || pair.size() < 2) return new V3();
+        int idx = pair.indexOf(edge);
+        double offset = (idx - (pair.size() - 1) / 2.0) * 8;
+        int sep = key.indexOf('\u0000');
+        V3 a = positions.get(key.substring(0, sep));
+        V3 b = positions.get(key.substring(sep + 1));
+        if (a == null || b == null) return new V3();
+        double dxs = b.getX() - a.getX();
+        double dys = b.getY() - a.getY();
+        double plen = Math.sqrt(dxs * dxs + dys * dys);
+        if (plen < 1) return new V3();
+        return new V3(-dys / plen * offset, dxs / plen * offset);
     }
 
     private Map<String, List<Edge>> buildGraph(List<RecipeEntry> entries) {
@@ -471,16 +502,19 @@ public class SCP914RecipeMenu extends AbstractMenu {
         return positions;
     }
 
-    private void drawArrow(double x, double y, double fromX, double fromY) {
-        double dx = x - fromX;
-        double dy = y - fromY;
+    private void drawArrow(double x, double y, double fromX, double fromY, Color color) {
+        double dx = fromX - x;
+        double dy = fromY - y;
         double angle = Math.toDegrees(Math.atan2(dx, dy));
 
         Image arrow = new Image(Texture.DROP_DOWN_ARROW.getPath())
-                .setSize(new V3(10, 10))
+                .setSize(new V3(18, 18))
                 .setPos(new V3(x, y))
                 .setOrigin(new V3(0.5, 0.5))
-                .setRotation(new V3(0, 0, angle));
+                .setRotation(new V3(0, 0, angle))
+                .setColor(color)
+                .setRenderLayer(1)
+                .setRenderLayerBlending(LayeredFrameBuffer.Blending.TRANSLUCENT);
         treeContainer.addChild(arrow);
     }
 
