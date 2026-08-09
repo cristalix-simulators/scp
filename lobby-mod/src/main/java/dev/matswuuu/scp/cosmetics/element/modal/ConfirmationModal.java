@@ -13,7 +13,6 @@ import gg.cristalix.enginex.element.button.AbstractButton;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
-import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
@@ -40,22 +39,12 @@ public class ConfirmationModal extends GuiModal {
                 .setSize(new V3(350, 94))
                 .setOriginAndAlign(Relative.TOP);
 
-        val donateButton = getBuyButton(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_BUY_DONATE, "donate");
-        donateButton.setButtonColor(ButtonColor.BLUE);
         val coinsButton = getBuyButton(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_BUY_COINS, "coins");
         coinsButton.setButtonColor(ButtonColor.GREEN);
 
-        val size = Math.max(donateButton.getSize().getX(), coinsButton.getSize().getX());
-        donateButton.setSizeX(size);
-        coinsButton.setSizeX(size);
-
-        val buttonLayout = new HorizontalLayout()
-                .setSpacing(14)
-                .addChild(donateButton, coinsButton);
-
         val cancelButton = new MaterialButton(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_CANCEL)
                 .setButtonColor(ButtonColor.RED)
-                .setSizeX(buttonLayout.getSize().getX())
+                .setSizeX(coinsButton.getSize().getX())
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
@@ -64,7 +53,7 @@ public class ConfirmationModal extends GuiModal {
                 .setInset(14)
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(text, buttonLayout, cancelButton);
+                .addChild(text, coinsButton, cancelButton);
 
         addChild(rootElement);
         setCloseOnEsc(true);

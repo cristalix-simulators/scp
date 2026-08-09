@@ -86,7 +86,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 .addChild(leftBlock, detailsBlock);
         getRootElement()
                 .addChild(content);
-        setHeader("SCP-009 | Машина");
+        setHeader("SCP-914 «Часовой механизм»");
 
         if (!payload.getCategories().isEmpty()) {
             selectTab(0);
@@ -219,8 +219,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         if (entries.isEmpty()) return;
 
         Map<String, List<Edge>> graph = buildGraph(entries);
-        List<String> roots = findRoots(graph, entries);
-        Map<String, V3> positions = computeLayout(roots, graph);
+        Map<String, V3> positions = computeLayout(graph);
 
         Map<String, RecipeEntry> entryMap = new HashMap<>();
         for (RecipeEntry entry : entries) {
@@ -244,7 +243,21 @@ public class SCP914RecipeMenu extends AbstractMenu {
                 double dy = pcY - ccY;
                 double dist = Math.sqrt(dx * dx + dy * dy);
                 if (dist < 2) continue;
-                double angle = Math.toDegrees(Math.atan2(dy, dx));
+
+                boolean hasParallel = false;
+                for (Edge other : e.getValue()) {
+                    if (other.name.equals(edge.name) && other.upgrade != edge.upgrade) {
+                        hasParallel = true;
+                        break;
+                    }
+                }
+                if (hasParallel) {
+                    double offset = edge.upgrade ? -4 : 4;
+                    ccX += -dy / dist * offset;
+                    ccY += dx / dist * offset;
+                }
+
+                double angle = Math.toDegrees(Math.atan2(pcY - ccY, pcX - ccX));
 
                 Color lineColor = edge.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
                 Rectangle line = new Rectangle()
@@ -349,62 +362,78 @@ public class SCP914RecipeMenu extends AbstractMenu {
         return graph;
     }
 
-    private List<String> findRoots(Map<String, List<Edge>> graph, List<RecipeEntry> entries) {
-        Set<String> allOutputs = new HashSet<>();
-        for (List<Edge> edges : graph.values()) {
-            for (Edge edge : edges) {
-                allOutputs.add(edge.name);
+    private List<Set<String>> findConnectedComponents(Map<String, List<Edge>> graph) {
+        Map<String, Set<String>> adjacency = new HashMap<>();
+        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
+            String parent = e.getKey();
+            adjacency.computeIfAbsent(parent, k -> new HashSet<>());
+            for (Edge edge : e.getValue()) {
+                adjacency.get(parent).add(edge.name);
+                adjacency.computeIfAbsent(edge.name, k -> new HashSet<>()).add(parent);
             }
         }
 
-        List<String> roots = new ArrayList<>();
-        for (RecipeEntry entry : entries) {
-            String inputName = getTemplateName(entry.getInputItem());
-            if (!allOutputs.contains(inputName)) {
-                roots.add(inputName);
+        Set<String> visited = new HashSet<>();
+        List<Set<String>> components = new ArrayList<>();
+        for (String node : adjacency.keySet()) {
+            if (visited.contains(node)) continue;
+            Set<String> component = new LinkedHashSet<>();
+            Deque<String> stack = new ArrayDeque<>();
+            stack.push(node);
+            visited.add(node);
+            while (!stack.isEmpty()) {
+                String current = stack.pop();
+                component.add(current);
+                for (String neighbor : adjacency.getOrDefault(current, Collections.emptySet())) {
+                    if (visited.add(neighbor)) stack.push(neighbor);
+                }
             }
+            components.add(component);
         }
-
-        if (roots.isEmpty() && !entries.isEmpty()) {
-            roots.add(getTemplateName(entries.get(0).getInputItem()));
-        }
-
-        return roots;
+        return components;
     }
 
-    private Map<String, V3> computeLayout(List<String> roots, Map<String, List<Edge>> graph) {
-        Map<String, V3> positions = new LinkedHashMap<>();
-        Set<String> visited = new HashSet<>();
-        Map<String, Integer> layerMap = new HashMap<>();
-
-        Queue<String> queue = new LinkedList<>();
-        for (String root : roots) {
-            queue.add(root);
-            layerMap.put(root, 0);
-            visited.add(root);
+    private Map<String, V3> layoutComponent(Set<String> component, Map<String, List<Edge>> graph) {
+        Set<String> targets = new HashSet<>();
+        for (String node : component) {
+            for (Edge edge : graph.getOrDefault(node, Collections.emptyList())) {
+                if (component.contains(edge.name)) targets.add(edge.name);
+            }
         }
 
+        List<String> compRoots = new ArrayList<>();
+        for (String node : component) {
+            if (!targets.contains(node)) compRoots.add(node);
+        }
+        if (compRoots.isEmpty() && !component.isEmpty()) {
+            compRoots.add(component.iterator().next());
+        }
+
+        Map<String, Integer> layerMap = new HashMap<>();
+        Queue<String> queue = new LinkedList<>();
+        for (String root : compRoots) {
+            queue.add(root);
+            layerMap.put(root, 0);
+        }
+
+        Set<String> visited = new HashSet<>(compRoots);
         while (!queue.isEmpty()) {
             String current = queue.poll();
-            List<Edge> children = graph.getOrDefault(current, Collections.emptyList());
             int childLayer = layerMap.get(current) + 1;
-
-            for (Edge child : children) {
-                if (!visited.contains(child.name)) {
-                    visited.add(child.name);
-                    layerMap.put(child.name, childLayer);
-                    queue.add(child.name);
+            for (Edge edge : graph.getOrDefault(current, Collections.emptyList())) {
+                if (!visited.contains(edge.name)) {
+                    visited.add(edge.name);
+                    layerMap.put(edge.name, childLayer);
+                    queue.add(edge.name);
                 }
             }
         }
 
-        for (String key : graph.keySet()) {
-            if (!visited.contains(key)) {
-                visited.add(key);
-                layerMap.put(key, 0);
-            }
+        for (String node : component) {
+            if (!visited.contains(node)) layerMap.put(node, 0);
         }
 
+        Map<String, V3> positions = new LinkedHashMap<>();
         Map<Integer, List<String>> layerNodes = new TreeMap<>();
         for (Map.Entry<String, Integer> e : layerMap.entrySet()) {
             layerNodes.computeIfAbsent(e.getValue(), k -> new ArrayList<>()).add(e.getKey());
@@ -415,12 +444,28 @@ public class SCP914RecipeMenu extends AbstractMenu {
             List<String> nodes = e.getValue();
             double totalWidth = nodes.size() * NODE_SPACING_X;
             double startX = -totalWidth / 2.0;
-
             for (int i = 0; i < nodes.size(); i++) {
                 double x = startX + i * NODE_SPACING_X + NODE_SPACING_X / 2.0;
                 double y = layer * NODE_SPACING_Y;
                 positions.put(nodes.get(i), new V3(x, y, 0));
             }
+        }
+        return positions;
+    }
+
+    private Map<String, V3> computeLayout(Map<String, List<Edge>> graph) {
+        Map<String, V3> positions = new LinkedHashMap<>();
+        List<Set<String>> components = findConnectedComponents(graph);
+
+        double yOffset = 0;
+        for (Set<String> component : components) {
+            Map<String, V3> cp = layoutComponent(component, graph);
+            double maxY = 0;
+            for (V3 p : cp.values()) maxY = Math.max(maxY, p.getY());
+            for (Map.Entry<String, V3> e : cp.entrySet()) {
+                positions.put(e.getKey(), new V3(e.getValue().getX(), e.getValue().getY() + yOffset, 0));
+            }
+            yOffset += maxY + NODE_SIZE.getY() + 60;
         }
 
         return positions;

@@ -215,7 +215,7 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
             previewBlock.removeChild(previewElement);
             previewElement = CosmeticsPreviewElement.of(selectedCategory.getType());
             previewBlock.addChild(previewElement);
-            selectItem(1);
+            selectItem(0);
         }
     }
 
@@ -232,11 +232,14 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
     }
 
     private void selectItem(int index) {
+        val items = getItems();
+        if (index < 0 || index >= items.size()) return;
+
         itemScroll.getChildren(AbstractButton.class).forEach(v -> v.setActive(true));
-        val element = (AbstractButton<?>) itemScroll.getChild(index);
+        val element = (AbstractButton<?>) itemScroll.getChild(index + 1);
         element.setActive(false);
 
-        val item = getItems().get(index);
+        val item = items.get(index);
         val propertiesMap = this.propertiesMap.get(selectedCategory.getType());
         var properties = propertiesMap.get(item.getName());
         previewElement.setPreviewItem(item, properties);
@@ -318,7 +321,7 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
     }
 
     public void setBalance(Map<String, Integer> balanceMap) {
-        leftBalanceText.setValue("\uE03B " + balanceMap.getOrDefault("donate", 0));
+        leftBalanceText.setValue("");
         rightBalanceText.setValue("\uE113 " + balanceMap.getOrDefault("coins", 0));
     }
 

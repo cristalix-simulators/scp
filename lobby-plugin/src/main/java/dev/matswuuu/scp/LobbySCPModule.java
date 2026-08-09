@@ -248,7 +248,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 cosmeticsService
         );
 
-        this.cosmeticsMenu = new CosmeticsMenu(cosmeticsService, invoiceService, messageService);
+        this.cosmeticsMenu = new CosmeticsMenu(cosmeticsService, messageService);
 
         this.lootBoxMenu = new CosmeticsLootBoxMenu(
                 messageService,
@@ -279,12 +279,12 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 player -> player.hasPermission("scp.test-panel"),
                 player -> adminService.openPanel(player)
         );
-//        lobbyService.setItem(
-//                4,
-//                items.get(4).getItemStack(),
-//                _ -> true,
-//                player -> cosmeticsMenu.open(player.getBungeePlayer())
-//        );
+        lobbyService.setItem(
+                4,
+                items.get(4).getItemStack(),
+                _ -> true,
+                player -> cosmeticsMenu.open(player.getBungeePlayer())
+        );
         lobbyService.setItem(
                 7,
                 items.get(7).getItemStack(),
@@ -370,8 +370,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         messageService.registerListener(new BuyCosmeticsPayloadListener(
                 cosmeticsService,
                 cosmeticsMenu,
-                (LobbyPlayerService) playerService,
-                donateService
+                (LobbyPlayerService) playerService
         ));
         messageService.registerListener(new LoadCosmeticsCategoryRequestPayloadListener(cosmeticsService, messageService));
         messageService.registerListener(new UnboxLootBoxPayloadListener(lootBoxService, lootBoxMenu));

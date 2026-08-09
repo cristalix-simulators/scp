@@ -81,25 +81,13 @@ public class SCP914RecipeMenuOpenListener implements PayloadListener<SCP914Recip
         }
 
         List<RecipeCategory> categories = new ArrayList<>();
-        categories.add(new RecipeCategory(
-                "Оружие и гранаты", mergeGroups(groupedEntries, ItemGroup.GUN, ItemGroup.GRENADE)));
-        categories.add(new RecipeCategory(
-                "Патроны", groupedEntries.get(ItemGroup.BULLET)));
-        categories.add(new RecipeCategory(
-                "Медикамменты", groupedEntries.get(ItemGroup.CONSUMABLE)));
-        categories.add(new RecipeCategory(
-                "Карты доступа", groupedEntries.get(ItemGroup.CARD)));
+        categories.add(new RecipeCategory("Оружие", groupedEntries.get(ItemGroup.GUN)));
+        categories.add(new RecipeCategory("Гранаты", groupedEntries.get(ItemGroup.GRENADE)));
+        categories.add(new RecipeCategory("Патроны", groupedEntries.get(ItemGroup.BULLET)));
+        categories.add(new RecipeCategory("Медикаменты", groupedEntries.get(ItemGroup.CONSUMABLE)));
+        categories.add(new RecipeCategory("Карты доступа", groupedEntries.get(ItemGroup.CARD)));
 
         return categories;
-    }
-
-    private List<RecipeEntry> mergeGroups(Map<ItemGroup, List<RecipeEntry>> groupedEntries,
-                                           ItemGroup... groups) {
-        List<RecipeEntry> merged = new ArrayList<>();
-        for (ItemGroup group : groups) {
-            merged.addAll(groupedEntries.getOrDefault(group, Collections.emptyList()));
-        }
-        return merged;
     }
 
 }

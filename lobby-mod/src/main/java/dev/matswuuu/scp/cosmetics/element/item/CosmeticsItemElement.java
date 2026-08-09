@@ -24,14 +24,11 @@ import lombok.val;
 import lombok.var;
 
 import java.text.DecimalFormat;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public abstract class CosmeticsItemElement<T extends CosmeticsProperties> extends Button {
 
-    private static final List<String> CURRENCY_LIST = Arrays.asList("coins", "donate");
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#,###");
 
     Text stateText;
@@ -67,13 +64,14 @@ public abstract class CosmeticsItemElement<T extends CosmeticsProperties> extend
         val priceMap = item.getPriceMap();
         val builder = new StringBuilder();
 
-        for (var i = 0; i < CURRENCY_LIST.size(); i++) {
-            val currencyId = CURRENCY_LIST.get(i);
-            val currency = currencyMap.get(currencyId);
-            val price = priceMap.get(currencyId);
-            val text = DECIMAL_FORMAT.format(price) + currency.getEmoji();
+        var i = 0;
+        for (var entry : priceMap.entrySet()) {
+            val currency = currencyMap.get(entry.getKey());
+            val price = entry.getValue();
+            val text = DECIMAL_FORMAT.format(price) + (currency == null ? "" : currency.getEmoji());
             builder.append(text);
-            if (i != CURRENCY_LIST.size() - 1) builder.append(" ");
+            if (i != priceMap.size() - 1) builder.append(" ");
+            i++;
         }
 
         buyButton.setText(builder.toString());
