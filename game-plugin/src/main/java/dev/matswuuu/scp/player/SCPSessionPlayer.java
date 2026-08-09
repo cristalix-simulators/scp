@@ -3,6 +3,7 @@ package dev.matswuuu.scp.player;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.cosmetics.data.CosmeticsData;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.match.MatchResult;
 import dev.matswuuu.scp.role.configuration.Role;
@@ -95,7 +96,7 @@ public class SCPSessionPlayer implements SCPPlayer {
 
         if (this.stamina != stamina) {
             var player = getPlayer();
-            NBTUtils.setInt(player, "stamina", stamina);
+            NBTUtils.setInt(player, SCPNBT.STAMINA, stamina);
         }
 
         this.stamina = stamina;

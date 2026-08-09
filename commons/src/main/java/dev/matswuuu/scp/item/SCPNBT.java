@@ -87,6 +87,9 @@ public class SCPNBT {
     public final String SCP_428_V = registerNbt("scp-428-v");
     public final String SCP_428_V_TIME = registerNbt("scp-428-v-time");
 
+    // Player
+    public final String STAMINA = registerNbt("stamina");
+
     // Metadata
     public final String CAMOUFLAGE_ROLE = registerNbt("camouflage-role");
 

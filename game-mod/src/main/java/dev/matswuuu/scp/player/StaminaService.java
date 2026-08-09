@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.Bean;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.xdark.clientapi.event.entity.PlayerSprint;
 import dev.xdark.clientapi.event.lifecycle.GameLoop;
 import gg.cristalix.enginex.Enginex;
@@ -18,7 +19,7 @@ public class StaminaService implements Bean {
         Enginex.registerEvent(GameLoop.class, event -> {
             val player = Enginex.getPlayer();
             val nbt = player.getCustomNbt();
-            val stamina = nbt.getInteger("stamina");
+            val stamina = nbt.getInteger(SCPNBT.STAMINA);
             allowSprinting = stamina > 0;
             if (player.isSprinting()) player.setSprinting(allowSprinting);
         });

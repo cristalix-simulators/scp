@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.hud.element;
 
 import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.xdark.clientapi.world.GameMode;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -76,9 +77,9 @@ public class StatsContainer extends VerticalLayout {
     private void updateStamina() {
         val player = Enginex.getPlayer();
         val nbt = player.getCustomNbt();
-        if (!nbt.hasKey("stamina")) return;
+        if (!nbt.hasKey(SCPNBT.STAMINA)) return;
 
-        val staminaProgress = nbt.getInteger("stamina") / 500D;
+        val staminaProgress = nbt.getInteger(SCPNBT.STAMINA) / 500D;
         if (staminaProgress == 0) {
             player.setSprinting(false);
         }

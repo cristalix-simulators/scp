@@ -69,10 +69,7 @@ public class GameTimerService implements Bean {
 
         Overlay.add(playerProgressBar, timerProgressBar);
 
-        val playerId = Enginex.getPlayer().getUniqueID();
-        val playerInfo = Enginex.getClientConnection().getPlayerInfo(playerId);
-        val spectate = playerInfo.getGameProfile().getProperties().containsKey("spectate");
-        setTimerState(!spectate);
+        setTimerState(false);
 
         ModTransfer.registerChannel(SCPChannel.TIMER_UPDATE, data -> {
             val waiting = data.readInt();
@@ -86,6 +83,7 @@ public class GameTimerService implements Bean {
 
     public void setTimerState(boolean enabled) {
         hudService.getHud().setActive(!enabled);
+        hudService.getHud().setEnabled(!enabled);
         playerProgressBar.setEnabled(enabled);
         timerProgressBar.setEnabled(enabled);
     }

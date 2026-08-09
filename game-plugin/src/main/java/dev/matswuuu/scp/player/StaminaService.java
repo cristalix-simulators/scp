@@ -1,13 +1,13 @@
 package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.lifecycle.GameLifecycle;
+import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import org.bukkit.Material;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.Set;
 
-public class StaminaService implements GameLifecycle {
+public class StaminaService implements PlayerGameLifecycle {
 
     private static final Set<Material> DISABLED = Set.of(Material.VINE, Material.LADDER);
 
@@ -71,6 +71,15 @@ public class StaminaService implements GameLifecycle {
         var context = arena.getContext();
         context.subscribe(PlayerMoveEvent.class, this::onPlayerMove);
         context.subscribe(PlayerMoveEvent.class, this::onPlayerClimb);
+
+        for (var player : arena.getSCPPlayers()) {
+            player.setStamina(SCPPlayer.MAX_STAMINA);
+        }
+    }
+
+    @Override
+    public void onPlayerJoin(SCPSessionPlayer player, GameSCPArena arena) {
+        player.setStamina(SCPPlayer.MAX_STAMINA);
     }
 
     @Override
