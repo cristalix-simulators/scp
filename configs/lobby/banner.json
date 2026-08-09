@@ -11,7 +11,7 @@
         },
         {
           "location": "ds-banner",
-          "texture": "https://storage.c7x.dev/matswuuu/scp/prod/banner/ds.png",
+          "texture": "${scp.storage}/banner/ds.png",
           "width": 80,
           "height": 80,
           "lookAtPlayer": false
