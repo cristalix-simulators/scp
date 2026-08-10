@@ -94,7 +94,8 @@
               "itemId": "card-2",
               "amount": 1
             }
-          ]
+          ],
+          "usePlayerHead": true
         },
         {
           "name": "specialist",
@@ -250,7 +251,8 @@
           },
           "chats": [
             "HUMAN"
-          ]
+          ],
+          "usePlayerHead": true
         },
         {
           "name": "spy-chaos",
