@@ -23,18 +23,6 @@
           },
           "rewards": [
             {
-              "id": "0-aura",
-              "probability": 0.3
-            },
-            {
-              "id": "1-aura",
-              "probability": 0.31
-            },
-            {
-              "id": "0-aura",
-              "probability": 0.32
-            },
-            {
               "id": "0-tag",
               "probability": 0.6
             },
