@@ -6,12 +6,14 @@ import dev.matswuuu.world.zone.Cube;
 import dev.matswuuu.world.zone.WorldZone;
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Location;
 
 @Setter
 @Getter
 public class StreetStructure extends MapStructure<StreetScheme> {
 
     private WorldZone tunnelBox;
+    private Location warheadEscapeLoc;
 
     @Override
     protected void init() {
@@ -24,5 +26,7 @@ public class StreetStructure extends MapStructure<StreetScheme> {
         var loc1 = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(tunnelBox.pos1(), pivot, face).add(pos));
         var loc2 = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(tunnelBox.pos2(), pivot, face).add(pos));
         this.tunnelBox = new Cube("tunnel", "", loc1, loc2);
+
+        this.warheadEscapeLoc = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(scheme.getWarheadEscapePos(), pivot, face));
     }
 }

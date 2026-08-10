@@ -2,6 +2,7 @@ package dev.matswuuu.scp.map.tunnel;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
@@ -33,6 +34,7 @@ public class TunnelService implements GameLifecycle {
     SCP207Manager scp207Manager;
     RebornService rebornService;
     ConfigSupplier<MapConfig> mapConfig;
+    GameService gameService;
 
     private Role getRebornRole(SCPSessionPlayer scpPlayer) {
         var tunnelConfiguration = mapConfig.get().getTunnel();
@@ -66,6 +68,9 @@ public class TunnelService implements GameLifecycle {
         playerService.updateTagsFor(scpPlayer);
         scpPlayer.getStateMap().remove(PlayerState.TIED);
         scpPlayer.removeMetadata(SCPNBT.TIED_DATA);
+
+        var arena = scpPlayer.getArena();
+        gameService.updatePlayers(arena, arena.getPlayers());
     }
 
     @Override

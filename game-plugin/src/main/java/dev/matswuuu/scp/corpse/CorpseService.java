@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.corpse;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import gg.cristalix.wada.Wada;
@@ -38,6 +39,7 @@ public class CorpseService implements GameLifecycle {
 
     Map<UUID, CorpseData> corpseMap = new HashMap<>();
     IPermissionService permissionService;
+    GameService gameService;
 
     @Override
     public void preinitialize(GameSCPArena arena) {
@@ -122,6 +124,9 @@ public class CorpseService implements GameLifecycle {
             player.spigot().respawn();
             player.setGameMode(GameMode.ADVENTURE);
             player.teleport(location.clone().add(0, 1, 0));
+
+            var arena = scpPlayer.getArena();
+            gameService.updatePlayers(arena, arena.getPlayers());
         });
     }
 

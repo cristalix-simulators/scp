@@ -9,7 +9,7 @@ enginex = "5.16.5"
 
 diamondpaper = "1.4.16"
 bukkit-api = "1.15.16"
-wada = "4.13.4"
+wada = "4.15.0-TEST-10"
 wada-addons = "0.0.57"
 
 config = "1.0.0-SNAPSHOT"

@@ -38,6 +38,7 @@ public class Role {
     int damage;
     boolean canPickupItems = true;
     boolean spawnCorpse = true;
+    boolean usePlayerHead;
 
     Model model;
 

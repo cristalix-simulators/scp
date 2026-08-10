@@ -28,6 +28,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.event.EventContext;
@@ -146,7 +147,8 @@ public class DoorService implements GameLifecycle {
         return new double[]{vector.getX(), vector.getY(), vector.getZ()};
     }
 
-    private void spawnDoors(GameSCPArena arena, Collection<DoorStructure> structures) {
+    private DoorsSpawnPayload buildDoors(GameSCPArena arena) {
+        var structures = arena.getGameMap().getStructures(DoorStructure.class);
         var payloadDoors = new HashSet<DoorsSpawnPayload.DoorDTO>();
 
         for (var structure : structures) {
@@ -180,9 +182,11 @@ public class DoorService implements GameLifecycle {
             payloadDoors.add(new DoorsSpawnPayload.DoorDTO(id, accessLevel, bannersDTOs, buttonDTOs, state.getText()));
         }
 
-        var players = arena.getPlayers();
-        var payload = new DoorsSpawnPayload(payloadDoors);
-        messageService.send(players, SCPChannel.SPAWN_DOORS, payload);
+        return new DoorsSpawnPayload(payloadDoors);
+    }
+
+    public void sendDoors(GameSCPArena arena, Player player) {
+        messageService.send(player, SCPChannel.SPAWN_DOORS, buildDoors(arena));
     }
 
     public void updateInstantly(AbstractDoorStructure<?> structure, DoorState state) {
@@ -265,13 +269,6 @@ public class DoorService implements GameLifecycle {
                 }
             }
         }
-    }
-
-    @Override
-    public void initialize(GameSCPArena arena) {
-        var map = arena.getGameMap();
-        var structures = map.getStructures(DoorStructure.class);
-        spawnDoors(arena, structures);
     }
 
     @Override

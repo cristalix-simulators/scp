@@ -14,6 +14,7 @@ public class StreetScheme extends MapScheme {
     public static final String TYPE = "street";
 
     private RebornTunnelBox rebornTunnelBox;
+    private Vector warheadEscapePos;
 
     public record RebornTunnelBox(Vector pos1, Vector pos2) {
 

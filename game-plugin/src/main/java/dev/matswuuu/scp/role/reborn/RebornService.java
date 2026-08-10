@@ -165,6 +165,8 @@ public class RebornService implements GameLifecycle {
                 player.setGameMode(GameMode.ADVENTURE);
                 scpPlayer.getStateMap().put(PlayerState.INVULNERABLE, end);
             }
+
+            gameService.updatePlayers(arena, arena.getPlayers());
         });
     }
 

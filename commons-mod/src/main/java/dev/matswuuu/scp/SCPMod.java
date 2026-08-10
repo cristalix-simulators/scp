@@ -108,6 +108,7 @@ public class SCPMod extends JavaMod {
         initBeans();
         init();
 
+        SCPTexture.reload();
         new ModTransfer()
                 .writeString("scp-mod")
                 .send("scp:mod-loaded");

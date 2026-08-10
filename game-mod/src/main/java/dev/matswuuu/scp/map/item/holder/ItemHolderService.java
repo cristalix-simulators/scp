@@ -101,11 +101,13 @@ public class ItemHolderService implements Bean {
 
     public void removeHolder(V3 pos) {
         val entity = entityMap.remove(pos);
+        if (entity == null) return;
         entity.remove();
     }
 
     public void updateHolder(V3 pos, int amount) {
         val entity = entityMap.get(pos);
+        if (entity == null) return;
         val itemStack = entity.getItemStackFromSlot(EntityEquipmentSlot.HEAD);
         entity.setCustomNameTag(getText(itemStack, amount));
     }

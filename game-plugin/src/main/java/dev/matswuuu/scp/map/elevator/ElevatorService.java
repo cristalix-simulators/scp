@@ -57,7 +57,7 @@ public class ElevatorService implements GameLifecycle {
     DoorService doorService;
     MessageService messageService;
 
-    private void spawnElevators(GameSCPArena arena, Collection<Elevator> elevators) {
+    private ElevatorsSpawnPayload buildElevators(Collection<Elevator> elevators) {
         var payloadElevators = new HashSet<ElevatorsSpawnPayload.Elevator>();
 
         for (var elevator : elevators) {
@@ -86,9 +86,21 @@ public class ElevatorService implements GameLifecycle {
             payloadElevators.add(new ElevatorsSpawnPayload.Elevator(id, floors));
         }
 
-        var players = arena.getPlayers();
-        var payload = new ElevatorsSpawnPayload(payloadElevators);
-        messageService.send(players, SCPChannel.SPAWN_ELEVATORS, payload);
+        return new ElevatorsSpawnPayload(payloadElevators);
+    }
+
+    public void sendElevators(GameSCPArena arena, Player player) {
+        var worldName = arena.getMap().getWorld().getName();
+        var structures = arena.getGameMap().getStructures(ElevatorStructure.class);
+        var elevators = structures.stream()
+                .map(elevator -> elevator.getLinkId() + worldName)
+                .map(elevatorMap::get)
+                .collect(Collectors.toSet());
+
+        messageService.send(player, SCPChannel.SPAWN_ELEVATORS, buildElevators(elevators));
+        for (var elevator : elevators) {
+            update(elevator, player);
+        }
     }
 
     public void updateElevators() {
@@ -135,6 +147,15 @@ public class ElevatorService implements GameLifecycle {
         var players = arena.getPlayers();
         var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
         messageService.send(players, SCPChannel.ELEVATOR_UPDATE, payload);
+    }
+
+    private void update(Elevator elevator, Player player) {
+        var id = elevator.getId();
+        var currentFloor = elevator.getCurrentFloor();
+        var targetFloor = elevator.getTargetFloor();
+
+        var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
+        messageService.send(player, SCPChannel.ELEVATOR_UPDATE, payload);
     }
 
     private void setFloor(Elevator elevator, int floor) {
@@ -293,18 +314,6 @@ public class ElevatorService implements GameLifecycle {
                 doorService.updateInstantly(structure, state);
             }
         }
-    }
-
-    @Override
-    public void initialize(GameSCPArena arena) {
-        var worldName = arena.getMap().getWorld().getName();
-        var map = arena.getGameMap();
-        var structures = map.getStructures(ElevatorStructure.class);
-        var elevators = structures.stream()
-                .map(elevator -> elevator.getLinkId() + worldName)
-                .map(elevatorMap::get)
-                .collect(Collectors.toSet());
-        spawnElevators(arena, elevators);
     }
 
     @Override

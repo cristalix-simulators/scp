@@ -24,6 +24,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
@@ -37,7 +38,7 @@ public class ItemHolderService implements GameLifecycle {
     ConfigSupplier<MapConfig> mapConfig;
     ItemLimitService itemLimitService;
 
-    private ItemHolderData spawnHolder(ItemHolderStructure structure) {
+    private void createHolder(ItemHolderStructure structure) {
         var location = structure.getLocation();
         var blockLocation = structure.getBlockLocation();
         blockLocation.getBlock().setType(Material.BARRIER);
@@ -58,7 +59,10 @@ public class ItemHolderService implements GameLifecycle {
                 .build();
         Wada.get().getStructureManager().add(interactableStructure);
         structure.setInteractableStructure(interactableStructure);
+    }
 
+    private ItemHolderData buildHolderData(ItemHolderStructure structure) {
+        var location = structure.getLocation();
         var itemName = structure.getItemName();
         var itemStack = itemService.getItemStack(itemName);
         return new ItemHolderData(location.toVector(), itemStack, structure.getAmount());
@@ -109,15 +113,22 @@ public class ItemHolderService implements GameLifecycle {
         var map = arena.getGameMap();
         var holders = map.getStructures(ItemHolderStructure.class);
 
+        for (var holder : holders) {
+            createHolder(holder);
+        }
+    }
+
+    public void sendHolders(GameSCPArena arena, Player player) {
+        var map = arena.getGameMap();
+        var holders = map.getStructures(ItemHolderStructure.class);
+
         var entities = new HashSet<ItemHolderData>();
         for (var holder : holders) {
-            var data = spawnHolder(holder);
-            entities.add(data);
+            entities.add(buildHolderData(holder));
         }
 
-        var players = arena.getPlayers();
         var payload = new ItemHolderSpawnPayload(entities);
-        messageService.send(players, SCPChannel.ITEM_HOLDER_SPAWN, payload);
+        messageService.send(player, SCPChannel.ITEM_HOLDER_SPAWN, payload);
     }
 
 }

@@ -12,6 +12,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import gg.cristalix.wada.Wada;
 
+import java.util.concurrent.TimeUnit;
+
 @UtilityClass
 public class HudUtil {
 
@@ -42,10 +44,12 @@ public class HudUtil {
     }
 
     public void sendMessage(String message, Player player, Object... args) {
-        var toastMessage = ToastMessage.builder()
-                .message(I18n.of(message, args))
-                .build();
-        Wada.get().getAlertManager().sendToastMessage(toastMessage, player);
+        CooldownUtils.execute(player, message, () -> {
+            var toastMessage = ToastMessage.builder()
+                    .message(I18n.of(message, args))
+                    .build();
+            Wada.get().getAlertManager().sendToastMessage(toastMessage, player);
+        }, 1, TimeUnit.SECONDS);
     }
 
     public void sendCooldownLeft(Player player, long cooldown) {

@@ -1,16 +1,27 @@
 package dev.matswuuu.scp.util;
 
+import com.destroystokyo.paper.profile.PlayerProfile;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.util.NBTUtils;
 import lombok.experimental.UtilityClass;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 @UtilityClass
 public class ItemUtil {
+
+    public ItemStack createPlayerHead(PlayerProfile profile) {
+        var head = new ItemStack(Material.SKULL_ITEM, 1, (short) 3);
+        var meta = (SkullMeta) head.getItemMeta();
+        meta.setPlayerProfile(profile);
+        head.setItemMeta(meta);
+        return head;
+    }
 
     public String getItemType(Player player) {
         var itemStack = player.getInventory().getItemInMainHand();

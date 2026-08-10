@@ -88,11 +88,18 @@ public class GameSCPArena extends Arena implements SCPArena {
         return scpPlayer;
     }
 
-    public Collection<SCPSessionPlayer> getSCPPlayers() {
+    public Set<SCPSessionPlayer> getSCPPlayers() {
         return getPlayers().stream()
                 .map(Player::getBungeePlayer)
                 .filter(SCPSessionPlayer.class::isInstance)
                 .map(SCPSessionPlayer.class::cast)
+                .collect(Collectors.toSet());
+    }
+
+    public Set<SCPSessionPlayer> getPlayers(String zone) {
+        return getSCPPlayers().stream()
+                .filter(player -> player.getCurrentStructure() != null)
+                .filter(player -> player.getCurrentStructure().getScheme().getZone().equals(zone))
                 .collect(Collectors.toSet());
     }
 
@@ -118,6 +125,10 @@ public class GameSCPArena extends Arena implements SCPArena {
     public RealmId getLobbyRealm() {
         JsonObject settings = getData().getInfo().getSettings();
         return RealmId.of(settings.get("lobby-realm").getAsString());
+    }
+
+    public boolean isWarheadDetonated() {
+        return System.currentTimeMillis() >= warheadDetonation;
     }
 
 }

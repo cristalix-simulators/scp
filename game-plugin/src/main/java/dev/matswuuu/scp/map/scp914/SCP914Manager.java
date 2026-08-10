@@ -113,12 +113,6 @@ public class SCP914Manager implements GameLifecycle {
         updateDoors(structure, DoorState.OPEN);
 
         var scheme = structure.getScheme();
-        var control = scheme.getControl();
-        var controlObject = new SCP914AddStructure.Object(
-                toArray(control.getLocation(structure)),
-                control.getRotation(structure)
-        );
-
         var inputLabel = scheme.getInputLabel();
         var inputWorldText = WorldText.builder()
                 .location(inputLabel.getLocation(structure))
@@ -140,11 +134,25 @@ public class SCP914Manager implements GameLifecycle {
 
         var id = structure.getId();
         structureMap.put(id, structure);
+    }
 
-        var arena = (GameSCPArena) structure.getArena();
-        var players = arena.getPlayers();
-        var payload = new SCP914AddStructure(id, controlObject);
-        messageService.send(players, SCPChannel.SCP_914_ADD, payload);
+    public void sendStructures(GameSCPArena arena, Player player) {
+        var structures = arena.getGameMap().getStructures(SCP914Structure.class);
+        for (var structure : structures) {
+            var scheme = structure.getScheme();
+            var control = scheme.getControl();
+            var controlObject = new SCP914AddStructure.Object(
+                    toArray(control.getLocation(structure)),
+                    control.getRotation(structure)
+            );
+
+            var id = structure.getId();
+            messageService.send(player, SCPChannel.SCP_914_ADD, new SCP914AddStructure(id, controlObject));
+
+            if (structure.getState() != SCP914State.WAITING) {
+                messageService.send(player, SCPChannel.SCP_914_UPDATE, new SCP914UpdatePayload(id, structure.getState()));
+            }
+        }
     }
 
     public void updateDoors(SCP914Structure structure, DoorState state) {

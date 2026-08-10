@@ -56,6 +56,7 @@ public class SCP914Manager implements Bean {
                     val id = payload.getId();
                     val state = payload.getState();
                     val structure = getStructure(id);
+                    if (structure == null) return;
                     structure.setState(state);
                 }
         );

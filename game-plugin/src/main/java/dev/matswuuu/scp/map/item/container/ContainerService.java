@@ -106,9 +106,7 @@ public class ContainerService implements GameLifecycle {
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block) {
         if (!GameUtil.isHumanOr(scpPlayer, "scp-035", "scp-343")) return;
-
-        var structure = gameMapService.<ContainerStructure>getStructure(scpPlayer.getPlayer(), block);
-        if (structure == null) return;
+        if (!(gameMapService.getStructure(scpPlayer.getPlayer(), block) instanceof ContainerStructure structure)) return;
 
         var itemEntity = structure.getItemEntity();
         if (itemEntity.isDead()) return;

@@ -1,8 +1,10 @@
 package dev.matswuuu.scp.cosmetics.element.preview;
 
+import dev.matswuuu.scp.SCPTexture;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.CosmeticsItem;
 import dev.matswuuu.scp.cosmetics.configuration.TagProperties;
+import dev.xdark.clientapi.resource.ResourceLocation;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.color.palette.Palette;
 import gg.cristalix.enginex.element.Image;
@@ -25,8 +27,8 @@ import java.util.Set;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TagCosmeticsPreviewElement extends CosmeticsPreviewElement<TagProperties> {
 
-    private static final List<String> PREVIEWS =
-            Arrays.asList("tag-preview-1", "tag-preview-2", "tag-preview-3");
+    private static final List<ResourceLocation> PREVIEWS =
+            Arrays.asList(SCPTexture.TAG_PREVIEW_1, SCPTexture.TAG_PREVIEW_2, SCPTexture.TAG_PREVIEW_3);
 
     Set<Text> chatTexts = new HashSet<>();
     Set<Text> tabTexts = new HashSet<>();
@@ -61,7 +63,7 @@ public class TagCosmeticsPreviewElement extends CosmeticsPreviewElement<TagPrope
                 .addChild(playerHead, tabText);
     }
 
-    private Image getPreview(String previewLocation) {
+    private Image getPreview(ResourceLocation previewLocation) {
         val chatText = getText();
         chatTexts.add(chatText);
 
@@ -71,13 +73,12 @@ public class TagCosmeticsPreviewElement extends CosmeticsPreviewElement<TagPrope
                 .setPos(new V3(14, 14))
                 .addChild(chatText, tabLayout);
 
-        val image = new Image(previewLocation)
+        return new Image(previewLocation)
                 .setCarveSize(4)
                 .setOutline(2)
                 .setOutlineColor(Palette.GRAY_28)
                 .setSize(new V3(320, 166))
                 .addChild(layout);
-        return image;
     }
 
     @Override

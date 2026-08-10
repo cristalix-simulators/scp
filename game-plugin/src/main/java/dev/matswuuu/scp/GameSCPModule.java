@@ -59,6 +59,7 @@ import dev.matswuuu.scp.player.StaminaService;
 import dev.matswuuu.scp.player.command.ScaleCommand;
 import dev.matswuuu.scp.player.command.WalkSpeedCommand;
 import dev.matswuuu.scp.player.listener.PlayerJoinArenaDataEventListener;
+import dev.matswuuu.scp.player.listener.GameModLoadedEventListener;
 import dev.matswuuu.scp.player.listener.SpectateListener;
 import dev.matswuuu.scp.player.listener.StatisticsListener;
 import dev.matswuuu.scp.player.listener.item.PlayerItemEventListener;
@@ -211,7 +212,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         cosmeticsService.registerHandler(CosmeticsType.PARTICLE, new ParticleCosmeticsHandler(particleService));
         cosmeticsService.registerHandler(CosmeticsType.TAG, new TagCosmeticsHandler(ITabService.get(), IChatService.get()));
 
-        this.corpseService = new CorpseService(IPermissionService.get());
+        this.corpseService = new CorpseService(IPermissionService.get(), gameService);
         this.firstAidManager = new FirstAidManager(corpseService);
         this.mapItemService = new MapItemService(itemService, conditionService);
         this.rebornService = new RebornService(
@@ -249,7 +250,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.itemHolderService = new ItemHolderService(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
         this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
-        this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig());
+        this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService);
 
         new EndScreenCustomizer(arenaController, ITransferService.get()).init(Wada.get());
 
@@ -326,6 +327,16 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         pluginManager.registerEvents(joinDataEventListener, plugin);
 
         pluginManager.registerEvents(new PlayerQuitCosmeticsEventListener(cosmeticsService), plugin);
+
+        var modLoadedEventListener = new GameModLoadedEventListener(
+                arenaController,
+                doorService,
+                elevatorService,
+                itemHolderService,
+                scp914Manager
+        );
+        lifecycleManager.registerLifecycle(modLoadedEventListener);
+        pluginManager.registerEvents(modLoadedEventListener, plugin);
     }
 
     @Override
@@ -349,7 +360,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 itemService,
                 gameChatService,
                 IDisplayService.get(),
-                itemLimitService
+                itemLimitService,
+                IPermissionService.get()
         );
     }
 

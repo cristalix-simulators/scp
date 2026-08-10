@@ -13,6 +13,7 @@ import gg.cristalix.enginex.element.button.AbstractButton;
 import gg.cristalix.enginex.element.button.Button;
 import gg.cristalix.enginex.element.button.MaterialButton;
 import gg.cristalix.enginex.element.layout.AbstractLayout;
+import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiModal;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
@@ -39,21 +40,31 @@ public class ConfirmationModal extends GuiModal {
                 .setSize(new V3(350, 94))
                 .setOriginAndAlign(Relative.TOP);
 
-        val coinsButton = getBuyButton(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_BUY_COINS, "coins");
-        coinsButton.setButtonColor(ButtonColor.GREEN);
+        val confirmButton = new Button("Да")
+                .setButtonColorInstant(ButtonColor.GREEN)
+                .setOriginAndAlign(Relative.BOTTOM_LEFT);
+        confirmButton.registerEvent(ButtonActionEvent.class, event -> {
+            val payload = new BuyCosmeticsPayload(itemName, "coins");
+            MessageService.get().sendJson(SCPChannel.COSMETICS_BUY, payload);
+            close();
+        });
 
-        val cancelButton = new MaterialButton(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_CANCEL)
+        val cancelButton = new Button(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_CANCEL)
                 .setButtonColor(ButtonColor.RED)
-                .setSizeX(coinsButton.getSize().getX())
+                .setSizeX(confirmButton.getSize().getX())
                 .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
+
+        HorizontalLayout buttonLayout = new HorizontalLayout()
+                .setSpacing(10)
+                .addChild(confirmButton, cancelButton);
 
         val rootElement = new VerticalLayout()
                 .setSpacing(14)
                 .setInset(14)
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
-                .addChild(text, coinsButton, cancelButton);
+                .addChild(text, buttonLayout);
 
         addChild(rootElement);
         setCloseOnEsc(true);
@@ -61,17 +72,6 @@ public class ConfirmationModal extends GuiModal {
                 rootElement.setScale(screen.getScaleModal() * (0.5 + 0.5 * progress)));
         setCloseAnimation(0.26, (element, progress) ->
                 rootElement.setScale(screen.getScaleModal() * (1 - 0.5 * progress)));
-    }
-
-    private AbstractButton<?> getBuyButton(String text, String currency) {
-        val button = new MaterialButton(text)
-                .setOriginAndAlign(Relative.BOTTOM_LEFT);
-        button.registerEvent(ButtonActionEvent.class, event -> {
-            val payload = new BuyCosmeticsPayload(itemName, currency);
-            MessageService.get().sendJson(SCPChannel.COSMETICS_BUY, payload);
-            close();
-        });
-        return button;
     }
 
     public void open(String itemName) {

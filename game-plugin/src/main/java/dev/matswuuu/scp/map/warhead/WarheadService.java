@@ -6,11 +6,15 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.damage.DamageService;
 import dev.matswuuu.scp.map.config.MapConfig;
+import dev.matswuuu.scp.map.structure.GameMap;
+import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.map.structure.StreetStructure;
 import dev.matswuuu.scp.map.structure.warhead.WarheadActivationStructure;
 import dev.matswuuu.scp.map.structure.warhead.WarheadDetonationStructure;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.world.WorldPoint;
+import org.bukkit.Location;
 import ru.cristalix.core.i18n.I18n;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.color.palette.Palette;
@@ -19,8 +23,6 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class WarheadService implements GameLifecycle {
-
-    private static final String ESCAPE_POINT = "scp-343-escape";
 
     private final DamageService damageService;
     private final ConfigSupplier<MapConfig> mapConfig;
@@ -58,18 +60,20 @@ public class WarheadService implements GameLifecycle {
         log.info("Detonating warhead for arena {}", arena.getData().getId());
 
         var killingZones = mapConfig.get().getWarhead().getKillingZones();
-        for (var scpPlayer : arena.<SCPSessionPlayer>getSCPPlayers()) {
-            var structure = scpPlayer.getCurrentStructure();
-            if (structure == null || !killingZones.contains(structure.getScheme().getZone())) continue;
+        for (String killingZone : killingZones) {
+            for (SCPSessionPlayer scpPlayer : arena.getPlayers(killingZone)) {
+                var player = scpPlayer.getPlayer();
 
-            var player = scpPlayer.getPlayer();
-            if (scpPlayer.getRole().getName().equals("scp-343")) {
-                WorldPoint escapePoint = arena.getMap().requirePoint(ESCAPE_POINT);
-                player.teleport(escapePoint.getAdjustedLocation());
-                continue;
+                if (scpPlayer.getRole().getName().equals("scp-343")) {
+                    GameMap gameMap = arena.getGameMap();
+                    StreetStructure street = gameMap.getStructure("street");
+                    Location escapeLoc = street.getWarheadEscapeLoc();
+                    player.teleport(escapeLoc);
+                    continue;
+                }
+
+                damageService.damage(player, null, 100_000, true);
             }
-
-            damageService.damage(player, null, 100_000, true);
         }
     }
 

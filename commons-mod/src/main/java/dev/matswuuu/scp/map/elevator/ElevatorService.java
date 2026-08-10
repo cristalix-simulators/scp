@@ -128,6 +128,7 @@ public class ElevatorService implements Bean {
                     val currentFloor = payload.getCurrentFloor();
                     val targetFloor = payload.getTargetFloor();
                     val elevator = getElevator(id);
+                    if (elevator == null) return;
                     elevator.update(currentFloor, targetFloor);
                 }
         );

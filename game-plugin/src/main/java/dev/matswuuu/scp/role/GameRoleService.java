@@ -12,16 +12,22 @@ import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.config.GameItem;
 import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.service.ItemService;
+import dev.matswuuu.scp.util.ItemUtil;
 import dev.matswuuu.scp.util.NBTUtils;
 import dev.matswuuu.scp.util.PlayerUtil;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.apache.commons.lang3.RandomUtils;
+import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
+import com.destroystokyo.paper.profile.CraftPlayerProfile;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import ru.cristalix.core.datasync.EntityDataParameters;
 import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.permissions.IPermissionService;
 
 import java.util.*;
 
@@ -33,17 +39,20 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
     private final GameChatService chatService;
     private final IDisplayService displayService;
     private final ItemLimitService itemLimitService;
+    private final IPermissionService permissionService;
 
     public GameRoleService(ConfigSupplier<RoleConfig> roleConfig,
                            ItemService itemService,
                            GameChatService chatService,
                            IDisplayService displayService,
-                           ItemLimitService itemLimitService) {
+                           ItemLimitService itemLimitService,
+                           IPermissionService permissionService) {
         super(roleConfig);
         this.itemService = itemService;
         this.chatService = chatService;
         this.displayService = displayService;
         this.itemLimitService = itemLimitService;
+        this.permissionService = permissionService;
     }
 
     public void registerLocationProvider(RoleSpawnLocationProvider provider) {
@@ -65,8 +74,9 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
             PlayerUtil.setSkin(player, path);
         } else if (path.endsWith(".model")) {
             NBTUtils.setString(player, "bedrockModel2", path);
-            player.updateProfile();
         }
+
+        player.updateProfile();
     }
 
     // todo: get player inventory settings (position of each item) for this role and set items
@@ -115,7 +125,31 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         displayService.sendMovementInput(scpPlayer.getId(), GameUtil.getMovementInput(role.getDisableMovements()));
 
         fillInventory(player, role.getInventory());
+        if (role.isUsePlayerHead()) {
+            equipPlayerHead(scpPlayer);
+        }
         chatService.initializeChats(scpPlayer);
+    }
+
+    private void equipPlayerHead(SCPSessionPlayer scpPlayer) {
+        permissionService.getPermissionContext(scpPlayer.getId())
+                .thenAccept(context -> {
+                    var skinUrl = context.getTextures().get("skinURL");
+                    if (skinUrl == null) return;
+
+                    var player = scpPlayer.getPlayer();
+                    if (player == null || !player.isOnline()) return;
+
+                    var profile = new CraftPlayerProfile(context.getId(), context.getRawUsername());
+                    profile.setProperty(new ProfileProperty("skinURL", skinUrl));
+                    var skinDigest = context.getTextures().get("skinDigest");
+                    if (skinDigest != null) {
+                        profile.setProperty(new ProfileProperty("skinDigest", skinDigest));
+                    }
+
+                    var head = ItemUtil.createPlayerHead(profile);
+                    MinecraftServer.SERVER.postToMainThread(() -> player.getInventory().setHelmet(head));
+                });
     }
 
     public void assignRoles(Collection<SCPSessionPlayer> scpPlayers) {
@@ -172,6 +206,8 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
         var location = CollectionRandomUtils.getRandomElement(locations);
         scpPlayer.getPlayer().teleport(location);
+        log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
+                scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
     }
 
     public void teleportToSpawn(SCPSessionPlayer scpPlayer) {
