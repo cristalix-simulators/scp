@@ -3,6 +3,7 @@ package dev.matswuuu.scp.map;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.game.LoadingState;
+import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.lifecycle.LifecycleManager;
 import dev.matswuuu.scp.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -46,7 +47,7 @@ import java.util.Arrays;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class GameSCPMapService extends SCPMapService {
+public class GameSCPMapService extends SCPMapService implements GameLifecycle {
 
     private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
 
@@ -89,22 +90,23 @@ public class GameSCPMapService extends SCPMapService {
         });
     }
 
-    // TODO: Run periodically using Arena#getContext
-    public void updatePlayerStructures() {
-        for (var arena : arenaController.getActiveArenas()) {
-            var scpArena = (GameSCPArena) arena;
-            for (var scpPlayer : scpArena.<SCPSessionPlayer>getSCPPlayers()) {
-                var structure = getStructure(scpPlayer.getPlayer());
-                scpPlayer.setCurrentStructure(structure);
+    public void updatePlayerStructures(GameSCPArena scpArena) {
+        for (var scpPlayer : scpArena.<SCPSessionPlayer>getSCPPlayers()) {
+            var structure = getStructure(scpPlayer.getPlayer());
+            scpPlayer.setCurrentStructure(structure);
 
-                if (structure != null) {
-                    switch (structure.getScheme().getZone()) {
-                        case "office" -> rebornService.increaseOfficeReachPercent(scpPlayer);
-                        case "street" -> rebornService.increaseStreetReachPercent(scpPlayer);
-                    }
+            if (structure != null) {
+                switch (structure.getScheme().getZone()) {
+                    case "office" -> rebornService.increaseOfficeReachPercent(scpPlayer);
+                    case "street" -> rebornService.increaseStreetReachPercent(scpPlayer);
                 }
             }
         }
+    }
+
+    @Override
+    public void preinitialize(GameSCPArena arena) {
+        arena.getContext().every(10, _ -> updatePlayerStructures(arena));
     }
 
     public void init() {

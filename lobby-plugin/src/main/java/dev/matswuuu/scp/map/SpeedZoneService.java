@@ -24,7 +24,7 @@ public class SpeedZoneService {
         float speed = Math.clamp(lobbyConfig.get().getSpeed(), 0, 1);
         for (Player player : map.getWorld().getPlayers()) {
             EntityPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
-            nmsPlayer.abilities.walkSpeed = noSpeedZone.contains(player) ? 0.2F : speed;
+            nmsPlayer.abilities.walkSpeed = (noSpeedZone.contains(player) ? 0.2F : speed) / 2;
         }
     }
 

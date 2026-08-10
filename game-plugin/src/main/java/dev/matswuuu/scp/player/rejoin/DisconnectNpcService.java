@@ -311,17 +311,22 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
                        org.bukkit.inventory.ItemStack[] contents,
                        org.bukkit.inventory.ItemStack[] armor,
                        org.bukkit.inventory.ItemStack offhand) {
-        entity.setSlot(EnumItemSlot.MAINHAND, asNms(contents[0]));
-        entity.setSlot(EnumItemSlot.OFFHAND, asNms(offhand));
-        entity.setSlot(EnumItemSlot.FEET, asNms(armor[0]));
-        entity.setSlot(EnumItemSlot.LEGS, asNms(armor[1]));
-        entity.setSlot(EnumItemSlot.CHEST, asNms(armor[2]));
-        entity.setSlot(EnumItemSlot.HEAD, asNms(armor[3]));
+        set(entity, EnumItemSlot.MAINHAND, asNms(contents[0]));
+        set(entity, EnumItemSlot.OFFHAND, asNms(offhand));
+        set(entity, EnumItemSlot.FEET, asNms(armor[0]));
+        set(entity, EnumItemSlot.LEGS, asNms(armor[1]));
+        set(entity, EnumItemSlot.CHEST, asNms(armor[2]));
+        set(entity, EnumItemSlot.HEAD, asNms(armor[3]));
     }
 
     private ItemStack asNms(org.bukkit.inventory.ItemStack stack) {
         if (stack == null || stack.getType() == Material.AIR) return null;
         return CraftItemStack.asNMSCopy(stack);
+    }
+
+    private void set(EntityNpcPlayer npcPlayer, EnumItemSlot slot, ItemStack stack) {
+        if (stack == null) return;
+        npcPlayer.setSlot(slot, stack);
     }
 
     private GameProfile buildProfile(Player player, Role role) {

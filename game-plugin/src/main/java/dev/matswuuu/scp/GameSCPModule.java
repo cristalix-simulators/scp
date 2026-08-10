@@ -42,6 +42,7 @@ import dev.matswuuu.scp.map.elevator.listener.PlayerSelectElevatorFloorPayloadLi
 import dev.matswuuu.scp.map.item.MapItemMenu;
 import dev.matswuuu.scp.map.item.MapItemService;
 import dev.matswuuu.scp.map.item.container.ContainerService;
+import dev.matswuuu.scp.map.item.holder.ItemHolderService;
 import dev.matswuuu.scp.map.permission.ObjectPermissionService;
 import dev.matswuuu.scp.map.scp914.SCP914Manager;
 import dev.matswuuu.scp.map.scp914.listener.SCP914SetModePayloadListener;
@@ -138,6 +139,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private SCP428VManagerImpl scp428VManager;
     private AnimationService animationService;
     private ContainerService containerService;
+    private ItemHolderService itemHolderService;
     private TunnelService tunnelService;
     private TyingDeviceService tyingDeviceService;
     private WarheadService warheadService;
@@ -243,6 +245,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
         this.animationService = new AnimationService();
         this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService(), itemLimitService);
+        this.itemHolderService = new ItemHolderService(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
         this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
         this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig());
@@ -279,6 +282,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
 
         lifecycleManager.registerLifecycle(disconnectNpcService);
         lifecycleManager.registerLifecycle(gameService);
+        lifecycleManager.registerLifecycle((GameSCPMapService) mapService);
         lifecycleManager.registerLifecycle(new CancellableEventListener());
         lifecycleManager.registerLifecycle(new PlayerItemEventListener(itemLimitService));
         lifecycleManager.registerLifecycle(new SpectateListener(gameService));
@@ -305,9 +309,11 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle((GameRoleService) roleService);
         lifecycleManager.registerLifecycle(animationService);
         lifecycleManager.registerLifecycle(containerService);
+        lifecycleManager.registerLifecycle(itemHolderService);
         lifecycleManager.registerLifecycle(tunnelService);
         lifecycleManager.registerLifecycle(tyingDeviceService);
         lifecycleManager.registerLifecycle(warheadService);
+        lifecycleManager.registerLifecycle(camouflageManager);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
                 gameService,

@@ -14,6 +14,7 @@ public class ArenaTpAllCommand extends BukkitCommand {
     public ArenaTpAllCommand(IArenaController<IArena> arenaController) {
         super("arena-tp-all");
         this.arenaController = arenaController;
+        setPermission("scp.arena.tp.all");
         setAllowedExecutors(CommandExecutorType.PLAYER);
     }
 

@@ -15,6 +15,7 @@ public class ItemMenuCommand extends BukkitCommand {
     public ItemMenuCommand(ItemSelectMenu itemSelectMenu) {
         super("menu");
         this.itemSelectMenu = itemSelectMenu;
+        setPermission("scp.item.menu");
         setAllowedExecutors(CommandExecutorType.PLAYER);
     }
 

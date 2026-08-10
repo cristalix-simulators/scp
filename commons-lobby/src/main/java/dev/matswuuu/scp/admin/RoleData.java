@@ -1,18 +1,19 @@
 package dev.matswuuu.scp.admin;
 
 import lombok.Builder;
+import lombok.Data;
 import lombok.Value;
 
 @Builder
-@Value
+@Data
 public class RoleData {
 
-    String roleGroup;
-    String roleName;
-    int wins;
-    int loses;
-    int draws;
-    int quits;
+    private String roleGroup;
+    private String roleName;
+    private int wins;
+    private int loses;
+    private int draws;
+    private int quits;
 
     public int getTotalGames() {
         return wins + loses + draws + quits;

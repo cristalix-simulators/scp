@@ -73,6 +73,7 @@ public class SCPMod extends JavaMod {
         registerBean(new GunHudService());
         registerBean(new DoorService());
         registerBean(new HideService());
+        registerBean(new CosmeticsParticleService());
     }
 
     protected void registerBinds() {

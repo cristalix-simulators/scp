@@ -68,6 +68,9 @@ public class ContainerService implements GameLifecycle {
 
     @Override
     public void preinitialize(GameSCPArena arena) {
+        var context = arena.getContext();
+        context.subscribe(PlayerInteractEvent.class, this::onPlayerInteract);
+
         var map = arena.getGameMap();
         var containers = map.getStructures(ContainerStructure.class);
 

@@ -54,7 +54,11 @@ public class HealingItemService {
         var clone = ItemUtil.clone(itemStack, v -> v.setAmount(1));
 
         var stateMap = gamePlayer.getStateMap();
+        var usageDuration = NBTUtils.getLong(clone, SCPNBT.CONSUMABLE_USAGE_DURATION);
         if (stateMap.containsKey(PlayerState.FLASHED)) return;
+        if (usageDuration > 0 && stateMap.containsKey(PlayerState.HEALING)) return;
+
+        itemStack.setAmount(itemStack.getAmount() - 1);
 
         var event = new PlayerUseHealingItemEvent(player, itemStack);
         event.callEvent();
@@ -68,11 +72,9 @@ public class HealingItemService {
                 .map(v -> PlayerState.valueOf(((NBTTagString) v).data))
                 .forEach(state -> gamePlayer.getStateMap().remove(state));
 
-        var usageDuration = NBTUtils.getLong(clone, SCPNBT.CONSUMABLE_USAGE_DURATION);
         var activationTime = System.currentTimeMillis() + usageDuration;
 
         if (usageDuration > 0) {
-            if (stateMap.containsKey(PlayerState.HEALING)) return;
             stateMap.put(PlayerState.HEALING, activationTime);
             new ModTransfer()
                     .writeLong(usageDuration)
@@ -85,7 +87,6 @@ public class HealingItemService {
         var removeTime = activationTime + NBTUtils.getLong(itemStack, SCPNBT.ACTION_DURATION);
         var consumingItem = new ConsumingItem(gamePlayer.getId(), healthRegeneration, staminaRegeneration, activationTime, removeTime);
         items.add(consumingItem);
-        itemStack.setAmount(itemStack.getAmount() - 1);
     }
 
 }

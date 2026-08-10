@@ -18,6 +18,7 @@ public class ItemListCommand extends BukkitCommand {
     public ItemListCommand(ItemService itemService) {
         super("list");
         this.itemService = itemService;
+        setPermission("scp.item.list");
         setAllowedExecutors(CommandExecutorType.PLAYER);
     }
 

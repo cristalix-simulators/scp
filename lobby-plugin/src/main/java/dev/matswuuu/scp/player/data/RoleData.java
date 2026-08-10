@@ -14,10 +14,6 @@ public class RoleData {
     Map<MatchResult, Integer> games = new EnumMap<>(MatchResult.class);
     long lastMatchId = -1;
 
-    public int getTotalGames() {
-        return games.size();
-    }
-
     public int getWins() {
         return games.getOrDefault(MatchResult.WIN, 0);
     }

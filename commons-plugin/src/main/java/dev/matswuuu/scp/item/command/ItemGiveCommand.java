@@ -20,6 +20,7 @@ public class ItemGiveCommand extends BukkitCommand {
     public ItemGiveCommand(ItemService itemService) {
         super("give");
         this.itemService = itemService;
+        setPermission("scp.item.give");
         setArguments(targetArgument, itemNameArgument, amountArgument);
     }
 
