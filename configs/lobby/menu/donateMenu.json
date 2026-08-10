@@ -23,7 +23,7 @@
                     "",
                     "Является единственным SCP-Объектом, который обладает возможностью подбирать и использовать вещи, а также имеющий шкалу выносливости"
                   ],
-                  "image": "${scp.storage/donate/scp-035.png",
+                  "image": "${scp.storage}/donate/scp-035.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
@@ -45,7 +45,7 @@
                   "description": [
                     "Аномальный солдат, обладающий способностью возвращаться на место, где был 1 минуту назад. Перезарядка: 2 минуты"
                   ],
-                  "image": "${scp.storage/donate/time-traveller.png",
+                  "image": "${scp.storage}/donate/time-traveller.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
@@ -68,7 +68,7 @@
                     "Агент с устройством смены облика (перезарядка: 2 минуты)",
                     "При всей скрытности вооружён комплекснее других Повстанцев"
                   ],
-                  "image": "${scp.storage/donate/spy-chaos.png",
+                  "image": "${scp.storage}/donate/spy-chaos.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
@@ -93,7 +93,7 @@
                   "key": "coin",
                   "name": "Монеты",
                   "description": "Внутриигровая валюта для покупок косметики и лутбоксов с косметикой",
-                  "image": "${scp.storage/donate/coin.png",
+                  "image": "${scp.storage}/donate/coin.png",
                   "price": {
                     "type": "dynamic",
                     "price": {
