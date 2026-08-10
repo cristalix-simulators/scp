@@ -4653,50 +4653,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "auras",
-          "type": "AURA",
-          "items": [
-            {
-              "name": "0-aura",
-              "rarity": "COMMON",
-              "priceMap": {
-                "coins": 1,
-                "donate": 1
-              }
-            },
-            {
-              "name": "1-aura",
-              "rarity": "COMMON",
-              "priceMap": {
-                "coins": 1,
-                "donate": 1
-              }
-            },
-            {
-              "name": "2-aura",
-              "rarity": "COMMON",
-              "priceMap": {
-                "coins": 1,
-                "donate": 1
-              }
-            }
-          ]
-        },
-        {
-          "name": "sounds",
-          "type": "SOUND",
-          "items": [
-            {
-              "name": "bulb-sound",
-              "rarity": "COMMON",
-              "priceMap": {
-                "coins": 1,
-                "donate": 1
-              }
-            }
-          ]
         }
       ]
     }
