@@ -251,6 +251,30 @@ public class DoorService implements GameLifecycle {
         return doorBlocks.contains(hash);
     }
 
+    private Set<AbstractDoorStructure<?>> getZoneDoors(GameSCPArena arena, String zone) {
+        var doors = new HashSet<AbstractDoorStructure<?>>();
+        for (var structure : arena.getGameMap().getStructures()) {
+            if (structure instanceof AbstractDoorStructure<?> door &&
+                    door.getScheme().getZone().equals(zone)) {
+                doors.add(door);
+            }
+        }
+        return doors;
+    }
+
+    public void openAndBan(GameSCPArena arena, String zone) {
+        for (var door : getZoneDoors(arena, zone)) {
+            updateInstantly(door, DoorState.OPEN);
+            door.setLockedUntil(Long.MAX_VALUE);
+        }
+    }
+
+    public void ban(GameSCPArena arena, String zone) {
+        for (var door : getZoneDoors(arena, zone)) {
+            door.setLockedUntil(Long.MAX_VALUE);
+        }
+    }
+
     @Override
     public void preinitialize(GameSCPArena arena) {
         var context = arena.getContext();

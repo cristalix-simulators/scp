@@ -153,6 +153,10 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_MAP_WARHEAD_TIME_LEFT = "scp.game.map.warhead.time-left";
 
+    public static final String SCP_GAME_MAP_STERILIZATION_TIME_LEFT = "scp.game.map.sterilization.time-left";
+
+    public static final String SCP_GAME_MAP_STERILIZATION_COUNTDOWN = "scp.game.map.sterilization.countdown";
+
     public static final String SCP_GAME_MAP_DOOR_ACCESS_BANNER = "scp.game.map.door.access-banner";
 
     public static final String SCP_GAME_MAP_DOOR_FREE_ACCESS = "scp.game.map.door.free-access";

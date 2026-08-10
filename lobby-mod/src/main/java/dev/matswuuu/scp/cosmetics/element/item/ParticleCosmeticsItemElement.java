@@ -16,6 +16,7 @@ import gg.cristalix.particle.system.texture.TextureData;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.zone.CircleParticleZone;
 import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -59,7 +60,7 @@ public class ParticleCosmeticsItemElement extends CosmeticsItemElement<ParticleP
             val current = System.currentTimeMillis();
             if (current < nextSpawn) return;
             nextSpawn = current + 1_000;
-            particleSystem.spawnParticles(particleData, new SphereParticleZone(3), new V3(), 5);
+            particleSystem.spawnParticles(particleData, new CircleParticleZone(3), new V3(), 5);
         });
 
         return particleSystem;

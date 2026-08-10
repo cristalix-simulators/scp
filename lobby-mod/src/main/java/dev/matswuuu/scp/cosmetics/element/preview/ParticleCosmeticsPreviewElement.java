@@ -2,6 +2,7 @@ package dev.matswuuu.scp.cosmetics.element.preview;
 
 import dev.matswuuu.scp.cosmetics.CosmeticsItem;
 import dev.matswuuu.scp.cosmetics.configuration.ParticleProperties;
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.player.PlayerModel;
 import gg.cristalix.enginex.event.tick.PostRenderEvent;
 import gg.cristalix.enginex.math.Relative;
@@ -16,6 +17,7 @@ import gg.cristalix.particle.system.texture.TextureData;
 import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
+import gg.cristalix.particle.system.zone.CircleParticleZone;
 import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
@@ -42,7 +44,7 @@ public class ParticleCosmeticsPreviewElement extends CosmeticsPreviewElement<Par
             val current = System.currentTimeMillis();
             if (current < nextSpawn) return;
             nextSpawn = current + 1_000;
-            particleSystem.spawnParticles(particleData, new SphereParticleZone(3), new V3(), 5);
+            particleSystem.spawnParticles(particleData, new CircleParticleZone(10), new V3(), 5);
         });
 
         setPos(new V3(0, -56));

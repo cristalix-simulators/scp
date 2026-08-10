@@ -49,6 +49,7 @@ import dev.matswuuu.scp.map.scp914.SCP914Manager;
 import dev.matswuuu.scp.map.scp914.listener.SCP914SetModePayloadListener;
 import dev.matswuuu.scp.map.scp914.listener.SCP914StartPayloadListener;
 import dev.matswuuu.scp.map.scp914.listener.SCP914RecipeMenuOpenListener;
+import dev.matswuuu.scp.map.sterilization.SterilizationService;
 import dev.matswuuu.scp.map.tunnel.TunnelService;
 import dev.matswuuu.scp.map.warhead.WarheadService;
 import dev.matswuuu.scp.match.GameMatchService;
@@ -145,6 +146,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private TunnelService tunnelService;
     private TyingDeviceService tyingDeviceService;
     private WarheadService warheadService;
+    private SterilizationService sterilizationService;
     private ItemLimitService itemLimitService;
 
     public GameSCPModule(Plugin plugin,
@@ -250,6 +252,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.itemHolderService = new ItemHolderService(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
         this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
+        this.sterilizationService = new SterilizationService(configModule.getGameConfig(), doorService, damageService);
         this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService);
 
         new EndScreenCustomizer(arenaController, ITransferService.get()).init(Wada.get());
@@ -315,6 +318,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(tunnelService);
         lifecycleManager.registerLifecycle(tyingDeviceService);
         lifecycleManager.registerLifecycle(warheadService);
+        lifecycleManager.registerLifecycle(sterilizationService);
         lifecycleManager.registerLifecycle(camouflageManager);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
