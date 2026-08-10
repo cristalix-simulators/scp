@@ -9,7 +9,13 @@
     "input_dir": "resourcepack",
     "output_dir": "build/resourcepack"
   },
-  "exact_types": {},
+  "exact_types": {
+    "camouflage": "coal",
+    "camouflage-enabled": "coal",
+    "camouflage-disabled": "coal",
+    "scp-268": "blaze_rod",
+    "scp-428-v": "flint"
+  },
   "keyword_types": {},
   "cit_entries": {},
   "no_cit_items": [
