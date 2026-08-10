@@ -210,7 +210,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
                 (LobbyPlayerService) playerService,
                 playerDataService
         );
-        new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics, winRewardService);
+        new MatchService(socketClient, mongoModule, objectMapper, pendingStatistics, winRewardService, playerDataService);
 
         Bukkit.getScheduler().runTaskTimer(plugin, ((LobbyPlayerService) playerService)::incrementPlaytime, 0, 60 * 20);
 

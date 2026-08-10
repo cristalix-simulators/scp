@@ -41,7 +41,10 @@ public class LobbyRoleService extends RoleService {
 
         var priorities = HashBasedTable.<String, String, Double>create();
 
-        final double WEIGHT = 75.0;
+        var config = roleConfig.get();
+        final double weight = config.getWeight();
+        final int lastMatch = config.getLastMatch();
+        final int minMatch = config.getMinMatch();
 
         for (var role : availableRoles) {
             var name = role.getName();
@@ -53,9 +56,14 @@ public class LobbyRoleService extends RoleService {
             var lastIndex = matches.indexOf(roleData.getLastMatchId());
             if (lastIndex == -1) lastIndex = 0;
 
-            var diff = matches.size() - lastIndex;
+            var diff = Math.max(matches.size() - lastIndex, 0);
+            if (lastMatch > 0) diff = Math.min(diff, lastMatch);
+
             var winrate = roleData.getWinrate();
-            var priority = diff + (1 - winrate) * WEIGHT;
+            if (roleData.getTotalGames() == 0 || (minMatch > 0 && roleData.getTotalGames() < minMatch)) {
+                winrate = 0.5;
+            }
+            var priority = diff + (1 - winrate) * weight;
 
             var current = priorities.get(group, subgroup);
             priorities.put(group, subgroup, current == null ? priority : current + priority);
@@ -81,7 +89,8 @@ public class LobbyRoleService extends RoleService {
 
         // Flatten and sort subgroups by priority descending
         return priorities.cellSet().stream()
-                .sorted(Comparator.comparingDouble(Table.Cell<String, String, Double>::getValue).reversed())
+                .sorted(Comparator.comparingDouble(Table.Cell<String, String, Double>::getValue).reversed()
+                        .thenComparing(Table.Cell::getColumnKey))
                 .collect(Collectors.toMap(
                         Table.Cell::getColumnKey,
                         Table.Cell::getValue,

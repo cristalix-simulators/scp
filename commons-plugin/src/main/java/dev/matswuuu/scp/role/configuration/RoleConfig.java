@@ -23,5 +23,9 @@ public class RoleConfig {
      * Число с количеством игр, при котором будет учитываться вин рейт
      */
     private int minMatch;
+    /**
+     * Вес винрейта в приоритете роли
+     */
+    private double weight = 75.0;
 
 }

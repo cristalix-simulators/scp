@@ -1,10 +1,15 @@
 package dev.matswuuu.scp.item.camouflage.payload;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.Value;
 
-@Value
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
 public class CamouflageSelectionChoosePayload {
 
-    String roleName;
+    private String roleName;
 
 }

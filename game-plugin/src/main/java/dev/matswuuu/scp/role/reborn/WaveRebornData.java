@@ -21,7 +21,7 @@ public class WaveRebornData {
     double dealtSCPDamage;
 
     // Chaos
-    Map<UUID, Long> officeStayTime;
+    Map<UUID, Long> officeStayTime = new HashMap<>();
     boolean reachedOffice;
     boolean reachedStreet;
 

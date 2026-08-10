@@ -17,6 +17,7 @@ import dev.matswuuu.scp.cosmetics.CosmeticsType;
 import dev.matswuuu.scp.cosmetics.handler.AuraCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.handler.ParticleCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.handler.TagCosmeticsHandler;
+import dev.matswuuu.scp.cosmetics.listener.PlayerQuitCosmeticsEventListener;
 import dev.matswuuu.scp.cosmetics.particle.CosmeticsParticleService;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.item.ItemCooldownService;
@@ -323,6 +324,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 IPermissionService.get()
         );
         pluginManager.registerEvents(joinDataEventListener, plugin);
+
+        pluginManager.registerEvents(new PlayerQuitCosmeticsEventListener(cosmeticsService), plugin);
     }
 
     @Override

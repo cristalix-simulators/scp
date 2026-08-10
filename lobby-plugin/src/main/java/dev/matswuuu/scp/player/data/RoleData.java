@@ -30,12 +30,23 @@ public class RoleData {
         return games.getOrDefault(MatchResult.QUIT, 0);
     }
 
+    public int getTotalGames() {
+        return games.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
     public double getWinrate() {
         var wins = (double) getWins();
         var loses = (double) getLoses();
-        if (wins == 0) return 0;
+        if (wins == 0 && loses == 0) return 0.5;
         if (loses == 0) return 1;
+        if (wins == 0) return 0;
         return wins / (wins + loses);
+    }
+
+    public RoleData merge(RoleData other) {
+        other.games.forEach((result, count) -> this.games.merge(result, count, Integer::sum));
+        this.lastMatchId = Math.max(this.lastMatchId, other.lastMatchId);
+        return this;
     }
 
 }
