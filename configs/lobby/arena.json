@@ -30,9 +30,9 @@
             }
           },
           "GAME": {
-            "minPlayers": 1,
-            "initPlayers": 1,
-            "maxPlayers": 1,
+            "minPlayers": 26,
+            "initPlayers": 26,
+            "maxPlayers": 32,
             "bannerProperties": {
               "type": "BANNER",
               "title": "GAME",

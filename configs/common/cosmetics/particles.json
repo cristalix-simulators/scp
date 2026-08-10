@@ -2,2481 +2,6 @@
   "scp": {
     "cosmetics": {
       "particles": {
-        "resin_droplet-particle": {
-          "type": "particle",
-          "particles": [
-            "RESIN_DROPLET_4",
-            "RESIN_DROPLET_3",
-            "RESIN_DROPLET_2",
-            "RESIN_DROPLET_1"
-          ]
-        },
-        "egg-particle": {
-          "type": "particle",
-          "particles": [
-            "EGG"
-          ]
-        },
-        "frozen_hardcore_half-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HARDCORE_HALF"
-          ]
-        },
-        "white_flag-particle": {
-          "type": "particle",
-          "particles": [
-            "WHITE_FLAG"
-          ]
-        },
-        "critical_hit-particle": {
-          "type": "particle",
-          "particles": [
-            "CRITICAL_HIT"
-          ]
-        },
-        "flash-particle": {
-          "type": "particle",
-          "particles": [
-            "FLASH"
-          ]
-        },
-        "spell_hit_holy-particle": {
-          "type": "particle",
-          "particles": [
-            "SPELL_HIT_HOLY"
-          ]
-        },
-        "potion_blindness-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_BLINDNESS_2",
-            "POTION_BLINDNESS_1"
-          ]
-        },
-        "leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "LEAF_11",
-            "LEAF_10",
-            "LEAF_9",
-            "LEAF_4",
-            "LEAF_3",
-            "LEAF_2",
-            "LEAF_1",
-            "LEAF_8",
-            "LEAF_7",
-            "LEAF_6",
-            "LEAF_5",
-            "LEAF_0"
-          ]
-        },
-        "big_white_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_WHITE_FLOWER"
-          ]
-        },
-        "gray_heart-particle": {
-          "type": "particle",
-          "particles": [
-            "GRAY_HEART_1"
-          ]
-        },
-        "acid_drop_land-particle": {
-          "type": "particle",
-          "particles": [
-            "ACID_DROP_LAND"
-          ]
-        },
-        "cat_cap-particle": {
-          "type": "particle",
-          "particles": [
-            "CAT_CAP"
-          ]
-        },
-        "hardcore_full-particle": {
-          "type": "particle",
-          "particles": [
-            "HARDCORE_FULL"
-          ]
-        },
-        "potion_bad_omen-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_BAD_OMEN_2",
-            "POTION_BAD_OMEN_1"
-          ]
-        },
-        "note-particle": {
-          "type": "particle",
-          "particles": [
-            "NOTE"
-          ]
-        },
-        "small_slime_blob-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_SLIME_BLOB_3",
-            "SMALL_SLIME_BLOB_0",
-            "SMALL_SLIME_BLOB_2",
-            "SMALL_SLIME_BLOB_1"
-          ]
-        },
-        "frozen_full-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_FULL"
-          ]
-        },
-        "kaching-particle": {
-          "type": "particle",
-          "particles": [
-            "KACHING_0"
-          ]
-        },
-        "carved_flame-particle": {
-          "type": "particle",
-          "particles": [
-            "CARVED_FLAME_1",
-            "CARVED_FLAME_2",
-            "CARVED_FLAME_3",
-            "CARVED_FLAME_4",
-            "CARVED_FLAME_5"
-          ]
-        },
-        "lighblue_bubble-particle": {
-          "type": "particle",
-          "particles": [
-            "LIGHBLUE_BUBBLE_6",
-            "LIGHBLUE_BUBBLE_7",
-            "LIGHBLUE_BUBBLE_4",
-            "LIGHBLUE_BUBBLE_5",
-            "LIGHBLUE_BUBBLE_2",
-            "LIGHBLUE_BUBBLE_3",
-            "LIGHBLUE_BUBBLE_0",
-            "LIGHBLUE_BUBBLE_1"
-          ]
-        },
-        "food_half_hunger-particle": {
-          "type": "particle",
-          "particles": [
-            "FOOD_HALF_HUNGER"
-          ]
-        },
-        "wood_totem-particle": {
-          "type": "particle",
-          "particles": [
-            "WOOD_TOTEM_3",
-            "WOOD_TOTEM_2",
-            "WOOD_TOTEM_1",
-            "WOOD_TOTEM_0",
-            "WOOD_TOTEM_7",
-            "WOOD_TOTEM_6",
-            "WOOD_TOTEM_5",
-            "WOOD_TOTEM_4"
-          ]
-        },
-        "accessibility-particle": {
-          "type": "particle",
-          "particles": [
-            "ACCESSIBILITY"
-          ]
-        },
-        "spell_hit_frost-particle": {
-          "type": "particle",
-          "particles": [
-            "SPELL_HIT_FROST"
-          ]
-        },
-        "small_gust-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_GUST_6",
-            "SMALL_GUST_5",
-            "SMALL_GUST_4",
-            "SMALL_GUST_3",
-            "SMALL_GUST_2",
-            "SMALL_GUST_1",
-            "SMALL_GUST_0"
-          ]
-        },
-        "golden_nuggets-particle": {
-          "type": "particle",
-          "particles": [
-            "GOLDEN_NUGGETS_0",
-            "GOLDEN_NUGGETS_1",
-            "GOLDEN_NUGGETS_2",
-            "GOLDEN_NUGGETS_3"
-          ]
-        },
-        "kekw-particle": {
-          "type": "particle",
-          "particles": [
-            "KEKW"
-          ]
-        },
-        "happiness-particle": {
-          "type": "particle",
-          "particles": [
-            "HAPPINESS_4",
-            "HAPPINESS_5",
-            "HAPPINESS_6",
-            "HAPPINESS_0",
-            "HAPPINESS_1",
-            "HAPPINESS_2",
-            "HAPPINESS_3"
-          ]
-        },
-        "tremorzilla_proton-particle": {
-          "type": "particle",
-          "particles": [
-            "TREMORZILLA_PROTON"
-          ]
-        },
-        "search-particle": {
-          "type": "particle",
-          "particles": [
-            "SEARCH"
-          ]
-        },
-        "sparkle-particle": {
-          "type": "particle",
-          "particles": [
-            "SPARKLE_0",
-            "SPARKLE_5",
-            "SPARKLE_1",
-            "SPARKLE_2",
-            "SPARKLE_3",
-            "SPARKLE_4"
-          ]
-        },
-        "potion_weaving-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_WEAVING_1",
-            "POTION_WEAVING_2"
-          ]
-        },
-        "damage-particle": {
-          "type": "particle",
-          "particles": [
-            "DAMAGE"
-          ]
-        },
-        "landing_cherry4-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY4"
-          ]
-        },
-        "landing_cherry5-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY5"
-          ]
-        },
-        "spiralsmall-particle": {
-          "type": "particle",
-          "particles": [
-            "SPIRALSMALL_0"
-          ]
-        },
-        "green_magic-particle": {
-          "type": "particle",
-          "particles": [
-            "GREEN_MAGIC_2",
-            "GREEN_MAGIC_3",
-            "GREEN_MAGIC_4",
-            "GREEN_MAGIC_0",
-            "GREEN_MAGIC_1"
-          ]
-        },
-        "landing_cherry2-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY2"
-          ]
-        },
-        "landing_cherry3-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY3"
-          ]
-        },
-        "landing_cherry8-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY8"
-          ]
-        },
-        "landing_cherry9-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY9"
-          ]
-        },
-        "cardboard_box-particle": {
-          "type": "particle",
-          "particles": [
-            "CARDBOARD_BOX"
-          ]
-        },
-        "landing_cherry6-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY6"
-          ]
-        },
-        "landing_cherry7-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY7"
-          ]
-        },
-        "stuck_out_tongue-particle": {
-          "type": "particle",
-          "particles": [
-            "STUCK_OUT_TONGUE"
-          ]
-        },
-        "potion_instant_damage-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_INSTANT_DAMAGE_1",
-            "POTION_INSTANT_DAMAGE_2"
-          ]
-        },
-        "vault_connection-particle": {
-          "type": "particle",
-          "particles": [
-            "VAULT_CONNECTION"
-          ]
-        },
-        "flame_medium_a-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAME_MEDIUM_A_0",
-            "FLAME_MEDIUM_A_1",
-            "FLAME_MEDIUM_A_2",
-            "FLAME_MEDIUM_A_3",
-            "FLAME_MEDIUM_A_4",
-            "FLAME_MEDIUM_A_5",
-            "FLAME_MEDIUM_A_6",
-            "FLAME_MEDIUM_A_7"
-          ]
-        },
-        "small_purple_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_PURPLE_FLOWER"
-          ]
-        },
-        "big_slime_blob-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_SLIME_BLOB_3",
-            "BIG_SLIME_BLOB_2",
-            "BIG_SLIME_BLOB_1",
-            "BIG_SLIME_BLOB_0"
-          ]
-        },
-        "purple_magic-particle": {
-          "type": "particle",
-          "particles": [
-            "PURPLE_MAGIC_0",
-            "PURPLE_MAGIC_4",
-            "PURPLE_MAGIC_3",
-            "PURPLE_MAGIC_2",
-            "PURPLE_MAGIC_1"
-          ]
-        },
-        "forsaken_spit_land-particle": {
-          "type": "particle",
-          "particles": [
-            "FORSAKEN_SPIT_LAND"
-          ]
-        },
-        "fire_arrow-particle": {
-          "type": "particle",
-          "particles": [
-            "FIRE_ARROW_7",
-            "FIRE_ARROW_4",
-            "FIRE_ARROW_3",
-            "FIRE_ARROW_6",
-            "FIRE_ARROW_5",
-            "FIRE_ARROW_0",
-            "FIRE_ARROW_2",
-            "FIRE_ARROW_1"
-          ]
-        },
-        "decay-particle": {
-          "type": "particle",
-          "particles": [
-            "DECAY"
-          ]
-        },
-        "wither_bone-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHER_BONE"
-          ]
-        },
-        "potion_speed-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_SPEED_1",
-            "POTION_SPEED_2"
-          ]
-        },
-        "flake-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAKE_5",
-            "FLAKE_4",
-            "FLAKE_3",
-            "FLAKE_2",
-            "FLAKE_7",
-            "FLAKE_6",
-            "FLAKE_1",
-            "FLAKE_0"
-          ]
-        },
-        "sculk_charge_pop-particle": {
-          "type": "particle",
-          "particles": [
-            "SCULK_CHARGE_POP_1",
-            "SCULK_CHARGE_POP_0",
-            "SCULK_CHARGE_POP_3",
-            "SCULK_CHARGE_POP_2"
-          ]
-        },
-        "trial_omen-particle": {
-          "type": "particle",
-          "particles": [
-            "TRIAL_OMEN"
-          ]
-        },
-        "totemofregenerationrunes_5-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_5_0"
-          ]
-        },
-        "ghost-particle": {
-          "type": "particle",
-          "particles": [
-            "GHOST_7",
-            "GHOST_6",
-            "GHOST_5",
-            "GHOST_4",
-            "GHOST_3",
-            "GHOST_2",
-            "GHOST_1",
-            "GHOST_9",
-            "GHOST_8",
-            "GHOST_11",
-            "GHOST_12",
-            "GHOST_10"
-          ]
-        },
-        "half-particle": {
-          "type": "particle",
-          "particles": [
-            "HALF"
-          ]
-        },
-        "absorbing_full-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_FULL"
-          ]
-        },
-        "potion_levitation-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_LEVITATION_1",
-            "POTION_LEVITATION_2"
-          ]
-        },
-        "flower_power-particle": {
-          "type": "particle",
-          "particles": [
-            "FLOWER_POWER_0",
-            "FLOWER_POWER_1",
-            "FLOWER_POWER_2",
-            "FLOWER_POWER_3",
-            "FLOWER_POWER_4"
-          ]
-        },
-        "red-particle": {
-          "type": "particle",
-          "particles": [
-            "RED_0",
-            "RED_2"
-          ]
-        },
-        "page_arrow_down-particle": {
-          "type": "particle",
-          "particles": [
-            "PAGE_ARROW_DOWN"
-          ]
-        },
-        "bamboo-particle": {
-          "type": "particle",
-          "particles": [
-            "BAMBOO_7",
-            "BAMBOO_5",
-            "BAMBOO_6",
-            "BAMBOO_3",
-            "BAMBOO_4",
-            "BAMBOO_1",
-            "BAMBOO_2",
-            "BAMBOO_0"
-          ]
-        },
-        "sign_speed-particle": {
-          "type": "particle",
-          "particles": [
-            "SIGN_SPEED"
-          ]
-        },
-        "cannonball-particle": {
-          "type": "particle",
-          "particles": [
-            "CANNONBALL_0"
-          ]
-        },
-        "required-particle": {
-          "type": "particle",
-          "particles": [
-            "REQUIRED"
-          ]
-        },
-        "absorbing_hardcore_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HARDCORE_FULL_BLINKING"
-          ]
-        },
-        "diamonds-particle": {
-          "type": "particle",
-          "particles": [
-            "DIAMONDS_0",
-            "DIAMONDS_1",
-            "DIAMONDS_2",
-            "DIAMONDS_3"
-          ]
-        },
-        "leaf_2-particle": {
-          "type": "particle",
-          "particles": [
-            "LEAF_2_0",
-            "LEAF_2_1",
-            "LEAF_2_2",
-            "LEAF_2_3",
-            "LEAF_2_4"
-          ]
-        },
-        "container_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "CONTAINER_BLINKING"
-          ]
-        },
-        "bunny_ears-particle": {
-          "type": "particle",
-          "particles": [
-            "BUNNY_EARS"
-          ]
-        },
-        "bubble_burst_0-particle": {
-          "type": "particle",
-          "particles": [
-            "BUBBLE_BURST_0_0",
-            "BUBBLE_BURST_0_1",
-            "BUBBLE_BURST_0_2"
-          ]
-        },
-        "fire_dying-particle": {
-          "type": "particle",
-          "particles": [
-            "FIRE_DYING_1",
-            "FIRE_DYING_2",
-            "FIRE_DYING_0",
-            "FIRE_DYING_5",
-            "FIRE_DYING_6",
-            "FIRE_DYING_3",
-            "FIRE_DYING_4",
-            "FIRE_DYING_7"
-          ]
-        },
-        "explosion-particle": {
-          "type": "particle",
-          "particles": [
-            "EXPLOSION_14",
-            "EXPLOSION_13",
-            "EXPLOSION_15",
-            "EXPLOSION_10",
-            "EXPLOSION_12",
-            "EXPLOSION_11",
-            "EXPLOSION_1",
-            "EXPLOSION_0",
-            "EXPLOSION_9",
-            "EXPLOSION_8",
-            "EXPLOSION_7",
-            "EXPLOSION_6",
-            "EXPLOSION_5",
-            "EXPLOSION_4",
-            "EXPLOSION_3",
-            "EXPLOSION_2"
-          ]
-        },
-        "full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "FULL_BLINKING"
-          ]
-        },
-        "glitter_yellow-particle": {
-          "type": "particle",
-          "particles": [
-            "GLITTER_YELLOW_0"
-          ]
-        },
-        "pleading-particle": {
-          "type": "particle",
-          "particles": [
-            "PLEADING"
-          ]
-        },
-        "potion_fire_resistance-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_FIRE_RESISTANCE_1",
-            "POTION_FIRE_RESISTANCE_2"
-          ]
-        },
-        "eyes-particle": {
-          "type": "particle",
-          "particles": [
-            "EYES"
-          ]
-        },
-        "sweep-particle": {
-          "type": "particle",
-          "particles": [
-            "SWEEP_2",
-            "SWEEP_1",
-            "SWEEP_0",
-            "SWEEP_7",
-            "SWEEP_6",
-            "SWEEP_5",
-            "SWEEP_4",
-            "SWEEP_3"
-          ]
-        },
-        "purple_soda_bubble-particle": {
-          "type": "particle",
-          "particles": [
-            "PURPLE_SODA_BUBBLE"
-          ]
-        },
-        "shriek-particle": {
-          "type": "particle",
-          "particles": [
-            "SHRIEK"
-          ]
-        },
-        "gifter-particle": {
-          "type": "particle",
-          "particles": [
-            "GIFTER"
-          ]
-        },
-        "stars_16-particle": {
-          "type": "particle",
-          "particles": [
-            "STARS_16_3",
-            "STARS_16_2",
-            "STARS_16_1",
-            "STARS_16_0"
-          ]
-        },
-        "drip_fall-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIP_FALL"
-          ]
-        },
-        "mushroom_cap-particle": {
-          "type": "particle",
-          "particles": [
-            "MUSHROOM_CAP"
-          ]
-        },
-        "container_hardcore-particle": {
-          "type": "particle",
-          "particles": [
-            "CONTAINER_HARDCORE"
-          ]
-        },
-        "heart_white-particle": {
-          "type": "particle",
-          "particles": [
-            "HEART_WHITE_5",
-            "HEART_WHITE_3",
-            "HEART_WHITE_4",
-            "HEART_WHITE_1",
-            "HEART_WHITE_2"
-          ]
-        },
-        "malevolent_flame-particle": {
-          "type": "particle",
-          "particles": [
-            "MALEVOLENT_FLAME_4",
-            "MALEVOLENT_FLAME_2",
-            "MALEVOLENT_FLAME_3",
-            "MALEVOLENT_FLAME_1"
-          ]
-        },
-        "lighheart-particle": {
-          "type": "particle",
-          "particles": [
-            "LIGHHEART_0"
-          ]
-        },
-        "holy_spark-particle": {
-          "type": "particle",
-          "particles": [
-            "HOLY_SPARK"
-          ]
-        },
-        "potion_instant_health-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_INSTANT_HEALTH_1",
-            "POTION_INSTANT_HEALTH_2"
-          ]
-        },
-        "flame-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAME"
-          ]
-        },
-        "forsaken_spit-particle": {
-          "type": "particle",
-          "particles": [
-            "FORSAKEN_SPIT"
-          ]
-        },
-        "flammable-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAMMABLE"
-          ]
-        },
-        "cold_face-particle": {
-          "type": "particle",
-          "particles": [
-            "COLD_FACE"
-          ]
-        },
-        "jump_boost-particle": {
-          "type": "particle",
-          "particles": [
-            "JUMP_BOOST"
-          ]
-        },
-        "big_purple_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_PURPLE_FLOWER"
-          ]
-        },
-        "endleaves2-particle": {
-          "type": "particle",
-          "particles": [
-            "ENDLEAVES2_0",
-            "ENDLEAVES2_1",
-            "ENDLEAVES2_2",
-            "ENDLEAVES2_3"
-          ]
-        },
-        "raised_eyebrow-particle": {
-          "type": "particle",
-          "particles": [
-            "RAISED_EYEBROW"
-          ]
-        },
-        "potion_haste-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_HASTE_2",
-            "POTION_HASTE_1"
-          ]
-        },
-        "glint-particle": {
-          "type": "particle",
-          "particles": [
-            "GLINT"
-          ]
-        },
-        "chain-particle": {
-          "type": "particle",
-          "particles": [
-            "CHAIN_0"
-          ]
-        },
-        "caramel_drop-particle": {
-          "type": "particle",
-          "particles": [
-            "CARAMEL_DROP_1",
-            "CARAMEL_DROP_0",
-            "CARAMEL_DROP_3",
-            "CARAMEL_DROP_2"
-          ]
-        },
-        "orange_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "ORANGE_FLOWER_3",
-            "ORANGE_FLOWER_4",
-            "ORANGE_FLOWER_5",
-            "ORANGE_FLOWER_6",
-            "ORANGE_FLOWER_7",
-            "ORANGE_FLOWER_0",
-            "ORANGE_FLOWER_1",
-            "ORANGE_FLOWER_2"
-          ]
-        },
-        "totemofregenerationrunes_3-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_3_0"
-          ]
-        },
-        "simple_emerald-particle": {
-          "type": "particle",
-          "particles": [
-            "SIMPLE_EMERALD"
-          ]
-        },
-        "ice_cream_splash-particle": {
-          "type": "particle",
-          "particles": [
-            "ICE_CREAM_SPLASH"
-          ]
-        },
-        "mailbot-particle": {
-          "type": "particle",
-          "particles": [
-            "MAILBOT"
-          ]
-        },
-        "plus-particle": {
-          "type": "particle",
-          "particles": [
-            "PLUS_7",
-            "PLUS_5",
-            "PLUS_6",
-            "PLUS_0",
-            "PLUS_3",
-            "PLUS_4",
-            "PLUS_1",
-            "PLUS_2"
-          ]
-        },
-        "hardcore_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "HARDCORE_FULL_BLINKING"
-          ]
-        },
-        "lavaball_spritesheet-particle": {
-          "type": "particle",
-          "particles": [
-            "LAVABALL_SPRITESHEET_2",
-            "LAVABALL_SPRITESHEET_1",
-            "LAVABALL_SPRITESHEET_3",
-            "LAVABALL_SPRITESHEET_0"
-          ]
-        },
-        "big_pink_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_PINK_FLOWER"
-          ]
-        },
-        "sunken_chest-particle": {
-          "type": "particle",
-          "particles": [
-            "SUNKEN_CHEST_0",
-            "SUNKEN_CHEST_1"
-          ]
-        },
-        "blaze-particle": {
-          "type": "particle",
-          "particles": [
-            "BLAZE"
-          ]
-        },
-        "fox_buddy-particle": {
-          "type": "particle",
-          "particles": [
-            "FOX_BUDDY"
-          ]
-        },
-        "frost_shard-particle": {
-          "type": "particle",
-          "particles": [
-            "FROST_SHARD"
-          ]
-        },
-        "acid_drop-particle": {
-          "type": "particle",
-          "particles": [
-            "ACID_DROP"
-          ]
-        },
-        "pale_oak-particle": {
-          "type": "particle",
-          "particles": [
-            "PALE_OAK_9",
-            "PALE_OAK_8",
-            "PALE_OAK_7",
-            "PALE_OAK_6",
-            "PALE_OAK_5",
-            "PALE_OAK_4",
-            "PALE_OAK_3",
-            "PALE_OAK_2",
-            "PALE_OAK_1",
-            "PALE_OAK_0",
-            "PALE_OAK_11",
-            "PALE_OAK_10"
-          ]
-        },
-        "ice_cream_drip_land-particle": {
-          "type": "particle",
-          "particles": [
-            "ICE_CREAM_DRIP_LAND"
-          ]
-        },
-        "absorbing_hardcore_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HARDCORE_HALF_BLINKING"
-          ]
-        },
-        "dripping_cherry-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIPPING_CHERRY"
-          ]
-        },
-        "potion_conduit_power-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_CONDUIT_POWER_1",
-            "POTION_CONDUIT_POWER_2"
-          ]
-        },
-        "charge-particle": {
-          "type": "particle",
-          "particles": [
-            "CHARGE_3",
-            "CHARGE_2",
-            "CHARGE_1",
-            "CHARGE_0"
-          ]
-        },
-        "acid_bubble-particle": {
-          "type": "particle",
-          "particles": [
-            "ACID_BUBBLE"
-          ]
-        },
-        "ghastly_fire-particle": {
-          "type": "particle",
-          "particles": [
-            "GHASTLY_FIRE_4",
-            "GHASTLY_FIRE_2",
-            "GHASTLY_FIRE_3",
-            "GHASTLY_FIRE_0",
-            "GHASTLY_FIRE_1"
-          ]
-        },
-        "grand_ender_chest-particle": {
-          "type": "particle",
-          "particles": [
-            "GRAND_ENDER_CHEST_5",
-            "GRAND_ENDER_CHEST_4",
-            "GRAND_ENDER_CHEST_1",
-            "GRAND_ENDER_CHEST_0",
-            "GRAND_ENDER_CHEST_3",
-            "GRAND_ENDER_CHEST_2"
-          ]
-        },
-        "container-particle": {
-          "type": "particle",
-          "particles": [
-            "CONTAINER"
-          ]
-        },
-        "withered_full-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_FULL"
-          ]
-        },
-        "locker-particle": {
-          "type": "particle",
-          "particles": [
-            "LOCKER"
-          ]
-        },
-        "elf_hat-particle": {
-          "type": "particle",
-          "particles": [
-            "ELF_HAT"
-          ]
-        },
-        "green_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "GREEN_LEAF_3",
-            "GREEN_LEAF_1",
-            "GREEN_LEAF_2"
-          ]
-        },
-        "falling_cherry7-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY7"
-          ]
-        },
-        "sparkle_2-particle": {
-          "type": "particle",
-          "particles": [
-            "SPARKLE_2_3",
-            "SPARKLE_2_2",
-            "SPARKLE_2_5",
-            "SPARKLE_2_4",
-            "SPARKLE_2_1",
-            "SPARKLE_2_0"
-          ]
-        },
-        "falling_cherry6-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY6"
-          ]
-        },
-        "falling_cherry9-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY9"
-          ]
-        },
-        "falling_cherry8-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY8"
-          ]
-        },
-        "falling_cherry3-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY3"
-          ]
-        },
-        "small_purple_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_PURPLE_LEAF"
-          ]
-        },
-        "falling_cherry2-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY2"
-          ]
-        },
-        "falling_cherry5-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY5"
-          ]
-        },
-        "falling_cherry4-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY4"
-          ]
-        },
-        "withered_hardcore_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HARDCORE_FULL_BLINKING"
-          ]
-        },
-        "electric-particle": {
-          "type": "particle",
-          "particles": [
-            "ELECTRIC_1",
-            "ELECTRIC_5",
-            "ELECTRIC_4",
-            "ELECTRIC_3",
-            "ELECTRIC_2",
-            "ELECTRIC_6"
-          ]
-        },
-        "luxtructosaurus_spit-particle": {
-          "type": "particle",
-          "particles": [
-            "LUXTRUCTOSAURUS_SPIT"
-          ]
-        },
-        "withered_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_FULL_BLINKING"
-          ]
-        },
-        "draft_report-particle": {
-          "type": "particle",
-          "particles": [
-            "DRAFT_REPORT"
-          ]
-        },
-        "grass-particle": {
-          "type": "particle",
-          "particles": [
-            "GRASS_0",
-            "GRASS_3",
-            "GRASS_4",
-            "GRASS_1",
-            "GRASS_2",
-            "GRASS_7",
-            "GRASS_5",
-            "GRASS_6"
-          ]
-        },
-        "fireground-particle": {
-          "type": "particle",
-          "particles": [
-            "FIREGROUND_7",
-            "FIREGROUND_6",
-            "FIREGROUND_3",
-            "FIREGROUND_2",
-            "FIREGROUND_5",
-            "FIREGROUND_4",
-            "FIREGROUND_1",
-            "FIREGROUND_0"
-          ]
-        },
-        "demon-particle": {
-          "type": "particle",
-          "particles": [
-            "DEMON"
-          ]
-        },
-        "air_bursting-particle": {
-          "type": "particle",
-          "particles": [
-            "AIR_BURSTING"
-          ]
-        },
-        "banishing-particle": {
-          "type": "particle",
-          "particles": [
-            "BANISHING_0"
-          ]
-        },
-        "hardcore_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "HARDCORE_HALF_BLINKING"
-          ]
-        },
-        "falling_cherry-particle": {
-          "type": "particle",
-          "particles": [
-            "FALLING_CHERRY"
-          ]
-        },
-        "froggy_cap-particle": {
-          "type": "particle",
-          "particles": [
-            "FROGGY_CAP"
-          ]
-        },
-        "gust-particle": {
-          "type": "particle",
-          "particles": [
-            "GUST_11",
-            "GUST_10",
-            "GUST_8",
-            "GUST_9",
-            "GUST_4",
-            "GUST_5",
-            "GUST_6",
-            "GUST_7",
-            "GUST_0",
-            "GUST_1",
-            "GUST_2",
-            "GUST_3"
-          ]
-        },
-        "sugar_flake-particle": {
-          "type": "particle",
-          "particles": [
-            "SUGAR_FLAKE_4",
-            "SUGAR_FLAKE_3",
-            "SUGAR_FLAKE_0",
-            "SUGAR_FLAKE_2",
-            "SUGAR_FLAKE_1"
-          ]
-        },
-        "infested-particle": {
-          "type": "particle",
-          "particles": [
-            "INFESTED"
-          ]
-        },
-        "air-particle": {
-          "type": "particle",
-          "particles": [
-            "AIR"
-          ]
-        },
-        "sweat_smile-particle": {
-          "type": "particle",
-          "particles": [
-            "SWEAT_SMILE"
-          ]
-        },
-        "donuts-particle": {
-          "type": "particle",
-          "particles": [
-            "DONUTS_1",
-            "DONUTS_0"
-          ]
-        },
-        "icesymbol_s2-particle": {
-          "type": "particle",
-          "particles": [
-            "ICESYMBOL_S2_1",
-            "ICESYMBOL_S2_0",
-            "ICESYMBOL_S2_3",
-            "ICESYMBOL_S2_2"
-          ]
-        },
-        "potion_luck-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_LUCK_1",
-            "POTION_LUCK_2"
-          ]
-        },
-        "magic_impact_rage-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_RAGE"
-          ]
-        },
-        "white_leaves-particle": {
-          "type": "particle",
-          "particles": [
-            "WHITE_LEAVES_7",
-            "WHITE_LEAVES_6",
-            "WHITE_LEAVES_5",
-            "WHITE_LEAVES_0",
-            "WHITE_LEAVES_4",
-            "WHITE_LEAVES_3",
-            "WHITE_LEAVES_2",
-            "WHITE_LEAVES_1"
-          ]
-        },
-        "potion_night_vision-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_NIGHT_VISION_2",
-            "POTION_NIGHT_VISION_1"
-          ]
-        },
-        "social_interactions-particle": {
-          "type": "particle",
-          "particles": [
-            "SOCIAL_INTERACTIONS"
-          ]
-        },
-        "poisoned_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_FULL_BLINKING"
-          ]
-        },
-        "gold_chain-particle": {
-          "type": "particle",
-          "particles": [
-            "GOLD_CHAIN_0"
-          ]
-        },
-        "poisoned_hardcore_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HARDCORE_HALF_BLINKING"
-          ]
-        },
-        "circle_quad-particle": {
-          "type": "particle",
-          "particles": [
-            "CIRCLE_QUAD"
-          ]
-        },
-        "bio_pop-particle": {
-          "type": "particle",
-          "particles": [
-            "BIO_POP_4",
-            "BIO_POP_3",
-            "BIO_POP_2",
-            "BIO_POP_1",
-            "BIO_POP_0",
-            "BIO_POP_6",
-            "BIO_POP_5"
-          ]
-        },
-        "make_operator-particle": {
-          "type": "particle",
-          "particles": [
-            "MAKE_OPERATOR"
-          ]
-        },
-        "withered_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HALF_BLINKING"
-          ]
-        },
-        "sick-particle": {
-          "type": "particle",
-          "particles": [
-            "SICK"
-          ]
-        },
-        "container_hardcore_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "CONTAINER_HARDCORE_BLINKING"
-          ]
-        },
-        "neutral-particle": {
-          "type": "particle",
-          "particles": [
-            "NEUTRAL"
-          ]
-        },
-        "void_eye-particle": {
-          "type": "particle",
-          "particles": [
-            "VOID_EYE_1",
-            "VOID_EYE_2",
-            "VOID_EYE_0"
-          ]
-        },
-        "potion_oozing-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_OOZING_1",
-            "POTION_OOZING_2"
-          ]
-        },
-        "green_carved_circle-particle": {
-          "type": "particle",
-          "particles": [
-            "GREEN_CARVED_CIRCLE_5",
-            "GREEN_CARVED_CIRCLE_6",
-            "GREEN_CARVED_CIRCLE_7",
-            "GREEN_CARVED_CIRCLE_0",
-            "GREEN_CARVED_CIRCLE_1",
-            "GREEN_CARVED_CIRCLE_2",
-            "GREEN_CARVED_CIRCLE_3",
-            "GREEN_CARVED_CIRCLE_4"
-          ]
-        },
-        "harvester_gearicon-particle": {
-          "type": "particle",
-          "particles": [
-            "HARVESTER_GEARICON_0"
-          ]
-        },
-        "sob-particle": {
-          "type": "particle",
-          "particles": [
-            "SOB"
-          ]
-        },
-        "unseen_notification-particle": {
-          "type": "particle",
-          "particles": [
-            "UNSEEN_NOTIFICATION"
-          ]
-        },
-        "propeller-particle": {
-          "type": "particle",
-          "particles": [
-            "PROPELLER"
-          ]
-        },
-        "glow-particle": {
-          "type": "particle",
-          "particles": [
-            "GLOW"
-          ]
-        },
-        "sga_u-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_U"
-          ]
-        },
-        "burning_oil-particle": {
-          "type": "particle",
-          "particles": [
-            "BURNING_OIL"
-          ]
-        },
-        "shield_small-particle": {
-          "type": "particle",
-          "particles": [
-            "SHIELD_SMALL"
-          ]
-        },
-        "sga_v-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_V"
-          ]
-        },
-        "sga_s-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_S"
-          ]
-        },
-        "sga_t-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_T"
-          ]
-        },
-        "sga_y-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_Y"
-          ]
-        },
-        "sga_z-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_Z"
-          ]
-        },
-        "sga_w-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_W"
-          ]
-        },
-        "air_empty-particle": {
-          "type": "particle",
-          "particles": [
-            "AIR_EMPTY"
-          ]
-        },
-        "sga_x-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_X"
-          ]
-        },
-        "party_disco_ball-particle": {
-          "type": "particle",
-          "particles": [
-            "PARTY_DISCO_BALL"
-          ]
-        },
-        "firedroplet-particle": {
-          "type": "particle",
-          "particles": [
-            "FIREDROPLET_0",
-            "FIREDROPLET_7",
-            "FIREDROPLET_5",
-            "FIREDROPLET_6",
-            "FIREDROPLET_3",
-            "FIREDROPLET_4",
-            "FIREDROPLET_1",
-            "FIREDROPLET_2"
-          ]
-        },
-        "spark_glow-particle": {
-          "type": "particle",
-          "particles": [
-            "SPARK_GLOW"
-          ]
-        },
-        "sga_e-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_E"
-          ]
-        },
-        "sga_f-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_F"
-          ]
-        },
-        "sga_c-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_C"
-          ]
-        },
-        "sga_d-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_D"
-          ]
-        },
-        "sga_i-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_I"
-          ]
-        },
-        "sga_j-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_J"
-          ]
-        },
-        "sga_g-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_G"
-          ]
-        },
-        "sga_h-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_H"
-          ]
-        },
-        "potion_darkness-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_DARKNESS_2",
-            "POTION_DARKNESS_1"
-          ]
-        },
-        "sga_m-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_M"
-          ]
-        },
-        "absorbing_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_FULL_BLINKING"
-          ]
-        },
-        "sga_n-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_N"
-          ]
-        },
-        "sga_k-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_K"
-          ]
-        },
-        "chicken_pop-particle": {
-          "type": "particle",
-          "particles": [
-            "CHICKEN_POP_0"
-          ]
-        },
-        "sga_l-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_L"
-          ]
-        },
-        "traffic_cone-particle": {
-          "type": "particle",
-          "particles": [
-            "TRAFFIC_CONE"
-          ]
-        },
-        "ghost_shine-particle": {
-          "type": "particle",
-          "particles": [
-            "GHOST_SHINE_9",
-            "GHOST_SHINE_8",
-            "GHOST_SHINE_7",
-            "GHOST_SHINE_6",
-            "GHOST_SHINE_5",
-            "GHOST_SHINE_4",
-            "GHOST_SHINE_3",
-            "GHOST_SHINE_2",
-            "GHOST_SHINE_1",
-            "GHOST_SHINE_10",
-            "GHOST_SHINE_11",
-            "GHOST_SHINE_12"
-          ]
-        },
-        "sga_q-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_Q"
-          ]
-        },
-        "pale_cherry-particle": {
-          "type": "particle",
-          "particles": [
-            "PALE_CHERRY_0",
-            "PALE_CHERRY_10",
-            "PALE_CHERRY_11",
-            "PALE_CHERRY_9",
-            "PALE_CHERRY_3",
-            "PALE_CHERRY_4",
-            "PALE_CHERRY_1",
-            "PALE_CHERRY_2",
-            "PALE_CHERRY_7",
-            "PALE_CHERRY_8",
-            "PALE_CHERRY_5",
-            "PALE_CHERRY_6"
-          ]
-        },
-        "sga_r-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_R"
-          ]
-        },
-        "sga_o-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_O"
-          ]
-        },
-        "sga_p-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_P"
-          ]
-        },
-        "absorbing_hardcore_full-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HARDCORE_FULL"
-          ]
-        },
-        "warning_highlighted-particle": {
-          "type": "particle",
-          "particles": [
-            "WARNING_HIGHLIGHTED"
-          ]
-        },
-        "relic_experience-particle": {
-          "type": "particle",
-          "particles": [
-            "RELIC_EXPERIENCE_3",
-            "RELIC_EXPERIENCE_4",
-            "RELIC_EXPERIENCE_1",
-            "RELIC_EXPERIENCE_2",
-            "RELIC_EXPERIENCE_5"
-          ]
-        },
-        "pilgrim_point-particle": {
-          "type": "particle",
-          "particles": [
-            "PILGRIM_POINT"
-          ]
-        },
-        "vibration-particle": {
-          "type": "particle",
-          "particles": [
-            "VIBRATION_0",
-            "VIBRATION_1",
-            "VIBRATION_2",
-            "VIBRATION_3",
-            "VIBRATION_4"
-          ]
-        },
-        "withered_hardcore_full-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HARDCORE_FULL"
-          ]
-        },
-        "totemofregenerationrunes_0-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_0_0"
-          ]
-        },
-        "sga_a-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_A"
-          ]
-        },
-        "sga_b-particle": {
-          "type": "particle",
-          "particles": [
-            "SGA_B"
-          ]
-        },
-        "player_experience-particle": {
-          "type": "particle",
-          "particles": [
-            "PLAYER_EXPERIENCE"
-          ]
-        },
-        "poisoned_hardcore_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HARDCORE_FULL_BLINKING"
-          ]
-        },
-        "leaf_arrow-particle": {
-          "type": "particle",
-          "particles": [
-            "LEAF_ARROW_0",
-            "LEAF_ARROW_1",
-            "LEAF_ARROW_2",
-            "LEAF_ARROW_3",
-            "LEAF_ARROW_4",
-            "LEAF_ARROW_5",
-            "LEAF_ARROW_6",
-            "LEAF_ARROW_7"
-          ]
-        },
-        "sculk_ambience-particle": {
-          "type": "particle",
-          "particles": [
-            "SCULK_AMBIENCE_2",
-            "SCULK_AMBIENCE_1"
-          ]
-        },
-        "potion_unluck-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_UNLUCK_2",
-            "POTION_UNLUCK_1"
-          ]
-        },
-        "bubble-particle": {
-          "type": "particle",
-          "particles": [
-            "BUBBLE"
-          ]
-        },
-        "white_dust-particle": {
-          "type": "particle",
-          "particles": [
-            "WHITE_DUST_5",
-            "WHITE_DUST_6",
-            "WHITE_DUST_3",
-            "WHITE_DUST_4",
-            "WHITE_DUST_1",
-            "WHITE_DUST_2",
-            "WHITE_DUST_0",
-            "WHITE_DUST_9",
-            "WHITE_DUST_7",
-            "WHITE_DUST_8"
-          ]
-        },
-        "red_number-particle": {
-          "type": "particle",
-          "particles": [
-            "RED_NUMBER_5",
-            "RED_NUMBER_4",
-            "RED_NUMBER_3",
-            "RED_NUMBER_2",
-            "RED_NUMBER_1"
-          ]
-        },
-        "ender-particle": {
-          "type": "particle",
-          "particles": [
-            "ENDER",
-            "ENDER_3",
-            "ENDER_1",
-            "ENDER_2",
-            "ENDER_0"
-          ]
-        },
-        "vehicle_container-particle": {
-          "type": "particle",
-          "particles": [
-            "VEHICLE_CONTAINER"
-          ]
-        },
-        "poisoned_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HALF_BLINKING"
-          ]
-        },
-        "glitter-particle": {
-          "type": "particle",
-          "particles": [
-            "GLITTER_0",
-            "GLITTER_1",
-            "GLITTER_4",
-            "GLITTER_5",
-            "GLITTER_2",
-            "GLITTER_3",
-            "GLITTER_6",
-            "GLITTER_7"
-          ]
-        },
-        "village_hero_effect-particle": {
-          "type": "particle",
-          "particles": [
-            "VILLAGE_HERO_EFFECT"
-          ]
-        },
-        "stun_star-particle": {
-          "type": "particle",
-          "particles": [
-            "STUN_STAR",
-            "STUN_STAR_4",
-            "STUN_STAR_5",
-            "STUN_STAR_0",
-            "STUN_STAR_1",
-            "STUN_STAR_2",
-            "STUN_STAR_3"
-          ]
-        },
-        "sorcery_magic-particle": {
-          "type": "particle",
-          "particles": [
-            "SORCERY_MAGIC_1",
-            "SORCERY_MAGIC_0",
-            "SORCERY_MAGIC_3",
-            "SORCERY_MAGIC_2",
-            "SORCERY_MAGIC_5",
-            "SORCERY_MAGIC_4"
-          ]
-        },
-        "absorbing_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HALF_BLINKING"
-          ]
-        },
-        "potion_invisibility-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_INVISIBILITY_1",
-            "POTION_INVISIBILITY_2"
-          ]
-        },
-        "magic_impact_frost-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_FROST"
-          ]
-        },
-        "totemofregenerationrunes_2-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_2_2",
-            "TOTEMOFREGENERATIONRUNES_2_0",
-            "TOTEMOFREGENERATIONRUNES_2_1"
-          ]
-        },
-        "sonar-particle": {
-          "type": "particle",
-          "particles": [
-            "SONAR"
-          ]
-        },
-        "error-particle": {
-          "type": "particle",
-          "particles": [
-            "ERROR"
-          ]
-        },
-        "withered_hardcore_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HARDCORE_HALF_BLINKING"
-          ]
-        },
-        "resin_droplet_flat-particle": {
-          "type": "particle",
-          "particles": [
-            "RESIN_DROPLET_FLAT_1",
-            "RESIN_DROPLET_FLAT_2",
-            "RESIN_DROPLET_FLAT_3",
-            "RESIN_DROPLET_FLAT_4"
-          ]
-        },
-        "sleeping-particle": {
-          "type": "particle",
-          "particles": [
-            "SLEEPING",
-            "SLEEPING_0"
-          ]
-        },
-        "drip_land-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIP_LAND"
-          ]
-        },
-        "potion_poison-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_POISON_1",
-            "POTION_POISON_2"
-          ]
-        },
-        "raygun_blast-particle": {
-          "type": "particle",
-          "particles": [
-            "RAYGUN_BLAST"
-          ]
-        },
-        "half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "HALF_BLINKING"
-          ]
-        },
-        "butterflies-particle": {
-          "type": "particle",
-          "particles": [
-            "BUTTERFLIES_1",
-            "BUTTERFLIES_0",
-            "BUTTERFLIES_4",
-            "BUTTERFLIES_3",
-            "BUTTERFLIES_2"
-          ]
-        },
-        "rbc-particle": {
-          "type": "particle",
-          "particles": [
-            "RBC_2",
-            "RBC_3",
-            "RBC_1",
-            "RBC_6",
-            "RBC_7",
-            "RBC_4",
-            "RBC_5",
-            "RBC_8"
-          ]
-        },
-        "coin_1-particle": {
-          "type": "particle",
-          "particles": [
-            "COIN_1_21",
-            "COIN_1_20",
-            "COIN_1_23",
-            "COIN_1_22",
-            "COIN_1_16",
-            "COIN_1_15",
-            "COIN_1_18",
-            "COIN_1_17",
-            "COIN_1_19",
-            "COIN_1_10",
-            "COIN_1_12",
-            "COIN_1_11",
-            "COIN_1_14",
-            "COIN_1_13",
-            "COIN_1_3",
-            "COIN_1_2",
-            "COIN_1_1",
-            "COIN_1_0",
-            "COIN_1_7",
-            "COIN_1_6",
-            "COIN_1_5",
-            "COIN_1_4",
-            "COIN_1_9",
-            "COIN_1_8"
-          ]
-        },
-        "santa_hat-particle": {
-          "type": "particle",
-          "particles": [
-            "SANTA_HAT"
-          ]
-        },
-        "totemofregenerationrunes_6-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_6_0",
-            "TOTEMOFREGENERATIONRUNES_6_1"
-          ]
-        },
-        "potion_infested-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_INFESTED_2",
-            "POTION_INFESTED_1"
-          ]
-        },
-        "water_tremor-particle": {
-          "type": "particle",
-          "particles": [
-            "WATER_TREMOR_0",
-            "WATER_TREMOR_1",
-            "WATER_TREMOR_2",
-            "WATER_TREMOR_3",
-            "WATER_TREMOR_4",
-            "WATER_TREMOR_5",
-            "WATER_TREMOR_6",
-            "WATER_TREMOR_7"
-          ]
-        },
-        "withered_hardcore_half-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HARDCORE_HALF"
-          ]
-        },
-        "flower_crown-particle": {
-          "type": "particle",
-          "particles": [
-            "FLOWER_CROWN"
-          ]
-        },
-        "landing_cherry-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY"
-          ]
-        },
-        "angry-particle": {
-          "type": "particle",
-          "particles": [
-            "ANGRY"
-          ]
-        },
-        "potion_raid_omen-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_RAID_OMEN_1",
-            "POTION_RAID_OMEN_2"
-          ]
-        },
-        "potion_health_boost-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_HEALTH_BOOST_1",
-            "POTION_HEALTH_BOOST_2"
-          ]
-        },
-        "flare_smoke-particle": {
-          "type": "particle",
-          "particles": [
-            "FLARE_SMOKE_1",
-            "FLARE_SMOKE_2",
-            "FLARE_SMOKE_3",
-            "FLARE_SMOKE_4",
-            "FLARE_SMOKE_5",
-            "FLARE_SMOKE_0"
-          ]
-        },
-        "magic_impact_nature-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_NATURE"
-          ]
-        },
-        "dice-particle": {
-          "type": "particle",
-          "particles": [
-            "DICE_5",
-            "DICE_4",
-            "DICE_1",
-            "DICE_0",
-            "DICE_3",
-            "DICE_2"
-          ]
-        },
-        "close-particle": {
-          "type": "particle",
-          "particles": [
-            "CLOSE"
-          ]
-        },
-        "trial_available-particle": {
-          "type": "particle",
-          "particles": [
-            "TRIAL_AVAILABLE_5",
-            "TRIAL_AVAILABLE_4",
-            "TRIAL_AVAILABLE_3",
-            "TRIAL_AVAILABLE_2",
-            "TRIAL_AVAILABLE_1",
-            "TRIAL_AVAILABLE_0"
-          ]
-        },
-        "remove_player-particle": {
-          "type": "particle",
-          "particles": [
-            "REMOVE_PLAYER"
-          ]
-        },
-        "poisoned_hardcore_full-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HARDCORE_FULL"
-          ]
-        },
-        "invite-particle": {
-          "type": "particle",
-          "particles": [
-            "INVITE"
-          ]
-        },
-        "carved_quad-particle": {
-          "type": "particle",
-          "particles": [
-            "CARVED_QUAD"
-          ]
-        },
-        "resin_oil_bubble_pop-particle": {
-          "type": "particle",
-          "particles": [
-            "RESIN_OIL_BUBBLE_POP_0",
-            "RESIN_OIL_BUBBLE_POP_1",
-            "RESIN_OIL_BUBBLE_POP_4",
-            "RESIN_OIL_BUBBLE_POP_2",
-            "RESIN_OIL_BUBBLE_POP_3"
-          ]
-        },
-        "totemofregenerationrunes_7-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_7_0",
-            "TOTEMOFREGENERATIONRUNES_7_1"
-          ]
-        },
-        "confetti-particle": {
-          "type": "particle",
-          "particles": [
-            "CONFETTI_0"
-          ]
-        },
-        "ice_cream_drip-particle": {
-          "type": "particle",
-          "particles": [
-            "ICE_CREAM_DRIP"
-          ]
-        },
-        "food_half-particle": {
-          "type": "particle",
-          "particles": [
-            "FOOD_HALF"
-          ]
-        },
-        "party_zuk_goggles-particle": {
-          "type": "particle",
-          "particles": [
-            "PARTY_ZUK_GOGGLES"
-          ]
-        },
-        "restore_blocks-particle": {
-          "type": "particle",
-          "particles": [
-            "RESTORE_BLOCKS"
-          ]
-        },
-        "explosion_fire-particle": {
-          "type": "particle",
-          "particles": [
-            "EXPLOSION_FIRE_2",
-            "EXPLOSION_FIRE_1",
-            "EXPLOSION_FIRE_0",
-            "EXPLOSION_FIRE_6",
-            "EXPLOSION_FIRE_5",
-            "EXPLOSION_FIRE_4",
-            "EXPLOSION_FIRE_3",
-            "EXPLOSION_FIRE_9",
-            "EXPLOSION_FIRE_8",
-            "EXPLOSION_FIRE_7"
-          ]
-        },
-        "generic-particle": {
-          "type": "particle",
-          "particles": [
-            "GENERIC_6",
-            "GENERIC_7",
-            "GENERIC_4",
-            "GENERIC_5",
-            "GENERIC_2",
-            "GENERIC_3",
-            "GENERIC_0",
-            "GENERIC_1"
-          ]
-        },
-        "landing_cherry10-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY10"
-          ]
-        },
-        "enchanted_hit-particle": {
-          "type": "particle",
-          "particles": [
-            "ENCHANTED_HIT"
-          ]
-        },
-        "frozen_half-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HALF"
-          ]
-        },
-        "warning-particle": {
-          "type": "particle",
-          "particles": [
-            "WARNING"
-          ]
-        },
-        "totemofregenerationrunes_8-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_8_0",
-            "TOTEMOFREGENERATIONRUNES_8_1"
-          ]
-        },
-        "goldheart-particle": {
-          "type": "particle",
-          "particles": [
-            "GOLDHEART_0",
-            "GOLDHEART_2",
-            "GOLDHEART_1"
-          ]
-        },
-        "potion_jump_boost-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_JUMP_BOOST_2",
-            "POTION_JUMP_BOOST_1"
-          ]
-        },
-        "malevolent_embers-particle": {
-          "type": "particle",
-          "particles": [
-            "MALEVOLENT_EMBERS_4",
-            "MALEVOLENT_EMBERS_3",
-            "MALEVOLENT_EMBERS_2",
-            "MALEVOLENT_EMBERS_1"
-          ]
-        },
-        "sleep-particle": {
-          "type": "particle",
-          "particles": [
-            "SLEEP"
-          ]
-        },
-        "party-particle": {
-          "type": "particle",
-          "particles": [
-            "PARTY"
-          ]
-        },
-        "compass-particle": {
-          "type": "particle",
-          "particles": [
-            "COMPASS"
-          ]
-        },
-        "frozen_hardcore_full-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HARDCORE_FULL"
-          ]
-        },
-        "electric_arc_b-particle": {
-          "type": "particle",
-          "particles": [
-            "ELECTRIC_ARC_B_6",
-            "ELECTRIC_ARC_B_7",
-            "ELECTRIC_ARC_B_4",
-            "ELECTRIC_ARC_B_5",
-            "ELECTRIC_ARC_B_2",
-            "ELECTRIC_ARC_B_3",
-            "ELECTRIC_ARC_B_0",
-            "ELECTRIC_ARC_B_1"
-          ]
-        },
-        "nerd-particle": {
-          "type": "particle",
-          "particles": [
-            "NERD"
-          ]
-        },
-        "smile_tear-particle": {
-          "type": "particle",
-          "particles": [
-            "SMILE_TEAR"
-          ]
-        },
-        "maple_syrup_droplet-particle": {
-          "type": "particle",
-          "particles": [
-            "MAPLE_SYRUP_DROPLET_2",
-            "MAPLE_SYRUP_DROPLET_1",
-            "MAPLE_SYRUP_DROPLET_4",
-            "MAPLE_SYRUP_DROPLET_3"
-          ]
-        },
-        "potion_weakness-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_WEAKNESS_1",
-            "POTION_WEAKNESS_2"
-          ]
-        },
-        "arrow-particle": {
-          "type": "particle",
-          "particles": [
-            "ARROW_1"
-          ]
-        },
-        "yellow-particle": {
-          "type": "particle",
-          "particles": [
-            "YELLOW_6",
-            "YELLOW_5",
-            "YELLOW_4",
-            "YELLOW_3",
-            "YELLOW_9",
-            "YELLOW_8",
-            "YELLOW_7",
-            "YELLOW_2",
-            "YELLOW_1",
-            "YELLOW_0",
-            "YELLOW_15",
-            "YELLOW_14",
-            "YELLOW_13",
-            "YELLOW_12",
-            "YELLOW_11",
-            "YELLOW_10",
-            "YELLOW_19",
-            "YELLOW_18",
-            "YELLOW_17",
-            "YELLOW_16",
-            "YELLOW_21",
-            "YELLOW_20"
-          ]
-        },
-        "landing_cherry13-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY13"
-          ]
-        },
-        "landing_cherry12-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY12"
-          ]
-        },
-        "landing_cherry11-particle": {
-          "type": "particle",
-          "particles": [
-            "LANDING_CHERRY11"
-          ]
-        },
-        "witch_hat-particle": {
-          "type": "particle",
-          "particles": [
-            "WITCH_HAT"
-          ]
-        },
-        "confounded-particle": {
-          "type": "particle",
-          "particles": [
-            "CONFOUNDED"
-          ]
-        },
-        "potion_wither-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_WITHER_1",
-            "POTION_WITHER_2"
-          ]
-        },
-        "solar_orbit-particle": {
-          "type": "particle",
-          "particles": [
-            "SOLAR_ORBIT_0",
-            "SOLAR_ORBIT_2",
-            "SOLAR_ORBIT_1"
-          ]
-        },
-        "innocent-particle": {
-          "type": "particle",
-          "particles": [
-            "INNOCENT"
-          ]
-        },
-        "feather-particle": {
-          "type": "particle",
-          "particles": [
-            "FEATHER",
-            "FEATHER_0"
-          ]
-        },
-        "page_arrow_up-particle": {
-          "type": "particle",
-          "particles": [
-            "PAGE_ARROW_UP"
-          ]
-        },
-        "snall_line_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "SNALL_LINE_LEAF"
-          ]
-        },
-        "captains_hat-particle": {
-          "type": "particle",
-          "particles": [
-            "CAPTAINS_HAT"
-          ]
-        },
-        "big_smoke-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_SMOKE_7",
-            "BIG_SMOKE_8",
-            "BIG_SMOKE_9",
-            "BIG_SMOKE_0",
-            "BIG_SMOKE_1",
-            "BIG_SMOKE_2",
-            "BIG_SMOKE_3",
-            "BIG_SMOKE_4",
-            "BIG_SMOKE_5",
-            "BIG_SMOKE_6",
-            "BIG_SMOKE_11",
-            "BIG_SMOKE_10"
-          ]
-        },
         "fire_explosion-particle": {
           "type": "particle",
           "particles": [
@@ -2492,410 +17,23 @@
             "FIRE_EXPLOSION_0"
           ]
         },
-        "golden_pegasus-particle": {
+        "flake-particle": {
           "type": "particle",
           "particles": [
-            "GOLDEN_PEGASUS_2",
-            "GOLDEN_PEGASUS_1",
-            "GOLDEN_PEGASUS_0",
-            "GOLDEN_PEGASUS_5",
-            "GOLDEN_PEGASUS_4",
-            "GOLDEN_PEGASUS_3"
+            "FLAKE_5",
+            "FLAKE_4",
+            "FLAKE_3",
+            "FLAKE_2",
+            "FLAKE_7",
+            "FLAKE_6",
+            "FLAKE_1",
+            "FLAKE_0"
           ]
         },
-        "full-particle": {
+        "cat_cap-particle": {
           "type": "particle",
           "particles": [
-            "FULL"
-          ]
-        },
-        "hardcore_half-particle": {
-          "type": "particle",
-          "particles": [
-            "HARDCORE_HALF"
-          ]
-        },
-        "shine-particle": {
-          "type": "particle",
-          "particles": [
-            "SHINE_10",
-            "SHINE_3",
-            "SHINE_2",
-            "SHINE_1",
-            "SHINE_7",
-            "SHINE_6",
-            "SHINE_5",
-            "SHINE_4",
-            "SHINE_9",
-            "SHINE_8"
-          ]
-        },
-        "friends-particle": {
-          "type": "particle",
-          "particles": [
-            "FRIENDS"
-          ]
-        },
-        "frozen_hardcore_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HARDCORE_HALF_BLINKING"
-          ]
-        },
-        "potion_glowing-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_GLOWING_2",
-            "POTION_GLOWING_1"
-          ]
-        },
-        "splash-particle": {
-          "type": "particle",
-          "particles": [
-            "SPLASH_3",
-            "SPLASH_2",
-            "SPLASH_1",
-            "SPLASH_0"
-          ]
-        },
-        "luxtructosaurus_spit_land-particle": {
-          "type": "particle",
-          "particles": [
-            "LUXTRUCTOSAURUS_SPIT_LAND"
-          ]
-        },
-        "poisoned_full-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_FULL"
-          ]
-        },
-        "small_lighblue_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_LIGHBLUE_FLOWER"
-          ]
-        },
-        "purple_witch_magic-particle": {
-          "type": "particle",
-          "particles": [
-            "PURPLE_WITCH_MAGIC"
-          ]
-        },
-        "medium_slime_blob-particle": {
-          "type": "particle",
-          "particles": [
-            "MEDIUM_SLIME_BLOB_2",
-            "MEDIUM_SLIME_BLOB_1",
-            "MEDIUM_SLIME_BLOB_3",
-            "MEDIUM_SLIME_BLOB_0"
-          ]
-        },
-        "resin_oil_bubble-particle": {
-          "type": "particle",
-          "particles": [
-            "RESIN_OIL_BUBBLE"
-          ]
-        },
-        "oil-particle": {
-          "type": "particle",
-          "particles": [
-            "OIL_5",
-            "OIL_4",
-            "OIL_3",
-            "OIL_2",
-            "OIL_1"
-          ]
-        },
-        "tremorzilla_lightning-particle": {
-          "type": "particle",
-          "particles": [
-            "TREMORZILLA_LIGHTNING_2",
-            "TREMORZILLA_LIGHTNING_1",
-            "TREMORZILLA_LIGHTNING_0",
-            "TREMORZILLA_LIGHTNING_6",
-            "TREMORZILLA_LIGHTNING_5",
-            "TREMORZILLA_LIGHTNING_4",
-            "TREMORZILLA_LIGHTNING_3",
-            "TREMORZILLA_LIGHTNING_7"
-          ]
-        },
-        "rainbow_burst-particle": {
-          "type": "particle",
-          "particles": [
-            "RAINBOW_BURST_0",
-            "RAINBOW_BURST_1",
-            "RAINBOW_BURST_2",
-            "RAINBOW_BURST_3",
-            "RAINBOW_BURST_4",
-            "RAINBOW_BURST_5"
-          ]
-        },
-        "empty-particle": {
-          "type": "particle",
-          "particles": [
-            "EMPTY"
-          ]
-        },
-        "generic_vertical_stripe-particle": {
-          "type": "particle",
-          "particles": [
-            "GENERIC_VERTICAL_STRIPE"
-          ]
-        },
-        "small_orange_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_ORANGE_LEAF"
-          ]
-        },
-        "sonic_boom-particle": {
-          "type": "particle",
-          "particles": [
-            "SONIC_BOOM_15",
-            "SONIC_BOOM_14",
-            "SONIC_BOOM_11",
-            "SONIC_BOOM_10",
-            "SONIC_BOOM_13",
-            "SONIC_BOOM_12",
-            "SONIC_BOOM_0",
-            "SONIC_BOOM_9",
-            "SONIC_BOOM_5",
-            "SONIC_BOOM_6",
-            "SONIC_BOOM_7",
-            "SONIC_BOOM_8",
-            "SONIC_BOOM_1",
-            "SONIC_BOOM_2",
-            "SONIC_BOOM_3",
-            "SONIC_BOOM_4"
-          ]
-        },
-        "radgill_splash-particle": {
-          "type": "particle",
-          "particles": [
-            "RADGILL_SPLASH"
-          ]
-        },
-        "totemofregenerationrunes_4-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_4_0",
-            "TOTEMOFREGENERATIONRUNES_4_1"
-          ]
-        },
-        "healing-particle": {
-          "type": "particle",
-          "particles": [
-            "HEALING"
-          ]
-        },
-        "flame_ground-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAME_GROUND_1",
-            "FLAME_GROUND_2",
-            "FLAME_GROUND_3",
-            "FLAME_GROUND_4",
-            "FLAME_GROUND_5",
-            "FLAME_GROUND_6",
-            "FLAME_GROUND_7"
-          ]
-        },
-        "sculk_charge-particle": {
-          "type": "particle",
-          "particles": [
-            "SCULK_CHARGE_4",
-            "SCULK_CHARGE_5",
-            "SCULK_CHARGE_6",
-            "SCULK_CHARGE_0",
-            "SCULK_CHARGE_1",
-            "SCULK_CHARGE_2",
-            "SCULK_CHARGE_3"
-          ]
-        },
-        "magic_impact_holy-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_HOLY"
-          ]
-        },
-        "lava-particle": {
-          "type": "particle",
-          "particles": [
-            "LAVA"
-          ]
-        },
-        "vehicle_full-particle": {
-          "type": "particle",
-          "particles": [
-            "VEHICLE_FULL"
-          ]
-        },
-        "vomiting-particle": {
-          "type": "particle",
-          "particles": [
-            "VOMITING"
-          ]
-        },
-        "potion_resistance-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_RESISTANCE_1",
-            "POTION_RESISTANCE_2"
-          ]
-        },
-        "vault-particle": {
-          "type": "particle",
-          "particles": [
-            "VAULT"
-          ]
-        },
-        "big_purple_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_PURPLE_LEAF"
-          ]
-        },
-        "bubble_pop-particle": {
-          "type": "particle",
-          "particles": [
-            "BUBBLE_POP_4",
-            "BUBBLE_POP_3",
-            "BUBBLE_POP_2",
-            "BUBBLE_POP_1",
-            "BUBBLE_POP_0"
-          ]
-        },
-        "purple_lighting_star-particle": {
-          "type": "particle",
-          "particles": [
-            "PURPLE_LIGHTING_STAR_7",
-            "PURPLE_LIGHTING_STAR_6",
-            "PURPLE_LIGHTING_STAR_5",
-            "PURPLE_LIGHTING_STAR_0",
-            "PURPLE_LIGHTING_STAR_4",
-            "PURPLE_LIGHTING_STAR_3",
-            "PURPLE_LIGHTING_STAR_2",
-            "PURPLE_LIGHTING_STAR_1"
-          ]
-        },
-        "bone-particle": {
-          "type": "particle",
-          "particles": [
-            "BONE"
-          ]
-        },
-        "roots-particle": {
-          "type": "particle",
-          "particles": [
-            "ROOTS_11",
-            "ROOTS_12",
-            "ROOTS_10",
-            "ROOTS_13",
-            "ROOTS_8",
-            "ROOTS_9",
-            "ROOTS_6",
-            "ROOTS_7",
-            "ROOTS_4",
-            "ROOTS_5",
-            "ROOTS_2",
-            "ROOTS_3",
-            "ROOTS_0",
-            "ROOTS_1"
-          ]
-        },
-        "remove_operator-particle": {
-          "type": "particle",
-          "particles": [
-            "REMOVE_OPERATOR"
-          ]
-        },
-        "potion_mining_fatigue-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_MINING_FATIGUE_1",
-            "POTION_MINING_FATIGUE_2"
-          ]
-        },
-        "potion_dolphins_grace-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_DOLPHINS_GRACE_2",
-            "POTION_DOLPHINS_GRACE_1"
-          ]
-        },
-        "big_lime_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_LIME_LEAF"
-          ]
-        },
-        "axe-particle": {
-          "type": "particle",
-          "particles": [
-            "AXE"
-          ]
-        },
-        "big_orange_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_ORANGE_LEAF"
-          ]
-        },
-        "poisoned_half-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HALF"
-          ]
-        },
-        "egg_alert-particle": {
-          "type": "particle",
-          "particles": [
-            "EGG_ALERT"
-          ]
-        },
-        "spark-particle": {
-          "type": "particle",
-          "particles": [
-            "SPARK_1",
-            "SPARK_0",
-            "SPARK_5",
-            "SPARK_4",
-            "SPARK_3",
-            "SPARK_2",
-            "SPARK_7",
-            "SPARK_6"
-          ]
-        },
-        "sunglasses-particle": {
-          "type": "particle",
-          "particles": [
-            "SUNGLASSES"
-          ]
-        },
-        "potion_slowness-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_SLOWNESS_1",
-            "POTION_SLOWNESS_2"
-          ]
-        },
-        "big_lighblue_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_LIGHBLUE_FLOWER"
-          ]
-        },
-        "magic_impact_arcane-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_ARCANE"
-          ]
-        },
-        "robot_face-particle": {
-          "type": "particle",
-          "particles": [
-            "ROBOT_FACE"
+            "CAT_CAP"
           ]
         },
         "heart-particle": {
@@ -2907,769 +45,46 @@
             "HEART"
           ]
         },
-        "sundrop-particle": {
+        "falling_cherry6-particle": {
           "type": "particle",
           "particles": [
-            "SUNDROP"
+            "FALLING_CHERRY6"
           ]
         },
-        "potion_wind_charged-particle": {
+        "ice_cream_drip_land-particle": {
           "type": "particle",
           "particles": [
-            "POTION_WIND_CHARGED_2",
-            "POTION_WIND_CHARGED_1"
+            "ICE_CREAM_DRIP_LAND"
           ]
         },
-        "potion_nausea-particle": {
+        "mailbot-particle": {
           "type": "particle",
           "particles": [
-            "POTION_NAUSEA_1",
-            "POTION_NAUSEA_2"
+            "MAILBOT"
           ]
         },
-        "soul_fire_flame-particle": {
+        "required-particle": {
           "type": "particle",
           "particles": [
-            "SOUL_FIRE_FLAME"
+            "REQUIRED"
           ]
         },
-        "acid_bubble_pop-particle": {
+        "magic_impact_arcane-particle": {
           "type": "particle",
           "particles": [
-            "ACID_BUBBLE_POP_7",
-            "ACID_BUBBLE_POP_0",
-            "ACID_BUBBLE_POP_1",
-            "ACID_BUBBLE_POP_2",
-            "ACID_BUBBLE_POP_3",
-            "ACID_BUBBLE_POP_4",
-            "ACID_BUBBLE_POP_5",
-            "ACID_BUBBLE_POP_6"
+            "MAGIC_IMPACT_ARCANE"
           ]
         },
-        "safe_walk-particle": {
+        "forsaken_spit_land-particle": {
           "type": "particle",
           "particles": [
-            "SAFE_WALK"
+            "FORSAKEN_SPIT_LAND"
           ]
         },
-        "expressionless-particle": {
+        "generic_vertical_stripe-particle": {
           "type": "particle",
           "particles": [
-            "EXPRESSIONLESS"
-          ]
-        },
-        "purple_soda_fizz-particle": {
-          "type": "particle",
-          "particles": [
-            "PURPLE_SODA_FIZZ_1",
-            "PURPLE_SODA_FIZZ_2",
-            "PURPLE_SODA_FIZZ_3",
-            "PURPLE_SODA_FIZZ_0"
-          ]
-        },
-        "dripping_cherry4-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIPPING_CHERRY4"
-          ]
-        },
-        "frozen_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_FULL_BLINKING"
-          ]
-        },
-        "dripping_cherry2-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIPPING_CHERRY2"
-          ]
-        },
-        "dripping_cherry3-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIPPING_CHERRY3"
-          ]
-        },
-        "endolotl_buddy-particle": {
-          "type": "particle",
-          "particles": [
-            "ENDOLOTL_BUDDY"
-          ]
-        },
-        "blush-particle": {
-          "type": "particle",
-          "particles": [
-            "BLUSH"
-          ]
-        },
-        "shocked-particle": {
-          "type": "particle",
-          "particles": [
-            "SHOCKED"
-          ]
-        },
-        "dizzy_face-particle": {
-          "type": "particle",
-          "particles": [
-            "DIZZY_FACE"
-          ]
-        },
-        "dust-particle": {
-          "type": "particle",
-          "particles": [
-            "DUST_3",
-            "DUST_1",
-            "DUST_2"
-          ]
-        },
-        "tephra-particle": {
-          "type": "particle",
-          "particles": [
-            "TEPHRA_7",
-            "TEPHRA_0",
-            "TEPHRA_2",
-            "TEPHRA_1",
-            "TEPHRA_4",
-            "TEPHRA_3",
-            "TEPHRA_6",
-            "TEPHRA_5"
-          ]
-        },
-        "vehicle_half-particle": {
-          "type": "particle",
-          "particles": [
-            "VEHICLE_HALF"
-          ]
-        },
-        "emerald-particle": {
-          "type": "particle",
-          "particles": [
-            "EMERALD"
-          ]
-        },
-        "potion_hero_of_the_village-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_HERO_OF_THE_VILLAGE_1",
-            "POTION_HERO_OF_THE_VILLAGE_2"
-          ]
-        },
-        "more-particle": {
-          "type": "particle",
-          "particles": [
-            "MORE"
-          ]
-        },
-        "checkpoint-particle": {
-          "type": "particle",
-          "particles": [
-            "CHECKPOINT"
-          ]
-        },
-        "exclamation-particle": {
-          "type": "particle",
-          "particles": [
-            "EXCLAMATION"
-          ]
-        },
-        "electric_arc_a-particle": {
-          "type": "particle",
-          "particles": [
-            "ELECTRIC_ARC_A_7",
-            "ELECTRIC_ARC_A_5",
-            "ELECTRIC_ARC_A_6",
-            "ELECTRIC_ARC_A_0",
-            "ELECTRIC_ARC_A_3",
-            "ELECTRIC_ARC_A_4",
-            "ELECTRIC_ARC_A_1",
-            "ELECTRIC_ARC_A_2"
-          ]
-        },
-        "big_red_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "BIG_RED_LEAF"
-          ]
-        },
-        "water_circle-particle": {
-          "type": "particle",
-          "particles": [
-            "WATER_CIRCLE_3",
-            "WATER_CIRCLE_4",
-            "WATER_CIRCLE_0",
-            "WATER_CIRCLE_1",
-            "WATER_CIRCLE_2"
-          ]
-        },
-        "potion_hunger-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_HUNGER_2",
-            "POTION_HUNGER_1"
-          ]
-        },
-        "firefly-particle": {
-          "type": "particle",
-          "particles": [
-            "FIREFLY_1",
-            "FIREFLY_0",
-            "FIREFLY_7",
-            "FIREFLY_6",
-            "FIREFLY_5",
-            "FIREFLY_4",
-            "FIREFLY_3",
-            "FIREFLY_2",
-            "FIREFLY"
-          ]
-        },
-        "frozen_hardcore_full_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HARDCORE_FULL_BLINKING"
-          ]
-        },
-        "totemofregenerationrunes_1-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_1_0",
-            "TOTEMOFREGENERATIONRUNES_1_1"
-          ]
-        },
-        "nautilus-particle": {
-          "type": "particle",
-          "particles": [
-            "NAUTILUS"
-          ]
-        },
-        "smirk-particle": {
-          "type": "particle",
-          "particles": [
-            "SMIRK"
-          ]
-        },
-        "tremorzilla_tectonic_lightning-particle": {
-          "type": "particle",
-          "particles": [
-            "TREMORZILLA_TECTONIC_LIGHTNING_7",
-            "TREMORZILLA_TECTONIC_LIGHTNING_4",
-            "TREMORZILLA_TECTONIC_LIGHTNING_3",
-            "TREMORZILLA_TECTONIC_LIGHTNING_6",
-            "TREMORZILLA_TECTONIC_LIGHTNING_5",
-            "TREMORZILLA_TECTONIC_LIGHTNING_0",
-            "TREMORZILLA_TECTONIC_LIGHTNING_2",
-            "TREMORZILLA_TECTONIC_LIGHTNING_1"
-          ]
-        },
-        "poison_dying-particle": {
-          "type": "particle",
-          "particles": [
-            "POISON_DYING_7",
-            "POISON_DYING_6",
-            "POISON_DYING_5",
-            "POISON_DYING_4",
-            "POISON_DYING_3",
-            "POISON_DYING_2",
-            "POISON_DYING_1",
-            "POISON_DYING_0"
-          ]
-        },
-        "withered_half-particle": {
-          "type": "particle",
-          "particles": [
-            "WITHERED_HALF"
-          ]
-        },
-        "zany-particle": {
-          "type": "particle",
-          "particles": [
-            "ZANY"
-          ]
-        },
-        "spell_hit_arcane-particle": {
-          "type": "particle",
-          "particles": [
-            "SPELL_HIT_ARCANE"
-          ]
-        },
-        "octopus-particle": {
-          "type": "particle",
-          "particles": [
-            "OCTOPUS"
-          ]
-        },
-        "party_neon_crown-particle": {
-          "type": "particle",
-          "particles": [
-            "PARTY_NEON_CROWN"
-          ]
-        },
-        "effect-particle": {
-          "type": "particle",
-          "particles": [
-            "EFFECT_2",
-            "EFFECT_3",
-            "EFFECT_4",
-            "EFFECT_5",
-            "EFFECT_0",
-            "EFFECT_1",
-            "EFFECT_6",
-            "EFFECT_7"
-          ]
-        },
-        "endblossom-particle": {
-          "type": "particle",
-          "particles": [
-            "ENDBLOSSOM_4",
-            "ENDBLOSSOM_3",
-            "ENDBLOSSOM_5",
-            "ENDBLOSSOM_0",
-            "ENDBLOSSOM_2",
-            "ENDBLOSSOM_1"
-          ]
-        },
-        "fly-particle": {
-          "type": "particle",
-          "particles": [
-            "FLY_0",
-            "FLY_1"
-          ]
-        },
-        "potion_saturation-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_SATURATION_2",
-            "POTION_SATURATION_1"
-          ]
-        },
-        "ominous_spawning-particle": {
-          "type": "particle",
-          "particles": [
-            "OMINOUS_SPAWNING"
-          ]
-        },
-        "totemofregenerationrunes_9-particle": {
-          "type": "particle",
-          "particles": [
-            "TOTEMOFREGENERATIONRUNES_9_0"
-          ]
-        },
-        "fireside-particle": {
-          "type": "particle",
-          "particles": [
-            "FIRESIDE_7",
-            "FIRESIDE_6",
-            "FIRESIDE_3",
-            "FIRESIDE_2",
-            "FIRESIDE_5",
-            "FIRESIDE_4",
-            "FIRESIDE_1",
-            "FIRESIDE_0"
-          ]
-        },
-        "blue-particle": {
-          "type": "particle",
-          "particles": [
-            "BLUE_2",
-            "BLUE_0"
-          ]
-        },
-        "drip_hang-particle": {
-          "type": "particle",
-          "particles": [
-            "DRIP_HANG"
-          ]
-        },
-        "di-particle": {
-          "type": "particle",
-          "particles": [
-            "DI_10",
-            "DI_0",
-            "DI_1",
-            "DI_2",
-            "DI_3",
-            "DI_4",
-            "DI_5",
-            "DI_6",
-            "DI_7",
-            "DI_8",
-            "DI_9"
-          ]
-        },
-        "absorbing_half-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HALF"
-          ]
-        },
-        "raid_omen-particle": {
-          "type": "particle",
-          "particles": [
-            "RAID_OMEN"
-          ]
-        },
-        "potion_water_breathing-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_WATER_BREATHING_1",
-            "POTION_WATER_BREATHING_2"
-          ]
-        },
-        "scroll-particle": {
-          "type": "particle",
-          "particles": [
-            "SCROLL"
-          ]
-        },
-        "snow-particle": {
-          "type": "particle",
-          "particles": [
-            "SNOW_2",
-            "SNOW_0",
-            "SNOW_1"
-          ]
-        },
-        "frozen_half_blinking-particle": {
-          "type": "particle",
-          "particles": [
-            "FROZEN_HALF_BLINKING"
-          ]
-        },
-        "trial_spawner_detection_ominous-particle": {
-          "type": "particle",
-          "particles": [
-            "TRIAL_SPAWNER_DETECTION_OMINOUS_0",
-            "TRIAL_SPAWNER_DETECTION_OMINOUS_1",
-            "TRIAL_SPAWNER_DETECTION_OMINOUS_2",
-            "TRIAL_SPAWNER_DETECTION_OMINOUS_3",
-            "TRIAL_SPAWNER_DETECTION_OMINOUS_4"
-          ]
-        },
-        "magic_impact_white-particle": {
-          "type": "particle",
-          "particles": [
-            "MAGIC_IMPACT_WHITE"
-          ]
-        },
-        "tremorzilla_retro_lightning-particle": {
-          "type": "particle",
-          "particles": [
-            "TREMORZILLA_RETRO_LIGHTNING_5",
-            "TREMORZILLA_RETRO_LIGHTNING_4",
-            "TREMORZILLA_RETRO_LIGHTNING_7",
-            "TREMORZILLA_RETRO_LIGHTNING_6",
-            "TREMORZILLA_RETRO_LIGHTNING_1",
-            "TREMORZILLA_RETRO_LIGHTNING_0",
-            "TREMORZILLA_RETRO_LIGHTNING_3",
-            "TREMORZILLA_RETRO_LIGHTNING_2"
-          ]
-        },
-        "proton_core-particle": {
-          "type": "particle",
-          "particles": [
-            "PROTON_CORE"
-          ]
-        },
-        "cherry-particle": {
-          "type": "particle",
-          "particles": [
-            "CHERRY_9",
-            "CHERRY_8",
-            "CHERRY_7",
-            "CHERRY_6",
-            "CHERRY_5",
-            "CHERRY_4",
-            "CHERRY_3",
-            "CHERRY_2",
-            "CHERRY_1",
-            "CHERRY_0",
-            "CHERRY_11",
-            "CHERRY_10"
-          ]
-        },
-        "spell-particle": {
-          "type": "particle",
-          "particles": [
-            "SPELL_0",
-            "SPELL_1",
-            "SPELL_2",
-            "SPELL_3",
-            "SPELL_4",
-            "SPELL_5",
-            "SPELL_6",
-            "SPELL_7"
-          ]
-        },
-        "soul-particle": {
-          "type": "particle",
-          "particles": [
-            "SOUL_10",
-            "SOUL_3",
-            "SOUL_2",
-            "SOUL_1",
-            "SOUL_0",
-            "SOUL_7",
-            "SOUL_6",
-            "SOUL_5",
-            "SOUL_4",
-            "SOUL_9",
-            "SOUL_8"
-          ]
-        },
-        "skulls-particle": {
-          "type": "particle",
-          "particles": [
-            "SKULLS_0",
-            "SKULLS_3",
-            "SKULLS_2",
-            "SKULLS_1"
-          ]
-        },
-        "smile-particle": {
-          "type": "particle",
-          "particles": [
-            "SMILE"
-          ]
-        },
-        "frame-particle": {
-          "type": "particle",
-          "particles": [
-            "FRAME_1",
-            "FRAME_0",
-            "FRAME_3",
-            "FRAME_2",
-            "FRAME_5",
-            "FRAME_4",
-            "FRAME_7",
-            "FRAME_6"
-          ]
-        },
-        "potion_regeneration-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_REGENERATION_2",
-            "POTION_REGENERATION_1"
-          ]
-        },
-        "potion_strength-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_STRENGTH_2",
-            "POTION_STRENGTH_1"
-          ]
-        },
-        "witch_cookie-particle": {
-          "type": "particle",
-          "particles": [
-            "WITCH_COOKIE_6",
-            "WITCH_COOKIE_5",
-            "WITCH_COOKIE_4",
-            "WITCH_COOKIE_3",
-            "WITCH_COOKIE_7",
-            "WITCH_COOKIE_2",
-            "WITCH_COOKIE_1",
-            "WITCH_COOKIE_0"
-          ]
-        },
-        "poisoned_hardcore_half-particle": {
-          "type": "particle",
-          "particles": [
-            "POISONED_HARDCORE_HALF"
-          ]
-        },
-        "galena_debris-particle": {
-          "type": "particle",
-          "particles": [
-            "GALENA_DEBRIS_3",
-            "GALENA_DEBRIS_2",
-            "GALENA_DEBRIS_1",
-            "GALENA_DEBRIS_0"
-          ]
-        },
-        "speed_boost-particle": {
-          "type": "particle",
-          "particles": [
-            "SPEED_BOOST"
-          ]
-        },
-        "small_pink_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_PINK_FLOWER"
-          ]
-        },
-        "beacon-particle": {
-          "type": "particle",
-          "particles": [
-            "BEACON_0"
-          ]
-        },
-        "small_white_flower-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_WHITE_FLOWER"
-          ]
-        },
-        "absorbing_hardcore_half-particle": {
-          "type": "particle",
-          "particles": [
-            "ABSORBING_HARDCORE_HALF"
-          ]
-        },
-        "joy-particle": {
-          "type": "particle",
-          "particles": [
-            "JOY"
-          ]
-        },
-        "thinking_face-particle": {
-          "type": "particle",
-          "particles": [
-            "THINKING_FACE"
-          ]
-        },
-        "error_highlighted-particle": {
-          "type": "particle",
-          "particles": [
-            "ERROR_HIGHLIGHTED"
-          ]
-        },
-        "tephra_flame-particle": {
-          "type": "particle",
-          "particles": [
-            "TEPHRA_FLAME_9",
-            "TEPHRA_FLAME_8",
-            "TEPHRA_FLAME_7",
-            "TEPHRA_FLAME_6",
-            "TEPHRA_FLAME_5",
-            "TEPHRA_FLAME_4",
-            "TEPHRA_FLAME_3",
-            "TEPHRA_FLAME_2",
-            "TEPHRA_FLAME_1",
-            "TEPHRA_FLAME_0",
-            "TEPHRA_FLAME_10"
-          ]
-        },
-        "potion_trial_omen-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_TRIAL_OMEN_2",
-            "POTION_TRIAL_OMEN_1"
-          ]
-        },
-        "flushed-particle": {
-          "type": "particle",
-          "particles": [
-            "FLUSHED"
-          ]
-        },
-        "potion_slow_falling-particle": {
-          "type": "particle",
-          "particles": [
-            "POTION_SLOW_FALLING_2",
-            "POTION_SLOW_FALLING_1"
-          ]
-        },
-        "smoke_medium-particle": {
-          "type": "particle",
-          "particles": [
-            "SMOKE_MEDIUM_0",
-            "SMOKE_MEDIUM_1",
-            "SMOKE_MEDIUM_4",
-            "SMOKE_MEDIUM_5",
-            "SMOKE_MEDIUM_2",
-            "SMOKE_MEDIUM_3",
-            "SMOKE_MEDIUM_8",
-            "SMOKE_MEDIUM_6",
-            "SMOKE_MEDIUM_7"
-          ]
-        },
-        "flame_medium_b-particle": {
-          "type": "particle",
-          "particles": [
-            "FLAME_MEDIUM_B_0",
-            "FLAME_MEDIUM_B_1",
-            "FLAME_MEDIUM_B_2",
-            "FLAME_MEDIUM_B_7",
-            "FLAME_MEDIUM_B_3",
-            "FLAME_MEDIUM_B_4",
-            "FLAME_MEDIUM_B_5",
-            "FLAME_MEDIUM_B_6"
-          ]
-        },
-        "conflict-particle": {
-          "type": "particle",
-          "particles": [
-            "CONFLICT"
-          ]
-        },
-        "gg-particle": {
-          "type": "particle",
-          "particles": [
-            "GG",
-            "GG_0",
-            "GG_2",
-            "GG_1",
-            "GG_3"
-          ]
-        },
-        "skull-particle": {
-          "type": "particle",
-          "particles": [
-            "SKULL"
-          ]
-        },
-        "levelup-particle": {
-          "type": "particle",
-          "particles": [
-            "LEVELUP"
-          ]
-        },
-        "sculk_soul-particle": {
-          "type": "particle",
-          "particles": [
-            "SCULK_SOUL_0",
-            "SCULK_SOUL_3",
-            "SCULK_SOUL_4",
-            "SCULK_SOUL_1",
-            "SCULK_SOUL_2",
-            "SCULK_SOUL_7",
-            "SCULK_SOUL_8",
-            "SCULK_SOUL_5",
-            "SCULK_SOUL_6",
-            "SCULK_SOUL_9",
-            "SCULK_SOUL_10"
-          ]
-        },
-        "luck-particle": {
-          "type": "particle",
-          "particles": [
-            "LUCK"
-          ]
-        },
-        "maple_syrup_droplet_flat-particle": {
-          "type": "particle",
-          "particles": [
-            "MAPLE_SYRUP_DROPLET_FLAT_1",
-            "MAPLE_SYRUP_DROPLET_FLAT_2",
-            "MAPLE_SYRUP_DROPLET_FLAT_3",
-            "MAPLE_SYRUP_DROPLET_FLAT_4"
-          ]
-        },
-        "trial_spawner_detection-particle": {
-          "type": "particle",
-          "particles": [
-            "TRIAL_SPAWNER_DETECTION_4",
-            "TRIAL_SPAWNER_DETECTION_2",
-            "TRIAL_SPAWNER_DETECTION_3",
-            "TRIAL_SPAWNER_DETECTION_0",
-            "TRIAL_SPAWNER_DETECTION_1"
-          ]
-        },
-        "small_red_leaf-particle": {
-          "type": "particle",
-          "particles": [
-            "SMALL_RED_LEAF"
+            "GENERIC_VERTICAL_STRIPE"
           ]
         },
         "coin_1_reverse-particle": {
@@ -3701,37 +116,673 @@
             "COIN_1_REVERSE_22"
           ]
         },
-        "potion_absorption-particle": {
+        "joy-particle": {
           "type": "particle",
           "particles": [
-            "POTION_ABSORPTION_2",
-            "POTION_ABSORPTION_1"
+            "JOY"
           ]
         },
-        "lighblue_crystal-particle": {
+        "dice-particle": {
           "type": "particle",
           "particles": [
-            "LIGHBLUE_CRYSTAL_3",
-            "LIGHBLUE_CRYSTAL_2",
-            "LIGHBLUE_CRYSTAL_1",
-            "LIGHBLUE_CRYSTAL_0",
-            "LIGHBLUE_CRYSTAL_7",
-            "LIGHBLUE_CRYSTAL_6",
-            "LIGHBLUE_CRYSTAL_5",
-            "LIGHBLUE_CRYSTAL_4"
+            "DICE_5",
+            "DICE_4",
+            "DICE_1",
+            "DICE_0",
+            "DICE_3",
+            "DICE_2"
           ]
         },
-        "flame_spark-particle": {
+        "landing_cherry7-particle": {
           "type": "particle",
           "particles": [
-            "FLAME_SPARK_6",
-            "FLAME_SPARK_7",
-            "FLAME_SPARK_4",
-            "FLAME_SPARK_5",
-            "FLAME_SPARK_2",
-            "FLAME_SPARK_3",
-            "FLAME_SPARK_0",
-            "FLAME_SPARK_1"
+            "LANDING_CHERRY7"
+          ]
+        },
+        "malevolent_embers-particle": {
+          "type": "particle",
+          "particles": [
+            "MALEVOLENT_EMBERS_4",
+            "MALEVOLENT_EMBERS_3",
+            "MALEVOLENT_EMBERS_2",
+            "MALEVOLENT_EMBERS_1"
+          ]
+        },
+        "sga_n-particle": {
+          "type": "particle",
+          "particles": [
+            "SGA_N"
+          ]
+        },
+        "small_slime_blob-particle": {
+          "type": "particle",
+          "particles": [
+            "SMALL_SLIME_BLOB_3",
+            "SMALL_SLIME_BLOB_0",
+            "SMALL_SLIME_BLOB_2",
+            "SMALL_SLIME_BLOB_1"
+          ]
+        },
+        "note-particle": {
+          "type": "particle",
+          "particles": [
+            "NOTE"
+          ]
+        },
+        "vault_connection-particle": {
+          "type": "particle",
+          "particles": [
+            "VAULT_CONNECTION"
+          ]
+        },
+        "totemofregenerationrunes_3-particle": {
+          "type": "particle",
+          "particles": [
+            "TOTEMOFREGENERATIONRUNES_3_0"
+          ]
+        },
+        "sunken_chest-particle": {
+          "type": "particle",
+          "particles": [
+            "SUNKEN_CHEST_0",
+            "SUNKEN_CHEST_1"
+          ]
+        },
+        "resin_droplet_flat-particle": {
+          "type": "particle",
+          "particles": [
+            "RESIN_DROPLET_FLAT_1",
+            "RESIN_DROPLET_FLAT_2",
+            "RESIN_DROPLET_FLAT_3",
+            "RESIN_DROPLET_FLAT_4"
+          ]
+        },
+        "nerd-particle": {
+          "type": "particle",
+          "particles": [
+            "NERD"
+          ]
+        },
+        "hardcore_full-particle": {
+          "type": "particle",
+          "particles": [
+            "HARDCORE_FULL"
+          ]
+        },
+        "totemofregenerationrunes_7-particle": {
+          "type": "particle",
+          "particles": [
+            "TOTEMOFREGENERATIONRUNES_7_0",
+            "TOTEMOFREGENERATIONRUNES_7_1"
+          ]
+        },
+        "cold_face-particle": {
+          "type": "particle",
+          "particles": [
+            "COLD_FACE"
+          ]
+        },
+        "potion_mining_fatigue-particle": {
+          "type": "particle",
+          "particles": [
+            "POTION_MINING_FATIGUE_1",
+            "POTION_MINING_FATIGUE_2"
+          ]
+        },
+        "friends-particle": {
+          "type": "particle",
+          "particles": [
+            "FRIENDS"
+          ]
+        },
+        "vault-particle": {
+          "type": "particle",
+          "particles": [
+            "VAULT"
+          ]
+        },
+        "flame_medium_b-particle": {
+          "type": "particle",
+          "particles": [
+            "FLAME_MEDIUM_B_0",
+            "FLAME_MEDIUM_B_1",
+            "FLAME_MEDIUM_B_2",
+            "FLAME_MEDIUM_B_7",
+            "FLAME_MEDIUM_B_3",
+            "FLAME_MEDIUM_B_4",
+            "FLAME_MEDIUM_B_5",
+            "FLAME_MEDIUM_B_6"
+          ]
+        },
+        "sga_m-particle": {
+          "type": "particle",
+          "particles": [
+            "SGA_M"
+          ]
+        },
+        "simple_emerald-particle": {
+          "type": "particle",
+          "particles": [
+            "SIMPLE_EMERALD"
+          ]
+        },
+        "relic_experience-particle": {
+          "type": "particle",
+          "particles": [
+            "RELIC_EXPERIENCE_3",
+            "RELIC_EXPERIENCE_4",
+            "RELIC_EXPERIENCE_1",
+            "RELIC_EXPERIENCE_2",
+            "RELIC_EXPERIENCE_5"
+          ]
+        },
+        "potion_jump_boost-particle": {
+          "type": "particle",
+          "particles": [
+            "POTION_JUMP_BOOST_2",
+            "POTION_JUMP_BOOST_1"
+          ]
+        },
+        "falling_cherry8-particle": {
+          "type": "particle",
+          "particles": [
+            "FALLING_CHERRY8"
+          ]
+        },
+        "poison_dying-particle": {
+          "type": "particle",
+          "particles": [
+            "POISON_DYING_7",
+            "POISON_DYING_6",
+            "POISON_DYING_5",
+            "POISON_DYING_4",
+            "POISON_DYING_3",
+            "POISON_DYING_2",
+            "POISON_DYING_1",
+            "POISON_DYING_0"
+          ]
+        },
+        "white_flag-particle": {
+          "type": "particle",
+          "particles": [
+            "WHITE_FLAG"
+          ]
+        },
+        "dripping_cherry4-particle": {
+          "type": "particle",
+          "particles": [
+            "DRIPPING_CHERRY4"
+          ]
+        },
+        "smirk-particle": {
+          "type": "particle",
+          "particles": [
+            "SMIRK"
+          ]
+        },
+        "glitter_yellow-particle": {
+          "type": "particle",
+          "particles": [
+            "GLITTER_YELLOW_0"
+          ]
+        },
+        "vomiting-particle": {
+          "type": "particle",
+          "particles": [
+            "VOMITING"
+          ]
+        },
+        "flushed-particle": {
+          "type": "particle",
+          "particles": [
+            "FLUSHED"
+          ]
+        },
+        "gold_chain-particle": {
+          "type": "particle",
+          "particles": [
+            "GOLD_CHAIN_0"
+          ]
+        },
+        "soul-particle": {
+          "type": "particle",
+          "particles": [
+            "SOUL_10",
+            "SOUL_3",
+            "SOUL_2",
+            "SOUL_1",
+            "SOUL_0",
+            "SOUL_7",
+            "SOUL_6",
+            "SOUL_5",
+            "SOUL_4",
+            "SOUL_9",
+            "SOUL_8"
+          ]
+        },
+        "explosion-particle": {
+          "type": "particle",
+          "particles": [
+            "EXPLOSION_14",
+            "EXPLOSION_13",
+            "EXPLOSION_15",
+            "EXPLOSION_10",
+            "EXPLOSION_12",
+            "EXPLOSION_11",
+            "EXPLOSION_1",
+            "EXPLOSION_0",
+            "EXPLOSION_9",
+            "EXPLOSION_8",
+            "EXPLOSION_7",
+            "EXPLOSION_6",
+            "EXPLOSION_5",
+            "EXPLOSION_4",
+            "EXPLOSION_3",
+            "EXPLOSION_2"
+          ]
+        },
+        "orange_flower-particle": {
+          "type": "particle",
+          "particles": [
+            "ORANGE_FLOWER_3",
+            "ORANGE_FLOWER_4",
+            "ORANGE_FLOWER_5",
+            "ORANGE_FLOWER_6",
+            "ORANGE_FLOWER_7",
+            "ORANGE_FLOWER_0",
+            "ORANGE_FLOWER_1",
+            "ORANGE_FLOWER_2"
+          ]
+        },
+        "dripping_cherry2-particle": {
+          "type": "particle",
+          "particles": [
+            "DRIPPING_CHERRY2"
+          ]
+        },
+        "social_interactions-particle": {
+          "type": "particle",
+          "particles": [
+            "SOCIAL_INTERACTIONS"
+          ]
+        },
+        "levelup-particle": {
+          "type": "particle",
+          "particles": [
+            "LEVELUP"
+          ]
+        },
+        "error_highlighted-particle": {
+          "type": "particle",
+          "particles": [
+            "ERROR_HIGHLIGHTED"
+          ]
+        },
+        "sga_v-particle": {
+          "type": "particle",
+          "particles": [
+            "SGA_V"
+          ]
+        },
+        "small_purple_flower-particle": {
+          "type": "particle",
+          "particles": [
+            "SMALL_PURPLE_FLOWER"
+          ]
+        },
+        "void_eye-particle": {
+          "type": "particle",
+          "particles": [
+            "VOID_EYE_1",
+            "VOID_EYE_2",
+            "VOID_EYE_0"
+          ]
+        },
+        "circle_quad-particle": {
+          "type": "particle",
+          "particles": [
+            "CIRCLE_QUAD"
+          ]
+        },
+        "smile_tear-particle": {
+          "type": "particle",
+          "particles": [
+            "SMILE_TEAR"
+          ]
+        },
+        "locker-particle": {
+          "type": "particle",
+          "particles": [
+            "LOCKER"
+          ]
+        },
+        "tremorzilla_tectonic_lightning-particle": {
+          "type": "particle",
+          "particles": [
+            "TREMORZILLA_TECTONIC_LIGHTNING_7",
+            "TREMORZILLA_TECTONIC_LIGHTNING_4",
+            "TREMORZILLA_TECTONIC_LIGHTNING_3",
+            "TREMORZILLA_TECTONIC_LIGHTNING_6",
+            "TREMORZILLA_TECTONIC_LIGHTNING_5",
+            "TREMORZILLA_TECTONIC_LIGHTNING_0",
+            "TREMORZILLA_TECTONIC_LIGHTNING_2",
+            "TREMORZILLA_TECTONIC_LIGHTNING_1"
+          ]
+        },
+        "wood_totem-particle": {
+          "type": "particle",
+          "particles": [
+            "WOOD_TOTEM_3",
+            "WOOD_TOTEM_2",
+            "WOOD_TOTEM_1",
+            "WOOD_TOTEM_0",
+            "WOOD_TOTEM_7",
+            "WOOD_TOTEM_6",
+            "WOOD_TOTEM_5",
+            "WOOD_TOTEM_4"
+          ]
+        },
+        "spark-particle": {
+          "type": "particle",
+          "particles": [
+            "SPARK_1",
+            "SPARK_0",
+            "SPARK_5",
+            "SPARK_4",
+            "SPARK_3",
+            "SPARK_2",
+            "SPARK_7",
+            "SPARK_6"
+          ]
+        },
+        "sga_b-particle": {
+          "type": "particle",
+          "particles": [
+            "SGA_B"
+          ]
+        },
+        "angry-particle": {
+          "type": "particle",
+          "particles": [
+            "ANGRY"
+          ]
+        },
+        "absorbing_full-particle": {
+          "type": "particle",
+          "particles": [
+            "ABSORBING_FULL"
+          ]
+        },
+        "shield_small-particle": {
+          "type": "particle",
+          "particles": [
+            "SHIELD_SMALL"
+          ]
+        },
+        "landing_cherry8-particle": {
+          "type": "particle",
+          "particles": [
+            "LANDING_CHERRY8"
+          ]
+        },
+        "remove_player-particle": {
+          "type": "particle",
+          "particles": [
+            "REMOVE_PLAYER"
+          ]
+        },
+        "luxtructosaurus_spit-particle": {
+          "type": "particle",
+          "particles": [
+            "LUXTRUCTOSAURUS_SPIT"
+          ]
+        },
+        "innocent-particle": {
+          "type": "particle",
+          "particles": [
+            "INNOCENT"
+          ]
+        },
+        "landing_cherry11-particle": {
+          "type": "particle",
+          "particles": [
+            "LANDING_CHERRY11"
+          ]
+        },
+        "green_carved_circle-particle": {
+          "type": "particle",
+          "particles": [
+            "GREEN_CARVED_CIRCLE_5",
+            "GREEN_CARVED_CIRCLE_6",
+            "GREEN_CARVED_CIRCLE_7",
+            "GREEN_CARVED_CIRCLE_0",
+            "GREEN_CARVED_CIRCLE_1",
+            "GREEN_CARVED_CIRCLE_2",
+            "GREEN_CARVED_CIRCLE_3",
+            "GREEN_CARVED_CIRCLE_4"
+          ]
+        },
+        "landing_cherry10-particle": {
+          "type": "particle",
+          "particles": [
+            "LANDING_CHERRY10"
+          ]
+        },
+        "flame-particle": {
+          "type": "particle",
+          "particles": [
+            "FLAME"
+          ]
+        },
+        "big_purple_leaf-particle": {
+          "type": "particle",
+          "particles": [
+            "BIG_PURPLE_LEAF"
+          ]
+        },
+        "landing_cherry5-particle": {
+          "type": "particle",
+          "particles": [
+            "LANDING_CHERRY5"
+          ]
+        },
+        "accessibility-particle": {
+          "type": "particle",
+          "particles": [
+            "ACCESSIBILITY"
+          ]
+        },
+        "small_lighblue_flower-particle": {
+          "type": "particle",
+          "particles": [
+            "SMALL_LIGHBLUE_FLOWER"
+          ]
+        },
+        "hardcore_full_blinking-particle": {
+          "type": "particle",
+          "particles": [
+            "HARDCORE_FULL_BLINKING"
+          ]
+        },
+        "dizzy_face-particle": {
+          "type": "particle",
+          "particles": [
+            "DIZZY_FACE"
+          ]
+        },
+        "withered_hardcore_full_blinking-particle": {
+          "type": "particle",
+          "particles": [
+            "WITHERED_HARDCORE_FULL_BLINKING"
+          ]
+        },
+        "effect-particle": {
+          "type": "particle",
+          "particles": [
+            "EFFECT_2",
+            "EFFECT_3",
+            "EFFECT_4",
+            "EFFECT_5",
+            "EFFECT_0",
+            "EFFECT_1",
+            "EFFECT_6",
+            "EFFECT_7"
+          ]
+        },
+        "conflict-particle": {
+          "type": "particle",
+          "particles": [
+            "CONFLICT"
+          ]
+        },
+        "purple_magic-particle": {
+          "type": "particle",
+          "particles": [
+            "PURPLE_MAGIC_0",
+            "PURPLE_MAGIC_4",
+            "PURPLE_MAGIC_3",
+            "PURPLE_MAGIC_2",
+            "PURPLE_MAGIC_1"
+          ]
+        },
+        "fireside-particle": {
+          "type": "particle",
+          "particles": [
+            "FIRESIDE_7",
+            "FIRESIDE_6",
+            "FIRESIDE_3",
+            "FIRESIDE_2",
+            "FIRESIDE_5",
+            "FIRESIDE_4",
+            "FIRESIDE_1",
+            "FIRESIDE_0"
+          ]
+        },
+        "scroll-particle": {
+          "type": "particle",
+          "particles": [
+            "SCROLL"
+          ]
+        },
+        "withered_hardcore_full-particle": {
+          "type": "particle",
+          "particles": [
+            "WITHERED_HARDCORE_FULL"
+          ]
+        },
+        "captains_hat-particle": {
+          "type": "particle",
+          "particles": [
+            "CAPTAINS_HAT"
+          ]
+        },
+        "harvester_gearicon-particle": {
+          "type": "particle",
+          "particles": [
+            "HARVESTER_GEARICON_0"
+          ]
+        },
+        "potion_fire_resistance-particle": {
+          "type": "particle",
+          "particles": [
+            "POTION_FIRE_RESISTANCE_1",
+            "POTION_FIRE_RESISTANCE_2"
+          ]
+        },
+        "propeller-particle": {
+          "type": "particle",
+          "particles": [
+            "PROPELLER"
+          ]
+        },
+        "container_hardcore_blinking-particle": {
+          "type": "particle",
+          "particles": [
+            "CONTAINER_HARDCORE_BLINKING"
+          ]
+        },
+        "glint-particle": {
+          "type": "particle",
+          "particles": [
+            "GLINT"
+          ]
+        },
+        "tremorzilla_lightning-particle": {
+          "type": "particle",
+          "particles": [
+            "TREMORZILLA_LIGHTNING_2",
+            "TREMORZILLA_LIGHTNING_1",
+            "TREMORZILLA_LIGHTNING_0",
+            "TREMORZILLA_LIGHTNING_6",
+            "TREMORZILLA_LIGHTNING_5",
+            "TREMORZILLA_LIGHTNING_4",
+            "TREMORZILLA_LIGHTNING_3",
+            "TREMORZILLA_LIGHTNING_7"
+          ]
+        },
+        "elf_hat-particle": {
+          "type": "particle",
+          "particles": [
+            "ELF_HAT"
+          ]
+        },
+        "witch_cookie-particle": {
+          "type": "particle",
+          "particles": [
+            "WITCH_COOKIE_6",
+            "WITCH_COOKIE_5",
+            "WITCH_COOKIE_4",
+            "WITCH_COOKIE_3",
+            "WITCH_COOKIE_7",
+            "WITCH_COOKIE_2",
+            "WITCH_COOKIE_1",
+            "WITCH_COOKIE_0"
+          ]
+        },
+        "radgill_splash-particle": {
+          "type": "particle",
+          "particles": [
+            "RADGILL_SPLASH"
+          ]
+        },
+        "shine-particle": {
+          "type": "particle",
+          "particles": [
+            "SHINE_10",
+            "SHINE_3",
+            "SHINE_2",
+            "SHINE_1",
+            "SHINE_7",
+            "SHINE_6",
+            "SHINE_5",
+            "SHINE_4",
+            "SHINE_9",
+            "SHINE_8"
+          ]
+        },
+        "spiralsmall-particle": {
+          "type": "particle",
+          "particles": [
+            "SPIRALSMALL_0"
+          ]
+        },
+        "potion_weakness-particle": {
+          "type": "particle",
+          "particles": [
+            "POTION_WEAKNESS_1",
+            "POTION_WEAKNESS_2"
+          ]
+        },
+        "endolotl_buddy-particle": {
+          "type": "particle",
+          "particles": [
+            "ENDOLOTL_BUDDY"
+          ]
+        },
+        "shriek-particle": {
+          "type": "particle",
+          "particles": [
+            "SHRIEK"
           ]
         }
       }
