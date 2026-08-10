@@ -2,8 +2,6 @@
   "scp": {
     "map": {
       "tunnel": {
-        "pos1": [378, 96, -40],
-        "pos2": [384, 101, -48],
         "rebornRoles": {
           "d-class": "conscript",
           "scientist": "specialist"

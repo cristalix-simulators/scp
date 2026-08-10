@@ -38,7 +38,10 @@
               "scp.role",
               "scp.role.get",
               "scp.role.set",
-              "scp.test-panel"
+              "scp.test-panel",
+              "scp.item.give",
+              "scp.item.menu",
+              "scp.item.list"
             ]
           }
         }
@@ -63,7 +66,10 @@
               "scp.role",
               "scp.role.get",
               "scp.role.set",
-              "scp.test-panel"
+              "scp.test-panel",
+              "scp.item.give",
+              "scp.item.menu",
+              "scp.item.list"
             ]
           }
         }
@@ -88,7 +94,10 @@
               "scp.role",
               "scp.role.get",
               "scp.role.set",
-              "scp.test-panel"
+              "scp.test-panel",
+              "scp.item.give",
+              "scp.item.menu",
+              "scp.item.list"
             ]
           }
         }
