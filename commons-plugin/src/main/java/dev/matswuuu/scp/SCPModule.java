@@ -133,7 +133,7 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
         pluginManager.registerEvents(new MicroHIDListener(playerService, microHIDManager), plugin);
 
         DeferredMessageHandler messageHandler = new DeferredMessageHandler(plugin, "scp:mod-loaded");
-        messageHandler.addQueueInfo(new QueueInfo("scp", Set.of("scp-mod"), QueueInfo.Action.PASS));
+        messageHandler.addQueueInfo(new QueueInfo("scp", Set.of("scp-mod"), QueueInfo.Action.WAIT));
         pluginManager.registerEvents(messageHandler, plugin);
     }
 
