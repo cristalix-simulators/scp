@@ -74,7 +74,11 @@ public class FirstAidManager implements GameLifecycle {
 
         var rescuer = rescuerPlayer.getPlayer();
         var itemStack = rescuer.getInventory().getItemInMainHand();
-        itemStack.setAmount(itemStack.getAmount() - 1);
+        if (itemStack.getAmount() <= 1) {
+            rescuer.getInventory().setItemInMainHand(null);
+        } else {
+            itemStack.setAmount(itemStack.getAmount() - 1);
+        }
     }
 
     public void revive(SCPSessionPlayer scpPlayer, FlexibleNPC npc) {

@@ -4,6 +4,7 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.configuration.GameConfig;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.match.GameMatchService;
@@ -12,6 +13,7 @@ import dev.matswuuu.scp.player.StatisticsKey;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
+import dev.matswuuu.scp.util.NBTUtils;
 import dev.matswuuu.scp.tab.payload.TabUpdatePayload;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.TimeFormatter;
@@ -94,9 +96,10 @@ public class GameService implements PlayerGameLifecycle {
 
         var world = player.getWorld();
         for (var stack : event.getDrops()) {
-            if (stack != null && stack.getType() != Material.AIR) {
-                world.dropItem(player.getLocation(), stack);
-            }
+            if (stack == null || stack.getType() == Material.AIR) continue;
+            if (!NBTUtils.getBoolean(stack, SCPNBT.CAN_BE_DROPPED, true)) continue;
+
+            world.dropItem(player.getLocation(), stack);
         }
         player.getInventory().clear();
 

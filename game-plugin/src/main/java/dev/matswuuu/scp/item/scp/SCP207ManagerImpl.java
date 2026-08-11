@@ -47,7 +47,11 @@ public class SCP207ManagerImpl implements PlayerGameLifecycle, SCP207Manager {
         player.setWalkSpeed(Math.clamp(basicSpeed + basicSpeed * data.getCount() * BONUS_SPEED_PERCENT, 0, 1));
 
         scpPlayer.setStamina(SCPPlayer.MAX_STAMINA);
-        itemStack.setAmount(itemStack.getAmount() - 1);
+        if (itemStack.getAmount() <= 1) {
+            player.getInventory().setItemInMainHand(null);
+        } else {
+            itemStack.setAmount(itemStack.getAmount() - 1);
+        }
     }
 
     @Override

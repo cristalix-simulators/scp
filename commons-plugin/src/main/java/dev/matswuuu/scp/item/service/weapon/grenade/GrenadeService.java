@@ -107,7 +107,11 @@ public class GrenadeService {
             grenadeEntity.setVelocity(direction);
 
             thrownGrenades.add(thrownGrenade);
-            itemStack.setAmount(itemStack.getAmount() - 1);
+            if (itemStack.getAmount() <= 1) {
+                player.getInventory().setItemInMainHand(null);
+            } else {
+                itemStack.setAmount(itemStack.getAmount() - 1);
+            }
         }, 1, TimeUnit.SECONDS);
     }
 

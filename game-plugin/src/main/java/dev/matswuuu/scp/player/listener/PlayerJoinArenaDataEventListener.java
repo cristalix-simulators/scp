@@ -29,6 +29,8 @@ import ru.cristalix.core.display.IDisplayService;
 import ru.cristalix.core.display.messages.MovementInput;
 import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
+import ru.cristalix.core.p13n.IBukkitP13nService;
+import ru.cristalix.core.p13n.event.PlayerP13nLoadEvent;
 import ru.cristalix.core.permissions.IPermissionService;
 import ru.cristalix.core.util.ProfileUtil;
 
@@ -168,6 +170,14 @@ public class PlayerJoinArenaDataEventListener implements Listener {
         if (arena.getStatus() == ArenaStatus.STARTED) {
             gameService.sendGameStarted(arena, Set.of(player));
         }
+    }
+
+    @EventHandler
+    public void onP13nLoad(PlayerP13nLoadEvent event) {
+        Player player = event.getPlayer();
+        IBukkitP13nService.get().updatePossibilities(player, possibilities -> {
+            possibilities.setCanUseMount(false);
+        });
     }
 
 }

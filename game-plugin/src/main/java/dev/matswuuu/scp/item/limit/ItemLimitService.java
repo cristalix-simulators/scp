@@ -83,6 +83,14 @@ public class ItemLimitService {
             itemAmounts.merge(itemName, itemStack.getAmount(), Integer::sum);
         }
 
+        var cursorItem = player.getItemOnCursor();
+        if (cursorItem != null) {
+            var itemName = NBTUtils.getString(cursorItem, SCPNBT.NAME);
+            if (!itemName.isBlank()) {
+                itemAmounts.merge(itemName, cursorItem.getAmount(), Integer::sum);
+            }
+        }
+
         var amounts = new HashMap<String, Integer>();
         for (var entry : config.getGroups().entrySet()) {
             var total = 0;

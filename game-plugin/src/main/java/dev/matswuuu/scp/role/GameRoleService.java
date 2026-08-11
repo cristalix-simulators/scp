@@ -9,6 +9,7 @@ import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.role.configuration.Model;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.config.GameItem;
 import dev.matswuuu.scp.item.limit.ItemLimitService;
 import dev.matswuuu.scp.item.service.ItemService;
@@ -133,7 +134,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
     private void equipPlayerHead(SCPSessionPlayer scpPlayer) {
         permissionService.getPermissionContext(scpPlayer.getId())
-                .thenAccept(context -> {
+                .thenAcceptAsync(context -> {
                     var skinUrl = context.getTextures().get("skinURL");
                     if (skinUrl == null) return;
 
@@ -148,8 +149,9 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                     }
 
                     var head = ItemUtil.createPlayerHead(profile);
-                    MinecraftServer.SERVER.postToMainThread(() -> player.getInventory().setHelmet(head));
-                });
+                    head = NBTUtils.setBoolean(head, SCPNBT.CAN_BE_DROPPED, false);
+                    player.getInventory().setHelmet(head);
+                }, MinecraftServer.SERVER::postToMainThread);
     }
 
     public void assignRoles(Collection<SCPSessionPlayer> scpPlayers) {

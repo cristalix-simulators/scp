@@ -58,7 +58,11 @@ public class HealingItemService {
         if (stateMap.containsKey(PlayerState.FLASHED)) return;
         if (usageDuration > 0 && stateMap.containsKey(PlayerState.HEALING)) return;
 
-        itemStack.setAmount(itemStack.getAmount() - 1);
+        if (itemStack.getAmount() <= 1) {
+            player.getInventory().setItemInMainHand(null);
+        } else {
+            itemStack.setAmount(itemStack.getAmount() - 1);
+        }
 
         var event = new PlayerUseHealingItemEvent(player, itemStack);
         event.callEvent();
