@@ -41,7 +41,8 @@
               "scp.test-panel",
               "scp.item.give",
               "scp.item.menu",
-              "scp.item.list"
+              "scp.item.list",
+              "scp.arena.tp.all"
             ]
           }
         }
@@ -69,35 +70,8 @@
               "scp.test-panel",
               "scp.item.give",
               "scp.item.menu",
-              "scp.item.list"
-            ]
-          }
-        }
-      }
-    },
-    "prod": {
-      "scp": {
-        "core": {
-          "permission": {
-            "globalPermissions": [
-              "scp.admin-panel",
-              "scp.admin.nbt",
-              "scp.coins",
-              "scp.coins.get",
-              "scp.coins.add",
-              "scp.map",
-              "scp.xp",
-              "scp.xp.get",
-              "scp.xp.add",
-              "scp.multi-arena.command.queue.list",
-              "scp.donate.bypass",
-              "scp.role",
-              "scp.role.get",
-              "scp.role.set",
-              "scp.test-panel",
-              "scp.item.give",
-              "scp.item.menu",
-              "scp.item.list"
+              "scp.item.list",
+              "scp.arena.tp.all"
             ]
           }
         }
