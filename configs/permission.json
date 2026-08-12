@@ -42,7 +42,9 @@
               "scp.item.give",
               "scp.item.menu",
               "scp.item.list",
-              "scp.arena.tp.all"
+              "scp.arena.tp.all",
+              "scp.map.set",
+              "scp.donate.free-donate"
             ]
           }
         }
@@ -71,7 +73,9 @@
               "scp.item.give",
               "scp.item.menu",
               "scp.item.list",
-              "scp.arena.tp.all"
+              "scp.arena.tp.all",
+              "scp.map.set",
+              "scp.donate.free-donate"
             ]
           }
         }

@@ -1,23 +1,5 @@
 {
   "wada": {
-    "npc": {
-      "npcs": [
-        {
-          "location": "top-npc",
-          "customName": "scp.top-npc.localized-name",
-          "skin": {
-            "url": "https://storage.c7x.dev/matswuuu/beeswarm/v3.1.1/resources/textures/npc/tutorial-npc.png"
-          },
-          "lookAtPlayer": true,
-          "personalization": [
-            "1872be06-e3a0-4e30-9f11-38944c4389de"
-          ],
-          "metadata": {
-            "topMenu": true
-          }
-        }
-      ]
-    },
     "menu": {
       "top": {
         "settings": {
