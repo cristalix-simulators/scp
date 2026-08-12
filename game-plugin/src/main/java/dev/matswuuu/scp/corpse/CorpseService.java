@@ -85,12 +85,12 @@ public class CorpseService implements GameLifecycle {
                             .metadata("corpse", true)
                             .metadata("playerId", playerId)
                             .build();
-                    Wada.get().getFlexibleNPCManager().add(npc);
 
                     var corpseLifetime = CORPSE_LIFETIME.get(scpPlayer.getRevivalCount());
                     var removeTime = System.currentTimeMillis() + corpseLifetime.toMillis();
 
                     var data = corpseMap.put(playerId, new CorpseData(playerId, killer, npc, removeTime));
+                    Wada.get().getFlexibleNPCManager().add(npc);
                     if (data != null) removeCorpse(data);
                 });
     }

@@ -47,7 +47,7 @@ public class AdminService {
                         var availableRoles = roleService.getAvailableRoles(gamePlayer).stream()
                                 .map(Role::getName)
                                 .toList();
-                        var allRoles = roleService.getAllRoles().stream()
+                        var allRoles = roleService.getInitialRoles().stream()
                                 .map(Role::getName)
                                 .toList();
                         var possibleRoles = roleService.getSortedRoles(gamePlayer);

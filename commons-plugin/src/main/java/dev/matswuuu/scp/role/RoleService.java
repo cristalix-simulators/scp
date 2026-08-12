@@ -3,11 +3,10 @@ package dev.matswuuu.scp.role;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 
 import java.util.Collection;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class RoleService {
 
@@ -17,8 +16,11 @@ public class RoleService {
         this.roleConfig = roleConfig;
     }
 
-    public Collection<Role> getAllRoles() {
-        return roleConfig.get().getRoles();
+    public Set<Role> getInitialRoles() {
+        return roleConfig.get().getPossibleRoles().stream()
+                .flatMap(possibleRole -> possibleRole.roles().stream())
+                .map(this::getRole)
+                .collect(Collectors.toSet());
     }
 
     public Role getRole(String name) {
