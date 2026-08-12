@@ -3,6 +3,7 @@
   "mapName": "jungled-complex",
   "schemes": {
     "item-holder": {
+      "color": "#F25555",
       "type": "item-holder",
       "pos1": [0, 0, 0],
       "pos2": [0, 0, 0],
@@ -17,6 +18,7 @@
     },
 
     "hard-armory-0": {
+      "color": "#55F283",
       "anchors": [
         {
           "pos": [-4, 100, -354]
@@ -85,6 +87,7 @@
       ]
     },
     "hard-armory-1": {
+      "color": "#B155F2",
       "anchors": [
         {
           "pos": [-23, 100, -464]
@@ -153,6 +156,7 @@
       ]
     },
     "hard-checkpoint": {
+      "color": "#F2DF55",
       "anchors": [
         {
           "pos": [-4, 100, -315]
@@ -200,6 +204,7 @@
       "zone": "hard"
     },
     "hard-corner-0": {
+      "color": "#55D8F2",
       "anchors": [
         {
           "pos": [-20, 100, -149]
@@ -235,6 +240,7 @@
       ]
     },
     "hard-corner-1": {
+      "color": "#F255AA",
       "anchors": [
         {
           "pos": [-29, 100, -162]
@@ -270,6 +276,7 @@
       ]
     },
     "hard-corner-2": {
+      "color": "#7CF255",
       "anchors": [
         {
           "pos": [-51, 100, -162]
@@ -305,6 +312,7 @@
       ]
     },
     "hard-crossroads-0": {
+      "color": "#5B55F2",
       "anchors": [
         {
           "pos": [-4, 100, -219]
@@ -356,6 +364,7 @@
       ]
     },
     "hard-crossroads-1": {
+      "color": "#F28955",
       "anchors": [
         {
           "pos": [-34, 100, -216]
@@ -407,6 +416,7 @@
       ]
     },
     "hard-crossroads-2": {
+      "color": "#55F2B7",
       "anchors": [
         {
           "pos": [-64, 100, -219]
@@ -458,6 +468,7 @@
       ]
     },
     "hard-door": {
+      "color": "#E555F2",
       "anchors": [
         {
           "pos": [-25, 100, -130]
@@ -504,6 +515,7 @@
       "zone": "hard"
     },
     "hard-door-empty": {
+      "color": "#D1F255",
       "anchors": [
         {
           "pos": [-10, 100, -130]
@@ -529,6 +541,7 @@
       "zone": "hard"
     },
     "hard-door-wall": {
+      "color": "#55A3F2",
       "anchors": [
         {
           "pos": [-40, 100, -130]
@@ -554,6 +567,7 @@
       "zone": "hard"
     },
     "hard-elevator-0": {
+      "color": "#F25575",
       "anchors": [
         {
           "pos": [-4, 100, -42]
@@ -584,6 +598,7 @@
       "zone": "hard"
     },
     "hard-elevator-1": {
+      "color": "#55F262",
       "anchors": [
         {
           "pos": [-41, 100, -39]
@@ -614,6 +629,7 @@
       "zone": "hard"
     },
     "hard-elevator-zone-0": {
+      "color": "#9055F2",
       "anchors": [
         {
           "pos": [-4, 100, -15]
@@ -647,6 +663,7 @@
       "zone": "hard"
     },
     "hard-elevator-zone-1": {
+      "color": "#F2BE55",
       "anchors": [
         {
           "pos": [-41, 100, -18]
@@ -680,6 +697,7 @@
       "zone": "hard"
     },
     "hard-micro-hid": {
+      "color": "#55F2EC",
       "anchors": [
         {
           "pos": [-4, 100, -384]
@@ -714,6 +732,7 @@
       ]
     },
     "hard-scp096": {
+      "color": "#F255CB",
       "anchors": [
         {
           "pos": [-4, 100, -490]
@@ -755,6 +774,7 @@
       ]
     },
     "scp106-dimension": {
+      "color": "#9DF255",
       "type": "scp106-dimension",
       "anchors": [],
       "pivot": [
@@ -962,6 +982,7 @@
       }
     },
     "hard-scp106": {
+      "color": "#556FF2",
       "anchors": [
         {
           "pos": [-4, 100, -412]
@@ -1015,6 +1036,7 @@
       ]
     },
     "hard-scp939": {
+      "color": "#F26955",
       "anchors": [
         {
           "pos": [-4, 100, -539]
@@ -1071,6 +1093,7 @@
       ]
     },
     "hard-t-like-0": {
+      "color": "#55F297",
       "anchors": [
         {
           "pos": [-4, 100, -179]
@@ -1114,6 +1137,7 @@
       ]
     },
     "hard-t-like-1": {
+      "color": "#C555F2",
       "anchors": [
         {
           "pos": [-33, 100, -179]
@@ -1157,6 +1181,7 @@
       ]
     },
     "hard-t-like-2": {
+      "color": "#F2F255",
       "anchors": [
         {
           "pos": [-62, 100, -182]
@@ -1200,6 +1225,7 @@
       ]
     },
     "hard-warhead-activation": {
+      "color": "#55C4F2",
       "anchors": [
         {
           "pos": [-10, 100, -273]
@@ -1267,6 +1293,7 @@
       }
     },
     "light-armory-0": {
+      "color": "#F25596",
       "anchors": [
         {
           "pos": [-284, 100, -408]
@@ -1329,6 +1356,7 @@
       ]
     },
     "light-canteen": {
+      "color": "#68F255",
       "anchors": [
         {
           "pos": [-284, 100, -353]
@@ -1356,6 +1384,7 @@
       ]
     },
     "light-corner-0": {
+      "color": "#7055F2",
       "anchors": [
         {
           "pos": [-300, 100, -149]
@@ -1402,6 +1431,7 @@
       ]
     },
     "light-corner-1": {
+      "color": "#F29E55",
       "anchors": [
         {
           "pos": [-309, 100, -162]
@@ -1448,6 +1478,7 @@
       ]
     },
     "light-corner-2": {
+      "color": "#55F2CC",
       "anchors": [
         {
           "pos": [-331, 100, -162]
@@ -1484,6 +1515,7 @@
       }
     },
     "light-crossroads-0": {
+      "color": "#F255EB",
       "anchors": [
         {
           "pos": [-284, 100, -219]
@@ -1552,6 +1584,7 @@
       ]
     },
     "light-crossroads-1": {
+      "color": "#BDF255",
       "anchors": [
         {
           "pos": [-314, 100, -216]
@@ -1620,6 +1653,7 @@
       ]
     },
     "light-crossroads-2": {
+      "color": "#558FF2",
       "anchors": [
         {
           "pos": [-344, 100, -219]
@@ -1688,6 +1722,7 @@
       ]
     },
     "light-door": {
+      "color": "#F25561",
       "anchors": [
         {
           "pos": [-305, 100, -130]
@@ -1734,6 +1769,7 @@
       "zone": "light"
     },
     "light-door-empty": {
+      "color": "#55F276",
       "anchors": [
         {
           "pos": [-290, 100, -130]
@@ -1759,6 +1795,7 @@
       "zone": "light"
     },
     "light-door-wall": {
+      "color": "#A455F2",
       "anchors": [
         {
           "pos": [-320, 100, -130]
@@ -1784,6 +1821,7 @@
       "zone": "light"
     },
     "light-dormitory": {
+      "color": "#F2D255",
       "anchors": [
         {
           "pos": [-284, 100, -286]
@@ -1919,6 +1957,7 @@
       ]
     },
     "light-elevator-0": {
+      "color": "#55E4F2",
       "anchors": [
         {
           "pos": [-284, 100, -42]
@@ -1948,6 +1987,7 @@
       }
     },
     "light-elevator-1": {
+      "color": "#F255B6",
       "anchors": [
         {
           "pos": [-321, 100, -39]
@@ -1977,6 +2017,7 @@
       }
     },
     "light-elevator-zone-0": {
+      "color": "#88F255",
       "anchors": [
         {
           "pos": [-284, 100, -15]
@@ -2010,6 +2051,7 @@
       "zone": "light"
     },
     "light-elevator-zone-1": {
+      "color": "#555AF2",
       "anchors": [
         {
           "pos": [-321, 100, -18]
@@ -2043,6 +2085,7 @@
       "zone": "light"
     },
     "light-glass-box": {
+      "color": "#F27D55",
       "pos1": [-284, 75, -564],
       "anchors": [
         {
@@ -2091,6 +2134,7 @@
       ]
     },
     "light-scp173": {
+      "color": "#55F2AB",
       "pos1": [-284, 75, -596],
       "anchors": [
         {
@@ -2147,6 +2191,7 @@
       ]
     },
     "light-scp914": {
+      "color": "#D955F2",
       "type": "scp-914",
       "pos1": [-284, 75, -503],
       "pos2": [-306, 125, -472],
@@ -2193,6 +2238,7 @@
       }
     },
     "light-warehouse": {
+      "color": "#DEF255",
       "anchors": [
         {
           "pos": [-284, 100, -435]
@@ -2234,6 +2280,7 @@
       ]
     },
     "light-toilet": {
+      "color": "#55B0F2",
       "pos1": [-284, 75, -526],
       "anchors": [
         {
@@ -2268,6 +2315,7 @@
       ]
     },
     "light-t-like-0": {
+      "color": "#F25582",
       "anchors": [
         {
           "pos": [-284, 100, -179]
@@ -2325,6 +2373,7 @@
       ]
     },
     "light-t-like-1": {
+      "color": "#55F256",
       "anchors": [
         {
           "pos": [-313, 100, -179]
@@ -2382,6 +2431,7 @@
       ]
     },
     "light-t-like-2": {
+      "color": "#8455F2",
       "anchors": [
         {
           "pos": [-342, 100, -182]
@@ -2439,6 +2489,7 @@
       ]
     },
     "office-corner-0": {
+      "color": "#F2B255",
       "anchors": [
         {
           "pos": [-160, 100, -149]
@@ -2485,6 +2536,7 @@
       ]
     },
     "office-corner-1": {
+      "color": "#55F2E0",
       "anchors": [
         {
           "pos": [-169, 100, -162]
@@ -2531,6 +2583,7 @@
       ]
     },
     "office-corner-2": {
+      "color": "#F255D7",
       "anchors": [
         {
           "pos": [-191, 100, -162]
@@ -2577,6 +2630,7 @@
       ]
     },
     "office-crossroads-0": {
+      "color": "#A9F255",
       "anchors": [
         {
           "pos": [-144, 100, -219]
@@ -2645,6 +2699,7 @@
       ]
     },
     "office-crossroads-1": {
+      "color": "#557BF2",
       "anchors": [
         {
           "pos": [-174, 100, -216]
@@ -2713,6 +2768,7 @@
       ]
     },
     "office-crossroads-2": {
+      "color": "#F25D55",
       "anchors": [
         {
           "pos": [-204, 100, -219]
@@ -2781,6 +2837,7 @@
       ]
     },
     "office-door": {
+      "color": "#55F28A",
       "anchors": [
         {
           "pos": [-165, 100, -130]
@@ -2827,6 +2884,7 @@
       "zone": "office"
     },
     "office-door-empty": {
+      "color": "#B855F2",
       "anchors": [
         {
           "pos": [-150, 100, -130]
@@ -2852,6 +2910,7 @@
       "zone": "office"
     },
     "office-door-wall": {
+      "color": "#F2E655",
       "anchors": [
         {
           "pos": [-180, 100, -130]
@@ -2877,6 +2936,7 @@
       "zone": "office"
     },
     "office-gate-a": {
+      "color": "#55D0F2",
       "anchors": [
         {
           "pos": [-144, 100, -278]
@@ -2902,6 +2962,7 @@
       "zone": "office"
     },
     "office-gate-b": {
+      "color": "#F255A2",
       "anchors": [
         {
           "pos": [-175, 100, -278]
@@ -2927,6 +2988,7 @@
       "zone": "office"
     },
     "office-gate-elevator": {
+      "color": "#74F255",
       "anchors": [
         {
           "pos": [-206, 100, -275]
@@ -2957,6 +3019,7 @@
       }
     },
     "office-room-0": {
+      "color": "#6355F2",
       "anchors": [
         {
           "pos": [-144, 100, -311]
@@ -2984,6 +3047,7 @@
       ]
     },
     "office-room-1": {
+      "color": "#F29155",
       "anchors": [
         {
           "pos": [-172, 100, -324]
@@ -3011,6 +3075,7 @@
       ]
     },
     "office-room-2": {
+      "color": "#55F2BF",
       "anchors": [
         {
           "pos": [-204, 100, -308]
@@ -3028,6 +3093,7 @@
       "zone": "office"
     },
     "office-t-like-0": {
+      "color": "#ED55F2",
       "anchors": [
         {
           "pos": [-144, 100, -179]
@@ -3085,6 +3151,7 @@
       ]
     },
     "office-t-like-1": {
+      "color": "#C9F255",
       "anchors": [
         {
           "pos": [-173, 100, -179]
@@ -3142,6 +3209,7 @@
       ]
     },
     "office-t-like-2": {
+      "color": "#559CF2",
       "anchors": [
         {
           "pos": [-202, 100, -182]
@@ -3199,6 +3267,7 @@
       ]
     },
     "hard-road-0": {
+      "color": "#F2556E",
       "anchors": [
         {
           "pos": [-7, 100, -98]
@@ -3224,6 +3293,7 @@
       "zone": "hard"
     },
     "hard-road-1": {
+      "color": "#55F26A",
       "anchors": [
         {
           "pos": [-22, 100, -116]
@@ -3249,6 +3319,7 @@
       "zone": "hard"
     },
     "hard-road-2": {
+      "color": "#9855F2",
       "anchors": [
         {
           "pos": [-37, 100, -98]
@@ -3274,6 +3345,7 @@
       "zone": "hard"
     },
     "hard-road-3": {
+      "color": "#F2C655",
       "anchors": [
         {
           "pos": [-52, 100, -116]
@@ -3299,6 +3371,7 @@
       "zone": "hard"
     },
     "hard-road-4": {
+      "color": "#55F1F2",
       "anchors": [
         {
           "pos": [-67, 100, -116]
@@ -3324,6 +3397,7 @@
       "zone": "hard"
     },
     "light-road-0": {
+      "color": "#F255C3",
       "anchors": [
         {
           "pos": [-287, 100, -98]
@@ -3357,6 +3431,7 @@
       "zone": "light"
     },
     "light-road-1": {
+      "color": "#95F255",
       "anchors": [
         {
           "pos": [-302, 100, -116]
@@ -3390,6 +3465,7 @@
       "zone": "light"
     },
     "light-road-2": {
+      "color": "#5567F2",
       "anchors": [
         {
           "pos": [-317, 100, -98]
@@ -3423,6 +3499,7 @@
       "zone": "light"
     },
     "light-road-3": {
+      "color": "#F27155",
       "anchors": [
         {
           "pos": [-332, 100, -116]
@@ -3456,6 +3533,7 @@
       "zone": "light"
     },
     "light-road-4": {
+      "color": "#55F29F",
       "anchors": [
         {
           "pos": [-347, 100, -116]
@@ -3489,6 +3567,7 @@
       "zone": "light"
     },
     "office-road-0": {
+      "color": "#CD55F2",
       "anchors": [
         {
           "pos": [-147, 100, -98]
@@ -3522,6 +3601,7 @@
       "zone": "office"
     },
     "office-road-1": {
+      "color": "#EAF255",
       "anchors": [
         {
           "pos": [-162, 100, -116]
@@ -3555,6 +3635,7 @@
       "zone": "office"
     },
     "office-road-2": {
+      "color": "#55BCF2",
       "anchors": [
         {
           "pos": [-177, 100, -98]
@@ -3588,6 +3669,7 @@
       "zone": "office"
     },
     "office-road-3": {
+      "color": "#F2558E",
       "anchors": [
         {
           "pos": [-192, 100, -116]
@@ -3621,6 +3703,7 @@
       "zone": "office"
     },
     "office-road-4": {
+      "color": "#60F255",
       "anchors": [
         {
           "pos": [-207, 100, -116]
@@ -3654,6 +3737,7 @@
       "zone": "office"
     },
     "street": {
+      "color": "#7755F2",
       "type": "street",
       "anchors": [],
       "pivot": [
@@ -4811,6 +4895,7 @@
       "warheadEscapePos": [260, 90, -173]
     },
     "street-warhead-detonation": {
+      "color": "#F2A555",
       "type": "warhead-detonation",
       "anchors": [],
       "pivot": [

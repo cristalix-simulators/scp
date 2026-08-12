@@ -70,6 +70,7 @@ import dev.matswuuu.scp.queue.command.QueueCommand;
 import dev.matswuuu.scp.queue.hud.QueueHudService;
 import dev.matswuuu.scp.queue.hud.QueueHudServiceImpl;
 import dev.matswuuu.scp.reward.WinRewardService;
+import dev.matswuuu.scp.tutorial.PlayerFlexibleNpcInteractTutorialMenuEventListener;
 import dev.matswuuu.scp.wada.top.PlayerFlexibleNpcInteractTopMenuEventListener;
 import dev.matswuuu.scp.wada.top.TopMenuDataProvider;
 import dev.matswuuu.scp.season.PendingStatistics;
@@ -82,6 +83,7 @@ import dev.matswuuu.world.BaseWorld;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.banner.data.Banner;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
@@ -113,6 +115,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 
 public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
@@ -365,6 +368,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         pluginManager.registerEvents(new TargetEventListener(inventoryService, targetEntityService, itemSelectMenu), plugin);
         pluginManager.registerEvents(new PlayerJoinQueueCosmeticsEventListener(), plugin);
         pluginManager.registerEvents(new PlayerJoinLeaderboardEventListener(leaderboardService), plugin);
+        pluginManager.registerEvents(new PlayerFlexibleNpcInteractTutorialMenuEventListener(), plugin);
     }
 
     @Override

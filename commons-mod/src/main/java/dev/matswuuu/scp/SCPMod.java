@@ -23,6 +23,7 @@ import gg.cristalix.enginex.JavaMod;
 import gg.cristalix.enginex.element.model.type.WorldBedrockModel;
 import gg.cristalix.enginex.math.V3;
 import gg.cristalix.enginex.transfer.ModTransfer;
+import gg.cristalix.particle.system.ParticleSystem;
 import lombok.val;
 import org.lwjgl.input.Keyboard;
 
@@ -104,6 +105,7 @@ public class SCPMod extends JavaMod {
 
     @Override
     public void asyncOnLoad() {
+        ParticleSystem.initialize(this);
         registerBeans();
         initBeans();
         init();

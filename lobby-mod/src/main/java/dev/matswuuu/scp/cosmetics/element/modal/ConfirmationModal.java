@@ -29,6 +29,8 @@ import lombok.val;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ConfirmationModal extends GuiModal {
 
+    Button confirmButton;
+    Button cancelButton;
     Text text;
 
     @NonFinal
@@ -40,19 +42,18 @@ public class ConfirmationModal extends GuiModal {
                 .setSize(new V3(350, 94))
                 .setOriginAndAlign(Relative.TOP);
 
-        val confirmButton = new Button("Да")
+        this.confirmButton = new Button("Да")
                 .setButtonColorInstant(ButtonColor.GREEN)
                 .setOriginAndAlign(Relative.BOTTOM_LEFT);
+        this.cancelButton = new Button(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_CANCEL)
+                .setButtonColor(ButtonColor.RED)
+                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
+
         confirmButton.registerEvent(ButtonActionEvent.class, event -> {
             val payload = new BuyCosmeticsPayload(itemName, "coins");
             MessageService.get().sendJson(SCPChannel.COSMETICS_BUY, payload);
             close();
         });
-
-        val cancelButton = new Button(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_CANCEL)
-                .setButtonColor(ButtonColor.RED)
-                .setSizeX(confirmButton.getSize().getX())
-                .setOriginAndAlign(Relative.BOTTOM_RIGHT);
         cancelButton.registerEvent(ButtonActionEvent.class, event -> close());
 
         HorizontalLayout buttonLayout = new HorizontalLayout()
@@ -60,8 +61,8 @@ public class ConfirmationModal extends GuiModal {
                 .addChild(confirmButton, cancelButton);
 
         val rootElement = new VerticalLayout()
-                .setSpacing(14)
-                .setInset(14)
+                .setInset(10)
+                .setSpacing(10)
                 .setColor(Palette.GREY_DARK_62)
                 .setOriginAndAlign(Relative.CENTER)
                 .addChild(text, buttonLayout);
@@ -79,6 +80,11 @@ public class ConfirmationModal extends GuiModal {
 
         val localizedName = String.format(I18nPattern.COSMETICS_ITEM_NAME, itemName);
         text.setValue(I18n.of(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_TEXT, localizedName));
+
+        V3 textSize = text.getSize();
+        double buttonX = (textSize.getX() - 10) / 2;
+        confirmButton.setSizeX(buttonX);
+        cancelButton.setSizeX(buttonX);
 
         open();
     }

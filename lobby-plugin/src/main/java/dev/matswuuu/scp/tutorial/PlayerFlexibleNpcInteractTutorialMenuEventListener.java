@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-@RequiredArgsConstructor
 public class PlayerFlexibleNpcInteractTutorialMenuEventListener implements Listener {
 
     @EventHandler

@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.SCPPlugin;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.configuration.GameConfig;
 import dev.matswuuu.scp.item.SCPNBT;
@@ -41,6 +42,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import ru.cristalix.core.display.IDisplayService;
 import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.karma.IKarmaService;
 import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
@@ -167,10 +169,14 @@ public class GameService implements PlayerGameLifecycle {
     }
 
     public void endGame(GameSCPArena arena) {
+        var players = arena.getPlayersIds();
+        if (SCPPlugin.PROFILE.equalsIgnoreCase("prod")) {
+            IKarmaService.get().enableGG(players);
+        }
+
         arena.setEnded(true);
         arena.getContext().after(10 * 20, _ -> {
             var lobby = arena.getLobbyRealm();
-            var players = arena.getPlayersIds();
             if (!players.isEmpty()) {
                 ITransferService.get().transferBatch(players, lobby);
             }

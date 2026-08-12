@@ -92,6 +92,8 @@ import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.chat.IChatService;
 import ru.cristalix.core.commander.IBukkitCommanderService;
 import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.karma.IKarmaService;
+import ru.cristalix.core.karma.KarmaService;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.multiarena.ArenaData;
 import ru.cristalix.core.multiarena.IArena;
@@ -165,6 +167,9 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     @Override
     protected void registerBeans() {
         arenaController.setCreateHandler("SCP_NEW", new SCPArenaCreator(plugin, (GameSCPMapService) mapService, configModule.getMapConfig()));
+
+        IKarmaService karmaService = new KarmaService(ISocketClient.get());
+        CoreApi.get().registerService(IKarmaService.class, karmaService);
 
         LocationProvider locationProvider = _ -> Bukkit.getWorld(GameSCPArena.DEFAULT_WORLD).getSpawnLocation();
         configModule.getWadaConfigModule().init(locationProvider, Wada.get());

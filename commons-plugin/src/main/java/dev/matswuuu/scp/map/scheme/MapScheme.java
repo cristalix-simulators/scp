@@ -55,6 +55,7 @@ public class MapScheme {
     @NotEmpty
     @NotNull
     protected Set<Anchor> anchors;
+    protected String color;
 
     @NotEmpty
     protected String zone;

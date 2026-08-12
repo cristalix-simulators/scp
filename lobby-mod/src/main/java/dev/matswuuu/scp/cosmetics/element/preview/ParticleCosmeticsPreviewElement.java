@@ -18,7 +18,6 @@ import gg.cristalix.particle.system.values.RandomDoubleValue;
 import gg.cristalix.particle.system.values.RandomIntValue;
 import gg.cristalix.particle.system.values.StableDoubleValue;
 import gg.cristalix.particle.system.zone.CircleParticleZone;
-import gg.cristalix.particle.system.zone.SphereParticleZone;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
@@ -56,6 +55,7 @@ public class ParticleCosmeticsPreviewElement extends CosmeticsPreviewElement<Par
         val particles = properties.getParticles().stream()
                 .map(ParticleTextures::getByName)
                 .toArray(TextureData[]::new);
+        val textures = particles.length == 0 ? new TextureData[]{ParticleTextures.GLITTER_4} : particles;
         return ParticleData.builder()
                 .size(new StableDoubleValue(30))
                 .sizeCurve(
@@ -67,9 +67,8 @@ public class ParticleCosmeticsPreviewElement extends CosmeticsPreviewElement<Par
                 )
                 .rotationZ(new StableDoubleValue(180))
                 .velocity(new RandomDoubleValue(-3, 3))
-                .lookAtPlayer(true)
                 .lifeTicks(new RandomIntValue(35, 50))
-                .textureStorage(new RandomTexture(particles))
+                .textureStorage(new RandomTexture(textures))
                 .build();
     }
 

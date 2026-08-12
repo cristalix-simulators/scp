@@ -102,7 +102,7 @@ public class DonateService {
 
     public double getDiscount(UUID playerId) {
         double discount = couponsService.getDiscount(playerId) / 100D;
-        return discount + donateConfig.get().getGlobalDiscount();
+        return Math.clamp(discount + donateConfig.get().getGlobalDiscount(), 0, 1);
     }
 
     public int getOriginalPrice(String id, int count) {
@@ -151,18 +151,23 @@ public class DonateService {
 
         Player player = gamePlayer.getPlayer();
         if (player.hasPermission("scp.donate.free-donate")) {
+            log.warn("Free donate grant via 'scp.donate.free-donate'. PlayerId={}, purchaseData={}", playerId, purchaseData);
             processPurchase(gamePlayer, purchaseData);
             return CompletableFuture.completedFuture(BYPASS_RESULT);
         }
 
         return invoiceService.bill(playerId, purchaseData.invoice())
-                .whenComplete((_, error) -> {
-                    if (error != null) {
-                        log.error("Failed to proceed donate purchase. PlayerId={}, purchaseData={}", playerId, purchaseData, error);
+                .whenComplete((result, e) -> {
+                    if (e != null) {
+                        log.error("Failed to proceed donate purchase. PlayerId={}, purchaseData={}", playerId, purchaseData, e);
                         return;
                     }
 
-                    processPurchase(gamePlayer, purchaseData);
+                    if (result.isSuccess()) {
+                        processPurchase(gamePlayer, purchaseData);
+                    } else {
+                        log.warn("Donate purchase declined. playerId={}, purchaseData={}, result={}", playerId, purchaseData, result);
+                    }
                 });
     }
 
