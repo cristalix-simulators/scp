@@ -72,6 +72,25 @@ public class SCP106Manager implements GameLifecycle {
         context.subscribe(PlayerUseHealingItemEvent.class, this::onPlayerUseHealingItem);
     }
 
+    @Override
+    public void initialize(GameSCPArena arena) {
+        arena.getSCPPlayers().stream()
+                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_106))
+                .forEach(scpPlayer -> {
+                    var player = scpPlayer.getPlayer();
+                    player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(1);
+                    PlayerUtil.getEntity(player).checkMove = false;
+                });
+        arena.getContext().every(scp106Config.get().getUpdateIntervalTicks(), _ -> damage());
+    }
+
+    @Override
+    public void stop(GameSCPArena arena) {
+        for (var scpPlayer : arena.getSCPPlayers()) {
+            playersInDimension.removeAll(scpPlayer);
+        }
+    }
+
     public void damage() {
         var config = scp106Config.get();
         playersInDimension.entries().removeIf(e -> {
@@ -116,25 +135,6 @@ public class SCP106Manager implements GameLifecycle {
 
             return true;
         });
-    }
-
-    @Override
-    public void initialize(GameSCPArena arena) {
-        arena.getSCPPlayers().stream()
-                .filter(scpPlayer -> scpPlayer.getRole().getName().equals(SCP_106))
-                .forEach(scpPlayer -> {
-                    var player = scpPlayer.getPlayer();
-                    player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(1);
-                    PlayerUtil.getEntity(player).checkMove = false;
-                });
-        arena.getContext().every(scp106Config.get().getUpdateIntervalTicks(), _ -> damage());
-    }
-
-    @Override
-    public void stop(GameSCPArena arena) {
-        for (var scpPlayer : arena.getSCPPlayers()) {
-            playersInDimension.removeAll(scpPlayer);
-        }
     }
 
     private void moveToDimension(SCPSessionPlayer scp106, SCPSessionPlayer scpPlayer) {
@@ -278,20 +278,18 @@ public class SCP106Manager implements GameLifecycle {
 
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
-
-        var entry = List.copyOf(playersInDimension.entries()).stream()
+        List.copyOf(playersInDimension.entries()).stream()
                 .filter(e -> e.getValue().equals(scpPlayer))
                 .findFirst()
-                .orElse(null);
-        if (entry == null) return;
+                .ifPresent(entry -> {
+                    var arena = entry.getKey().getArena();
+                    var structure = getDimensionStructure(arena);
+                    if (structure == null) return;
 
-        var arena = entry.getKey().getArena();
-        var structure = getDimensionStructure(arena);
-        if (structure == null) return;
-
-        if (structure.contains(event.getFrom())) {
-            removePlayer(scpPlayer);
-        }
+                    if (structure.contains(event.getFrom())) {
+                        removePlayer(scpPlayer);
+                    }
+                });
     }
 
     public void onPlayerAttemptTeleport(PlayerAttemptTeleportEvent event) {

@@ -22,6 +22,7 @@ public class SetMapCommand extends BukkitCommand {
     public SetMapCommand() {
         super("set");
         target.setRequired(false);
+        setPermission("scp.map.set");
         setArguments(target, mapPath);
     }
 

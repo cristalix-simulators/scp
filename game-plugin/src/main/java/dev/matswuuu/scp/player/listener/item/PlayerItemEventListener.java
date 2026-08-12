@@ -11,6 +11,7 @@ import dev.matswuuu.scp.util.NBTUtils;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
 
 public class PlayerItemEventListener implements GameLifecycle {
 
@@ -23,27 +24,30 @@ public class PlayerItemEventListener implements GameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         var context = arena.getContext();
-        context.subscribe(PlayerAttemptPickupItemEvent.class, this::on);
+        context.subscribe(PlayerPickupItemEvent.class, this::on);
         context.subscribe(PlayerDeathEvent.class, this::on);
         context.subscribe(PlayerDropItemEvent.class, this::on);
     }
 
-    public void on(PlayerAttemptPickupItemEvent event) {
-        var scpPlayer = event.getPlayer().<SCPSessionPlayer>getBungeePlayer();
+    public void on(PlayerPickupItemEvent event) {
+        var player = event.getPlayer();
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         if (!scpPlayer.getRole().isCanPickupItems()) {
             event.setCancelled(true);
+            return;
         }
         if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) {
             event.setCancelled(true);
+            return;
         }
 
         var item = event.getItem();
         var itemStack = item.getItemStack();
-        var maxAddable = itemLimitService.getMaxAddable(event.getPlayer(), itemStack);
+        var maxAddable = itemLimitService.getMaxAddable(player, itemStack);
         if (maxAddable >= itemStack.getAmount()) return;
 
         event.setCancelled(true);
-        var leftover = itemLimitService.addItem(event.getPlayer(), itemStack, true);
+        var leftover = itemLimitService.addItem(player, itemStack, true);
         if (leftover.getAmount() <= 0) {
             item.remove();
         } else {

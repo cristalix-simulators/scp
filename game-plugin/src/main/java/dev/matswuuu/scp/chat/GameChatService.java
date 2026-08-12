@@ -39,6 +39,20 @@ public class GameChatService implements GameLifecycle {
 
     @Override
     public void preinitialize(GameSCPArena arena) {
+        var multiChatManager = Wada.get().getMultiChatManager();
+        var chatMap = arena.getChats();
+
+        for (var chatType : ChatType.values()) {
+            var chatData = ChatData.builder()
+                    .chatId(UUID.randomUUID())
+                    .tag(chatType.name())
+                    .displayName(chatType.getDisplayName())
+                    .shortName(chatType.getDisplayName())
+                    .build();
+            chatMap.put(chatType, chatData);
+            multiChatManager.createChats(chatData);
+        }
+
         EventContext context = arena.getContext();
         context.subscribe(PlayerMultiChatEvent.class, EventPriority.MONITOR, event -> {
             if (event.isCancelled()) return;
@@ -62,20 +76,6 @@ public class GameChatService implements GameLifecycle {
 
             verifyDistance(player, recipients, chatType);
         });
-
-        var multiChatManager = Wada.get().getMultiChatManager();
-        var chatMap = arena.getChats();
-
-        for (var chatType : ChatType.values()) {
-            var chatData = ChatData.builder()
-                    .chatId(UUID.randomUUID())
-                    .tag(chatType.name())
-                    .displayName(chatType.getDisplayName())
-                    .shortName(chatType.getDisplayName())
-                    .build();
-            chatMap.put(chatType, chatData);
-            multiChatManager.createChats(chatData);
-        }
     }
 
     @Override

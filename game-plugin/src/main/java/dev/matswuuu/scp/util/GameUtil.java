@@ -156,7 +156,7 @@ public class GameUtil {
     }
 
     public Collection<SCPSessionPlayer> getAllPlayers(GameSCPArena arena) {
-        var players = new HashSet<SCPSessionPlayer>(arena.getSCPPlayers());
+        var players = new HashSet<>(arena.getSCPPlayers());
         players.addAll(arena.getNpcPlayers());
         return players;
     }

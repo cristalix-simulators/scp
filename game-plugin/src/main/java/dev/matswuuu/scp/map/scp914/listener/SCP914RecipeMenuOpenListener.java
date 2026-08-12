@@ -36,6 +36,8 @@ public class SCP914RecipeMenuOpenListener implements PayloadListener<SCP914Recip
 
     @Override
     public void onMessage(Player player, SCP914RecipeMenuOpenPayload message) {
+        if (scp914Manager.getInteractableStructure(player, message.getStructureId()) == null) return;
+
         var recipes = scp914Manager.getRecipes();
         if (recipes.isEmpty()) return;
 

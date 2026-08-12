@@ -28,8 +28,8 @@ import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.ItemMergeEvent;
-import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.event.EventContext;
@@ -292,7 +292,7 @@ public class SCP914Manager implements GameLifecycle {
         }
     }
 
-    private void onPlayerAttemptPickupItem(PlayerAttemptPickupItemEvent event) {
+    private void onPlayerPickupItem(PlayerPickupItemEvent event) {
         var item = event.getItem();
         var ownerId = NBTUtils.getUUID(item, SCPNBT.SCP_914_PLAYER);
         if (ownerId == null) return;
@@ -349,7 +349,7 @@ public class SCP914Manager implements GameLifecycle {
         EventContext context = arena.getContext();
         context.every(10, _ -> update());
         context.subscribe(ItemMergeEvent.class, this::onItemMerge);
-        context.subscribe(PlayerAttemptPickupItemEvent.class, this::onPlayerAttemptPickupItem);
+        context.subscribe(PlayerPickupItemEvent.class, this::onPlayerPickupItem);
         context.subscribe(PlayerDropItemEvent.class, this::onPlayerDropItem);
     }
 

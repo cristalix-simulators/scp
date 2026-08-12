@@ -15,6 +15,5 @@ public class MapConfig {
     private SCP914Properties scp914;
     private TunnelProperties tunnel;
     private WarheadProperties warhead;
-    private SCP035Properties scp035;
 
 }

@@ -21,7 +21,7 @@ public class LootBoxProperties {
 
     @NotBlank
     String location;
-    @NotBlank
+    @NotNull
     ItemStackProperties model;
     @NotBlank
     String title;

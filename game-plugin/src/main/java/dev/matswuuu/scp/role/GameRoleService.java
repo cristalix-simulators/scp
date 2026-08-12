@@ -208,6 +208,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
         var location = CollectionRandomUtils.getRandomElement(locations);
         scpPlayer.getPlayer().teleport(location);
+        scpPlayer.getPlayer().teleport(location);
         log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
                 scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
     }

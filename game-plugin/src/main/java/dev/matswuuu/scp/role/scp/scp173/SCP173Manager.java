@@ -138,11 +138,6 @@ public class SCP173Manager implements PlayerGameLifecycle {
         var to = event.getTo();
         if (to == null) return;
 
-        if (from.getYaw() != to.getYaw() || from.getPitch() != to.getPitch()) {
-            event.setTo(new Location(from.getWorld(), from.getX(), from.getY(), from.getZ(), to.getYaw(), to.getPitch()));
-        } else {
-            event.setTo(from);
-        }
         scpPlayer.setWalkSpeed(0);
     }
 

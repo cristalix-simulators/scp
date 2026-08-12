@@ -10,7 +10,6 @@ import dev.matswuuu.multiarena.event.queue.QueuesUpdateEvent;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
-import ru.cristalix.core.multiarena.ArenaInfo;
 import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.multiarena.IMultiArenaService;
 import ru.cristalix.core.network.Capability;
@@ -60,7 +59,6 @@ public class QueueServiceImpl implements QueueService {
                         .build()
         );
         socketClient.addListener(PlayersJoinQueueEvent.class, (_, packet) -> {
-            System.out.println(packet);
             var updatedQueues = addPlayers(packet.getQueueId(), packet.getQueueProperties(), packet.getPlayers());
             socketClient.write(App.NAMESPACE,
                     new QueuesUpdateEvent(updatedQueues, QueuesUpdateEvent.Action.JOIN));
@@ -72,7 +70,7 @@ public class QueueServiceImpl implements QueueService {
         });
     }
 
-    private Map<String, String> getTransferMetadata(UUID id, ArenaInfo arenaInfo) {
+    private Map<String, String> getTransferMetadata(UUID id) {
         var metadata = new HashMap<String, String>();
         metadata.put("arenaId", id.toString());
         return metadata;
@@ -104,7 +102,7 @@ public class QueueServiceImpl implements QueueService {
                             transferService.transferBatch(
                                     ids,
                                     realmId,
-                                    getTransferMetadata(arena.getId(), arena.getInfo()),
+                                    getTransferMetadata(arena.getId()),
                                     players
                             );
                         },
@@ -122,7 +120,7 @@ public class QueueServiceImpl implements QueueService {
 
                             var queue = queueMap.computeIfAbsent(queueId, k -> new QueueData(queueId, queueProperties));
                             var waitingPlayers = queue.getPlayers();
-                            var playersCount = Math.min(queueProperties.maxPlayers() - waitingPlayers.size(), players.size());
+                            var playersCount = Math.min(Math.max(0, queueProperties.maxPlayers() - waitingPlayers.size()), players.size());
                             var joiningPlayers = new ArrayList<>(ids).subList(0, playersCount);
                             waitingPlayers.addAll(joiningPlayers);
                             for (var id : joiningPlayers) {
@@ -138,6 +136,8 @@ public class QueueServiceImpl implements QueueService {
                                 creatingArenas.put(arenaKey, System.currentTimeMillis());
                                 socketClient.write(App.NAMESPACE, new ArenaCreatePacket(arenaName, arenaType, waitingPlayers, queue.getPlayerMetadata()));
                                 queueMap.remove(queueId);
+                                socketClient.write(App.NAMESPACE,
+                                        new QueuesUpdateEvent(List.of(new QueueData(queueId, queueProperties)), QueuesUpdateEvent.Action.LEAVE));
                             } else {
                                 log.info("Players {} joined queue name: {}, type: {}", waitingPlayers, arenaName, arenaType);
                                 updatedQueues.add(queue);
