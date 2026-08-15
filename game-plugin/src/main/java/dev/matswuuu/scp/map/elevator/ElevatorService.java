@@ -219,20 +219,28 @@ public class ElevatorService implements GameLifecycle {
 
     public Elevator getElevator(Player player) {
         var playerWorld = player.getWorld();
-        return elevatorMap.values().stream()
-                .filter(elevator -> elevator.getWorld().equals(playerWorld))
-                .filter(elevator -> elevator.getPlayers().contains(player))
-                .findFirst()
-                .orElse(null);
+        for (var elevator : elevatorMap.values()) {
+            if (elevator.getWorld().equals(playerWorld) && elevator.getPlayers().contains(player)) {
+                return elevator;
+            }
+        }
+        for (var elevator : elevatorMap.values()) {
+            if (elevator.getWorld().equals(playerWorld) && elevator.getController() == player) {
+                return elevator;
+            }
+        }
+        return null;
     }
 
     public void moveElevator(Elevator elevator, int targetFloor) {
         if (elevator.getCurrentFloor() == targetFloor) return;
         if (!elevator.isArrived()) return;
-        if (updateElevatorPlayers(elevator)) return;
 
         elevator.setNextUpdate(System.currentTimeMillis() + UPDATE_PERIOD.toMillis());
         elevator.setTargetFloor(targetFloor);
+        elevator.setArrived(false);
+        elevator.setShouldOpen(false);
+        elevator.setWaitUntil(0);
         var currentStructure = elevator.getCurrentStructure();
         doorService.handleDoor(currentStructure, DoorState.CLOSED);
 
@@ -242,7 +250,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     private void openControlMenu(Player player, Elevator elevator) {
-        if (updateElevatorPlayers(elevator)) return;
+        elevator.setController(player);
 
         var maxFloor = elevator.getStructures().size();
         var currentFloor = elevator.getCurrentFloor();
@@ -262,6 +270,9 @@ public class ElevatorService implements GameLifecycle {
         var scheme = elevatorStructure.getScheme();
         if (scheme.getCallButton().getLocation(elevatorStructure).toBlockLocation().toVector().equals(vector)) {
             callElevator(elevator, elevatorStructure);
+        } else if (elevator.getStructures().size() <= 2) {
+            var targetFloor = (elevator.getCurrentFloor() + 1) % elevator.getStructures().size();
+            moveElevator(elevator, targetFloor);
         } else {
             openControlMenu(player, elevator);
         }

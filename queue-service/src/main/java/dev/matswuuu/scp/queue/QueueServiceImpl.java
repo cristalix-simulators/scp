@@ -99,12 +99,11 @@ public class QueueServiceImpl implements QueueService {
                             creatingArenas.remove(arenaKey);
                             var realmId = arena.getRealmId();
                             log.info("Sending players {} to existing not started game with realm {}", players, realmId);
-                            transferService.transferBatch(
-                                    ids,
-                                    realmId,
-                                    getTransferMetadata(arena.getId()),
-                                    players
-                            );
+                            players.forEach((playerId, playerMetadata) -> {
+                                var metadata = new HashMap<>(getTransferMetadata(arena.getId()));
+                                if (playerMetadata != null) metadata.putAll(playerMetadata);
+                                transferService.transfer(playerId, realmId, metadata);
+                            });
                         },
                         () -> {
                             var usable = arenas.stream().anyMatch(arena ->

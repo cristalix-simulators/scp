@@ -79,6 +79,10 @@ public class StatsContainer extends VerticalLayout {
         val nbt = player.getCustomNbt();
         if (!nbt.hasKey(SCPNBT.STAMINA)) return;
 
+        val unlimitedStamina = nbt.getBoolean(SCPNBT.UNLIMITED_STAMINA);
+        staminaBar.setEnabled(!unlimitedStamina);
+        if (unlimitedStamina) return;
+
         val staminaProgress = nbt.getInteger(SCPNBT.STAMINA) / 500D;
         if (staminaProgress == 0) {
             player.setSprinting(false);

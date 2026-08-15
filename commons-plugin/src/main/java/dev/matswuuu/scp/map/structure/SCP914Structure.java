@@ -24,6 +24,7 @@ public class SCP914Structure extends MapStructure<SCP914Scheme> {
 
     private final Map<UUID, SCP914Mode> modeMap = new HashMap<>();
     private final Multimap<UUID, ItemStack> inputItemMap = ArrayListMultimap.create();
+    private final Set<UUID> playersInInput = new HashSet<>();
 
     private List<Location> inputDoor;
     private List<Location> outputDoor;

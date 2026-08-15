@@ -585,13 +585,13 @@
       },
       "controlButton": {
         "face": "SOUTH",
-        "pos": [-9, 102, -42]
+        "pos": [-9, 102, -43]
       },
       "doorPos1": [-8, 101, -39],
-      "doorPos2": [-8, 103, -41],
+      "doorPos2": [-8, 104, -42],
       "pivot": [-8, 100, -41],
       "platformPos1": [-9, 100, -39],
-      "platformPos2": [-11, 100, -41],
+      "platformPos2": [-11, 100, -42],
       "pos1": [-4, 75, -44],
       "pos2": [-12, 125, -37],
       "type": "elevator",
@@ -616,13 +616,13 @@
       },
       "controlButton": {
         "face": "SOUTH",
-        "pos": [-46, 102, -42]
+        "pos": [-46, 102, -43]
       },
       "doorPos1": [-45, 101, -39],
-      "doorPos2": [-45, 103, -41],
+      "doorPos2": [-45, 104, -42],
       "pivot": [-46, 100, -40],
       "platformPos1": [-46, 100, -39],
-      "platformPos2": [-48, 100, -41],
+      "platformPos2": [-48, 100, -42],
       "pos1": [-41, 75, -44],
       "pos2": [-49, 125, -37],
       "type": "elevator",
@@ -851,133 +851,262 @@
       ],
       "escapePoints": {
         "hard-corner-0": [
-          {"pos": [-12, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-12, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "hard-corner-1": [
-          {"pos": [-34, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-34, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "hard-corner-2": [
-          {"pos": [-56, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-56, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "hard-crossroads-0": [
-          {"pos": [-15, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-15, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "hard-crossroads-1": [
-          {"pos": [-45, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-45, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "hard-crossroads-2": [
-          {"pos": [-75, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-75, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "hard-road-0": [
-          {"pos": [-9, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-9, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "hard-road-1": [
-          {"pos": [-24, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-24, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "hard-road-2": [
-          {"pos": [-39, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-39, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "hard-road-3": [
-          {"pos": [-54, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-54, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "hard-road-4": [
-          {"pos": [-69, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-69, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "hard-t-like-0": [
-          {"pos": [-16, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-16, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "hard-t-like-1": [
-          {"pos": [-45, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-45, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "hard-t-like-2": [
-          {"pos": [-74, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-74, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "light-corner-0": [
-          {"pos": [-292, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-292, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "light-corner-1": [
-          {"pos": [-314, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-314, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "light-corner-2": [
-          {"pos": [-336, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-336, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "light-crossroads-0": [
-          {"pos": [-295, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-295, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "light-crossroads-1": [
-          {"pos": [-325, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-325, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "light-crossroads-2": [
-          {"pos": [-355, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-355, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "light-road-0": [
-          {"pos": [-289, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-289, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "light-road-1": [
-          {"pos": [-304, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-304, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "light-road-2": [
-          {"pos": [-319, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-319, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "light-road-3": [
-          {"pos": [-334, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-334, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "light-road-4": [
-          {"pos": [-349, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-349, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "light-t-like-0": [
-          {"pos": [-296, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-296, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "light-t-like-1": [
-          {"pos": [-325, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-325, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "light-t-like-2": [
-          {"pos": [-354, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-354, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "office-corner-0": [
-          {"pos": [-152, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-152, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "office-corner-1": [
-          {"pos": [-174, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-174, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "office-corner-2": [
-          {"pos": [-196, 101, -154], "face": "NORTH"}
+          {
+            "pos": [-196, 101, -154],
+            "face": "NORTH"
+          }
         ],
         "office-crossroads-0": [
-          {"pos": [-155, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-155, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "office-crossroads-1": [
-          {"pos": [-185, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-185, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "office-crossroads-2": [
-          {"pos": [-215, 101, -217], "face": "NORTH"}
+          {
+            "pos": [-215, 101, -217],
+            "face": "NORTH"
+          }
         ],
         "office-road-0": [
-          {"pos": [-149, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-149, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "office-road-1": [
-          {"pos": [-164, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-164, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "office-road-2": [
-          {"pos": [-179, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-179, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "office-road-3": [
-          {"pos": [-194, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-194, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "office-road-4": [
-          {"pos": [-209, 101, -107], "face": "NORTH"}
+          {
+            "pos": [-209, 101, -107],
+            "face": "NORTH"
+          }
         ],
         "office-t-like-0": [
-          {"pos": [-156, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-156, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "office-t-like-1": [
-          {"pos": [-185, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-185, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "office-t-like-2": [
-          {"pos": [-214, 101, -184], "face": "NORTH"}
+          {
+            "pos": [-214, 101, -184],
+            "face": "NORTH"
+          }
         ],
         "street": [
-          {"pos": [259, 93, -112], "face": "NORTH"}
+          {
+            "pos": [259, 93, -112],
+            "face": "NORTH"
+          }
         ]
       }
     },
@@ -1974,17 +2103,18 @@
       "pos2": [-292, 125, -37],
       "zone": "light",
       "doorPos1": [-288, 101, -39],
-      "doorPos2": [-288, 103, -41],
+      "doorPos2": [-288, 104, -42],
       "platformPos1": [-291, 100, -39],
-      "platformPos2": [-289, 100, -41],
+      "platformPos2": [-289, 100, -42],
       "callButton": {
         "pos": [-288, 102, -38],
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-289, 102, -42],
+        "pos": [-289, 102, -43],
         "face": "SOUTH"
-      }
+      },
+      "type": "elevator"
     },
     "light-elevator-1": {
       "color": "#F255B6",
@@ -2004,17 +2134,18 @@
       "pos2": [-329, 125, -37],
       "zone": "light",
       "doorPos1": [-325, 101, -39],
-      "doorPos2": [325, 103, -41],
-      "platformPos1": [-291, 100, -39],
-      "platformPos2": [-289, 100, -41],
+      "doorPos2": [-325, 104, -42],
+      "platformPos1": [-328, 100, -39],
+      "platformPos2": [-326, 100, -42],
       "callButton": {
         "pos": [-325, 102, -38],
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-326, 102, -42],
+        "pos": [-326, 102, -43],
         "face": "SOUTH"
-      }
+      },
+      "type": "elevator"
     },
     "light-elevator-zone-0": {
       "color": "#88F255",
@@ -2988,6 +3119,7 @@
       "zone": "office"
     },
     "office-gate-elevator": {
+      "type": "elevator",
       "color": "#74F255",
       "anchors": [
         {
@@ -3006,15 +3138,15 @@
       "type": "elevator",
       "zone": "office",
       "doorPos1": [-210, 101, -275],
-      "doorPos2": [-210, 103, -277],
+      "doorPos2": [-210, 104, -278],
       "platformPos1": [-213, 100, -275],
-      "platformPos2": [-211, 100, -277],
+      "platformPos2": [-211, 100, -278],
       "callButton": {
         "pos": [-209, 102, -274],
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-211, 102, -277],
+        "pos": [-211, 102, -278],
         "face": "SOUTH"
       }
     },

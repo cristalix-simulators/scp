@@ -13,5 +13,7 @@ public class ChatConfig {
 
     @NotEmpty
     private Map<@NotNull ChatType, Integer> maxDistance;
+    @Positive
+    private int maxVoiceDistance;
 
 }

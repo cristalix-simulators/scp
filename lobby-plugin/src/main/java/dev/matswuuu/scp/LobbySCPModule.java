@@ -24,6 +24,7 @@ import dev.matswuuu.scp.leaderboard.listener.PlayerJoinLeaderboardEventListener;
 import dev.matswuuu.scp.map.command.MapCommand;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.player.rejoin.PlayerCanRejoinEventListener;
+import dev.matswuuu.scp.player.rejoin.command.ReconnectCommand;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
 import dev.matswuuu.scp.cosmetics.handler.AuraCosmeticsHandler;
 import dev.matswuuu.scp.cosmetics.listener.BuyCosmeticsPayloadListener;
@@ -42,6 +43,7 @@ import dev.matswuuu.scp.cosmetics.particle.CosmeticsParticleService;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.item.service.scp.SCP268Manager;
 import dev.matswuuu.scp.item.service.scp.SCP428VManager;
+import dev.matswuuu.scp.listener.LobbyItemEventListener;
 import dev.matswuuu.scp.player.SCPPlayerFactory;
 import dev.matswuuu.scp.player.SCPPlayerInitializer;
 import dev.matswuuu.scp.player.command.coins.CoinsCommand;
@@ -144,6 +146,10 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     private PendingStatistics pendingStatistics;
 
     private CosmeticsMenu cosmeticsMenu;
+
+    private LobbyItemEventListener lobbyItemEventListener;
+
+    private PlayerCanRejoinEventListener playerCanRejoinEventListener;
 
     private final MongoModule mongoModule;
 
@@ -278,26 +284,28 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         Map<Integer, ItemStackProperties> items = lobbyConfig.getItems();
 
         lobbyService.setAutoFlyCondition(player -> player.hasPermission("lobby.fly"));
-        lobbyService.setItem(0, items.get(0).getItemStack(), _-> true, _ -> {});
-        lobbyService.setItem(
+
+        this.lobbyItemEventListener = new LobbyItemEventListener();
+        lobbyItemEventListener.registerItem(0, items.get(0).getItemStack(), _ -> true, _ -> {});
+        lobbyItemEventListener.registerItem(
                 3,
                 items.get(3).getItemStack(),
                 player -> player.hasPermission("scp.test-panel"),
                 player -> adminService.openPanel(player)
         );
-        lobbyService.setItem(
+        lobbyItemEventListener.registerItem(
                 6,
                 items.get(6).getItemStack(),
                 _ -> true,
                 player -> cosmeticsMenu.open(player.getBungeePlayer())
         );
-        lobbyService.setItem(
+        lobbyItemEventListener.registerItem(
                 7,
                 items.get(7).getItemStack(),
                 _ -> true,
                 donateMenu::open
         );
-        lobbyService.setItem(
+        lobbyItemEventListener.registerItem(
                 8,
                 items.get(8).getItemStack(),
                 _ -> true,
@@ -355,13 +363,14 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
     protected void registerEventListeners(PluginManager pluginManager) {
         super.registerEventListeners(pluginManager);
         var coreApi = CoreApi.get();
-        new PlayerCanRejoinEventListener(coreApi.getSocketClient(), coreApi.getService(ITransferService.class));
+        playerCanRejoinEventListener = new PlayerCanRejoinEventListener(coreApi.getSocketClient(), coreApi.getService(ITransferService.class));
         pluginManager.registerEvents(new ModLoadedEventListener(playerInitializer), plugin);
         pluginManager.registerEvents(new PlayerDataLoadEventListener(playerFactory, playerInitializer, objectMapper), plugin);
         pluginManager.registerEvents(new PlayerJoinEventListener(playerInitializer), plugin);
         pluginManager.registerEvents(new PlayerQuitCosmeticsEventListener(cosmeticsService), plugin);
         pluginManager.registerEvents(new QueueEventListener(queueService, (LobbyRoleService) roleService), plugin);
         pluginManager.registerEvents(new CancellableEventListener(), plugin);
+        pluginManager.registerEvents(lobbyItemEventListener, plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractRoleInventoryEventListener(roleService, itemService, messageService), plugin);
         pluginManager.registerEvents(new PlayerFlexibleNpcInteractTopMenuEventListener(topMenuCustomizer), plugin);
         pluginManager.registerEvents(new PlayerDonateEventListener(donateService), plugin);
@@ -396,6 +405,7 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         commanderService.registerCommand(new OpenDonateMenuCommand());
         commanderService.registerCommand(new MapCommand());
         commanderService.registerCommand(new LeaderboardCommand(leaderboardService));
+        commanderService.registerCommand(new ReconnectCommand(playerCanRejoinEventListener));
     }
 
 }

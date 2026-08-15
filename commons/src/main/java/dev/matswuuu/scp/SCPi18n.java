@@ -123,6 +123,10 @@ public final class SCPi18n {
 
     public static final String SCP_GAME_BIND_ITEM_MENU = "scp.game.bind.item-menu";
 
+    public static final String SCP_GAME_BIND_VOICE_CHAT = "scp.game.bind.voice-chat";
+
+    public static final String SCP_GAME_VOICE_SWITCHED = "scp.game.voice.switched";
+
     public static final String SCP_GAME_TIMER_PLAYERS_COUNT = "scp.game.timer.players-count";
 
     public static final String SCP_GAME_TIMER_PLAYER_JOIN = "scp.game.timer.player-join";

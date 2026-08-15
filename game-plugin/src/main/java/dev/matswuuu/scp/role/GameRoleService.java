@@ -8,6 +8,7 @@ import dev.matswuuu.scp.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.role.configuration.Model;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
+import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.config.GameItem;
@@ -118,6 +119,9 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
             stateMap.put(state, Long.MAX_VALUE);
         }
 
+        NBTUtils.setBoolean(player, SCPNBT.UNLIMITED_STAMINA,
+                role.getStates().contains(PlayerState.UNLIMITED_STAMINA));
+
         player.setNoDamageTicks(0);
         player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
         player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
@@ -207,8 +211,12 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         }
 
         var location = CollectionRandomUtils.getRandomElement(locations);
-        scpPlayer.getPlayer().teleport(location);
-        scpPlayer.getPlayer().teleport(location);
+        // Fix spawning on roof
+        Player player = scpPlayer.getPlayer();
+        player.setInvulnerableTicks(10);
+        for (int i = 0; i < 3; i++) {
+            player.teleport(location);
+        }
         log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
                 scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
     }

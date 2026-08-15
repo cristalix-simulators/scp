@@ -8,6 +8,7 @@ import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.util.NBTUtils;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerAttemptPickupItemEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -24,12 +25,14 @@ public class PlayerItemEventListener implements GameLifecycle {
     @Override
     public void preinitialize(GameSCPArena arena) {
         var context = arena.getContext();
-        context.subscribe(PlayerPickupItemEvent.class, this::on);
+        context.subscribe(PlayerPickupItemEvent.class, EventPriority.HIGHEST, this::on);
         context.subscribe(PlayerDeathEvent.class, this::on);
         context.subscribe(PlayerDropItemEvent.class, this::on);
     }
 
     public void on(PlayerPickupItemEvent event) {
+        if (event.isCancelled()) return;
+
         var player = event.getPlayer();
         var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         if (!scpPlayer.getRole().isCanPickupItems()) {

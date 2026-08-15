@@ -66,8 +66,7 @@ public class PlayerCanRejoinEventListener implements Listener {
                 .onPlayerChoice(confirmed -> {
                     pendingRejoins.invalidate(player.getUniqueId());
                     if (confirmed) {
-                        var metadata = Map.of("arenaId", packet.getArenaId().toString());
-                        transferService.transfer(player.getUniqueId(), RealmId.of(packet.getRealmId()), metadata);
+                        reconnect(player, packet, transferService);
                     }
                 })
                 .focused(false)
@@ -76,6 +75,29 @@ public class PlayerCanRejoinEventListener implements Listener {
                 .enableConfirmButton(true)
                 .build();
         Wada.get().getReconnectManager().show(reconnect, player);
+    }
+
+    public PlayerCanRejoinPackage getPendingRejoin(UUID playerId) {
+        PlayerCanRejoinPackage packet = pendingRejoins.getIfPresent(playerId);
+        if (packet == null) return null;
+        if (packet.getUntilTime() - System.currentTimeMillis() <= 0) {
+            pendingRejoins.invalidate(playerId);
+            return null;
+        }
+        return packet;
+    }
+
+    public void reconnect(Player player) {
+        PlayerCanRejoinPackage packet = getPendingRejoin(player.getUniqueId());
+        if (packet == null) return;
+        reconnect(player, packet, ITransferService.get());
+    }
+
+    private void reconnect(Player player, PlayerCanRejoinPackage packet, ITransferService transferService) {
+        pendingRejoins.invalidate(player.getUniqueId());
+        Wada.get().getReconnectManager().remove(player);
+        var metadata = Map.of("arenaId", packet.getArenaId().toString());
+        transferService.transfer(player.getUniqueId(), RealmId.of(packet.getRealmId()), metadata);
     }
 
 }

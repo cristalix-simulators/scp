@@ -19,6 +19,7 @@ public class Elevator {
     final World world;
 
     Set<Player> players = Set.of();
+    Player controller;
 
     int currentFloor;
     int targetFloor;

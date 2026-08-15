@@ -10,6 +10,7 @@ import dev.matswuuu.scp.item.camouflage.payload.CamouflageSelectionMenuPayload;
 import dev.matswuuu.scp.item.menu.ItemSelectMenu;
 import dev.matswuuu.scp.item.weapon.gun.GunService;
 import dev.matswuuu.scp.map.door.DoorService;
+import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.player.PlayerManager;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -73,6 +74,7 @@ public class SCPMod extends JavaMod {
         registerBean(new GunService());
         registerBean(new GunHudService());
         registerBean(new DoorService());
+        registerBean(new ElevatorService());
         registerBean(new HideService());
         registerBean(new CosmeticsParticleService());
     }

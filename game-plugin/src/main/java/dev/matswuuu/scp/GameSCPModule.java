@@ -79,6 +79,7 @@ import dev.matswuuu.scp.role.scp.scp939.SCP939Manager;
 import dev.matswuuu.scp.role.scp.scp035.SCP035Manager;
 import dev.matswuuu.scp.util.MetadataKey;
 import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.scp.voice.VoiceChatService;
 import dev.matswuuu.scp.wada.EndScreenCustomizer;
 import dev.matswuuu.wada.WadaAddons;
 import gg.cristalix.wada.Wada;
@@ -150,6 +151,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     private WarheadService warheadService;
     private SterilizationService sterilizationService;
     private ItemLimitService itemLimitService;
+    private VoiceChatService voiceChatService;
 
     public GameSCPModule(Plugin plugin,
                          ObjectMapper objectMapper,
@@ -260,6 +262,9 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.sterilizationService = new SterilizationService(configModule.getGameConfig(), doorService, damageService);
         this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService);
 
+        this.voiceChatService = new VoiceChatService(plugin, configModule.getChatConfig(), arenaController);
+        voiceChatService.init();
+
         new EndScreenCustomizer(arenaController, ITransferService.get()).init(Wada.get());
 
         ((GameRoleService) roleService).registerLocationProvider(scp035Manager);
@@ -325,6 +330,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         lifecycleManager.registerLifecycle(warheadService);
         lifecycleManager.registerLifecycle(sterilizationService);
         lifecycleManager.registerLifecycle(camouflageManager);
+        lifecycleManager.registerLifecycle(voiceChatService);
 
         var joinDataEventListener = new PlayerJoinArenaDataEventListener(
                 gameService,

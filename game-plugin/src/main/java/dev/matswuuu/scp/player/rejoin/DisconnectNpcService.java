@@ -148,7 +148,8 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
         if (state.offhand != null && state.offhand.getType() != Material.AIR) {
             inventory.setItemInOffHand(state.offhand);
         }
-        player.teleport(state.location);
+        var location = state.location.clone();
+        Bukkit.getScheduler().runTask(plugin, () -> player.teleport(location));
     }
 
     @Override

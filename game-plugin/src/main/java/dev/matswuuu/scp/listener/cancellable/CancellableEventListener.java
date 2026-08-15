@@ -12,6 +12,7 @@ import net.diamondden.api.event.PlayerFertilizePlantEvent;
 import net.diamondden.api.event.PlayerSaveEvent;
 import org.bukkit.GameMode;
 import org.bukkit.craftbukkit.v1_12_R1.block.CraftBlockEntityState;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.*;
@@ -177,10 +178,27 @@ public class CancellableEventListener implements GameLifecycle {
                 e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE);
 
         context.filter(InventoryClickEvent.class,
-                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE || e.getSlot() != 40);
+                e -> e.getView().getPlayer().getGameMode() == GameMode.CREATIVE
+                        || (e.getSlot() != 40 && (e.getSlot() != 39 || !usesPlayerHead(e.getView().getPlayer()))));
 
         context.subscribe(EntityDamageEvent.class, this::on);
         context.subscribe(PlayerInteractEvent.class, this::on);
+        context.subscribe(InventoryDragEvent.class, this::onInventoryDrag);
+    }
+
+    private boolean usesPlayerHead(HumanEntity entity) {
+        if (!(entity instanceof Player player)) return false;
+        var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
+        return scpPlayer != null && scpPlayer.getRole() != null && scpPlayer.getRole().isUsePlayerHead();
+    }
+
+    public void onInventoryDrag(InventoryDragEvent event) {
+        var player = event.getView().getPlayer();
+        if (player.getGameMode() == GameMode.CREATIVE) return;
+        if (!usesPlayerHead(player)) return;
+        if (event.getRawSlots().stream().anyMatch(raw -> event.getView().convertSlot(raw) == 39)) {
+            event.setCancelled(true);
+        }
     }
 
     public void on(EntityDamageEvent event) {

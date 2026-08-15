@@ -89,6 +89,7 @@ public class SCPNBT {
 
     // Player
     public final String STAMINA = registerNbt("stamina");
+    public final String UNLIMITED_STAMINA = registerNbt("unlimited-stamina");
 
     // Metadata
     public final String CAMOUFLAGE_ROLE = registerNbt("camouflage-role");

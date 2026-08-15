@@ -29,6 +29,7 @@ public abstract class AbstractMenu extends GuiScreenResize<VerticalLayout> {
 
     public static final Color BACKGROUND_COLOR = Palette.GRAY_DARK_62;
 
+    protected final ErrorModal errorModal = new ErrorModal();
     protected final Set<KeyBind> keyBinds = new HashSet<>();
     protected Header header;
 //    protected Footer footer;
@@ -39,6 +40,7 @@ public abstract class AbstractMenu extends GuiScreenResize<VerticalLayout> {
 
         getRootElement()
                 .setSpacing(14);
+        addModals(errorModal);
     }
 
     public static AbstractElement<?> getTitleElement(String title, double sizeX) {
@@ -112,6 +114,8 @@ public abstract class AbstractMenu extends GuiScreenResize<VerticalLayout> {
     @Override
     public void open() {
         super.open();
+
+        errorModal.closeInstant();
 
         if (header != null && enableStack) {
             MenuManager menuManager = MenuManager.get();

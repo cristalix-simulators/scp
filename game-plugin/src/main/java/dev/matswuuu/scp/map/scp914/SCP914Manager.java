@@ -27,6 +27,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
@@ -185,6 +186,9 @@ public class SCP914Manager implements GameLifecycle {
         for (var item : inputItems) {
             var itemStack = item.getItemStack();
             var ownerId = NBTUtils.getUUID(itemStack, SCPNBT.DROPPED_OWNER);
+            if (ownerId == null) {
+                ownerId = NBTUtils.getUUID(item, SCPNBT.SCP_914_PLAYER);
+            }
             if (ownerId == null) continue;
             var mode = structure.getMode(ownerId);
             if (!hasRecipe(itemStack, mode)) continue;
@@ -202,7 +206,9 @@ public class SCP914Manager implements GameLifecycle {
         var minInputPos = structure.getMinInputPos();
         var maxInputPos = structure.getMaxInputPos();
         var inputPlayers = WorldUtil.<Player>getEntitiesInArea(world, minInputPos, maxInputPos, e -> e instanceof Player);
+        var playersInInput = structure.getPlayersInInput();
         for (var player : inputPlayers) {
+            playersInInput.add(player.getUniqueId());
             var inventory = player.getInventory();
             var mode = structure.getMode(player.getUniqueId());
             var processingItems = Arrays.stream(inventory.getContents())
@@ -268,7 +274,9 @@ public class SCP914Manager implements GameLifecycle {
             }
 
             var wasDropped = NBTUtils.hasKey(inputItem, SCPNBT.DROPPED_OWNER);
-            player.teleport(outputLocation);
+            if (structure.getPlayersInInput().contains(playerId)) {
+                player.teleport(outputLocation);
+            }
             if (wasDropped || tied) {
                 var droppedItem = world.dropItem(outputLocation, outputItem);
                 droppedItem.setVelocity(new Vector());
@@ -283,6 +291,7 @@ public class SCP914Manager implements GameLifecycle {
             }
         }
         itemMap.clear();
+        structure.getPlayersInInput().clear();
     }
 
     private void onItemMerge(ItemMergeEvent event) {
@@ -293,6 +302,8 @@ public class SCP914Manager implements GameLifecycle {
     }
 
     private void onPlayerPickupItem(PlayerPickupItemEvent event) {
+        if (event.isCancelled()) return;
+
         var item = event.getItem();
         var ownerId = NBTUtils.getUUID(item, SCPNBT.SCP_914_PLAYER);
         if (ownerId == null) return;
@@ -349,7 +360,7 @@ public class SCP914Manager implements GameLifecycle {
         EventContext context = arena.getContext();
         context.every(10, _ -> update());
         context.subscribe(ItemMergeEvent.class, this::onItemMerge);
-        context.subscribe(PlayerPickupItemEvent.class, this::onPlayerPickupItem);
+        context.subscribe(PlayerPickupItemEvent.class, EventPriority.MONITOR, this::onPlayerPickupItem);
         context.subscribe(PlayerDropItemEvent.class, this::onPlayerDropItem);
     }
 

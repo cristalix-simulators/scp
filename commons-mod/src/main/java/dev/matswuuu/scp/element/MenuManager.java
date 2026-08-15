@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.element;
 
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.menu.ShowMenuErrorPayload;
 import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.element.screen.AbstractGuiScreen;
 import lombok.Getter;
@@ -19,6 +20,24 @@ public class MenuManager {
     }
 
     private MenuManager() {
+        MessageService.registerListener(
+                ShowMenuErrorPayload.class, "scp:menu-error",
+                payload -> {
+                    AbstractGuiScreen screen = Enginex.getCurrentScreen();
+                    if (screen == null) return;
+
+                    screen.getModalList().stream()
+                            .filter(modal -> modal instanceof ErrorModal)
+                            .map(ErrorModal.class::cast)
+                            .findFirst()
+                            .ifPresent(modal -> {
+                                String reason = payload.getReason();
+                                String errorMessage = payload.getErrorMessage();
+                                modal.setErrorText(reason, errorMessage);
+                                modal.open();
+                            });
+                }
+        );
     }
 
     public void addMenu(AbstractMenu menu) {
