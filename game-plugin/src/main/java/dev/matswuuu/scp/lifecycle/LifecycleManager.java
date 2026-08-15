@@ -16,12 +16,12 @@ import ru.cristalix.core.multiarena.event.ArenaTerminateEvent;
 import ru.cristalix.core.multiarena.event.PlayerJoinArenaEvent;
 import ru.cristalix.core.multiarena.event.PlayerLeaveArenaEvent;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class LifecycleManager implements Listener {
 
-    private final Set<GameLifecycle> gameLifecycles = new HashSet<>();
+    private final Set<GameLifecycle> gameLifecycles = new LinkedHashSet<>();
     private final GameService gameService;
 
     public LifecycleManager(GameService gameService) {

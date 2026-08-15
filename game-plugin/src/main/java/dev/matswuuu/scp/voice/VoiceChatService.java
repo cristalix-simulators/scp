@@ -11,6 +11,7 @@ import dev.matswuuu.scp.util.CooldownUtils;
 import dev.matswuuu.scp.util.HudUtil;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.keybinding.data.KeyBinding;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import ru.cristalix.core.i18n.I18n;
@@ -83,7 +84,17 @@ public class VoiceChatService implements PlayerGameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        arenaRooms.remove(arena.getId());
+        var rooms = arenaRooms.remove(arena.getId());
+        if (rooms != null) {
+            for (var room : rooms.values()) {
+                for (var playerId : room.getPlayerMap()) {
+                    var player = Bukkit.getPlayer(playerId);
+                    if (player != null) {
+                        room.removePlayer(player);
+                    }
+                }
+            }
+        }
         for (var player : arena.getPlayers()) {
             toggleBindingPlayers.remove(player.getUniqueId());
         }
@@ -93,6 +104,10 @@ public class VoiceChatService implements PlayerGameLifecycle {
     public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
         selectedChats.remove(player.getId());
         toggleBindingPlayers.remove(player.getId());
+        var voicePlayer = VoicePlayer.getOrNull(player.getPlayer());
+        if (voicePlayer != null) {
+            voicePlayer.removeFromAllRooms();
+        }
     }
 
     private void syncBindings(GameSCPArena arena) {
@@ -145,7 +160,7 @@ public class VoiceChatService implements PlayerGameLifecycle {
         for (var player : arena.getPlayers()) {
             var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
             var targetRoom = scpPlayer.isAlive() ? getTargetRoom(scpPlayer, rooms) : null;
-            movePlayer(player, rooms, targetRoom);
+            movePlayer(player, targetRoom);
         }
 
         syncBindings(arena);
@@ -160,28 +175,26 @@ public class VoiceChatService implements PlayerGameLifecycle {
 
         var scpPlayer = player.<SCPSessionPlayer>getBungeePlayer();
         var targetRoom = scpPlayer.isAlive() ? getTargetRoom(scpPlayer, rooms) : null;
-        movePlayer(player, rooms, targetRoom);
+        movePlayer(player, targetRoom);
     }
 
-    private void movePlayer(Player player, Map<ChatType, VoiceRoom> rooms, VoiceRoom targetRoom) {
+    private void movePlayer(Player player, VoiceRoom targetRoom) {
         var voicePlayer = VoicePlayer.getOrNull(player);
         if (voicePlayer == null) return;
 
         var currentRooms = Set.copyOf(voicePlayer.getRooms());
         if (targetRoom != null) {
-            if (!currentRooms.contains(targetRoom)) {
-                targetRoom.addPlayer(player);
-            }
             for (var room : currentRooms) {
-                if (room != targetRoom && rooms.containsValue(room)) {
+                if (room != targetRoom) {
                     room.removePlayer(player);
                 }
+            }
+            if (!voicePlayer.getRooms().contains(targetRoom)) {
+                targetRoom.addPlayer(player);
             }
         } else {
             for (var room : currentRooms) {
-                if (rooms.containsValue(room)) {
-                    room.removePlayer(player);
-                }
+                room.removePlayer(player);
             }
         }
     }
