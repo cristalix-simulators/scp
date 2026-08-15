@@ -1,7 +1,7 @@
 {
   "scp": {
     "rejoin": {
-      "rejoinTime": "pt3m"
+      "rejoinTime": "pt5m"
     }
   }
 }
