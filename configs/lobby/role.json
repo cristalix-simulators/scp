@@ -113,6 +113,17 @@
           }
         },
         {
+          "location": "conscript",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/conscript.png"
+          },
+          "metadata": {
+            "role": "conscript"
+          }
+        },
+        {
           "location": "rifleman",
           "customName": "scp.util.press-rmb",
           "shouldLookAtPlayer": false,
@@ -386,6 +397,19 @@
             "дробовик и граната почти",
             "не оставляют шансов",
             "на выживание"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "conscript-info",
+          "text": [
+            "§2Призывник",
+            "Бывший D-Класс, завербованный",
+            "Повстанцами во время рейдов",
+            "Террористы, привыкшие к насилию"
           ],
           "font": "Minecraft Five",
           "scale": 1.8,
