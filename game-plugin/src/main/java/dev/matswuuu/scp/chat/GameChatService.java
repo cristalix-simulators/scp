@@ -19,9 +19,13 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TranslatableComponent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
+import ru.cristalix.core.chat.IChatService;
+import ru.cristalix.core.chat.IChatView;
+import ru.cristalix.core.event.AsyncPlayerChatEvent;
 import ru.cristalix.core.event.EventContext;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
+import ru.cristalix.core.tab.ITabService;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

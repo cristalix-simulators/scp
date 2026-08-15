@@ -3,6 +3,7 @@ package dev.matswuuu.scp.cosmetics.listener;
 import dev.matswuuu.message.PayloadListener;
 import dev.matswuuu.scp.cosmetics.payload.BuyCosmeticsPayload;
 import dev.matswuuu.scp.cosmetics.CosmeticsMenu;
+import dev.matswuuu.scp.menu.MenuService;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
@@ -21,6 +22,7 @@ public class BuyCosmeticsPayloadListener implements PayloadListener<BuyCosmetics
     CosmeticsService cosmeticsService;
     CosmeticsMenu cosmeticsMenu;
     LobbyPlayerService playerService;
+    MenuService menuService;
 
     @Override
     public String getChannel() {
@@ -36,6 +38,7 @@ public class BuyCosmeticsPayloadListener implements PayloadListener<BuyCosmetics
 
         var price = cosmeticsItem.getPriceMap().get(COINS_KEY);
         if (price == null || gamePlayer.getCoins() < price) {
+            menuService.showError(gamePlayer, "Недостаточно средств");
             cosmeticsMenu.update(gamePlayer);
             return;
         }

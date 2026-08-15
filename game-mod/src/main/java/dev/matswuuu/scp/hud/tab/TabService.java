@@ -36,6 +36,7 @@ import gg.cristalix.enginex.element.player.PlayerHead;
 public class TabService implements Bean {
 
     Text groupsText;
+    Set<UUID> players = Collections.emptySet();
 
     private int getPriority(NetworkPlayerInfo playerInfo) {
         val profile = playerInfo.getGameProfile();
@@ -62,6 +63,7 @@ public class TabService implements Bean {
                 TabUpdatePayload.class, SCPChannel.UPDATE_TAB,
                 payload -> {
                     val groups = payload.getGroups();
+                    this.players = payload.getPlayers();
                     updateGroups(groups);
                 }
         );
@@ -83,6 +85,7 @@ public class TabService implements Bean {
             val canSeeSpectators = canSeeSpectators();
             val playerInfos = Enginex.getClientConnection().getPlayerInfos();
             val sorted = playerInfos.stream()
+                    .filter(playerInfo -> players.contains(playerInfo.getGameProfile().getId()))
                     .filter(playerInfo -> canSeeSpectators || !isSpectator(playerInfo))
                     .sorted(Comparator.comparingInt(this::getPriority).reversed())
                     .collect(Collectors.toList());

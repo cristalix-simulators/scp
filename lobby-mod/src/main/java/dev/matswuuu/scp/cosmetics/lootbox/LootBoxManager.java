@@ -76,6 +76,11 @@ public class LootBoxManager implements Bean {
         lootBoxMenu.getData().setBalance(payload.getBalance());
 
         val errorMessage = payload.getErrorMessage();
+        if (errorMessage == null && payload.getRewards() == null) {
+            lootBoxMenu.stopUnboxing();
+            return;
+        }
+
         if (errorMessage == null) {
             val rewards = payload.getRewards().stream()
                     .map(reward -> (LootBoxReward) new RewardElement(

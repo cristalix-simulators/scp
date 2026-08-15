@@ -22,6 +22,7 @@ import dev.matswuuu.scp.leaderboard.LeaderboardService;
 import dev.matswuuu.scp.leaderboard.command.LeaderboardCommand;
 import dev.matswuuu.scp.leaderboard.listener.PlayerJoinLeaderboardEventListener;
 import dev.matswuuu.scp.map.command.MapCommand;
+import dev.matswuuu.scp.menu.MenuService;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.player.rejoin.PlayerCanRejoinEventListener;
 import dev.matswuuu.scp.player.rejoin.command.ReconnectCommand;
@@ -147,6 +148,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
 
     private CosmeticsMenu cosmeticsMenu;
 
+    private MenuService menuService;
+
     private LobbyItemEventListener lobbyItemEventListener;
 
     private PlayerCanRejoinEventListener playerCanRejoinEventListener;
@@ -260,12 +263,14 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         );
 
         this.cosmeticsMenu = new CosmeticsMenu(cosmeticsService, messageService);
+        this.menuService = new MenuService(messageService);
 
         this.lootBoxMenu = new CosmeticsLootBoxMenu(
                 messageService,
                 cosmeticsService,
                 configModule.getCosmeticsConfig(),
-                (LobbyPlayerService) playerService
+                (LobbyPlayerService) playerService,
+                menuService
         );
         lootBoxMenu.init();
         this.lootBoxService = new LootBoxService(map, lootBoxMenu, configModule.getCosmeticsConfig());
@@ -388,7 +393,8 @@ public class LobbySCPModule extends SCPModule<LobbyConfigModule> {
         messageService.registerListener(new BuyCosmeticsPayloadListener(
                 cosmeticsService,
                 cosmeticsMenu,
-                (LobbyPlayerService) playerService
+                (LobbyPlayerService) playerService,
+                menuService
         ));
         messageService.registerListener(new LoadCosmeticsCategoryRequestPayloadListener(cosmeticsService, messageService));
         messageService.registerListener(new UnboxLootBoxPayloadListener(lootBoxService, lootBoxMenu));

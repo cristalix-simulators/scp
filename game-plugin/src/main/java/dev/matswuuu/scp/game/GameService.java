@@ -193,7 +193,8 @@ public class GameService implements PlayerGameLifecycle {
             var group = scpPlayer.getRole().getGroup();
             groups.merge(group, 1, Integer::sum);
         }
-        var payload = new TabUpdatePayload(groups);
+
+        var payload = new TabUpdatePayload(groups, arena.getPlayersIds());
         messageService.send(players, SCPChannel.UPDATE_TAB, payload);
     }
 

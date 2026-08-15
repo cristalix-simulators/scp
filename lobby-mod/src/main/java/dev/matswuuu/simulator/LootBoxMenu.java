@@ -1,5 +1,6 @@
 package dev.matswuuu.simulator;
 
+import dev.matswuuu.scp.element.ErrorModal;
 import dev.matswuuu.simulator.element.*;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.screen.type.GuiScreenResize;
@@ -45,6 +46,7 @@ public abstract class LootBoxMenu extends GuiScreenResize<VerticalLayout> implem
                 .setColor(settings.getBackgroundColor())
                 .addChild(header, controllerElement, settingsElement, openButton, previewLayout);
         addModal(confirmationModal);
+        addModal(new ErrorModal());
         setOpenAnimation(true);
         setCloseAnimation(true);
     }

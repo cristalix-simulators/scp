@@ -2,11 +2,11 @@ package dev.matswuuu.scp.cosmetics.lootbox;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
-import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.cosmetics.configuration.LootBoxReward;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.LoadRewardsPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.OpenCosmeticsLootBoxMenuPayload;
 import dev.matswuuu.scp.cosmetics.payload.lootbox.UnboxLootBoxResponsePayload;
+import dev.matswuuu.scp.menu.MenuService;
 import dev.matswuuu.scp.player.LobbyPlayerService;
 import dev.matswuuu.scp.player.data.SCPGamePlayer;
 import dev.matswuuu.scp.cosmetics.CosmeticsService;
@@ -26,15 +26,18 @@ public class CosmeticsLootBoxMenu {
     private final CosmeticsService cosmeticsService;
     private final ConfigSupplier<CosmeticsConfig> cosmeticsConfig;
     private final LobbyPlayerService playerService;
+    private final MenuService menuService;
 
     public CosmeticsLootBoxMenu(MessageService messageService,
                                 CosmeticsService cosmeticsService,
                                 ConfigSupplier<CosmeticsConfig> cosmeticsConfig,
-                                LobbyPlayerService playerService) {
+                                LobbyPlayerService playerService,
+                                MenuService menuService) {
         this.messageService = messageService;
         this.cosmeticsService = cosmeticsService;
         this.cosmeticsConfig = cosmeticsConfig;
         this.playerService = playerService;
+        this.menuService = menuService;
     }
 
     public void init() {
@@ -92,8 +95,9 @@ public class CosmeticsLootBoxMenu {
         getBalance(gamePlayer, lootBoxProperties).thenCompose(balance -> {
             var price = lootBoxProperties.getPriceMap().get(amount).intValue();
             if (price > balance) {
+                menuService.showError(gamePlayer, "Недостаточно средств");
                 return CompletableFuture.completedFuture(
-                        new UnboxLootBoxResponsePayload(SCPi18n.SCP_LOBBY_LOOT_CASE_ERROR_BALANCE));
+                        new UnboxLootBoxResponsePayload((List<LootBoxReward>) null));
             }
 
             gamePlayer.setCoins(gamePlayer.getCoins() - price);

@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerPostJoinEvent;
 import ru.cristalix.core.network.Capability;
 import ru.cristalix.core.network.ISocketClient;
 import ru.cristalix.core.realm.RealmId;
@@ -26,8 +27,12 @@ public class PlayerCanRejoinEventListener implements Listener {
     private final Cache<UUID, PlayerCanRejoinPackage> pendingRejoins = CacheBuilder.newBuilder()
             .expireAfterWrite(5, TimeUnit.MINUTES)
             .build();
+    private final ITransferService transferService;
 
-    public PlayerCanRejoinEventListener(ISocketClient socketClient, ITransferService transferService) {
+    public PlayerCanRejoinEventListener(ISocketClient socketClient,
+                                        ITransferService transferService) {
+        this.transferService = transferService;
+
         socketClient.registerCapabilities(
                 Capability.builder()
                         .className(PlayerCanRejoinPackage.class.getName())
@@ -38,20 +43,20 @@ public class PlayerCanRejoinEventListener implements Listener {
             pendingRejoins.put(packet.getPlayerId(), packet);
             Player player = Bukkit.getPlayer(packet.getPlayerId());
             if (player != null && player.isOnline()) {
-                showReconnect(player, packet, transferService);
+                showReconnect(player, packet);
             }
         });
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) {
+    public void onPlayerJoin(PlayerPostJoinEvent event) {
         Player player = event.getPlayer();
-        PlayerCanRejoinPackage packet = pendingRejoins.getIfPresent(player.getUniqueId());
+        PlayerCanRejoinPackage packet = getPendingRejoin(player.getUniqueId());
         if (packet == null) return;
-        showReconnect(player, packet, ITransferService.get());
+        showReconnect(player, packet);
     }
 
-    private void showReconnect(Player player, PlayerCanRejoinPackage packet, ITransferService transferService) {
+    private void showReconnect(Player player, PlayerCanRejoinPackage packet) {
         long remaining = packet.getUntilTime() - System.currentTimeMillis();
         if (remaining <= 0) {
             pendingRejoins.invalidate(player.getUniqueId());
@@ -66,9 +71,10 @@ public class PlayerCanRejoinEventListener implements Listener {
                 .onPlayerChoice(confirmed -> {
                     pendingRejoins.invalidate(player.getUniqueId());
                     if (confirmed) {
-                        reconnect(player, packet, transferService);
+                        reconnect(player, packet);
                     }
                 })
+                .verticalPosition(-96)
                 .focused(false)
                 .animation(true)
                 .closeOnEscape(false)
@@ -90,10 +96,10 @@ public class PlayerCanRejoinEventListener implements Listener {
     public void reconnect(Player player) {
         PlayerCanRejoinPackage packet = getPendingRejoin(player.getUniqueId());
         if (packet == null) return;
-        reconnect(player, packet, ITransferService.get());
+        reconnect(player, packet);
     }
 
-    private void reconnect(Player player, PlayerCanRejoinPackage packet, ITransferService transferService) {
+    private void reconnect(Player player, PlayerCanRejoinPackage packet) {
         pendingRejoins.invalidate(player.getUniqueId());
         Wada.get().getReconnectManager().remove(player);
         var metadata = Map.of("arenaId", packet.getArenaId().toString());

@@ -10,6 +10,7 @@ import dev.matswuuu.scp.cosmetics.element.item.DefaultCosmeticsItemElement;
 import dev.matswuuu.scp.cosmetics.element.modal.ConfirmationModal;
 import dev.matswuuu.scp.cosmetics.element.preview.CosmeticsPreviewElement;
 import dev.matswuuu.scp.cosmetics.payload.LoadCosmeticsCategoryRequestPayload;
+import dev.matswuuu.scp.element.ErrorModal;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.i18n.I18nPattern;
 import gg.cristalix.enginex.color.palette.ButtonColor;
@@ -59,6 +60,7 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
 
     // Elements
     final ConfirmationModal confirmationModal = new ConfirmationModal(this);
+    final ErrorModal errorModal = new ErrorModal();
 
     VerticalScrollView<VerticalLayout> categoryScroll;
 
@@ -89,6 +91,7 @@ public class CosmeticsMenu extends GuiScreenResize<HorizontalLayout> {
                 .addChild(categoryBlock, itemBlock, previewBlock);
         setModalAlpha(0.62);
         addModal(confirmationModal);
+        addModal(errorModal);
         setBlur(4);
     }
 
