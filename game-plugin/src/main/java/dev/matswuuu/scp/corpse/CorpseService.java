@@ -42,6 +42,14 @@ public class CorpseService implements GameLifecycle {
     GameService gameService;
 
     @Override
+    public void stop(GameSCPArena arena) {
+        for (var data : corpseMap.values()) {
+            removeCorpse(data);
+        }
+        corpseMap.clear();
+    }
+
+    @Override
     public void preinitialize(GameSCPArena arena) {
         EventContext context = arena.getContext();
         context.every(20, _ -> clear());
@@ -123,6 +131,9 @@ public class CorpseService implements GameLifecycle {
             var player = scpPlayer.getPlayer();
             player.spigot().respawn();
             player.setGameMode(GameMode.ADVENTURE);
+            player.setAllowFlight(false);
+            player.setFlying(false);
+            player.setFlySpeed(1);
             player.teleport(location.clone().add(0, 1, 0));
 
             var arena = scpPlayer.getArena();

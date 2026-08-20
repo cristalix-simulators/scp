@@ -251,7 +251,7 @@ public class GameService implements PlayerGameLifecycle {
         if (alive.keySet().size() != 1) return;
 
         var winners = alive.values();
-        var losers = arena.getSCPPlayers().stream()
+        var losers = GameUtil.getAllPlayers(arena).stream()
                 .filter(v -> !winners.contains(v))
                 .toList();
         var winnerGroup = winners.iterator().next().getRole().getGroup();

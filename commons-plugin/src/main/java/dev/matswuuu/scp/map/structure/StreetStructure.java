@@ -27,6 +27,6 @@ public class StreetStructure extends MapStructure<StreetScheme> {
         var loc2 = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(tunnelBox.pos2(), pivot, face).add(pos));
         this.tunnelBox = new Cube("tunnel", "", loc1, loc2);
 
-        this.warheadEscapeLoc = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(scheme.getWarheadEscapePos(), pivot, face));
+        this.warheadEscapeLoc = WorldUtil.getLocation(getWorld(), WorldUtil.rotateXZ(scheme.getWarheadEscapePos(), pivot, face).add(pos));
     }
 }

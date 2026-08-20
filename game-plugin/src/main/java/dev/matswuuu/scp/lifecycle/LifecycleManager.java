@@ -51,6 +51,7 @@ public class LifecycleManager implements Listener {
         for (var gameLifecycle : gameLifecycles) {
             gameLifecycle.stop(arena);
         }
+        arena.reset();
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

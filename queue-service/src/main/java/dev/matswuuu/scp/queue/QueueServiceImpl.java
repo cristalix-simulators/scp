@@ -101,7 +101,9 @@ public class QueueServiceImpl implements QueueService {
                             log.info("Sending players {} to existing not started game with realm {}", players, realmId);
                             players.forEach((playerId, playerMetadata) -> {
                                 var metadata = new HashMap<>(getTransferMetadata(arena.getId()));
-                                if (playerMetadata != null) metadata.putAll(playerMetadata);
+                                if (playerMetadata != null) {
+                                    metadata.putAll(playerMetadata);
+                                }
                                 transferService.transfer(playerId, realmId, metadata);
                             });
                         },
@@ -119,7 +121,7 @@ public class QueueServiceImpl implements QueueService {
 
                             var queue = queueMap.computeIfAbsent(queueId, k -> new QueueData(queueId, queueProperties));
                             var waitingPlayers = queue.getPlayers();
-                            var playersCount = Math.min(Math.max(0, queueProperties.maxPlayers() - waitingPlayers.size()), players.size());
+                            var playersCount = Math.clamp(queueProperties.maxPlayers() - waitingPlayers.size(), 0, players.size());
                             var joiningPlayers = new ArrayList<>(ids).subList(0, playersCount);
                             waitingPlayers.addAll(joiningPlayers);
                             for (var id : joiningPlayers) {

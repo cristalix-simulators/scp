@@ -41,6 +41,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.plugin.Plugin;
+import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.display.messages.MovementInput;
 import ru.cristalix.core.multiarena.ArenaStatus;
 
 import java.util.Collection;
@@ -61,17 +63,20 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
     RejoinService rejoinService;
     GameService gameService;
     ConfigSupplier<RejoinConfig> rejoinConfig;
+    IDisplayService displayService;
 
     Map<UUID, NpcState> npcs = new HashMap<>();
 
     public DisconnectNpcService(Plugin plugin,
                                 RejoinService rejoinService,
                                 GameService gameService,
-                                ConfigSupplier<RejoinConfig> rejoinConfig) {
+                                ConfigSupplier<RejoinConfig> rejoinConfig,
+                                IDisplayService displayService) {
         this.plugin = plugin;
         this.rejoinService = rejoinService;
         this.gameService = gameService;
         this.rejoinConfig = rejoinConfig;
+        this.displayService = displayService;
     }
 
     @Override
@@ -150,6 +155,23 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
         }
         var location = state.location.clone();
         Bukkit.getScheduler().runTask(plugin, () -> player.teleport(location));
+
+        if (arena.getStatus() == ArenaStatus.STARTED) {
+            player.setAllowFlight(false);
+            player.setFlying(false);
+            player.setNoDamageTicks(0);
+            player.setFlySpeed(1);
+            displayService.sendMovementInput(scpPlayer.getId(),
+                    MovementInput.builder()
+                            .allowForward(true)
+                            .allowBackwards(true)
+                            .allowLeft(true)
+                            .allowRight(true)
+                            .allowJumps(true)
+                            .allowShift(true)
+                            .allowSprint(true)
+                            .build());
+        }
     }
 
     @Override

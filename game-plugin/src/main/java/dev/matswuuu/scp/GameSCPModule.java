@@ -212,7 +212,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 plugin,
                 rejoinService,
                 gameService,
-                configModule.getRejoinConfig()
+                configModule.getRejoinConfig(),
+                IDisplayService.get()
         );
 
         this.cosmeticsService = new CosmeticsService(configModule.getCosmeticsConfig());
@@ -258,7 +259,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService(), itemLimitService);
         this.itemHolderService = new ItemHolderService(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
-        this.warheadService = new WarheadService(damageService, configModule.getMapConfig());
+        this.warheadService = new WarheadService(damageService, doorService, configModule.getMapConfig());
         this.sterilizationService = new SterilizationService(configModule.getGameConfig(), doorService, damageService);
         this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService);
 

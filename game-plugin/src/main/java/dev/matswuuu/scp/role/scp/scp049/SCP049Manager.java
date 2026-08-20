@@ -76,6 +76,11 @@ public class SCP049Manager implements PlayerGameLifecycle {
         var role = roleService.getRole(SCP_049_2.formatted(revivalCount));
         targetPlayer.setRole(role);
         roleService.initializePlayerRole(targetPlayer);
+
+        player.setAllowFlight(false);
+        player.setFlying(false);
+        player.setFlySpeed(1);
+
         corpseService.reviveCorpse(corpse, rescuerLocation);
     }
 

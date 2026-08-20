@@ -6,6 +6,7 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.damage.DamageService;
 import dev.matswuuu.scp.map.config.MapConfig;
+import dev.matswuuu.scp.map.door.DoorService;
 import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.map.structure.StreetStructure;
@@ -25,11 +26,14 @@ import lombok.extern.slf4j.Slf4j;
 public class WarheadService implements GameLifecycle {
 
     private final DamageService damageService;
+    private final DoorService doorService;
     private final ConfigSupplier<MapConfig> mapConfig;
 
     public WarheadService(DamageService damageService,
+                          DoorService doorService,
                           ConfigSupplier<MapConfig> mapConfig) {
         this.damageService = damageService;
+        this.doorService = doorService;
         this.mapConfig = mapConfig;
     }
 
@@ -55,7 +59,9 @@ public class WarheadService implements GameLifecycle {
     }
 
     private void detonateWarhead(GameSCPArena arena) {
-        // TODO: Block doors
+        doorService.openAndBan(arena, "light");
+        doorService.openAndBan(arena, "hard");
+        doorService.openAndBan(arena, "office");
 
         log.info("Detonating warhead for arena {}", arena.getData().getId());
 

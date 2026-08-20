@@ -167,7 +167,7 @@ public class ElevatorService implements GameLifecycle {
 
         Wada.get().getScreenDimmerManager().show(TELEPORT_SCREEN_DIMMER, elevatorPlayers);
 
-        var location = structure.getLocation().clone().add(0, 1, 0);
+        var location = structure.getLocation().clone().add(0, 2, 0);
         for (var player : elevatorPlayers) {
             player.teleport(location);
         }
@@ -235,6 +235,7 @@ public class ElevatorService implements GameLifecycle {
     public void moveElevator(Elevator elevator, int targetFloor) {
         if (elevator.getCurrentFloor() == targetFloor) return;
         if (!elevator.isArrived()) return;
+        if (elevator.getWaitUntil() > System.currentTimeMillis()) return;
 
         elevator.setNextUpdate(System.currentTimeMillis() + UPDATE_PERIOD.toMillis());
         elevator.setTargetFloor(targetFloor);

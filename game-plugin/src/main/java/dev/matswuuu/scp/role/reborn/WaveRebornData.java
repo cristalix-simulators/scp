@@ -25,6 +25,15 @@ public class WaveRebornData {
     boolean reachedOffice;
     boolean reachedStreet;
 
+    public void reset() {
+        probabilityMap.clear();
+        nextWaveTime = 0;
+        dealtSCPDamage = 0;
+        officeStayTime.clear();
+        reachedOffice = false;
+        reachedStreet = false;
+    }
+
     public String getRebornGroup() {
         var e = Collections.max(probabilityMap.entrySet(), Map.Entry.comparingByValue());
         return e.getKey();

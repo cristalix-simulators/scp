@@ -122,6 +122,17 @@ public class GameSCPArena extends Arena implements SCPArena {
                 .collect(Collectors.toMap(e -> UUID.fromString(e.getKey()), e -> e.getValue().getAsJsonObject()));
     }
 
+    public void reset() {
+        scpPlayers.clear();
+        npcPlayers.clear();
+        rebornData.reset();
+        chats.clear();
+        waveCount = 0;
+        activatedWarhead = false;
+        warheadDetonation = 0;
+        ended = false;
+    }
+
     public RealmId getLobbyRealm() {
         JsonObject settings = getData().getInfo().getSettings();
         return RealmId.of(settings.get("lobby-realm").getAsString());
