@@ -62,12 +62,12 @@
       "streetReachPercent": 0.1,
       "mtfRebornWave": {
         "captain": 1,
-        "private": 3,
-        "sergeant": -1
+        "sergeant": 3,
+        "private": -1
       },
       "chaosRebornWave": {
-        "marauder": 2,
         "rifleman": 2,
+        "marauder": 2,
         "repressor": 1
       }
     }
