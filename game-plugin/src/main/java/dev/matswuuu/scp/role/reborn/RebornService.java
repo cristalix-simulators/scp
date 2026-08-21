@@ -15,18 +15,32 @@ import dev.matswuuu.scp.map.item.MapItemService;
 import dev.matswuuu.scp.match.MatchResult;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPPlayer;
+import dev.matswuuu.scp.util.PlayerUtil;
+import jdk.jshell.execution.Util;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.server.v1_12_R1.EnumGamemode;
+import net.minecraft.server.v1_12_R1.PacketPlayOutGameStateChange;
+import net.minecraft.server.v1_12_R1.PacketPlayOutPlayerInfo;
 import org.apache.commons.lang3.Validate;
 import org.bukkit.GameMode;
+import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
+import ru.cristalix.core.display.IDisplayService;
+import ru.cristalix.core.display.messages.MovementInput;
+import ru.cristalix.core.event.EventContext;
 import ru.cristalix.core.multiarena.ArenaStatus;
 import ru.cristalix.core.multiarena.IArena;
 import ru.cristalix.core.multiarena.IArenaController;
+import ru.cristalix.core.util.UtilEntity;
+import ru.cristalix.core.util.UtilLegacy;
+import ru.cristalix.core.util.UtilNetty;
+import ru.cristalix.core.util.UtilPlayer;
 
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
 public class RebornService implements GameLifecycle {
@@ -37,6 +51,7 @@ public class RebornService implements GameLifecycle {
     private final CorpseService corpseService;
     private final ConfigSupplier<RebornConfig> rebornConfig;
     private final MapItemService mapItemService;
+    private final Set<UUID> waitingRespawn = new HashSet<>();
 
     public RebornService(IArenaController<IArena> arenaController,
                          GameService gameService,
@@ -54,7 +69,11 @@ public class RebornService implements GameLifecycle {
 
     @Override
     public void preinitialize(GameSCPArena arena) {
-        arena.getContext().every(20, _ -> update(arena));
+        EventContext context = arena.getContext();
+        context.every(20, _ -> update(arena));
+        context.subscribe(PlayerTeleportEvent.class, this::onPlayerTeleport);
+        context.subscribe(PlayerDamageTargetEvent.class, this::onPlayerDamageTarget);
+        context.subscribe(PlayerDeathEvent.class, this::onPlayerDeath);
     }
 
     private void update(GameSCPArena arena) {
@@ -110,6 +129,9 @@ public class RebornService implements GameLifecycle {
 
         log.info("Reborning players for arena {}", arena.getId());
 
+        var shuffled = new ArrayList<>(deadPlayers);
+        Collections.shuffle(shuffled);
+
         if (rebornGroup.equals(GameClass.MTF)) {
             var roleMap = rebornConfig.get().getMtfRebornWave();
 
@@ -117,10 +139,10 @@ public class RebornService implements GameLifecycle {
             role: for (var e : roleMap.sequencedEntrySet()) {
                 var roleName = e.getKey();
                 var role = roleService.getRole(roleName);
-                var last = e.getValue() == -1 ? deadPlayers.size() - 1 - index : e.getValue();
-                for (var i = 0; i < last; i++) {
-                    if (index >= deadPlayers.size() - 1) break role;
-                    var scpPlayer = deadPlayers.get(index++);
+                var count = e.getValue() == -1 ? shuffled.size() - index : e.getValue();
+                for (var i = 0; i < count; i++) {
+                    if (index >= shuffled.size()) break role;
+                    var scpPlayer = shuffled.get(index++);
                     scpPlayer.setRole(role);
                     roleService.initializePlayerRole(scpPlayer);
                 }
@@ -129,45 +151,79 @@ public class RebornService implements GameLifecycle {
             var roleMap = rebornConfig.get().getChaosRebornWave();
 
             var index = 0;
-            role: for (var e : roleMap.sequencedEntrySet()) {
+            var iterator = roleMap.sequencedEntrySet().iterator();
+            while (index < shuffled.size()) {
+                if (!iterator.hasNext()) {
+                    iterator = roleMap.sequencedEntrySet().iterator();
+                }
+                var e = iterator.next();
                 var roleName = e.getKey();
                 var role = roleService.getRole(roleName);
-
-                for (var i = 0; i < e.getValue(); i++) {
-                    if (index >= deadPlayers.size() - 1) break role;
-                    var scpPlayer = deadPlayers.get(index++);
+                for (var i = 0; i < e.getValue() && index < shuffled.size(); i++) {
+                    var scpPlayer = shuffled.get(index++);
                     scpPlayer.setRole(role);
                     roleService.initializePlayerRole(scpPlayer);
                 }
             }
         }
 
-        System.out.println("456 " + deadPlayers);
-        roleService.teleportToSpawn(arena, deadPlayers);
+        roleService.teleportToSpawn(arena, shuffled);
 
         var rebornFee = rebornConfig.get().getRebornFee();
-        var fee = -(rebornFee.get(rebornGroup) * deadPlayers.size());
+        var fee = -(rebornFee.get(rebornGroup) * shuffled.size());
         var probabilityMap = rebornData.getProbabilityMap();
         var percent = Math.max(rebornConfig.get().getMinPercent(), probabilityMap.get(rebornGroup) + fee);
         probabilityMap.put(rebornGroup, percent);
 
-        for (var player : deadPlayers) {
-            player.getPlayer().setFlySpeed(0);
+        for (var scpPlayer : shuffled) {
+            waitingRespawn.add(scpPlayer.getId());
+            Player player = scpPlayer.getPlayer();
+            var entityPlayer = PlayerUtil.getEntity(player);
+
+            var playerInfoPacket = new PacketPlayOutPlayerInfo();
+            playerInfoPacket.a = PacketPlayOutPlayerInfo.EnumPlayerInfoAction.UPDATE_GAME_MODE;
+            playerInfoPacket.b.add(new PacketPlayOutPlayerInfo.PlayerInfoData(
+                    entityPlayer.getProfile(),
+                    entityPlayer.ping,
+                    EnumGamemode.ADVENTURE,
+                    entityPlayer.listName
+            ));
+            PlayerUtil.sendPacket(player, playerInfoPacket);
+            PlayerUtil.sendPacket(player, new PacketPlayOutGameStateChange(3, 3.0F));
+
+            MovementInput movementInput = MovementInput.builder()
+                    .allowBackwards(false)
+                    .allowForward(false)
+                    .allowShift(false)
+                    .allowLeft(false)
+                    .allowRight(false)
+                    .allowJumps(false)
+                    .allowSprint(false)
+                    .build();
+            IDisplayService.get().sendMovementInput(player.getUniqueId(), movementInput);
         }
 
         var context = arena.getContext();
         context.after(rebornConfig.get().getTeleportWaitTime().getSeconds() * 20, _ -> {
             var end = System.currentTimeMillis() + rebornConfig.get().getInvulnerabilityTime().toMillis();
-            for (var scpPlayer : deadPlayers) {
+            for (var scpPlayer : shuffled) {
                 var player = scpPlayer.getPlayer();
                 if (player == null) continue; // If player left
 
                 player.setGameMode(GameMode.ADVENTURE);
+                roleService.initializePlayerRole(scpPlayer);
                 scpPlayer.getStateMap().put(PlayerState.INVULNERABLE, end);
             }
 
             gameService.updatePlayers(arena, arena.getPlayers());
         });
+    }
+
+    public void onPlayerTeleport(PlayerTeleportEvent event) {
+        Player player = event.getPlayer();
+        if (waitingRespawn.contains(player.getUniqueId())) {
+            event.setCancelled(true);
+        }
     }
 
     public void onPlayerDamageTarget(PlayerDamageTargetEvent event) {
@@ -179,8 +235,9 @@ public class RebornService implements GameLifecycle {
         }
     }
 
-    public void onPlayerDeath(PlayerDeathEvent event, GameSCPArena arena) {
+    public void onPlayerDeath(PlayerDeathEvent event) {
         var scpPlayer = event.getEntity().<SCPSessionPlayer>getBungeePlayer();
+        var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         changeDeathProbability(arena, scpPlayer);
 
         if (scpPlayer.getStateMap().containsKey(PlayerState.TIED)) {

@@ -19,6 +19,7 @@ import gg.cristalix.wada.color.Color;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.realm.RealmId;
+import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.module.SimpleModule;
 

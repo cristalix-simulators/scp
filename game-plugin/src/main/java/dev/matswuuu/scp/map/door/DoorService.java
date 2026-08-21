@@ -264,8 +264,13 @@ public class DoorService implements GameLifecycle {
 
     public void openAndBan(GameSCPArena arena, String zone) {
         for (var door : getZoneDoors(arena, zone)) {
+            pendingDoors.remove(door);
+            updatingDoors.remove(door);
+            cooldownDoors.remove(door);
+            door.setProgress(0);
             updateInstantly(door, DoorState.OPEN);
             door.setLockedUntil(Long.MAX_VALUE);
+            sendDoorUpdate(door, door.getState().getText());
         }
     }
 
