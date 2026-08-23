@@ -205,20 +205,29 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                 .filter(v -> !v.isEmpty())
                 .findFirst()
                 .orElse(Collections.emptyList());
-        if (locations.isEmpty()) {
-            log.warn("No spawn locations found for role {}", role.getSubgroup());
-            return;
-        }
+//        if (locations.isEmpty()) {
+//            log.warn("No spawn locations found for role {}", role.getSubgroup());
+//            return;
+//        }
+//
+//        var location = CollectionRandomUtils.getRandomElement(locations);
+//        // Fix spawning on roof
+//        Player player = scpPlayer.getPlayer();
+//        player.setInvulnerableTicks(10);
+//        for (int i = 0; i < 3; i++) {
+//            player.teleport(location);
+//        }
+//        log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
+//                scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
 
-        var location = CollectionRandomUtils.getRandomElement(locations);
-        // Fix spawning on roof
-        Player player = scpPlayer.getPlayer();
-        player.setInvulnerableTicks(10);
-        for (int i = 0; i < 3; i++) {
-            player.teleport(location);
-        }
-        log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
-                scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
+        t(arena, scpPlayer.getPlayer(), new ArrayList<>(locations), 0);
+    }
+
+    private void t(GameSCPArena arena, Player player, List<Location> locations, int i) {
+        if (i >= locations.size()) return;
+        player.teleport(locations.get(i));
+        System.out.println(locations.get(i));
+        arena.getContext().after(60, _ -> t(arena, player, locations, i + 1));
     }
 
     public void teleportToSpawn(SCPSessionPlayer scpPlayer) {

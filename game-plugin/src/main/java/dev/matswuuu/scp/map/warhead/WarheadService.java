@@ -59,10 +59,6 @@ public class WarheadService implements GameLifecycle {
     }
 
     private void detonateWarhead(GameSCPArena arena) {
-        doorService.openAndBan(arena, "light");
-        doorService.openAndBan(arena, "hard");
-        doorService.openAndBan(arena, "office");
-
         log.info("Detonating warhead for arena {}", arena.getData().getId());
 
         var killingZones = mapConfig.get().getWarhead().getKillingZones();
@@ -96,6 +92,10 @@ public class WarheadService implements GameLifecycle {
         var gameMap = arena.getGameMap();
         var structures = gameMap.getStructures(WarheadDetonationStructure.class);
         var worldTextManger = Wada.get().getWorldTextManager();
+
+        doorService.openAndBan(arena, "light");
+        doorService.openAndBan(arena, "hard");
+        doorService.openAndBan(arena, "office");
 
         arena.getContext().every(20, task -> {
             var current = System.currentTimeMillis();

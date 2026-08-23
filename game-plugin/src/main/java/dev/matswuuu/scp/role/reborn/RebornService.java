@@ -16,6 +16,13 @@ import dev.matswuuu.scp.match.MatchResult;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.util.PlayerUtil;
+import gg.cristalix.wada.Wada;
+import gg.cristalix.wada.component.reactiveprogress.IReactiveProgressManager;
+import gg.cristalix.wada.component.reactiveprogress.data.type.ScreenReactiveProgress;
+import gg.cristalix.wada.component.sidetextview.ISideTextView;
+import gg.cristalix.wada.component.sidetextview.data.SideText;
+import gg.cristalix.wada.math.Relative;
+import gg.cristalix.wada.math.V3;
 import jdk.jshell.execution.Util;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +32,7 @@ import net.minecraft.server.v1_12_R1.EnumGamemode;
 import net.minecraft.server.v1_12_R1.PacketPlayOutGameStateChange;
 import net.minecraft.server.v1_12_R1.PacketPlayOutPlayerInfo;
 import org.apache.commons.lang3.Validate;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -41,6 +49,7 @@ import ru.cristalix.core.util.UtilNetty;
 import ru.cristalix.core.util.UtilPlayer;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 public class RebornService implements GameLifecycle {
@@ -51,7 +60,10 @@ public class RebornService implements GameLifecycle {
     private final CorpseService corpseService;
     private final ConfigSupplier<RebornConfig> rebornConfig;
     private final MapItemService mapItemService;
+
     private final Set<UUID> waitingRespawn = new HashSet<>();
+    private final Map<UUID, ScreenReactiveProgress> rebornProgress = new HashMap<>();
+    private final Map<UUID, Set<UUID>> progressViewers = new HashMap<>();
 
     public RebornService(IArenaController<IArena> arenaController,
                          GameService gameService,
@@ -80,6 +92,7 @@ public class RebornService implements GameLifecycle {
         if (arena.getStatus() != ArenaStatus.STARTED) return;
         checkPlayers(arena);
         checkReborn(arena);
+        visualize(arena);
     }
 
     @Override
@@ -90,6 +103,11 @@ public class RebornService implements GameLifecycle {
         var current = System.currentTimeMillis();
         var wave = current + rebornConfig.get().getWaveTime().toMillis();
         arena.getRebornData().setNextWaveTime(wave);
+    }
+
+    @Override
+    public void stop(GameSCPArena arena) {
+        hideVisuals(arena);
     }
 
     private void checkPlayers(GameSCPArena arena) {
@@ -208,6 +226,7 @@ public class RebornService implements GameLifecycle {
             var end = System.currentTimeMillis() + rebornConfig.get().getInvulnerabilityTime().toMillis();
             for (var scpPlayer : shuffled) {
                 var player = scpPlayer.getPlayer();
+                waitingRespawn.remove(scpPlayer.getId());
                 if (player == null) continue; // If player left
 
                 player.setGameMode(GameMode.ADVENTURE);
@@ -217,6 +236,140 @@ public class RebornService implements GameLifecycle {
 
             gameService.updatePlayers(arena, arena.getPlayers());
         });
+    }
+
+    public void visualize(GameSCPArena arena) {
+        UUID arenaId = arena.getId();
+        var progressManager = Wada.get().getReactiveProgressManager();
+        var sideTextView = Wada.get().getSideTextView();
+
+        var current = System.currentTimeMillis();
+        var nextWave = arena.getRebornData().getNextWaveTime();
+        if (nextWave <= current) {
+            hideVisuals(arena);
+            return;
+        }
+
+        var viewers = getRebornViewers(arena);
+
+        var progress = rebornProgress.get(arenaId);
+        if (progress == null || progress.getEndTimestamp() != nextWave) {
+            if (progress != null) {
+                progressManager.remove(progress, progressManager.getProgressViewers(progress));
+            }
+
+            progress = ScreenReactiveProgress.builder()
+                    .relative(Relative.TOP)
+                    .position(new V3(0, 16))
+                    .hideOnTab(true)
+                    .adjustForTimer(true)
+                    .timestamp((nextWave - current) / 1000D)
+                    .text(getTimerText(arena))
+                    .build();
+
+            rebornProgress.put(arenaId, progress);
+            progressViewers.remove(arenaId);
+        }
+
+        var chanceText = arena.getRebornData().getProbabilityMap().entrySet().stream()
+                .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
+                .map(e -> getGroupDisplayName(e.getKey()) + " §7- §a" + Math.round(e.getValue()) + "%")
+                .collect(Collectors.joining("\n"));
+
+        updateViewers(arena, progressManager, sideTextView, progress, chanceText, viewers);
+
+        progressManager.setText(progress, getTimerText(arena));
+        viewers.forEach(sideTextView::removeAll);
+        sideTextView.show(sideText(chanceText), viewers);
+    }
+
+    private SideText sideText(String text) {
+        return SideText.builder()
+                .text(text)
+                .relative(Relative.TOP_RIGHT)
+                .build();
+    }
+
+    private Collection<Player> getRebornViewers(GameSCPArena arena) {
+        return arena.getPlayers().stream()
+                .map(Player::<SCPSessionPlayer>getBungeePlayer)
+                .filter(Objects::nonNull)
+                .filter(scpPlayer -> scpPlayer.getResult() == null)
+                .filter(scpPlayer -> !scpPlayer.isAlive())
+                .filter(scpPlayer -> !waitingRespawn.contains(scpPlayer.getId()))
+                .map(SCPSessionPlayer::getPlayer)
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    private void updateViewers(GameSCPArena arena,
+                               IReactiveProgressManager progressManager,
+                               ISideTextView sideTextView,
+                               ScreenReactiveProgress progress,
+                               String chanceText,
+                               Collection<Player> viewers) {
+        var id = arena.getId();
+        var viewed = progressViewers.getOrDefault(id, Set.of());
+        var viewerIds = viewers.stream()
+                .map(Player::getUniqueId)
+                .collect(Collectors.toSet());
+
+        var toShow = viewers.stream()
+                .filter(player -> !viewed.contains(player.getUniqueId()))
+                .toList();
+        if (!toShow.isEmpty()) {
+            progressManager.show(progress, toShow);
+            sideTextView.show(sideText(chanceText), toShow);
+        }
+
+        var toRemove = viewed.stream()
+                .filter(playerId -> !viewerIds.contains(playerId))
+                .map(Bukkit::getPlayer)
+                .filter(Objects::nonNull)
+                .toList();
+        if (!toRemove.isEmpty()) {
+            progressManager.remove(progress, toRemove);
+            toRemove.forEach(sideTextView::removeAll);
+        }
+
+        if (viewerIds.isEmpty()) {
+            progressViewers.remove(id);
+        } else {
+            progressViewers.put(id, viewerIds);
+        }
+    }
+
+    private String getTimerText(GameSCPArena arena) {
+        var secondsLeft = Math.max(0, arena.getRebornData().getNextWaveTime() - System.currentTimeMillis()) / 1000;
+        return "Волна возрождения через %02d:%02d".formatted(secondsLeft / 60, secondsLeft % 60);
+    }
+
+    private String getGroupDisplayName(String group) {
+        return switch (group) {
+            case GameClass.MTF -> "МОГ";
+            case GameClass.CHAOS -> "Хаос";
+            case GameClass.SCP -> "SCP";
+            default -> group;
+        };
+    }
+
+    private void hideVisuals(GameSCPArena arena) {
+        var id = arena.getId();
+        var progress = rebornProgress.remove(id);
+        var viewed = progressViewers.remove(id);
+
+        if (viewed == null || viewed.isEmpty()) return;
+
+        var players = viewed.stream()
+                .map(Bukkit::getPlayer)
+                .filter(Objects::nonNull)
+                .toList();
+        if (players.isEmpty()) return;
+
+        if (progress != null) {
+            Wada.get().getReactiveProgressManager().remove(progress, players);
+        }
+        players.forEach(Wada.get().getSideTextView()::removeAll);
     }
 
     public void onPlayerTeleport(PlayerTeleportEvent event) {
@@ -247,7 +400,6 @@ public class RebornService implements GameLifecycle {
 
     private void addProbability(GameSCPArena arena, String group, double probability) {
         var probabilityMap = arena.getRebornData().getProbabilityMap();
-
         var dead = GameUtil.getAlive(arena, group).isEmpty();
         if (dead) {
             probabilityMap.put(group, 0D);

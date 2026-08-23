@@ -50,8 +50,7 @@ public class LobbyItemEventListener implements Listener {
         if (item == null) return;
 
         if (item.condition() != null && !item.condition().test(player)) return;
-
-        if (player.getInventory().getItem(slot) != item.stack()) return;
+        if (!player.getInventory().getItem(slot).equals(item.stack())) return;
 
         event.setCancelled(true);
         item.callback().accept(player);
