@@ -13,8 +13,8 @@
             "maxPlayers": 16
           },
           "TEST": {
-            "minPlayers": 1,
-            "initPlayers": 2,
+            "minPlayers": 6,
+            "initPlayers": 6,
             "maxPlayers": 16,
             "bannerProperties": {
               "type": "BANNER",
@@ -30,8 +30,8 @@
             }
           },
           "GAME": {
-            "minPlayers": 26,
-            "initPlayers": 26,
+            "minPlayers": 6,
+            "initPlayers": 6,
             "maxPlayers": 32,
             "bannerProperties": {
               "type": "BANNER",
