@@ -77,13 +77,14 @@ public class StatsContainer extends VerticalLayout {
     private void updateStamina() {
         val player = Enginex.getPlayer();
         val nbt = player.getCustomNbt();
-        if (!nbt.hasKey(SCPNBT.STAMINA)) return;
 
         val unlimitedStamina = nbt.getBoolean(SCPNBT.UNLIMITED_STAMINA);
         staminaBar.setEnabled(!unlimitedStamina);
         if (unlimitedStamina) return;
 
-        val staminaProgress = nbt.getInteger(SCPNBT.STAMINA) / 500D;
+        val staminaProgress = nbt.hasKey(SCPNBT.STAMINA)
+                ? nbt.getInteger(SCPNBT.STAMINA) / 500D
+                : 1D;
         if (staminaProgress == 0) {
             player.setSprinting(false);
         }

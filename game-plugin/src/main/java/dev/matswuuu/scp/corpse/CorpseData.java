@@ -16,6 +16,7 @@ public class CorpseData {
 
     private final UUID ownerId;
     private final UUID killer;
+    private final boolean killedBySCP;
     private final FlexibleNPC npc;
     private final long spawnTime = System.currentTimeMillis();
     private final long removeTime;

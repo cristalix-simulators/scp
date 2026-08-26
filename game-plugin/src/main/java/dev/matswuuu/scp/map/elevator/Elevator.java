@@ -25,9 +25,10 @@ public class Elevator {
     int targetFloor;
     long waitUntil;
     long nextUpdate;
+    long restingUntil;
 
-    boolean shouldOpen;
     boolean arrived = true;
+    boolean locked;
 
     public ElevatorStructure getCurrentStructure() {
         return structures.get(currentFloor);

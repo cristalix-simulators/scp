@@ -7,6 +7,7 @@ import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.damage.DamageService;
 import dev.matswuuu.scp.map.config.MapConfig;
 import dev.matswuuu.scp.map.door.DoorService;
+import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.map.structure.StreetStructure;
@@ -22,19 +23,26 @@ import gg.cristalix.wada.color.palette.Palette;
 import gg.cristalix.wada.component.worldtext.data.WorldText;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Set;
+
 @Slf4j
 public class WarheadService implements GameLifecycle {
+
+    private static final Set<String> UNDERGROUND_ZONES = Set.of("light", "hard", "office");
 
     private final DamageService damageService;
     private final DoorService doorService;
     private final ConfigSupplier<MapConfig> mapConfig;
+    private final ElevatorService elevatorService;
 
     public WarheadService(DamageService damageService,
                           DoorService doorService,
-                          ConfigSupplier<MapConfig> mapConfig) {
+                          ConfigSupplier<MapConfig> mapConfig,
+                          ElevatorService elevatorService) {
         this.damageService = damageService;
         this.doorService = doorService;
         this.mapConfig = mapConfig;
+        this.elevatorService = elevatorService;
     }
 
     private boolean canInteract(SCPSessionPlayer scpPlayer) {
@@ -44,9 +52,16 @@ public class WarheadService implements GameLifecycle {
     private void activateWarhead(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
         if (!canInteract(scpPlayer)) return;
 
+        markActivated(arena);
+    }
+
+    private void markActivated(GameSCPArena arena) {
         if (arena.isActivatedWarhead()) return;
         arena.setActivatedWarhead(true);
+        updateWarheadWorldTexts(arena);
+    }
 
+    private void updateWarheadWorldTexts(GameSCPArena arena) {
         var gameMap = arena.getGameMap();
         var worldTextManger = Wada.get().getWorldTextManager();
 
@@ -59,7 +74,12 @@ public class WarheadService implements GameLifecycle {
     }
 
     private void detonateWarhead(GameSCPArena arena) {
+        if (arena.isWarheadDetonated()) return;
+        arena.setWarheadDetonated(true);
+
         log.info("Detonating warhead for arena {}", arena.getData().getId());
+
+        elevatorService.lockElevators(arena, UNDERGROUND_ZONES);
 
         var killingZones = mapConfig.get().getWarhead().getKillingZones();
         for (String killingZone : killingZones) {
@@ -82,8 +102,13 @@ public class WarheadService implements GameLifecycle {
     private void prepareDetonation(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
         if (!canInteract(scpPlayer)) return;
 
-        if (!arena.isActivatedWarhead()) return;
-        if (arena.getWarheadDetonation() > 0) return;
+        scheduleDetonation(arena);
+    }
+
+    private void scheduleDetonation(GameSCPArena arena) {
+        if (arena.isEnded() || arena.getWarheadDetonation() > 0) return;
+
+        markActivated(arena);
 
         var detonationTime = System.currentTimeMillis() +
                 mapConfig.get().getWarhead().getDetonationDuration().toMillis();
@@ -93,9 +118,9 @@ public class WarheadService implements GameLifecycle {
         var structures = gameMap.getStructures(WarheadDetonationStructure.class);
         var worldTextManger = Wada.get().getWorldTextManager();
 
-        doorService.openAndBan(arena, "light");
-        doorService.openAndBan(arena, "hard");
-        doorService.openAndBan(arena, "office");
+        for (String zone : UNDERGROUND_ZONES) {
+            doorService.openAndBan(arena, zone);
+        }
 
         arena.getContext().every(20, task -> {
             var current = System.currentTimeMillis();
@@ -113,10 +138,29 @@ public class WarheadService implements GameLifecycle {
         });
     }
 
+    private void scheduleAutoDetonation(GameSCPArena arena) {
+        var warheadConfig = mapConfig.get().getWarhead();
+        var autoStartTime = warheadConfig.getAutoStartTime();
+        if (autoStartTime == null || autoStartTime.isZero()) return;
+
+        var delay = autoStartTime.toMillis()
+                - warheadConfig.getDetonationDuration().toMillis();
+        var ticks = Math.max(0, delay / 50);
+
+        arena.getContext().after((int) ticks, _ -> {
+            if (arena.isEnded() || arena.getWarheadDetonation() > 0) return;
+
+            log.info("Auto-launching warhead for arena {}", arena.getData().getId());
+            scheduleDetonation(arena);
+        });
+    }
+
     @Override
     public void initialize(GameSCPArena arena) {
         var gameMap = arena.getGameMap();
         var worldTextManger = Wada.get().getWorldTextManager();
+
+        scheduleAutoDetonation(arena);
 
         var activationStructures = gameMap.getStructures(WarheadActivationStructure.class);
         for (var structure : activationStructures) {

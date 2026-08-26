@@ -23,11 +23,22 @@ public class Elevator {
     }
 
     public void update(int currentFloor, int targetFloor) {
+        update(currentFloor, targetFloor, false, 0L);
+    }
+
+    public void update(int currentFloor, int targetFloor, boolean locked, long restingUntil) {
+        var resting = restingUntil > System.currentTimeMillis();
         for (var i = 0; i < floors.size(); i++) {
             String text;
             String direction = "";
             boolean active = false;
-            if (currentFloor == i) {
+            if (locked) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_LOCKED;
+            } else if (currentFloor == i && currentFloor != targetFloor) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_BUSY;
+            } else if (currentFloor == i && currentFloor == targetFloor && resting) {
+                text = SCPi18n.SCP_MAP_ELEVATOR_RESTING;
+            } else if (currentFloor == i) {
                 text = SCPi18n.SCP_MAP_ELEVATOR_ARRIVED;
             } else if (currentFloor < targetFloor) {
                 text = SCPi18n.SCP_MAP_ELEVATOR_MOVING;

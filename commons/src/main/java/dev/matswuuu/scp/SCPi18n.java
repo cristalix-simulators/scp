@@ -459,6 +459,12 @@ public final class SCPi18n {
 
     public static final String SCP_MAP_ELEVATOR_ARRIVED = "scp.map.elevator.arrived";
 
+    public static final String SCP_MAP_ELEVATOR_BUSY = "scp.map.elevator.busy";
+
+    public static final String SCP_MAP_ELEVATOR_RESTING = "scp.map.elevator.resting";
+
+    public static final String SCP_MAP_ELEVATOR_LOCKED = "scp.map.elevator.locked";
+
     public static final String SCP_MAP_ELEVATOR_CHOOSE_FLOOR = "scp.map.elevator.choose-floor";
 
     public static final String SCP_MAP_TEST_LOCALIZED_NAME = "scp.map.test.localized-name";

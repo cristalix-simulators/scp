@@ -6,6 +6,7 @@ import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.configuration.GameConfig;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.door.DoorService;
+import dev.matswuuu.scp.map.elevator.ElevatorService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.damage.DamageService;
 import dev.matswuuu.scp.util.GameUtil;
@@ -33,13 +34,16 @@ public class SterilizationService implements GameLifecycle {
     private final ConfigSupplier<GameConfig> gameConfig;
     private final DoorService doorService;
     private final DamageService damageService;
+    private final ElevatorService elevatorService;
 
     public SterilizationService(ConfigSupplier<GameConfig> gameConfig,
                                 DoorService doorService,
-                                DamageService damageService) {
+                                DamageService damageService,
+                                ElevatorService elevatorService) {
         this.gameConfig = gameConfig;
         this.doorService = doorService;
         this.damageService = damageService;
+        this.elevatorService = elevatorService;
     }
 
     @Override
@@ -104,6 +108,7 @@ public class SterilizationService implements GameLifecycle {
 
     private void sterilize(GameSCPArena arena) {
         doorService.ban(arena, LIGHT_ZONE);
+        elevatorService.lockElevators(arena, Set.of(LIGHT_ZONE));
 
         for (var scpPlayer : arena.getPlayers(LIGHT_ZONE)) {
             var player = scpPlayer.getPlayer();

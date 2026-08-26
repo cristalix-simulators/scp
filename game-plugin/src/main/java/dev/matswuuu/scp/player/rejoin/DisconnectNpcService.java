@@ -29,6 +29,7 @@ import net.minecraft.server.v1_12_R1.GenericAttributes;
 import net.minecraft.server.v1_12_R1.ItemStack;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
@@ -144,6 +145,12 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
         var health = state.entity.getHealth();
         removeNpc(scpPlayer, arena, state);
         rejoinService.cancelRejoin(scpPlayer.getId());
+
+        // If the player died before disconnecting, keep them dead until the reborn wave
+        if (!scpPlayer.isAlive()) {
+            player.setGameMode(GameMode.SPECTATOR);
+            return;
+        }
 
         player.setHealth(Math.min(health, player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue()));
 

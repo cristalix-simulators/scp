@@ -17,7 +17,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
@@ -114,8 +113,7 @@ public class TyingDeviceService implements GameLifecycle {
     }
 
     public boolean isTieable(SCPSessionPlayer scpPlayer, SCPSessionPlayer targetPlayer) {
-        var target = targetPlayer.getPlayer();
-        if (target.getGameMode() != GameMode.ADVENTURE) return false;
+        if (!targetPlayer.isAlive()) return false;
 
         var playerGroup = scpPlayer.getRole().getGroup();
         var targetGroup = targetPlayer.getRole().getGroup();
@@ -173,7 +171,7 @@ public class TyingDeviceService implements GameLifecycle {
             if (!tyingData.playerId().equals(playerId)) return false;
 
             var t = Bukkit.getPlayer(tyingData.targetId()).<SCPSessionPlayer>getBungeePlayer();
-            finishTying(scpPlayer, t, tyingData);
+            stopTying(scpPlayer, t, tyingData.itemStack());
             return true;
         });
 

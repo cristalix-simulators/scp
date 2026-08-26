@@ -19,8 +19,7 @@ public class StaminaService implements Bean {
         Enginex.registerEvent(GameLoop.class, event -> {
             val player = Enginex.getPlayer();
             val nbt = player.getCustomNbt();
-            val stamina = nbt.getInteger(SCPNBT.STAMINA);
-            allowSprinting = stamina > 0;
+            allowSprinting = !nbt.hasKey(SCPNBT.STAMINA) || nbt.getInteger(SCPNBT.STAMINA) > 0;
             if (player.isSprinting()) player.setSprinting(allowSprinting);
         });
         Enginex.registerEvent(PlayerSprint.class, event -> {

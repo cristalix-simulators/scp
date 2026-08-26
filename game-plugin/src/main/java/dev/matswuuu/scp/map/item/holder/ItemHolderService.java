@@ -39,7 +39,6 @@ public class ItemHolderService implements GameLifecycle {
     ItemLimitService itemLimitService;
 
     private void createHolder(ItemHolderStructure structure) {
-        var location = structure.getLocation();
         var blockLocation = structure.getBlockLocation();
         blockLocation.getBlock().setType(Material.BARRIER);
 

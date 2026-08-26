@@ -125,11 +125,10 @@ public class ElevatorService implements Bean {
                 ElevatorUpdatePayload.class, SCPChannel.ELEVATOR_UPDATE,
                 payload -> {
                     val id = payload.getId();
-                    val currentFloor = payload.getCurrentFloor();
-                    val targetFloor = payload.getTargetFloor();
                     val elevator = getElevator(id);
                     if (elevator == null) return;
-                    elevator.update(currentFloor, targetFloor);
+                    elevator.update(payload.getCurrentFloor(), payload.getTargetFloor(),
+                            payload.isLocked(), payload.getRestingUntil());
                 }
         );
     }

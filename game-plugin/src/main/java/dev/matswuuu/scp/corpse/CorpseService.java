@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.corpse;
 
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
@@ -70,7 +71,7 @@ public class CorpseService implements GameLifecycle {
         });
     }
 
-    public void spawnCorpse(SCPSessionPlayer scpPlayer, UUID killer, Location location) {
+    public void spawnCorpse(SCPSessionPlayer scpPlayer, UUID killer, boolean killedBySCP, Location location) {
         var playerId = scpPlayer.getId();
         var player = scpPlayer.getPlayer();
 
@@ -97,7 +98,7 @@ public class CorpseService implements GameLifecycle {
                     var corpseLifetime = CORPSE_LIFETIME.get(scpPlayer.getRevivalCount());
                     var removeTime = System.currentTimeMillis() + corpseLifetime.toMillis();
 
-                    var data = corpseMap.put(playerId, new CorpseData(playerId, killer, npc, removeTime));
+                    var data = corpseMap.put(playerId, new CorpseData(playerId, killer, killedBySCP, npc, removeTime));
                     Wada.get().getFlexibleNPCManager().add(npc);
                     if (data != null) removeCorpse(data);
                 });
@@ -123,12 +124,15 @@ public class CorpseService implements GameLifecycle {
     }
 
     public void reviveCorpse(CorpseData corpse, Location location) {
-        var scpPlayer = Bukkit.getPlayer(corpse.getOwnerId()).<SCPSessionPlayer>getBungeePlayer();
+        var bukkitTarget = Bukkit.getPlayer(corpse.getOwnerId());
+        if (bukkitTarget == null) return;
+        var scpPlayer = bukkitTarget.<SCPSessionPlayer>getBungeePlayer();
         scpPlayer.getArena().getContext().after(_ -> {
             var revivalCount = scpPlayer.getRevivalCount();
             scpPlayer.setRevivalCount(revivalCount + 1);
 
             var player = scpPlayer.getPlayer();
+            scpPlayer.setDead(false);
             player.spigot().respawn();
             player.setGameMode(GameMode.ADVENTURE);
             player.setAllowFlight(false);
@@ -151,6 +155,8 @@ public class CorpseService implements GameLifecycle {
         if (!scpPlayer.getRole().isSpawnCorpse()) return;
 
         var killer = player.getKiller();
+        var killerSession = killer == null ? null : killer.<SCPSessionPlayer>getBungeePlayer();
+        var killedBySCP = killerSession != null && killerSession.getRole().getGroup().equals(GameClass.SCP);
         var original = player.getLocation().clone();
         var location = original.clone();
         while (location.getBlock().getType().isSolid()) {
@@ -164,7 +170,7 @@ public class CorpseService implements GameLifecycle {
         location = location.subtract(0, 1, 0);
         location.setYaw(original.getYaw() + RandomUtils.nextFloat(0, 70) - 35);
         location.setPitch(RandomUtils.nextFloat(25, 75));
-        spawnCorpse(scpPlayer, killer == null ? null : killer.getUniqueId(), location);
+        spawnCorpse(scpPlayer, killer == null ? null : killer.getUniqueId(), killedBySCP, location);
     }
 
 }

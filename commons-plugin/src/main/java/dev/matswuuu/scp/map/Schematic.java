@@ -351,6 +351,30 @@ public class Schematic {
         }
     }
 
+    private static byte rotateSign(int typeId, byte data, int steps) {
+        int s = ((steps % 4) + 4) % 4;
+        if (typeId == 63) {
+            return (byte) ((data + s * 4) & 0xF);
+        }
+
+        int dirIndex = switch (data & 0x7) {
+            case 2 -> 0; // north
+            case 5 -> 1; // east
+            case 3 -> 2; // south
+            case 4 -> 3; // west
+            default -> -1;
+        };
+        if (dirIndex < 0) return data;
+
+        dirIndex = (dirIndex + s) & 3;
+        return (byte) switch (dirIndex) {
+            case 0 -> 2; // north
+            case 1 -> 5; // east
+            case 2 -> 3; // south
+            default -> 4; // west
+        };
+    }
+
     private byte rotateBlockData(int typeId, byte data, int steps) {
         if (steps == 0) return data;
 
@@ -399,6 +423,9 @@ public class Schematic {
         }
         if (Banner.class.isAssignableFrom(dataClass)) {
             return rotateBanner(data, steps);
+        }
+        if (Sign.class.isAssignableFrom(dataClass)) {
+            return rotateSign(typeId, data, steps);
         }
 
         // four-way directional blocks

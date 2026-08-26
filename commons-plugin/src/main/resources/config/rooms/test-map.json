@@ -913,7 +913,9 @@
         0,
         -137
       ],
-      "rotation": 90
+      "rotation": 90,
+      "linkId": "office-street-0-1",
+      "floor": 0
     },
     {
       "schemeId": "office-gate-elevator",
@@ -923,7 +925,9 @@
         0,
         -176
       ],
-      "rotation": 180
+      "rotation": 180,
+      "linkId": "office-street-1-1",
+      "floor": 0
     },
     {
       "schemeId": "office-road-1",

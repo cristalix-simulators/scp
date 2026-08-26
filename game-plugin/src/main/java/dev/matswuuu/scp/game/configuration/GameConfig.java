@@ -14,5 +14,10 @@ public class GameConfig {
     private String loadingImageUrl;
     @NotEmpty
     private Map<String, Duration> sterilizationNotifications;
+    /**
+     * Время, спустя которое матч принудительно заканчивается ничьёй
+     * (+1 победа всем оставшимся в живых)
+     */
+    private Duration drawTime = Duration.ofMinutes(30);
 
 }

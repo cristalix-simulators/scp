@@ -46,6 +46,11 @@ public class SCPSessionPlayer implements SCPPlayer {
      */
     private volatile boolean npcActive;
 
+    /**
+     * Мёртв ли игрок и ожидает возрождения волной
+     */
+    private volatile boolean dead;
+
     // Cache
     private GameSCPArena arena;
     private MapStructure<?> currentStructure;
@@ -99,8 +104,8 @@ public class SCPSessionPlayer implements SCPPlayer {
     public void setStamina(int stamina) {
         stamina = Math.min(stamina, SCPPlayer.MAX_STAMINA);
 
-        if (this.stamina != stamina) {
-            var player = getPlayer();
+        var player = getPlayer();
+        if (player != null) {
             NBTUtils.setInt(player, SCPNBT.STAMINA, stamina);
         }
 
@@ -132,6 +137,7 @@ public class SCPSessionPlayer implements SCPPlayer {
     }
 
     public boolean isAlive() {
+        if (dead) return false;
         var player = getPlayer();
         if (player != null) return GameUtil.isAlive(player);
         return npcActive;

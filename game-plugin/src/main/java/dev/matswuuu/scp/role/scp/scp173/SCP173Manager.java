@@ -69,6 +69,9 @@ public class SCP173Manager implements PlayerGameLifecycle {
 
             var damage = scpPlayer.getRole().getDamage();
             var scpLocation = scpPlayer.getPlayer().getLocation();
+
+            if (isSeen(scpPlayer)) continue;
+
             var players = GameUtil.getNearbyHumans(scpLocation, props.getDamageRadius());
 
             for (var p : players) {

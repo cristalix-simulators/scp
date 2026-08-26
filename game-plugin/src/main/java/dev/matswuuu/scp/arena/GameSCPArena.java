@@ -48,6 +48,7 @@ public class GameSCPArena extends Arena implements SCPArena {
 
     private boolean activatedWarhead;
     private long warheadDetonation;
+    private boolean warheadDetonated;
 
     private boolean ended;
 
@@ -130,6 +131,7 @@ public class GameSCPArena extends Arena implements SCPArena {
         waveCount = 0;
         activatedWarhead = false;
         warheadDetonation = 0;
+        warheadDetonated = false;
         ended = false;
     }
 
@@ -139,7 +141,7 @@ public class GameSCPArena extends Arena implements SCPArena {
     }
 
     public boolean isWarheadDetonated() {
-        return System.currentTimeMillis() >= warheadDetonation;
+        return warheadDetonated;
     }
 
 }

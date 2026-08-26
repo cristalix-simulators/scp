@@ -8,5 +8,7 @@ public class ElevatorUpdatePayload {
     String id;
     int currentFloor;
     int targetFloor;
+    boolean locked;
+    long restingUntil;
 
 }

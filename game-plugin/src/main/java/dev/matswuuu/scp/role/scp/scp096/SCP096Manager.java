@@ -63,7 +63,8 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
         var rageStart = NBTUtils.getLong(scpPlayer, RAGE_KEY);
         var passed = System.currentTimeMillis() - rageStart;
-        GameUtil.glow(scpPlayer, targetPlayer, props.getRageDuration().toMillis() - passed);
+        var duration = Math.max(0, props.getRageDuration().toMillis() - passed);
+        GameUtil.glow(scpPlayer, targetPlayer, duration);
     }
 
     private void tryRage(SCPSessionPlayer scp096, SCPPlayer target) {
@@ -75,9 +76,9 @@ public class SCP096Manager implements PlayerGameLifecycle {
             rage(scp096, target);
         } else {
             CooldownUtils.execute(scp096.getPlayer().getName(), "scp096-rage", () -> {
-                rage(scp096, target);
-
                 NBTUtils.setLong(scpPlayer, RAGE_KEY, System.currentTimeMillis());
+
+                rage(scp096, target);
 
                 scp096.setWalkSpeed(0);
                 var arena = scp096.getArena();

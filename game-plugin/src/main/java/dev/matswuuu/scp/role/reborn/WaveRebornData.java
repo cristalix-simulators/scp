@@ -34,6 +34,16 @@ public class WaveRebornData {
         reachedStreet = false;
     }
 
+    /**
+     * Сброс одноразовых событий зон Хаоса (офисы/улица),
+     * выполняется после каждой волны возрождения
+     */
+    public void resetZoneEvents() {
+        officeStayTime.clear();
+        reachedOffice = false;
+        reachedStreet = false;
+    }
+
     public String getRebornGroup() {
         var e = Collections.max(probabilityMap.entrySet(), Map.Entry.comparingByValue());
         return e.getKey();

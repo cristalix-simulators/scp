@@ -121,6 +121,9 @@ public class DoorService implements GameLifecycle {
                 structure.setLockedUntil(current + cooldownMillis());
                 sendDoorUpdate(structure, SCPi18n.SCP_GAME_MAP_DOOR_COOLDOWN);
                 cooldownDoors.add(structure);
+                if (state == DoorState.OPEN) {
+                    scheduleAutoClose(structure, current);
+                }
                 return true;
             } else {
                 return false;
@@ -206,8 +209,34 @@ public class DoorService implements GameLifecycle {
         sendDoorUpdate(structure, stateText(state));
     }
 
+    private void scheduleAutoClose(AbstractDoorStructure<?> structure, long current) {
+        if (!(structure instanceof DoorStructure door)) return;
+
+        var delay = door.getAutoCloseDelay();
+        if (delay == null || delay.isZero() || delay.isNegative()) return;
+
+        structure.setPendingState(DoorState.CLOSED);
+        structure.setPendingUntil(current + delay.toMillis());
+        pendingDoors.add(structure);
+    }
+
     public void handleDoorDelayed(AbstractDoorStructure<?> structure) {
-        if (structure.isLocked() || updatingDoors.contains(structure)) return;
+        if (!toggle(structure)) return;
+
+        if (!(structure instanceof DoorStructure door)) return;
+        var linkId = door.getLinkId();
+        if (linkId == null || linkId.isBlank()) return;
+
+        var arena = (GameSCPArena) structure.getArena();
+        for (var other : arena.getGameMap().getStructures(DoorStructure.class)) {
+            if (other != door && linkId.equals(other.getLinkId())) {
+                toggle(other);
+            }
+        }
+    }
+
+    private boolean toggle(AbstractDoorStructure<?> structure) {
+        if (structure.isLocked() || updatingDoors.contains(structure)) return false;
 
         var current = System.currentTimeMillis();
         var pendingState = structure.getState() == DoorState.CLOSED ?
@@ -216,6 +245,7 @@ public class DoorService implements GameLifecycle {
         structure.setPendingUntil(current + openDelayMillis());
         pendingDoors.add(structure);
         sendDoorUpdate(structure, stateText(pendingState));
+        return true;
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {

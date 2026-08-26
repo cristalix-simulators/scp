@@ -119,7 +119,7 @@ public class SCP106Manager implements GameLifecycle {
             if (!nearEscape) return false;
 
             var safePlaces = (int) (escapePoints.size() * config.getEscapePlaces());
-            var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) <= safePlaces;
+            var escaped = org.apache.commons.lang3.RandomUtils.nextInt(0, escapePoints.size()) < safePlaces;
 
             var scp106 = e.getKey();
             var scp106Arena = scp106.getArena();
@@ -252,10 +252,12 @@ public class SCP106Manager implements GameLifecycle {
 
     private void removePlayer(SCPSessionPlayer scpPlayer) {
         playersInDimension.entries().removeIf(e -> {
-            if (!(e.getValue().getPlayer().equals(scpPlayer))) return false;
+            if (!e.getValue().getId().equals(scpPlayer.getId())) return false;
             var arena = e.getKey().getArena();
 
             var player = scpPlayer.getPlayer();
+            if (player == null) return true;
+
             GameUtil.showPlayers(plugin, arena, player);
             NBTUtils.removeKey(player, LAST_ZONE_KEY);
             return true;
@@ -272,6 +274,9 @@ public class SCP106Manager implements GameLifecycle {
 
         if (NBTUtils.hasKey(player, LAST_ZONE_KEY)) {
             event.getDrops().clear();
+            // К моменту смерти запись в playersInDimension уже удалена в damage(),
+            // поэтому снимаем ключ напрямую, а не только через removePlayer
+            NBTUtils.removeKey(player, LAST_ZONE_KEY);
             removePlayer(scpPlayer);
         }
     }
@@ -324,6 +329,7 @@ public class SCP106Manager implements GameLifecycle {
         if (itemName.equals("adrenaline-syringe")) {
             event.setInstantStaminaRegeneration(SCPPlayer.MAX_STAMINA);
         } else if (itemName.equals("scp-500")) {
+            scpPlayer.getStateMap().remove(PlayerState.SCP_106_CORROSION);
             new ModTransfer()
                     .send(SCPChannel.REMOVE_CORROSION, scpPlayer.getPlayer());
         }

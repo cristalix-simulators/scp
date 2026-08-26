@@ -1,6 +1,5 @@
 package dev.matswuuu.scp.item.consumable.healing;
 
-import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.corpse.CorpseData;
@@ -45,6 +44,13 @@ public class FirstAidManager implements GameLifecycle {
                 return true;
             }
 
+            if (Bukkit.getPlayer(corpse.getOwnerId()) == null) {
+                corpse.setRevivalTime(0);
+                HudUtil.remove(rescuer, FIRST_AID);
+                corpseService.removeCorpse(corpse);
+                return true;
+            }
+
             var npc = corpse.getNpc();
             if (npc.getBoolean("removed") || !corpse.isNear(rescuer)) {
                 corpse.setRevivalTime(0);
@@ -84,7 +90,11 @@ public class FirstAidManager implements GameLifecycle {
     public void revive(SCPSessionPlayer scpPlayer, FlexibleNPC npc) {
         var targetId = npc.getUUID("playerId");
         var corpse = corpseService.getCorpse(targetId);
-        var targetPlayer = Bukkit.getPlayer(targetId).<SCPSessionPlayer>getBungeePlayer();
+        if (corpse == null || npc.getBoolean("removed")) return;
+
+        var bukkitTarget = Bukkit.getPlayer(targetId);
+        if (bukkitTarget == null) return;
+        var targetPlayer = bukkitTarget.<SCPSessionPlayer>getBungeePlayer();
         if (targetPlayer.getRevivalCount() > 0) return;
 
         var player = scpPlayer.getPlayer();
@@ -92,9 +102,7 @@ public class FirstAidManager implements GameLifecycle {
 
         if (!scpPlayer.getRole().getGroup().equals(targetPlayer.getRole().getGroup())) return;
 
-        var killerId = corpse.getKiller();
-        var killer = killerId == null ? null : Bukkit.getPlayer(killerId);
-        if (killer != null && killer.<SCPSessionPlayer>getBungeePlayer().getRole().getGroup().equals(GameClass.SCP)) return;
+        if (corpse.isKilledBySCP()) return;
 
         scpPlayer.getStateMap().put(PlayerState.SLOT_FOCUSED,
                 System.currentTimeMillis() + REVIVE_DURATION.toMillis());

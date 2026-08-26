@@ -115,15 +115,6 @@ public class ElevatorService implements GameLifecycle {
             var waitUntil = elevator.getWaitUntil();
             if (waitUntil > current) continue;
 
-            // Open door after arrival
-            if (elevator.isShouldOpen()) {
-                elevator.setShouldOpen(false);
-                elevator.setWaitUntil(System.currentTimeMillis() + WAIT_COOLDOWN.toMillis());
-                var currentStructure = elevator.getCurrentStructure();
-                doorService.handleDoor(currentStructure, DoorState.OPEN);
-                continue;
-            }
-
             var currentFloor = elevator.getCurrentFloor();
             var targetFloor = elevator.getTargetFloor();
             if (currentFloor == targetFloor) continue;
@@ -145,17 +136,23 @@ public class ElevatorService implements GameLifecycle {
 
         var arena = (GameSCPArena) elevator.getStructures().getFirst().getArena();
         var players = arena.getPlayers();
-        var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
+        var payload = buildUpdatePayload(elevator);
         messageService.send(players, SCPChannel.ELEVATOR_UPDATE, payload);
     }
 
     private void update(Elevator elevator, Player player) {
-        var id = elevator.getId();
-        var currentFloor = elevator.getCurrentFloor();
-        var targetFloor = elevator.getTargetFloor();
-
-        var payload = new ElevatorUpdatePayload(id, currentFloor, targetFloor);
+        var payload = buildUpdatePayload(elevator);
         messageService.send(player, SCPChannel.ELEVATOR_UPDATE, payload);
+    }
+
+    private ElevatorUpdatePayload buildUpdatePayload(Elevator elevator) {
+        return new ElevatorUpdatePayload(
+                elevator.getId(),
+                elevator.getCurrentFloor(),
+                elevator.getTargetFloor(),
+                elevator.isLocked(),
+                elevator.getRestingUntil()
+        );
     }
 
     private void setFloor(Elevator elevator, int floor) {
@@ -167,7 +164,10 @@ public class ElevatorService implements GameLifecycle {
 
         Wada.get().getScreenDimmerManager().show(TELEPORT_SCREEN_DIMMER, elevatorPlayers);
 
-        var location = structure.getLocation().clone().add(0, 2, 0);
+        var location = structure.getPlatformLoc1().clone()
+                .add(structure.getPlatformLoc2())
+                .multiply(0.5)
+                .add(0, 2, 0);
         for (var player : elevatorPlayers) {
             player.teleport(location);
         }
@@ -176,10 +176,35 @@ public class ElevatorService implements GameLifecycle {
     }
 
     private void arrive(Elevator elevator) {
-        elevator.setWaitUntil(System.currentTimeMillis() + WAIT_COOLDOWN.toMillis());
-        elevator.setShouldOpen(true);
+        var waitUntil = System.currentTimeMillis() + WAIT_COOLDOWN.toMillis();
+        elevator.setWaitUntil(waitUntil);
+        elevator.setRestingUntil(waitUntil);
+        doorService.handleDoor(elevator.getCurrentStructure(), DoorState.OPEN);
         elevator.setArrived(true);
         elevator.setPlayers(Set.of());
+        update(elevator);
+    }
+
+    /**
+     * Блокирует лифты арены, у которых хотя бы один этаж
+     * находится в одной из уничтоженных зон
+     */
+    public void lockElevators(GameSCPArena arena, Set<String> destroyedZones) {
+        var worldName = arena.getMap().getWorld().getName();
+        for (var e : elevatorMap.entrySet()) {
+            var elevator = e.getValue();
+            if (!elevator.getWorld().getName().equals(worldName)) continue;
+            if (elevator.isLocked()) continue;
+
+            var inDestroyedZone = elevator.getStructures().stream()
+                    .map(structure -> structure.getScheme().getZone())
+                    .anyMatch(destroyedZones::contains);
+            if (!inDestroyedZone) continue;
+
+            elevator.setLocked(true);
+            log.info("Locking elevator '{}' for arena {}", elevator.getId(), arena.getData().getId());
+            update(elevator);
+        }
     }
 
     private boolean updateElevatorPlayers(Elevator elevator) {
@@ -193,6 +218,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     private void callElevator(Elevator elevator, ElevatorStructure structure) {
+        if (elevator.isLocked()) return;
         if (!elevator.isArrived()) return; // If elevator is currently moving
         if (elevator.getWaitUntil() > System.currentTimeMillis()) return;
 
@@ -233,6 +259,7 @@ public class ElevatorService implements GameLifecycle {
     }
 
     public void moveElevator(Elevator elevator, int targetFloor) {
+        if (elevator.isLocked()) return;
         if (elevator.getCurrentFloor() == targetFloor) return;
         if (!elevator.isArrived()) return;
         if (elevator.getWaitUntil() > System.currentTimeMillis()) return;
@@ -240,7 +267,6 @@ public class ElevatorService implements GameLifecycle {
         elevator.setNextUpdate(System.currentTimeMillis() + UPDATE_PERIOD.toMillis());
         elevator.setTargetFloor(targetFloor);
         elevator.setArrived(false);
-        elevator.setShouldOpen(false);
         elevator.setWaitUntil(0);
         var currentStructure = elevator.getCurrentStructure();
         doorService.handleDoor(currentStructure, DoorState.CLOSED);
@@ -266,6 +292,8 @@ public class ElevatorService implements GameLifecycle {
 
         var worldName = block.getWorld().getName();
         var elevator = elevatorMap.get(elevatorStructure.getLinkId() + worldName);
+        if (elevator == null || elevator.isLocked()) return;
+
         var vector = block.getLocation().toVector();
 
         var scheme = elevatorStructure.getScheme();

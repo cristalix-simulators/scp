@@ -63,26 +63,36 @@ public class PlayerJoinArenaDataEventListener implements Listener {
 
     private void setRole(SCPSessionPlayer scpPlayer, JsonObject playerMetadata) {
         var chosenRole = playerMetadata.get(MetadataKey.CHOSEN_ROLE);
-        if (chosenRole == null) {
-            JsonElement jsonRoles = playerMetadata.get(MetadataKey.ROLES);
-            if (jsonRoles == null) {
-                scpPlayer.getPlayer().kickPlayer("Could not assign any role");
-                log.error("Could not assign any role for player {}", scpPlayer.getId());
+        if (chosenRole != null) {
+            var roleName = chosenRole.getAsString();
+            var role = roleService.getRole(roleName);
+            if (role != null) {
+                scpPlayer.setRole(role);
+                log.info("Role for player {} is {}", scpPlayer.getId(), roleName);
                 return;
             }
-            List<String> roles = GlobalSerializers.fromJson(jsonRoles.getAsString(),
-                    TypeToken.getParameterized(List.class, String.class).getType());
-            if (roles == null || roles.isEmpty()) {
-                scpPlayer.getPlayer().kickPlayer("Could not assign any role");
-                log.error("Could not assign any role for player {}", scpPlayer.getId());
-                return;
-            }
-            scpPlayer.setAvailableRoles(roles);
-            log.info("Possible roles for {} are {}", scpPlayer.getId(), roles);
-        } else {
-            scpPlayer.setRole(roleService.getRole(chosenRole.getAsString()));
-            log.info("Role for player {} is {}", scpPlayer.getId(), chosenRole);
+            log.warn("Unknown chosen role '{}' for player {}, falling back to possible roles",
+                    roleName, scpPlayer.getId());
         }
+
+        JsonElement jsonRoles = playerMetadata.get(MetadataKey.ROLES);
+        if (jsonRoles == null) {
+            kickWithoutRole(scpPlayer);
+            return;
+        }
+        List<String> roles = GlobalSerializers.fromJson(jsonRoles.getAsString(),
+                TypeToken.getParameterized(List.class, String.class).getType());
+        if (roles == null || roles.isEmpty()) {
+            kickWithoutRole(scpPlayer);
+            return;
+        }
+        scpPlayer.setAvailableRoles(roles);
+        log.info("Possible roles for {} are {}", scpPlayer.getId(), roles);
+    }
+
+    private void kickWithoutRole(SCPSessionPlayer scpPlayer) {
+        scpPlayer.getPlayer().kickPlayer("Could not assign any role");
+        log.error("Could not assign any role for player {}", scpPlayer.getId());
     }
 
     private JsonObject resolvePlayerMetadata(Player player, GameSCPArena arena, UUID playerId) {

@@ -8,6 +8,7 @@ import dev.matswuuu.scp.corpse.CorpseService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.GameRoleService;
+import dev.matswuuu.scp.role.reborn.RebornService;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.util.HudUtil;
 import gg.cristalix.wada.component.flexiblenpc.event.PlayerFlexibleNpcInteractEvent;
@@ -33,6 +34,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
     Map<UUID, CorpseData> revivingCorpses = new HashMap<>();
     CorpseService corpseService;
     GameRoleService roleService;
+    RebornService rebornService;
     ConfigSupplier<SCP049Properties> scp049Config;
 
     public void update() {
@@ -70,6 +72,9 @@ public class SCP049Manager implements PlayerGameLifecycle {
         var player = Bukkit.getPlayer(corpse.getOwnerId());
         if (player == null) return;
         SCPSessionPlayer targetPlayer = player.getBungeePlayer();
+
+        // Владелец трупа уже возрождается волной или жив — превращение в 049-2 невозможно
+        if (targetPlayer.isAlive() || rebornService.isWaitingRespawn(targetPlayer.getId())) return;
 
         targetPlayer.getStateMap().clear();
         var revivalCount = targetPlayer.getRevivalCount();
@@ -116,6 +121,14 @@ public class SCP049Manager implements PlayerGameLifecycle {
 
         var targetId = npc.getUUID("playerId");
         var corpse = corpseService.getCorpse(targetId);
+        if (corpse == null) return;
+
+        // Не даём начинать оживление, если владелец трупа возрождается волной или уже жив
+        var owner = Bukkit.getPlayer(targetId);
+        if (owner != null) {
+            SCPSessionPlayer ownerPlayer = owner.getBungeePlayer();
+            if (ownerPlayer.isAlive() || rebornService.isWaitingRespawn(targetId)) return;
+        }
 
         var reviveDuration = scp049Config.get().getReviveDuration().toMillis();
         scpPlayer.getStateMap().put(PlayerState.SLOT_FOCUSED,

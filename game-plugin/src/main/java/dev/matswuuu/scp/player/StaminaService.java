@@ -1,7 +1,9 @@
 package dev.matswuuu.scp.player;
 
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
+import dev.matswuuu.scp.util.NBTUtils;
 import org.bukkit.Material;
 import org.bukkit.event.player.PlayerMoveEvent;
 
@@ -22,7 +24,8 @@ public class StaminaService implements PlayerGameLifecycle {
     }
 
     public void regainStamina(SCPSessionPlayer scpPlayer, int stamina) {
-        if (scpPlayer.getPlayer().isSprinting()) return;
+        var player = scpPlayer.getPlayer();
+        if (player == null || player.isSprinting()) return;
         if (scpPlayer.getStateMap().containsKey(PlayerState.SCP_106_CORROSION)) {
             return;
         }
@@ -31,6 +34,12 @@ public class StaminaService implements PlayerGameLifecycle {
 
     public void retrieveStamina(SCPSessionPlayer scpPlayer, int stamina) {
         updateStamina(scpPlayer, -stamina);
+    }
+
+    private void syncStamina(SCPSessionPlayer scpPlayer) {
+        var player = scpPlayer.getPlayer();
+        if (player == null) return;
+        NBTUtils.setInt(player, SCPNBT.STAMINA, scpPlayer.getStamina());
     }
 
     public void onPlayerMove(PlayerMoveEvent event) {
@@ -91,6 +100,7 @@ public class StaminaService implements PlayerGameLifecycle {
         arena.getContext().every(20, _ -> {
             for (var player : arena.getSCPPlayers()) {
                 regainStamina(player, 16);
+                syncStamina(player);
             }
         });
     }

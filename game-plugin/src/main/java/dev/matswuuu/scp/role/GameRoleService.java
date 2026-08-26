@@ -1,12 +1,15 @@
 package dev.matswuuu.scp.role;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.chat.GameChatService;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.util.CollectionRandomUtils;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.role.configuration.Model;
+import dev.matswuuu.scp.role.configuration.PossibleRole;
+import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -35,6 +38,11 @@ import java.util.*;
 
 @Slf4j
 public class GameRoleService extends RoleService implements PlayerGameLifecycle {
+
+    /**
+     * Запас на погрешность double при вычислении квот (0.15 * 20 = 3.000...4)
+     */
+    private static final double QUOTA_EPSILON = 1e-9;
 
     private final List<RoleSpawnLocationProvider> spawnLocationProviders = new ArrayList<>();
     private final ItemService itemService;
@@ -160,33 +168,80 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
 
     public void assignRoles(Collection<SCPSessionPlayer> scpPlayers) {
         var totalPlayers = scpPlayers.size();
+        var possibleRoles = roleConfig.get().getPossibleRoles();
 
-        var roleLimits = new HashMap<String, Double>();
-        for (var possibleRole : roleConfig.get().getPossibleRoles()) {
-            var limit = Math.ceil(possibleRole.percent() * totalPlayers);
-            for (var role : possibleRole.roles()) {
-                roleLimits.put(role, limit);
+        var rolesByEntry = new HashMap<PossibleRole, List<Role>>();
+        var entryByRoleName = new HashMap<String, PossibleRole>();
+        for (var entry : possibleRoles) {
+            var roles = entry.roles().stream()
+                    .map(this::getRole)
+                    .filter(Objects::nonNull)
+                    .toList();
+            rolesByEntry.put(entry, roles);
+            for (var role : roles) {
+                entryByRoleName.putIfAbsent(role.getName(), entry);
             }
         }
 
-        var roleCounts = new HashMap<String, Integer>();
+        // Base quotas are floored; the overflow pool absorbs every fractional leftover
+        var overflowEntry = findOverflowEntry(possibleRoles);
+        var remaining = new HashMap<PossibleRole, Integer>();
+        var flooredSlots = 0;
+        for (var entry : possibleRoles) {
+            if (entry == overflowEntry) continue;
+            var quota = (int) Math.floor(entry.percent() * totalPlayers + QUOTA_EPSILON);
+            remaining.put(entry, quota);
+            flooredSlots += quota;
+        }
+        if (overflowEntry != null) {
+            remaining.put(overflowEntry, Math.max(0, totalPlayers - flooredSlots));
+        }
+
+        var quotas = new ArrayList<String>();
+        remaining.forEach((entry, slots) -> quotas.add("%.0f%%=%d".formatted(entry.percent() * 100, slots)));
+        log.info("Role quotas for {} players: {}", totalPlayers, quotas);
+
+        var rolesBySubgroup = new HashMap<String, List<Role>>();
+        for (var role : roleConfig.get().getRoles()) {
+            rolesBySubgroup.computeIfAbsent(role.getSubgroup(), _ -> new ArrayList<>()).add(role);
+        }
+
+        // Roles granted before distribution (e.g. chosen ones) consume their pool's slots
         for (var scpPlayer : scpPlayers) {
             var currentRole = scpPlayer.getRole();
-            if (currentRole != null) {
-                roleCounts.merge(currentRole.getName(), 1, Integer::sum);
-                continue;
+            if (currentRole == null) continue;
+            var entry = entryByRoleName.get(currentRole.getName());
+            if (entry != null) {
+                remaining.merge(entry, -1, Integer::sum);
             }
+        }
+
+        for (var scpPlayer : scpPlayers) {
+            if (scpPlayer.getRole() != null) continue;
 
             for (var preferredRole : scpPlayer.getAvailableRoles()) {
-                var currentCount = roleCounts.getOrDefault(preferredRole, 0);
-                var maxAllowed = roleLimits.getOrDefault(preferredRole, 0D);
+                var candidates = findCandidateRoles(preferredRole, rolesBySubgroup);
+                candidates.removeIf(role -> remainingSlots(role, entryByRoleName, remaining) <= 0);
+                if (candidates.isEmpty()) continue;
 
-                if (currentCount < maxAllowed) {
-                    var role = getRole(preferredRole);
+                var role = CollectionRandomUtils.getRandomElement(candidates);
+                scpPlayer.setRole(role);
+                log.info("Assign role '{}' to '{}' (preferred '{}')",
+                        role.getName(), scpPlayer.getId(), preferredRole);
+                remaining.merge(entryByRoleName.get(role.getName()), -1, Integer::sum);
+                break;
+            }
+
+            // Preferences exhausted: leftover players fall back to the overflow group
+            if (scpPlayer.getRole() == null && overflowEntry != null
+                    && remaining.getOrDefault(overflowEntry, 0) > 0) {
+                var fallbackCandidates = rolesByEntry.getOrDefault(overflowEntry, Collections.emptyList());
+                if (!fallbackCandidates.isEmpty()) {
+                    var role = CollectionRandomUtils.getRandomElement(fallbackCandidates);
                     scpPlayer.setRole(role);
-                    log.info("Assign role '{}' to '{}'", preferredRole, scpPlayer.getId());
-                    roleCounts.put(preferredRole, currentCount + 1);
-                    break;
+                    log.info("Assign fallback role '{}' to '{}' (preferences exhausted)",
+                            role.getName(), scpPlayer.getId());
+                    remaining.merge(overflowEntry, -1, Integer::sum);
                 }
             }
 
@@ -198,6 +253,44 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         }
     }
 
+    /**
+     * Пул, в который уходят "лишние" слоты при дробных процентах:
+     * явный флаг из конфига → группа SCP → самый большой процент.
+     */
+    private PossibleRole findOverflowEntry(Collection<PossibleRole> possibleRoles) {
+        return possibleRoles.stream()
+                .filter(PossibleRole::overflowTarget)
+                .findFirst()
+                .or(() -> possibleRoles.stream()
+                        .filter(this::isScpEntry)
+                        .findFirst())
+                .orElseGet(() -> possibleRoles.stream()
+                        .max(Comparator.comparingDouble(PossibleRole::percent))
+                        .orElse(null));
+    }
+
+    private boolean isScpEntry(PossibleRole entry) {
+        return entry.roles().stream()
+                .map(this::getRole)
+                .anyMatch(role -> role != null && GameClass.SCP.equals(role.getGroup()));
+    }
+
+    private int remainingSlots(Role role,
+                               Map<String, PossibleRole> entryByRoleName,
+                               Map<PossibleRole, Integer> remaining) {
+        var entry = entryByRoleName.get(role.getName());
+        return entry == null ? 0 : remaining.getOrDefault(entry, 0);
+    }
+
+    private List<Role> findCandidateRoles(String preferredNameOrSubgroup, Map<String, List<Role>> rolesBySubgroup) {
+        var candidates = new ArrayList<>(rolesBySubgroup.getOrDefault(preferredNameOrSubgroup, Collections.emptyList()));
+        var exact = getRole(preferredNameOrSubgroup);
+        if (exact != null && !candidates.contains(exact)) {
+            candidates.add(exact);
+        }
+        return candidates;
+    }
+
     public void teleportToSpawn(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
         var role = scpPlayer.getRole();
         var locations = spawnLocationProviders.stream()
@@ -205,29 +298,20 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
                 .filter(v -> !v.isEmpty())
                 .findFirst()
                 .orElse(Collections.emptyList());
-//        if (locations.isEmpty()) {
-//            log.warn("No spawn locations found for role {}", role.getSubgroup());
-//            return;
-//        }
-//
-//        var location = CollectionRandomUtils.getRandomElement(locations);
-//        // Fix spawning on roof
-//        Player player = scpPlayer.getPlayer();
-//        player.setInvulnerableTicks(10);
-//        for (int i = 0; i < 3; i++) {
-//            player.teleport(location);
-//        }
-//        log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
-//                scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
+        if (locations.isEmpty()) {
+            log.warn("No spawn locations found for role {}", role.getSubgroup());
+            return;
+        }
 
-        t(arena, scpPlayer.getPlayer(), new ArrayList<>(locations), 0);
-    }
-
-    private void t(GameSCPArena arena, Player player, List<Location> locations, int i) {
-        if (i >= locations.size()) return;
-        player.teleport(locations.get(i));
-        System.out.println(locations.get(i));
-        arena.getContext().after(60, _ -> t(arena, player, locations, i + 1));
+        var location = CollectionRandomUtils.getRandomElement(locations);
+        // Fix spawning on roof
+        Player player = scpPlayer.getPlayer();
+        player.setInvulnerableTicks(20);
+        for (int i = 0; i < 3; i++) {
+            player.teleport(location);
+        }
+        log.info("Teleporting player to spawn location. playerId={}, roleName={}, location={}, allLocations={}",
+                scpPlayer.getId(), role.getName(), location.toVector(), locations.stream().map(Location::toVector).toList());
     }
 
     public void teleportToSpawn(SCPSessionPlayer scpPlayer) {

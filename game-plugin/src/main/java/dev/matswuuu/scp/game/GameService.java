@@ -93,6 +93,7 @@ public class GameService implements PlayerGameLifecycle {
 
     private void onPlayerDeathGameMode(PlayerDeathEvent event) {
         var player = event.getEntity();
+        player.<SCPSessionPlayer>getBungeePlayer().setDead(true);
         player.setGameMode(GameMode.SPECTATOR);
         player.setFlySpeed(0.2F);
 
@@ -160,8 +161,27 @@ public class GameService implements PlayerGameLifecycle {
         roleService.teleportToSpawn(arena, players);
         lifecycleManager.onGameStart(arena);
 
+        scheduleDraw(arena);
+
         updatePlayers(arena, arena.getPlayers());
         sendGameStarted(arena, arena.getPlayers());
+    }
+
+    private void scheduleDraw(GameSCPArena arena) {
+        var drawTime = gameConfig.get().getDrawTime();
+        if (drawTime == null || drawTime.isZero()) return;
+
+        arena.getContext().after((int) (drawTime.toMillis() / 50), _ -> {
+            if (arena.getStatus() != ArenaStatus.STARTED || arena.isEnded()) return;
+
+            log.info("Ending match {} with a draw", arena.getData().getId());
+            for (var scpPlayer : GameUtil.getAllPlayers(arena)) {
+                if (scpPlayer.getResult() != null) continue;
+                var result = scpPlayer.isAlive() ? MatchResult.WIN : MatchResult.LOSE;
+                removePlayer(arena, scpPlayer, result, "draw");
+            }
+            endGame(arena);
+        });
     }
 
     public void sendGameStarted(GameSCPArena arena, Collection<? extends Player> players) {

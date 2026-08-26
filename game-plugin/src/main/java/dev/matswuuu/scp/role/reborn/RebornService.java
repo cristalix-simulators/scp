@@ -134,6 +134,9 @@ public class RebornService implements GameLifecycle {
         arena.setWaveCount(waveCount);
         rebornData.setNextWaveTime(current + rebornConfig.get().getWaveTime().toMillis());
 
+        // Счётчики зон Хаоса сбрасываются после возрождения любой из группировок
+        rebornData.resetZoneEvents();
+
         reborn(arena);
     }
 
@@ -142,7 +145,15 @@ public class RebornService implements GameLifecycle {
 
         var rebornData = arena.getRebornData();
         var rebornGroup = rebornData.getRebornGroup();
-        var deadPlayers = GameUtil.getDead(arena, rebornGroup);
+        var deadPlayers = GameUtil.getDead(arena, rebornGroup).stream()
+                .filter(p -> p.getResult() == null)
+                .filter(p -> p.getPlayer() != null)
+                // Не забираем на волну игроков, чей труп прямо сейчас оживляет SCP-049
+                .filter(p -> {
+                    var corpse = corpseService.getCorpse(p.getId());
+                    return corpse == null || corpse.getRevivalTime() <= 0;
+                })
+                .toList();
         if (deadPlayers.isEmpty()) return;
 
         log.info("Reborning players for arena {}", arena.getId());
@@ -229,6 +240,7 @@ public class RebornService implements GameLifecycle {
                 waitingRespawn.remove(scpPlayer.getId());
                 if (player == null) continue; // If player left
 
+                scpPlayer.setDead(false);
                 player.setGameMode(GameMode.ADVENTURE);
                 roleService.initializePlayerRole(scpPlayer);
                 scpPlayer.getStateMap().put(PlayerState.INVULNERABLE, end);
@@ -273,7 +285,7 @@ public class RebornService implements GameLifecycle {
 
         var chanceText = arena.getRebornData().getProbabilityMap().entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
-                .map(e -> getGroupDisplayName(e.getKey()) + " §7- §a" + Math.round(e.getValue()) + "%")
+                .map(e -> getGroupDisplayName(e.getKey()) + " §7- §a" + Math.round(e.getValue() * 100) + "%")
                 .collect(Collectors.joining("\n"));
 
         updateViewers(arena, progressManager, sideTextView, progress, chanceText, viewers);
@@ -428,33 +440,40 @@ public class RebornService implements GameLifecycle {
         return increased;
     }
 
+    private boolean changeRoleProbability(Map<String, Map<String, Double>> map,
+                                          SCPSessionPlayer player,
+                                          GameSCPArena arena,
+                                          boolean add) {
+        // Приоритет у имени роли (например scp-049-2-0), subgroup используется как фолбэк
+        var role = player.getRole();
+        if (changeProbability(map, role.getName(), arena, add)) return true;
+        return changeProbability(map, role.getSubgroup(), arena, add);
+    }
+
     public void changeDeathProbability(GameSCPArena arena,
                                        SCPSessionPlayer deadPlayer) {
-        var roleName = deadPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfig.get().getRolePercent();
-        if (changeProbability(rolePercent, roleName, arena, true)) {
+        if (changeRoleProbability(rolePercent, deadPlayer, arena, true)) {
             log.info("Increase death probability for arena {}, player {}, role {}",
-                    arena.getData().getId(), deadPlayer.getId(), roleName);
+                    arena.getData().getId(), deadPlayer.getId(), deadPlayer.getRole().getName());
         }
     }
 
     public void changeTiedProbability(SCPSessionPlayer tiedPlayer, boolean add) {
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(tiedPlayer.getId());
-        var roleName = tiedPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfig.get().getTiedPercent();
-        if (changeProbability(rolePercent, roleName, arena, add)) {
+        if (changeRoleProbability(rolePercent, tiedPlayer, arena, add)) {
             log.info("Increase tied probability for arena {}, player {}, role {}",
-                    arena.getData().getId(), tiedPlayer.getId(), roleName);
+                    arena.getData().getId(), tiedPlayer.getId(), tiedPlayer.getRole().getName());
         }
     }
 
     public void changeTiedEscapedProbability(SCPSessionPlayer escapedPlayer) {
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(escapedPlayer.getId());
-        var roleName = escapedPlayer.getRole().getSubgroup();
         var rolePercent = rebornConfig.get().getTiedEscapedPercent();
-        if (changeProbability(rolePercent, roleName, arena, true)) {
+        if (changeRoleProbability(rolePercent, escapedPlayer, arena, true)) {
             log.info("Increase escaped tied probability for arena {}, player {}, role {}",
-                    arena.getData().getId(), escapedPlayer.getId(), roleName);
+                    arena.getData().getId(), escapedPlayer.getId(), escapedPlayer.getRole().getName());
         }
     }
 
@@ -474,9 +493,11 @@ public class RebornService implements GameLifecycle {
     }
 
     public void increaseOfficeReachPercent(SCPSessionPlayer scpPlayer) {
+        if (!isUntiedDClass(scpPlayer)) return;
+
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         var rebornData = arena.getRebornData();
-        if (rebornData.isReachedOffice()) return;
+        if (rebornData.isReachedOffice() || rebornData.isReachedStreet()) return;
 
         var stayTime = rebornData.getOfficeStayTime().merge(scpPlayer.getId(), 500L, Long::sum);
         if (stayTime >= rebornConfig.get().getOfficeStayTime().toMillis()) {
@@ -489,14 +510,31 @@ public class RebornService implements GameLifecycle {
     }
 
     public void increaseStreetReachPercent(SCPSessionPlayer scpPlayer) {
+        if (!isUntiedDClass(scpPlayer)) return;
+
         var arena = (GameSCPArena) arenaController.getArenaByPlayer(scpPlayer.getId());
         var rebornData = arena.getRebornData();
         if (rebornData.isReachedStreet()) return;
 
         rebornData.setReachedStreet(true);
-        var percent = rebornConfig.get().getStreetReachPercent();
-        addProbability(arena, GameClass.CHAOS, percent);
-        log.info("Increase street reach probability for arena {}", arena.getData().getId());
+        // Если D-класс уже засчитали в офисах, улица добавляет лишь разницу (20% - 10%)
+        var percent = rebornConfig.get().getStreetReachPercent()
+                - (rebornData.isReachedOffice() ? rebornConfig.get().getOfficeReachPercent() : 0);
+        if (percent > 0) {
+            addProbability(arena, GameClass.CHAOS, percent);
+        }
+        log.info("Increase street reach probability for arena {}, player {}",
+                arena.getData().getId(), scpPlayer.getId());
+    }
+
+    private boolean isUntiedDClass(SCPSessionPlayer scpPlayer) {
+        return scpPlayer.isAlive()
+                && "d-class".equals(scpPlayer.getRole().getName())
+                && !scpPlayer.getStateMap().containsKey(PlayerState.TIED);
+    }
+
+    public boolean isWaitingRespawn(UUID playerId) {
+        return waitingRespawn.contains(playerId);
     }
 
     public boolean canReborn(GameSCPArena arena, SCPSessionPlayer scpPlayer) {

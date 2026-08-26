@@ -79,7 +79,7 @@ public class ConfirmationModal extends GuiModal {
         this.itemName = itemName;
 
         val localizedName = String.format(I18nPattern.COSMETICS_ITEM_NAME, itemName);
-        text.setValue(I18n.of(SCPi18n.SCP_LOBBY_COSMETICS_CONFIRMATION_TEXT, localizedName));
+        text.setValue("Вы уверены, что хотите купить это?");
 
         V3 textSize = text.getSize();
         double buttonX = (textSize.getX() - 10) / 2;
