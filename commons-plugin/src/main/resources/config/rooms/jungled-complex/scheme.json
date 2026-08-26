@@ -98,11 +98,6 @@
           "pos": [-9, 0, 12],
           "itemName": "frag-grenade",
           "amount": 3
-        }, {
-          "type": "container",
-          "schemeId": "container",
-          "pos": [10, 0, 8],
-          "rotation": 0
         }
       ]
     },
@@ -751,7 +746,7 @@
         }, {
           "type": "container",
           "schemeId": "container",
-          "pos": [3, 0, 2],
+          "pos": [5, 0, -5],
           "rotation": 0
         }
       ]
@@ -1176,7 +1171,7 @@
         }, {
           "type": "container",
           "schemeId": "container",
-          "pos": [-6, 0, -2],
+          "pos": [6, 0, 2],
           "rotation": 0
         }
       ]
@@ -1235,6 +1230,11 @@
           "pos": [7, 0, 10],
           "itemName": "556x45mm",
           "amount": 64
+        }, {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [10, 0, 11],
+          "rotation": 0
         }
       ]
     },
@@ -1424,7 +1424,7 @@
         }, {
           "type": "container",
           "schemeId": "container",
-          "pos": [-11, 0, 2],
+          "pos": [-7, 0, 8],
           "rotation": 0
         }
       ],
@@ -1537,7 +1537,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [2, 0, -4],
+          "pos": [-12, 0, 14],
           "rotation": 0
         }
       ]
@@ -1592,7 +1592,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [1, 0, -2],
+          "pos": [7, 0, 7],
           "rotation": 0
         }
       ]
@@ -1642,6 +1642,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-7, 0, 7],
+          "rotation": 0
+        }
       ]
     },
     "light-corner-2": {
@@ -1679,7 +1687,15 @@
             "face": "NORTH"
           }
         ]
-      }
+      },
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-6, 0, 6],
+          "rotation": 0
+        }
+      ]
     },
     "light-crossroads-0": {
       "color": "#F255EB",
@@ -1753,7 +1769,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [2, 0, 2],
+          "pos": [1, 0, 1],
           "rotation": 0
         }
       ]
@@ -1825,6 +1841,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-4, 0, 5],
+          "rotation": 0
+        }
       ]
     },
     "light-crossroads-2": {
@@ -1893,6 +1917,14 @@
             "amount": 1,
             "probability": 0.1
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-5, 0, 3],
+          "rotation": 0
         }
       ]
     },
@@ -2340,7 +2372,7 @@
           "type": "container",
           "schemeId": "container",
           "pos": [
-            1, 0, 1
+            -10, 0, -1
           ],
           "rotation": 0
         }
@@ -2446,7 +2478,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [-6, 0, 4],
+          "pos": [19, 0, -2],
           "rotation": 0
         }
       ]
@@ -2543,7 +2575,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [-2, 0, 3],
+          "pos": [8, 0, -1],
           "rotation": 0
         }
       ]
@@ -2580,14 +2612,6 @@
             "amount": 1,
             "probability": 0.5
           }
-        }
-      ],
-      "presetStructures": [
-        {
-          "type": "container",
-          "schemeId": "container",
-          "pos": [2, 0, 2],
-          "rotation": 0
         }
       ]
     },
@@ -2652,7 +2676,7 @@
         {
           "type": "container",
           "schemeId": "container",
-          "pos": [-1, 0, -3],
+          "pos": [-10, 0, 0],
           "rotation": 0
         }
       ]
@@ -2713,6 +2737,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [5, 0, 0],
+          "rotation": 0
+        }
       ]
     },
     "light-t-like-2": {
@@ -2771,6 +2803,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [3, 0, -4],
+          "rotation": 0
+        }
       ]
     },
     "office-corner-0": {
@@ -2817,6 +2857,14 @@
             "amount": 1,
             "probability": 0.1
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [7, 0, 7],
+          "rotation": 0
         }
       ]
     },
@@ -2865,6 +2913,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-7, 0, 7],
+          "rotation": 0
+        }
       ]
     },
     "office-corner-2": {
@@ -2911,6 +2967,14 @@
             "amount": 1,
             "probability": 0.1
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-6, 0, 6],
+          "rotation": 0
         }
       ]
     },
@@ -2981,6 +3045,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [1, 0, 1],
+          "rotation": 0
+        }
       ]
     },
     "office-crossroads-1": {
@@ -3050,6 +3122,14 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-4, 0, 5],
+          "rotation": 0
+        }
       ]
     },
     "office-crossroads-2": {
@@ -3118,6 +3198,14 @@
             "amount": 1,
             "probability": 0.1
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-5, 0, 3],
+          "rotation": 0
         }
       ]
     },
@@ -3329,14 +3417,6 @@
             "probability": 0.25
           }
         }
-      ],
-      "presetStructures": [
-        {
-          "type": "container",
-          "schemeId": "container",
-          "pos": [-4, 0, -3],
-          "rotation": 0
-        }
       ]
     },
     "office-room-1": {
@@ -3364,14 +3444,6 @@
             "amount": 1,
             "probability": 0.25
           }
-        }
-      ],
-      "presetStructures": [
-        {
-          "type": "container",
-          "schemeId": "container",
-          "pos": [5, 0, 5],
-          "rotation": 0
         }
       ]
     },
@@ -3449,6 +3521,19 @@
             "probability": 0.1
           }
         }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [-10, 0, 0],
+          "rotation": 0
+        }, {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [5, 0, 7],
+          "rotation": 0
+        }
       ]
     },
     "office-t-like-1": {
@@ -3506,6 +3591,14 @@
             "amount": 1,
             "probability": 0.1
           }
+        }
+      ],
+      "presetStructures": [
+        {
+          "type": "container",
+          "schemeId": "container",
+          "pos": [5, 0, 0],
+          "rotation": 0
         }
       ]
     },
