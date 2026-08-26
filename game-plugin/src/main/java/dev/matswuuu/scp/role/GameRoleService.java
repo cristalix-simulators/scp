@@ -20,8 +20,6 @@ import dev.matswuuu.scp.item.service.ItemService;
 import dev.matswuuu.scp.util.ItemUtil;
 import dev.matswuuu.scp.util.NBTUtils;
 import dev.matswuuu.scp.util.PlayerUtil;
-import lombok.AccessLevel;
-import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.MinecraftServer;
 import org.apache.commons.lang3.RandomUtils;
@@ -173,7 +171,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         var rolesByEntry = new HashMap<PossibleRole, List<Role>>();
         var entryByRoleName = new HashMap<String, PossibleRole>();
         for (var entry : possibleRoles) {
-            var roles = entry.roles().stream()
+            var roles = entry.getRoles().stream()
                     .map(this::getRole)
                     .filter(Objects::nonNull)
                     .toList();
@@ -189,7 +187,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         var flooredSlots = 0;
         for (var entry : possibleRoles) {
             if (entry == overflowEntry) continue;
-            var quota = (int) Math.floor(entry.percent() * totalPlayers + QUOTA_EPSILON);
+            var quota = (int) Math.floor(entry.getPercent() * totalPlayers + QUOTA_EPSILON);
             remaining.put(entry, quota);
             flooredSlots += quota;
         }
@@ -198,7 +196,7 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         }
 
         var quotas = new ArrayList<String>();
-        remaining.forEach((entry, slots) -> quotas.add("%.0f%%=%d".formatted(entry.percent() * 100, slots)));
+        remaining.forEach((entry, slots) -> quotas.add("%.0f%%=%d".formatted(entry.getPercent() * 100, slots)));
         log.info("Role quotas for {} players: {}", totalPlayers, quotas);
 
         var rolesBySubgroup = new HashMap<String, List<Role>>();
@@ -259,18 +257,18 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
      */
     private PossibleRole findOverflowEntry(Collection<PossibleRole> possibleRoles) {
         return possibleRoles.stream()
-                .filter(PossibleRole::overflowTarget)
+                .filter(PossibleRole::isOverflowTarget)
                 .findFirst()
                 .or(() -> possibleRoles.stream()
                         .filter(this::isScpEntry)
                         .findFirst())
                 .orElseGet(() -> possibleRoles.stream()
-                        .max(Comparator.comparingDouble(PossibleRole::percent))
+                        .max(Comparator.comparingDouble(PossibleRole::getPercent))
                         .orElse(null));
     }
 
     private boolean isScpEntry(PossibleRole entry) {
-        return entry.roles().stream()
+        return entry.getRoles().stream()
                 .map(this::getRole)
                 .anyMatch(role -> role != null && GameClass.SCP.equals(role.getGroup()));
     }

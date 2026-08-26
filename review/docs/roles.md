@@ -30,7 +30,7 @@
 **`Role.NULL`** ([`Role.java:19-26`](../commons-plugin/src/main/java/dev/matswuuu/scp/role/configuration/Role.java)) — статическая заглушка с `name`/`group`/`subgroup` равными строке **`"null"`** и `health = 1`. Роль-заглушка попадает в те же кодовые пути, что настоящая, поэтому в статистике и логах строка `null` — это не отсутствие значения, а конкретная роль.
 
 `RoleConfig` ([`RoleConfig.java:13`](../commons-plugin/src/main/java/dev/matswuuu/scp/role/configuration/RoleConfig.java)) кроме `roles` содержит:
-- `possibleRoles: Set<PossibleRole>` — `record PossibleRole(double percent, Set<String> roles, boolean overflowTarget)` ([`PossibleRole.java:7`](../commons-plugin/src/main/java/dev/matswuuu/scp/role/configuration/PossibleRole.java)): квота на **группу ролей** как доля от числа игроков; `overflowTarget` помечает пул, в который уходят «лишние» слоты при дробных процентах (ожидается у группы SCP);
+- `possibleRoles: Set<PossibleRole>` — `record PossibleRole(double percent, Set<String> roles, boolean overflowTarget)` ([`PossibleRole.java:7`](../commons-plugin/src/main/java/dev/matswuuu/scp/role/configuration/PossibleRole.java)): квота на **группу ролей** как доля от числа игроков; `isOverflowTarget` помечает пул, в который уходят «лишние» слоты при дробных процентах (ожидается у группы SCP);
 - `lastMatch` — за сколько последних матчей смотреть игру на роли;
 - `minMatch` — порог числа игр, с которого учитывается винрейт.
 
@@ -65,7 +65,7 @@ if (stateMap.containsAnyKey(DISABLE_RECHARGE)) { … }   // commons-plugin/.../i
 `GameRoleService.assignRoles(players)` ([`GameRoleService.java:114-151`](../game-plugin/src/main/java/dev/matswuuu/scp/role/GameRoleService.java)) вызывается **из `onPlayerJoin`** ([`:180-184`](../game-plugin/src/main/java/dev/matswuuu/scp/role/GameRoleService.java)), то есть на каждое присоединение игрока к арене — для всех игроков сразу.
 
 Алгоритм:
-1. каждая запись `possibleRoles` — **общий пул** на всю категорию: базовая квота `floor(percent * totalPlayers + 1e-9)`; пул-получатель «лишних» слотов (`overflowTarget`, иначе группа SCP, иначе максимальный процент) получает остаток `totalPlayers − Σ прочих` — дробные хвосты (17.5 D-Класса, 3.5 SCP при 35 игроках → 17/8/5/**5**) всегда достаются SCP, а сумма квот равна числу игроков;
+1. каждая запись `possibleRoles` — **общий пул** на всю категорию: базовая квота `floor(percent * totalPlayers + 1e-9)`; пул-получатель «лишних» слотов (`isOverflowTarget`, иначе группа SCP, иначе максимальный процент) получает остаток `totalPlayers − Σ прочих` — дробные хвосты (17.5 D-Класса, 3.5 SCP при 35 игроках → 17/8/5/**5**) всегда достаются SCP, а сумма квот равна числу игроков;
 2. игроки с уже назначенной ролью (в т.ч. `chosenRole`, применяемый до распределения и не ограниченный квотами) списывают слот своего пула;
 3. для остальных перебираются их `availableRoles` (предпочтения, пришедшие из лобби) и берётся первая, чей пул ещё не исчерпан;
 4. если ни одна не подошла — случайная роль из overflow-пула; кик (`Could not assign any role`) остался только как предохранитель, когда overflow-пул отсутствует или исчерпан.

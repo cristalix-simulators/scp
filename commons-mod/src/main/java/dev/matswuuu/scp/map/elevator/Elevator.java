@@ -35,9 +35,9 @@ public class Elevator {
             if (locked) {
                 text = SCPi18n.SCP_MAP_ELEVATOR_LOCKED;
             } else if (currentFloor == i && currentFloor != targetFloor) {
-                text = SCPi18n.SCP_MAP_ELEVATOR_BUSY;
-            } else if (currentFloor == i && currentFloor == targetFloor && resting) {
-                text = SCPi18n.SCP_MAP_ELEVATOR_RESTING;
+                text = "Лифт\nзанят";
+            } else if (currentFloor == i && resting) {
+                text = "Отдыхает";
             } else if (currentFloor == i) {
                 text = SCPi18n.SCP_MAP_ELEVATOR_ARRIVED;
             } else if (currentFloor < targetFloor) {

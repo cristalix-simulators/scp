@@ -3289,18 +3289,17 @@
       "pivot": [-211, 100, -276],
       "pos1": [-206, 75, -280],
       "pos2": [-214, 125, -273],
-      "type": "elevator",
       "zone": "office",
       "doorPos1": [-210, 101, -275],
       "doorPos2": [-210, 104, -278],
       "platformPos1": [-213, 100, -275],
       "platformPos2": [-211, 100, -278],
       "callButton": {
-        "pos": [-209, 102, -274],
+        "pos": [-210, 102, -274],
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-211, 102, -278],
+        "pos": [-211, 102, -279],
         "face": "SOUTH"
       }
     },
@@ -5251,7 +5250,7 @@
       "doorPos1": [9, 101, -4],
       "doorPos2": [9, 104, -6],
       "platformPos1": [8, 100, -4],
-      "platformPos2": [-289, 100, -42],
+      "platformPos2": [6, 100, -6],
       "callButton": {
         "pos": [10, 102, -7],
         "face": "SOUTH"
@@ -5272,16 +5271,16 @@
       "banners": [
         {
           "face": "EAST",
-          "pos": [9, 105, -4]
+          "pos": [9, 105, -5]
         }
       ],
       "buttons": [
         {
           "face": "EAST",
-          "pos": [-26, 102, -132]
+          "pos": [9, 102, -7]
         }, {
           "face": "WEST",
-          "pos": [-21, 102, -130]
+          "pos": [9, 102, -3]
         }
       ],
       "doorPos1": [9, 101, -4],

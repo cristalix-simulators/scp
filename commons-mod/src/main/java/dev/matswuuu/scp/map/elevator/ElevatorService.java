@@ -64,7 +64,8 @@ public class ElevatorService implements Bean {
     private WorldButton spawnControlButton(ElevatorsSpawnPayload.ControlButton payload) {
         val pos = BlockUtil.v3(payload.getPos());
         val rotation = payload.getRotation();
-        val button = new WorldButton(SCPi18n.SCP_MAP_ELEVATOR_CHOOSE_FLOOR);
+        val button = new WorldButton("Запустить");
+        button.setSize(new V3(20, 16));
         button.setPos(pos, rotation);
 
         WorldContext.add(button);

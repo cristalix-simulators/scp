@@ -25,7 +25,7 @@ public class LobbyRoleService extends RoleService {
     public Collection<Role> getAvailableRoles(SCPGamePlayer gamePlayer) {
         RoleConfig config = roleConfig.get();
         var possibleRoles = config.getPossibleRoles().stream()
-                .flatMap(role -> role.roles().stream())
+                .flatMap(role -> role.getRoles().stream())
                 .collect(Collectors.toSet());
         var purchasedRoles = gamePlayer.getRoles();
         return config.getRoles().stream()

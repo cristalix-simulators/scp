@@ -4,7 +4,6 @@ import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 
-import java.util.Collection;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -18,7 +17,7 @@ public class RoleService {
 
     public Set<Role> getInitialRoles() {
         return roleConfig.get().getPossibleRoles().stream()
-                .flatMap(possibleRole -> possibleRole.roles().stream())
+                .flatMap(possibleRole -> possibleRole.getRoles().stream())
                 .map(this::getRole)
                 .collect(Collectors.toSet());
     }

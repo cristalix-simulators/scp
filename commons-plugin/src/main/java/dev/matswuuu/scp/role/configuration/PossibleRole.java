@@ -1,11 +1,15 @@
 package dev.matswuuu.scp.role.configuration;
 
+import lombok.Data;
+
+import java.util.Objects;
 import java.util.Set;
 
-public record PossibleRole(double percent, Set<String> roles, boolean overflowTarget) {
+@Data
+public class PossibleRole {
 
-    public PossibleRole(double percent, Set<String> roles) {
-        this(percent, roles, false);
-    }
+    private double percent;
+    private Set<String> roles;
+    private boolean overflowTarget;
 
 }
