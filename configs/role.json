@@ -12,7 +12,8 @@
           "percent": 0.15,
           "roles": [
             "scientist"
-          ]
+          ],
+          "overflowTarget": true
         },
         {
           "percent": 0.5,

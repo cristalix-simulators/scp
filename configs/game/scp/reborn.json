@@ -59,7 +59,7 @@
       "scpDamagePercent": 0.1,
       "officeStayTime": "pt10s",
       "officeReachPercent": 0.1,
-      "streetReachPercent": 0.1,
+      "streetReachPercent": 0.2,
       "mtfRebornWave": {
         "captain": 1,
         "sergeant": 3,
