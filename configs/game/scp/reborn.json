@@ -1,7 +1,7 @@
 {
   "scp": {
     "reborn": {
-      "waveTime": "pt10s",
+      "waveTime": "pt30s",
       "teleportWaitTime": "pt15s",
       "invulnerabilityTime": "pt5s",
       "visibilityWaitTime": "pt15s",
