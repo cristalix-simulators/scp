@@ -28,6 +28,7 @@
           "scp-035": 0.2
         },
         "chaos": {
+          "scientist": 0.05,
           "complex-guard": 0.05,
           "specialist": 0.05,
           "private": 0.05,
