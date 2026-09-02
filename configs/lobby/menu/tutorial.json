@@ -18,6 +18,7 @@
     "addons": {
       "tutorialMenu": {
         "settings": {
+          "combinedSection": false,
           "sections": [
             {
               "sectionName": "Обучение",
