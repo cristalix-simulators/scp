@@ -2,6 +2,7 @@ package dev.matswuuu.scp.game;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPPlugin;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.configuration.GameConfig;
@@ -266,6 +267,26 @@ public class GameService implements PlayerGameLifecycle {
         if (arena.isEnded()) return;
 
         var alive = GameUtil.getAlive(arena);
+
+        var alivePlayers = alive.values();
+        var has343 = alivePlayers.stream()
+                .anyMatch(p -> p.getRole().getName().equals(GameClass.SCP_343));
+        var humanGroups = alivePlayers.stream()
+                .filter(GameUtil::isHuman)
+                .map(p -> p.getRole().getGroup())
+                .distinct()
+                .count();
+        // Only SCP-343 + exactly one human group alive -> everyone wins (343 is unkillable)
+        if (has343
+                && humanGroups == 1
+                && alivePlayers.stream().allMatch(GameUtil::isHumanOr343)) {
+            for (var scpPlayer : alivePlayers) {
+                removePlayer(arena, scpPlayer, MatchResult.WIN, null);
+            }
+            endGame(arena);
+            return;
+        }
+
         // Only 1 group is alive == winner
         // 0 is possible in test games, where only 1 player joined
         if (alive.keySet().size() != 1) return;

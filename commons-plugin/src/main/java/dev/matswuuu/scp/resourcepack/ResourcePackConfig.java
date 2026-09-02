@@ -14,14 +14,7 @@ public class ResourcePackConfig {
     private String hash;
 
     public void setUrl(String url) {
-        this.url = url;
-
-        if (StringUtils.isBlank(url)) return;
-        try (var stream = URI.create(url).toURL().openStream()) {
-            hash = DigestUtils.sha1Hex(stream);
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to get resource pack hash", e);
-        }
+        this.url = url.replace("rustorage", "storage");
     }
 
 }

@@ -284,7 +284,7 @@ public class DoorService implements GameLifecycle {
     private Set<AbstractDoorStructure<?>> getZoneDoors(GameSCPArena arena, String zone) {
         var doors = new HashSet<AbstractDoorStructure<?>>();
         for (var structure : arena.getGameMap().getStructures()) {
-            if (structure instanceof AbstractDoorStructure<?> door &&
+            if (structure instanceof DoorStructure door &&
                     door.getScheme().getZone().equals(zone)) {
                 doors.add(door);
             }

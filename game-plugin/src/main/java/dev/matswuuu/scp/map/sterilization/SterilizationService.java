@@ -13,6 +13,7 @@ import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.util.SprukkitTranslate;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.alert.data.Title;
+import gg.cristalix.wada.component.music.data.Music;
 import gg.cristalix.wada.component.soundplayer.data.Sound;
 import org.bukkit.entity.Player;
 import ru.cristalix.core.i18n.I18n;
@@ -129,7 +130,10 @@ public class SterilizationService implements GameLifecycle {
             var players = lightZonePlayers(arena);
             if (players.isEmpty()) return;
 
-            Wada.get().getSoundPlayer().play(Sound.builder().url(soundUrl).build(), players);
+            Music music = Music.builder()
+                    .url(soundUrl)
+                    .build();
+            Wada.get().getMusicPlayer().play(music, players);
 
             var title = Title.builder()
                     .message(I18n.of(SCPi18n.SCP_GAME_MAP_STERILIZATION_TIME_LEFT, formatTimeLeft(timeLeft)))

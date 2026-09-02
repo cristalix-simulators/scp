@@ -2,10 +2,12 @@ package dev.matswuuu.scp.map.elevator;
 
 import com.google.common.collect.ArrayListMultimap;
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.map.GameSCPMapService;
 import dev.matswuuu.scp.util.GameUtil;
+import dev.matswuuu.scp.util.HudUtil;
 import dev.matswuuu.scp.map.elevator.payload.ElevatorsSpawnPayload;
 import dev.matswuuu.scp.map.structure.door.ElevatorStructure;
 import dev.matswuuu.scp.map.door.DoorService;
@@ -15,6 +17,7 @@ import dev.matswuuu.scp.map.elevator.payload.ElevatorUpdatePayload;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.util.SCPChannel;
 import dev.matswuuu.scp.util.WorldUtil;
+import dev.matswuuu.world.BaseWorld;
 import gg.cristalix.wada.Wada;
 import gg.cristalix.wada.component.screendimmer.data.ScreenDimmer;
 import gg.cristalix.wada.math.util.MathUtil;
@@ -109,6 +112,11 @@ public class ElevatorService implements GameLifecycle {
         for (var elevator : elevatorMap.values()) {
             updateElevatorPlayers(elevator);
 
+            if (!elevator.isRestingNotified() && elevator.getRestingUntil() <= current) {
+                elevator.setRestingNotified(true);
+                update(elevator);
+            }
+
             if (elevator.getNextUpdate() > current) continue;
             elevator.setNextUpdate(current + UPDATE_PERIOD.toMillis());
 
@@ -179,6 +187,7 @@ public class ElevatorService implements GameLifecycle {
         var waitUntil = System.currentTimeMillis() + WAIT_COOLDOWN.toMillis();
         elevator.setWaitUntil(waitUntil);
         elevator.setRestingUntil(waitUntil);
+        elevator.setRestingNotified(false);
         doorService.handleDoor(elevator.getCurrentStructure(), DoorState.OPEN);
         elevator.setArrived(true);
         elevator.setPlayers(Set.of());
@@ -277,12 +286,19 @@ public class ElevatorService implements GameLifecycle {
     }
 
     private void openControlMenu(Player player, Elevator elevator) {
+        if (isBusy(elevator)) return;
+
         elevator.setController(player);
 
         var maxFloor = elevator.getStructures().size();
         var currentFloor = elevator.getCurrentFloor();
         var payload = new ElevatorControlMenuOpenPayload(maxFloor, currentFloor);
         messageService.send(player, SCPChannel.OPEN_ELEVATOR_MENU, payload);
+    }
+
+    private boolean isBusy(Elevator elevator) {
+        // Elevator is not ready to be operated while moving or settling (resting)
+        return !elevator.isArrived() || elevator.getWaitUntil() > System.currentTimeMillis();
     }
 
     public void handleInteract(SCPSessionPlayer scpPlayer, Block block, BlockFace face) {
@@ -292,17 +308,21 @@ public class ElevatorService implements GameLifecycle {
 
         var worldName = block.getWorld().getName();
         var elevator = elevatorMap.get(elevatorStructure.getLinkId() + worldName);
-        if (elevator == null || elevator.isLocked()) return;
+        if (elevator == null) return;
+        if (elevator.isLocked()) {
+            HudUtil.sendMessage(SCPi18n.SCP_MAP_ELEVATOR_LOCKED, player);
+            return;
+        }
 
         var vector = block.getLocation().toVector();
 
         var scheme = elevatorStructure.getScheme();
         if (scheme.getCallButton().getLocation(elevatorStructure).toBlockLocation().toVector().equals(vector)) {
             callElevator(elevator, elevatorStructure);
-        } else if (elevator.getStructures().size() <= 2) {
+        } else if (!isBusy(elevator) && elevator.getStructures().size() <= 2) {
             var targetFloor = (elevator.getCurrentFloor() + 1) % elevator.getStructures().size();
             moveElevator(elevator, targetFloor);
-        } else {
+        } else if (!isBusy(elevator)) {
             openControlMenu(player, elevator);
         }
     }
@@ -358,7 +378,10 @@ public class ElevatorService implements GameLifecycle {
 
     @Override
     public void stop(GameSCPArena arena) {
-        var world = arena.getMap().getWorld();
+        BaseWorld map = arena.getMap();
+        if (map == null) return;
+
+        var world = map.getWorld();
         elevatorMap.object2ObjectEntrySet().removeIf(e ->
                 e.getValue().getWorld().equals(world));
     }

@@ -16,7 +16,6 @@
       "allowIntersection": true,
       "emptyBlocks": true
     },
-
     "container": {
       "color": "#F25555",
       "type": "container",
@@ -600,7 +599,7 @@
       },
       "controlButton": {
         "face": "SOUTH",
-        "pos": [-9, 102, -43]
+        "pos": [-10, 102, -43]
       },
       "doorPos1": [-8, 101, -39],
       "doorPos2": [-8, 104, -42],
@@ -631,7 +630,7 @@
       },
       "controlButton": {
         "face": "SOUTH",
-        "pos": [-46, 102, -43]
+        "pos": [-47, 102, -43]
       },
       "doorPos1": [-45, 101, -39],
       "doorPos2": [-45, 104, -42],
@@ -2177,7 +2176,7 @@
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-289, 102, -43],
+        "pos": [-290, 102, -43],
         "face": "SOUTH"
       },
       "type": "elevator"
@@ -2208,7 +2207,7 @@
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-326, 102, -43],
+        "pos": [-327, 102, -43],
         "face": "SOUTH"
       },
       "type": "elevator"
@@ -3387,7 +3386,7 @@
         "face": "EAST"
       },
       "controlButton": {
-        "pos": [-211, 102, -279],
+        "pos": [-212, 102, -279],
         "face": "SOUTH"
       }
     },

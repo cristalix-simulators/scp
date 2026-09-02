@@ -163,6 +163,8 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
                 arena.getId(), jsonMap, worldPath, targetPos);
         gameService.setLoadingState((GameSCPArena) arena, LoadingState.LOADING_MAP);
         socketClient.write(NAMESPACE, packet);
+
+        log.info("Requesting map generation");
     }
 
     public void loadMap(GameSCPArena arena,

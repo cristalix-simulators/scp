@@ -7,6 +7,7 @@ import dev.matswuuu.scp.corpse.CorpseService;
 import dev.matswuuu.scp.damage.event.PlayerDamageTargetEvent;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.game.GameService;
+import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.reborn.configuration.RebornConfig;
@@ -31,6 +32,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.minecraft.server.v1_12_R1.EnumGamemode;
 import net.minecraft.server.v1_12_R1.PacketPlayOutGameStateChange;
 import net.minecraft.server.v1_12_R1.PacketPlayOutPlayerInfo;
+import org.apache.commons.lang3.RandomUtils;
 import org.apache.commons.lang3.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -52,7 +54,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
-public class RebornService implements GameLifecycle {
+public class RebornService implements PlayerGameLifecycle {
 
     private final IArenaController<IArena> arenaController;
     private final GameService gameService;
@@ -90,6 +92,7 @@ public class RebornService implements GameLifecycle {
 
     private void update(GameSCPArena arena) {
         if (arena.getStatus() != ArenaStatus.STARTED) return;
+        enforceInvariant(arena);
         checkPlayers(arena);
         checkReborn(arena);
         visualize(arena);
@@ -99,6 +102,7 @@ public class RebornService implements GameLifecycle {
     public void initialize(GameSCPArena arena) {
         var probabilityMap = arena.getRebornData().getProbabilityMap();
         probabilityMap.putAll(rebornConfig.get().getBasePercent());
+        enforceInvariant(arena);
 
         var current = System.currentTimeMillis();
         var wave = current + rebornConfig.get().getWaveTime().toMillis();
@@ -108,6 +112,11 @@ public class RebornService implements GameLifecycle {
     @Override
     public void stop(GameSCPArena arena) {
         hideVisuals(arena);
+    }
+
+    @Override
+    public void onPlayerQuit(SCPSessionPlayer player, GameSCPArena arena) {
+        waitingRespawn.remove(player.getId());
     }
 
     private void checkPlayers(GameSCPArena arena) {
@@ -144,7 +153,8 @@ public class RebornService implements GameLifecycle {
         mapItemService.spawnItems(arena);
 
         var rebornData = arena.getRebornData();
-        var rebornGroup = rebornData.getRebornGroup();
+        var rebornGroup = selectRebornGroup(rebornData.getProbabilityMap());
+        if (rebornGroup == null) return;
         var deadPlayers = GameUtil.getDead(arena, rebornGroup).stream()
                 .filter(p -> p.getResult() == null)
                 .filter(p -> p.getPlayer() != null)
@@ -200,9 +210,7 @@ public class RebornService implements GameLifecycle {
 
         var rebornFee = rebornConfig.get().getRebornFee();
         var fee = -(rebornFee.get(rebornGroup) * shuffled.size());
-        var probabilityMap = rebornData.getProbabilityMap();
-        var percent = Math.max(rebornConfig.get().getMinPercent(), probabilityMap.get(rebornGroup) + fee);
-        probabilityMap.put(rebornGroup, percent);
+        addProbability(arena, rebornGroup, fee);
 
         for (var scpPlayer : shuffled) {
             waitingRespawn.add(scpPlayer.getId());
@@ -241,6 +249,7 @@ public class RebornService implements GameLifecycle {
                 if (player == null) continue; // If player left
 
                 scpPlayer.setDead(false);
+                corpseService.removeCorpse(player);
                 player.setGameMode(GameMode.ADVENTURE);
                 roleService.initializePlayerRole(scpPlayer);
                 scpPlayer.getStateMap().put(PlayerState.INVULNERABLE, end);
@@ -248,6 +257,24 @@ public class RebornService implements GameLifecycle {
 
             gameService.updatePlayers(arena, arena.getPlayers());
         });
+    }
+
+    private String selectRebornGroup(Map<String, Double> probabilityMap) {
+        var eligible = probabilityMap.entrySet().stream()
+                .filter(e -> e.getValue() > 0)
+                .toList();
+        if (eligible.isEmpty()) return null;
+
+        var total = eligible.stream().mapToDouble(Map.Entry::getValue).sum();
+        var roll = RandomUtils.nextDouble(0, total);
+        double cumulative = 0;
+        String last = null;
+        for (var e : eligible) {
+            last = e.getKey();
+            cumulative += e.getValue();
+            if (roll < cumulative) return last;
+        }
+        return last;
     }
 
     public void visualize(GameSCPArena arena) {
@@ -392,6 +419,7 @@ public class RebornService implements GameLifecycle {
     }
 
     public void onPlayerDamageTarget(PlayerDamageTargetEvent event) {
+        if (!event.isTargetPlayer()) return;
         var target = event.getTargetPlayer();
         var damage = event.getDamage();
 
@@ -410,14 +438,47 @@ public class RebornService implements GameLifecycle {
         }
     }
 
+    private String getCounterpart(String group) {
+        if (group.equals(GameClass.MTF)) return GameClass.CHAOS;
+        if (group.equals(GameClass.CHAOS)) return GameClass.MTF;
+        throw new IllegalArgumentException("Unknown group: " + group);
+    }
+
+    private void enforceInvariant(GameSCPArena arena) {
+        var probabilityMap = arena.getRebornData().getProbabilityMap();
+        var minPercent = rebornConfig.get().getMinPercent();
+
+        var mtfAlive = !GameUtil.getAlive(arena, GameClass.MTF).isEmpty();
+        var chaosAlive = !GameUtil.getAlive(arena, GameClass.CHAOS).isEmpty();
+
+        if (!mtfAlive && !chaosAlive) {
+            probabilityMap.put(GameClass.MTF, 0D);
+            probabilityMap.put(GameClass.CHAOS, 0D);
+            return;
+        }
+        if (!mtfAlive) {
+            probabilityMap.put(GameClass.MTF, 0D);
+            probabilityMap.put(GameClass.CHAOS, 1.0);
+            return;
+        }
+        if (!chaosAlive) {
+            probabilityMap.put(GameClass.CHAOS, 0D);
+            probabilityMap.put(GameClass.MTF, 1.0);
+            return;
+        }
+
+        var mtf = probabilityMap.getOrDefault(GameClass.MTF, 0D);
+        mtf = Math.max(minPercent, Math.min(1.0 - minPercent, mtf));
+        probabilityMap.put(GameClass.MTF, mtf);
+        probabilityMap.put(GameClass.CHAOS, 1.0 - mtf);
+    }
+
     private void addProbability(GameSCPArena arena, String group, double probability) {
         var probabilityMap = arena.getRebornData().getProbabilityMap();
-        var dead = GameUtil.getAlive(arena, group).isEmpty();
-        if (dead) {
-            probabilityMap.put(group, 0D);
-        } else {
-            probabilityMap.merge(group, probability, Double::sum);
-        }
+        var counterpart = getCounterpart(group);
+        probabilityMap.merge(group, probability, Double::sum);
+        probabilityMap.merge(counterpart, -probability, Double::sum);
+        enforceInvariant(arena);
     }
 
     private boolean changeProbability(Map<String, Map<String, Double>> map,

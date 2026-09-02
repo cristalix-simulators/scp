@@ -10,7 +10,7 @@ services:
       SERVER_PORT: 50100
       REALM_TYPE: SCP
       REALM_ID: 1
-      CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/simulators/configs.git
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
       CONFIG_GIT_BRANCH: dev
       MONGO_PLAYER_COLLECTION: alien-players-dev
       MONGO_MATCH_COLLECTION: matches-dev
@@ -38,7 +38,7 @@ services:
       SERVER_PORT: 50101
       REALM_TYPE: SCPG
       REALM_ID: 1
-      CONFIG_GIT_URL: https://gitlab.com/Cristalix/butowka/matswuuu/simulators/configs.git
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
       CONFIG_GIT_BRANCH: dev
       PROFILE: dev
       DISABLE_AUTO_HELPER: true

@@ -197,7 +197,7 @@ public abstract class SCPModule<T extends ConfigModule> implements AppModule {
 
         this.messageService = new MessageServiceImpl(plugin, objectMapper);
 
-        this.resourcePackService = new ResourcePackService(configModule.getResourcePackConfig());
+        this.resourcePackService = new ResourcePackService(executor, configModule.getResourcePackConfig());
         this.permissionService = new PermissionService(configModule.getPermissionConfig());
         registerControllers();
         this.mapService = getMapService();

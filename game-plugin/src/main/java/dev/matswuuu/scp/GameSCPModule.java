@@ -249,7 +249,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.scp343Manager = new SCP343Manager(configModule.getScp343Config());
         this.scp096Manager = new SCP096Manager(configModule.getScp096Config());
         this.scp173Manager = new SCP173Manager(damageService, configModule.getScp173Config());
-        this.scp049Manager = new SCP049Manager(corpseService, (GameRoleService) roleService, rebornService, configModule.getScp049Config());
+        this.scp049Manager = new SCP049Manager(corpseService, (GameRoleService) roleService, rebornService, scp207Manager, configModule.getScp049Config());
         this.scp106Manager = new SCP106Manager(damageService, plugin, doorService, configModule.getScp106Config());
         this.scp035Manager = new SCP035Manager(damageService, configModule.getScp035Config());
         this.scp207Manager = new SCP207ManagerImpl(damageService);
@@ -261,7 +261,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.tyingDeviceService = new TyingDeviceService((GameSessionPlayerService) playerService, rebornService);
         this.warheadService = new WarheadService(damageService, doorService, configModule.getMapConfig(), elevatorService);
         this.sterilizationService = new SterilizationService(configModule.getGameConfig(), doorService, damageService, elevatorService);
-        this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService);
+        this.tunnelService = new TunnelService((GameRoleService) roleService, (GameSessionPlayerService) playerService, scp207Manager, rebornService, configModule.getMapConfig(), gameService, tyingDeviceService);
 
         this.voiceChatService = new VoiceChatService(plugin, configModule.getChatConfig(), arenaController);
         voiceChatService.init();

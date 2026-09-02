@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -42,11 +41,6 @@ public class WaveRebornData {
         officeStayTime.clear();
         reachedOffice = false;
         reachedStreet = false;
-    }
-
-    public String getRebornGroup() {
-        var e = Collections.max(probabilityMap.entrySet(), Map.Entry.comparingByValue());
-        return e.getKey();
     }
 
 }

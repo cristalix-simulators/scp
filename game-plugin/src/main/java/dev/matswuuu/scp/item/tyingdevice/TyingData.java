@@ -8,6 +8,8 @@ public record TyingData(UUID playerId,
                         UUID targetId,
                         ItemStack itemStack,
                         int inventorySlot,
-                        long finishTime) {
+                        long finishTime,
+                        float playerOriginalSpeed,
+                        float targetOriginalSpeed) {
 
 }

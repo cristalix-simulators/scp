@@ -27,6 +27,7 @@ public class Elevator {
     long nextUpdate;
     long restingUntil;
 
+    boolean restingNotified = true;
     boolean arrived = true;
     boolean locked;
 

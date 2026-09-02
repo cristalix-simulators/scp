@@ -23,12 +23,16 @@ import gg.cristalix.wada.component.structure.data.Structure;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class ItemHolderService implements GameLifecycle {
@@ -39,11 +43,35 @@ public class ItemHolderService implements GameLifecycle {
     ItemLimitService itemLimitService;
 
     private void createHolder(ItemHolderStructure structure) {
-        var blockLocation = structure.getBlockLocation();
-        blockLocation.getBlock().setType(Material.BARRIER);
+        var location = structure.getBlockLocation();
+        Block structureBlock = location.getBlock();
+        if (structureBlock.getType() != Material.AIR) {
+            log.warn("Can not spawn ItemHolder in solid block. structurePos={}", structure.getPos());
+            return;
+        }
+
+        structureBlock.setType(Material.BARRIER);
+
+        World world = location.getWorld();
+        int blockX = location.getBlockX();
+        int blockY = location.getBlockY();
+        int blockZ = location.getBlockZ();
+        boolean solid = false;
+        while (blockY > 0) {
+            Block block = world.getBlockAt(blockX, blockY--, blockZ);
+            if (block.getType() != Material.AIR) {
+                solid = true;
+                break;
+            }
+        }
+
+        if (!solid) {
+            log.warn("ItemHolder structure is placed in air. structurePos={}", structure.getPos());
+            return;
+        }
 
         var interactableStructure = Structure.builder()
-                .location(blockLocation)
+                .location(location)
                 .label(SCPi18n.SCP_GAME_ITEM_HOLDER_TAKE)
                 .centerLabelText(true)
                 .alignYawToPlayer(true)

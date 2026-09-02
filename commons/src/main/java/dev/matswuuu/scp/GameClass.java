@@ -10,6 +10,7 @@ public class GameClass {
     public final String SCP = "scp";
 
     public final String SCP_035 = "scp-035";
+    public final String SCP_343 = "scp-343";
     public final String SCP_049 = "scp-049";
     public final String SCP_096 = "scp-096";
     public final String SCP_106 = "scp-106";

@@ -5,6 +5,7 @@ import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.corpse.CorpseData;
 import dev.matswuuu.scp.corpse.CorpseService;
+import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.GameRoleService;
@@ -35,6 +36,7 @@ public class SCP049Manager implements PlayerGameLifecycle {
     CorpseService corpseService;
     GameRoleService roleService;
     RebornService rebornService;
+    SCP207Manager scp207Manager;
     ConfigSupplier<SCP049Properties> scp049Config;
 
     public void update() {
@@ -77,6 +79,8 @@ public class SCP049Manager implements PlayerGameLifecycle {
         if (targetPlayer.isAlive() || rebornService.isWaitingRespawn(targetPlayer.getId())) return;
 
         targetPlayer.getStateMap().clear();
+        scp207Manager.removeEffect(targetPlayer);
+
         var revivalCount = targetPlayer.getRevivalCount();
         var role = roleService.getRole(SCP_049_2.formatted(revivalCount));
         targetPlayer.setRole(role);

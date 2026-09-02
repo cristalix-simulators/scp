@@ -9,6 +9,7 @@ import dev.matswuuu.scp.player.GameSessionPlayerService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.reborn.RebornService;
+import dev.matswuuu.scp.item.tyingdevice.TyingDeviceService;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.service.scp.SCP207Manager;
 import dev.matswuuu.scp.player.PlayerState;
@@ -35,6 +36,7 @@ public class TunnelService implements GameLifecycle {
     RebornService rebornService;
     ConfigSupplier<MapConfig> mapConfig;
     GameService gameService;
+    TyingDeviceService tyingDeviceService;
 
     private Role getRebornRole(SCPSessionPlayer scpPlayer) {
         var tunnelConfiguration = mapConfig.get().getTunnel();
@@ -60,6 +62,7 @@ public class TunnelService implements GameLifecycle {
             rebornService.changeTiedEscapedProbability(scpPlayer);
         }
 
+        tyingDeviceService.cancelTying(scpPlayer);
         scp207Manager.removeEffect(scpPlayer);
         scpPlayer.setRole(rebornRole);
         roleService.initializePlayerRole(scpPlayer);

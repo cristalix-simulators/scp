@@ -16,9 +16,11 @@ import gg.cristalix.wada.common.item.ItemBuilder;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.event.block.Action;
@@ -26,6 +28,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class ContainerService implements GameLifecycle {
@@ -52,7 +55,31 @@ public class ContainerService implements GameLifecycle {
 
     private void spawnContainer(ContainerStructure structure, String itemId) {
         var location = structure.getBlockLocation();
-        structure.getBlock().setType(Material.BARRIER);
+        Block structureBlock = structure.getBlock();
+        if (structureBlock.getType() != Material.AIR) {
+            log.warn("Can not spawn container in solid block. structurePos={}", structure.getPos());
+            return;
+        }
+
+        structureBlock.setType(Material.BARRIER);
+
+        World world = location.getWorld();
+        int blockX = location.getBlockX();
+        int blockY = location.getBlockY();
+        int blockZ = location.getBlockZ();
+        boolean solid = false;
+        while (blockY > 0) {
+            Block block = world.getBlockAt(blockX, blockY--, blockZ);
+            if (block.getType() != Material.AIR) {
+                solid = true;
+                break;
+            }
+        }
+
+        if (!solid) {
+            log.warn("Container structure is placed in air. structurePos={}", structure.getPos());
+            return;
+        }
 
         var containerEntity = spawnEntity(location);
         containerEntity.setHelmet(containerItem);
@@ -109,14 +136,20 @@ public class ContainerService implements GameLifecycle {
         if (!(gameMapService.getStructure(scpPlayer.getPlayer(), block) instanceof ContainerStructure structure)) return;
 
         var itemEntity = structure.getItemEntity();
-        if (itemEntity.isDead()) return;
+        if (itemEntity == null || itemEntity.isDead() || itemEntity.getHelmet() == null) return;
 
         var player = scpPlayer.getPlayer();
         if (permissionService.hasEnoughPermission(player, structure)) {
             var itemStack = itemEntity.getHelmet();
             var leftover = itemLimitService.addItem(player, itemStack, true);
             if (leftover.getAmount() < itemStack.getAmount()) {
+                var location = itemEntity.getLocation();
+                if (leftover.getAmount() > 0) {
+                    location.getWorld().dropItemNaturally(location, leftover);
+                }
+                itemEntity.setHelmet(null);
                 itemEntity.remove();
+                structure.setItemEntity(null);
             }
         }
     }

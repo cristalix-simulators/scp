@@ -277,7 +277,7 @@ public class SCP914Manager implements GameLifecycle {
             if (structure.getPlayersInInput().contains(playerId)) {
                 player.teleport(outputLocation);
             }
-            if (wasDropped || tied) {
+            if (wasDropped || tied || !scpPlayer.getRole().isCanPickupItems()) {
                 var droppedItem = world.dropItem(outputLocation, outputItem);
                 droppedItem.setVelocity(new Vector());
                 NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);

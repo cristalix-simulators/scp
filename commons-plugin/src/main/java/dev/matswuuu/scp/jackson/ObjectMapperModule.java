@@ -19,6 +19,7 @@ import gg.cristalix.wada.color.Color;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import ru.cristalix.core.realm.RealmId;
+import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.module.SimpleModule;
@@ -31,6 +32,8 @@ public class ObjectMapperModule implements AppModule {
 
     public ObjectMapperModule() {
         configure(b -> {
+            b.disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES);
+
             SimpleModule module = new SimpleModule();
             module.setSerializerModifier(new BackingFieldSerializerModifier());
             module.addSerializer(ItemStack.class, new ItemStackJsonSerializer());

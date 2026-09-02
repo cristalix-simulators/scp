@@ -25,6 +25,7 @@ import java.util.stream.StreamSupport;
 public abstract class ConfigModule implements AppModule {
 
     private final ObjectMapper objectMapper;
+    private final String username;
     private final String token;
     private final String gitUrl;
     private final String branch;
@@ -53,10 +54,12 @@ public abstract class ConfigModule implements AppModule {
     private WadaAddonsConfigModule wadaAddonsConfigModule;
 
     public ConfigModule(ObjectMapper objectMapper,
+                        String username,
                         String token,
                         String gitUrl,
                         String branch) {
         this.objectMapper = objectMapper;
+        this.username = username;
         this.token = token;
         this.gitUrl = gitUrl;
         this.branch = branch;
@@ -65,6 +68,7 @@ public abstract class ConfigModule implements AppModule {
     public ConfigModule(ObjectMapper objectMapper) {
         this(
                 objectMapper,
+                System.getenv("CONFIG_GIT_USERNAME"),
                 System.getenv("CONFIG_GIT_TOKEN"),
                 System.getenv("CONFIG_GIT_URL"),
                 System.getenv("CONFIG_GIT_BRANCH")
@@ -96,6 +100,7 @@ public abstract class ConfigModule implements AppModule {
         configService.registerProvider(
                 GitConfigProvider.builder()
                         .formatRegistry(formatRegistry)
+                        .username(username)
                         .token(token)
                         .gitUrl(gitUrl)
                         .branch(branch)

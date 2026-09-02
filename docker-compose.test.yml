@@ -12,7 +12,7 @@ services:
       SCP_NAMESPACE: scp-test
       MONGO_PLAYER_COLLECTION: players-test
       MONGO_MATCH_COLLECTION: matches-test
-      CONFIG_GIT_URL: https://git.c7x.dev/scp/configs.git
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
       CONFIG_GIT_BRANCH: test
       JVM_OPTS: >
         -Xms2G
@@ -37,7 +37,7 @@ services:
       MULTIARENA_SERVER: true
       PROFILE: test
       SCP_NAMESPACE: scp-test
-      CONFIG_GIT_URL: https://git.c7x.dev/scp/configs.git
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
       CONFIG_GIT_BRANCH: test
       JVM_OPTS: >
         -Xms2G

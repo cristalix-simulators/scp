@@ -9,7 +9,7 @@ enginex = "5.16.5"
 
 diamondpaper = "1.4.16"
 bukkit-api = "1.15.16"
-wada = "4.15.0-TEST-10"
+wada = "4.17.0"
 wada-addons = "0.0.57"
 
 config = "1.0.0-SNAPSHOT"
@@ -27,9 +27,6 @@ lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" 
 annotations = { group = "org.jetbrains", name = "annotations", version.ref = "annotations" }
 
 #core-microservice = { group = "ru.cristalix.core", name = "microservice", version.ref = "core" }
-
-
-
 
 enginex = { group = "gg.cristalix", name = "enginex", version.ref = "enginex"}
 

@@ -80,12 +80,12 @@ public class TyingDeviceService implements GameLifecycle {
 
             var target = targetPlayer.getPlayer();
             if (!GameUtil.isAlive(player) || !GameUtil.isAlive(target)) {
-                stopTying(scpPlayer, targetPlayer, itemStack);
+                stopTying(scpPlayer, targetPlayer, tyingData);
                 return true;
             }
 
             if (getTargetPlayer(scpPlayer, itemStack) != target) {
-                stopTying(scpPlayer, targetPlayer, itemStack);
+                stopTying(scpPlayer, targetPlayer, tyingData);
                 return true;
             }
 
@@ -93,13 +93,13 @@ public class TyingDeviceService implements GameLifecycle {
 
             // If player switched slot
             if (inventory.getHeldItemSlot() != tyingData.inventorySlot()) {
-                stopTying(scpPlayer, targetPlayer, itemStack);
+                stopTying(scpPlayer, targetPlayer, tyingData);
                 return true;
             }
 
             // If player dropped item
             if (!inventory.getItemInMainHand().equals(itemStack)) {
-                stopTying(scpPlayer, targetPlayer, itemStack);
+                stopTying(scpPlayer, targetPlayer, tyingData);
                 return true;
             }
 
@@ -171,7 +171,7 @@ public class TyingDeviceService implements GameLifecycle {
             if (!tyingData.playerId().equals(playerId)) return false;
 
             var t = Bukkit.getPlayer(tyingData.targetId()).<SCPSessionPlayer>getBungeePlayer();
-            stopTying(scpPlayer, t, tyingData.itemStack());
+            stopTying(scpPlayer, t, tyingData);
             return true;
         });
 
@@ -182,7 +182,8 @@ public class TyingDeviceService implements GameLifecycle {
         var duration = NBTUtils.getLong(itemStack, SCPNBT.TYING_DURATION);
         var finishTime = System.currentTimeMillis() + duration;
         var tyingData = new TyingData(
-                scpPlayer.getId(), targetPlayer.getId(), itemStack, slot, finishTime);
+                scpPlayer.getId(), targetPlayer.getId(), itemStack, slot, finishTime,
+                player.getWalkSpeed(), target.getWalkSpeed());
         tyingPlayers.put(targetPlayer.getId(), tyingData);
 
         if (targetPlayer.getStateMap().containsKey(PlayerState.TIED)) {
@@ -204,21 +205,33 @@ public class TyingDeviceService implements GameLifecycle {
         var player = scpPlayer.getPlayer();
         var target = targetPlayer.getPlayer();
 
-        var slowness = 1 - NBTUtils.getFloat(itemStack, SCPNBT.TIED_SLOWNESS);
         if (player != null) {
-            scpPlayer.setWalkSpeed(player.getWalkSpeed() / slowness);
             HudUtil.remove(player, itemStack);
         }
         if (target != null) {
-            targetPlayer.setWalkSpeed(target.getWalkSpeed() / slowness);
             HudUtil.remove(target, itemStack);
         }
+    }
+
+    private void stopTying(SCPSessionPlayer scpPlayer,
+                           SCPSessionPlayer targetPlayer,
+                           TyingData data) {
+        var player = scpPlayer.getPlayer();
+        var target = targetPlayer.getPlayer();
+
+        if (player != null) {
+            scpPlayer.setWalkSpeed(data.playerOriginalSpeed());
+        }
+        if (target != null) {
+            targetPlayer.setWalkSpeed(data.targetOriginalSpeed());
+        }
+        stopTying(scpPlayer, targetPlayer, data.itemStack());
     }
 
     private void finishTying(SCPSessionPlayer scpPlayer,
                              SCPSessionPlayer targetPlayer,
                              TyingData data) {
-        stopTying(scpPlayer, targetPlayer, data.itemStack());
+        stopTying(scpPlayer, targetPlayer, data);
 
         var stateMap = targetPlayer.getStateMap();
         if (stateMap.containsKey(PlayerState.TIED)) {
@@ -249,6 +262,23 @@ public class TyingDeviceService implements GameLifecycle {
                 untie(scpPlayer);
             }
         }
+    }
+
+    public void cancelTying(SCPSessionPlayer player) {
+        var playerId = player.getId();
+        tyingPlayers.entrySet().removeIf(entry -> {
+            var data = entry.getValue();
+            if (!data.playerId().equals(playerId) && !data.targetId().equals(playerId)) return false;
+
+            var playerBukkit = Bukkit.getPlayer(data.playerId());
+            var targetBukkit = Bukkit.getPlayer(data.targetId());
+            if (playerBukkit != null && targetBukkit != null) {
+                var tier = playerBukkit.<SCPSessionPlayer>getBungeePlayer();
+                var target = targetBukkit.<SCPSessionPlayer>getBungeePlayer();
+                stopTying(tier, target, data);
+            }
+            return true;
+        });
     }
 
 }

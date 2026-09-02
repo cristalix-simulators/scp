@@ -86,11 +86,13 @@ public class MicroHIDManager {
     public void stopMicroHID(Player player) {
         var data = players.get(player.getUniqueId());
         if (data == null) return;
+        if (data.getState() == MicroHidState.FORCE_STOPPING) return;
 
         var microHID = player.getInventory().getItemInMainHand();
         var damage = NBTUtils.getInt(microHID, SCPNBT.GUN_DAMAGE);
-        damage -= NBTUtils.getInt(microHID, SCPNBT.MICRO_HID_DAMAGE_REDUCTION);
-        microHID = NBTUtils.setInt(microHID, SCPNBT.GUN_DAMAGE, damage);
+        int reduction = NBTUtils.getInt(microHID, SCPNBT.MICRO_HID_DAMAGE_REDUCTION);
+        damage -= reduction;
+        microHID = NBTUtils.setInt(microHID, SCPNBT.GUN_DAMAGE, Math.max(reduction, damage));
 
         player.getInventory().setItemInMainHand(microHID);
         data.setState(MicroHidState.FORCE_STOPPING);

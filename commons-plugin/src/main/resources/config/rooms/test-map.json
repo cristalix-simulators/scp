@@ -105,7 +105,8 @@
         0,
         50
       ],
-      "rotation": 0
+      "rotation": 0,
+      "accessLevel": "4"
     },
     {
       "schemeId": "hard-door-empty",
@@ -155,7 +156,8 @@
         0,
         54
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "5"
     },
     {
       "schemeId": "hard-door",
@@ -295,7 +297,8 @@
         0,
         -20
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "3"
     },
     {
       "schemeId": "hard-elevator-zone-0",
@@ -439,7 +442,8 @@
         0,
         40
       ],
-      "rotation": 90
+      "rotation": 90,
+      "accessLevel": "5"
     },
     {
       "schemeId": "hard-door-wall",
@@ -469,7 +473,8 @@
         0,
         -60
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "3"
     },
     {
       "schemeId": "hard-door",
@@ -479,7 +484,8 @@
         0,
         -60
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "3"
     },
     {
       "schemeId": "hard-scp939",
@@ -499,7 +505,8 @@
         0,
         -47
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "5"
     },
     {
       "schemeId": "hard-crossroads-0",
@@ -519,7 +526,8 @@
         0,
         -6
       ],
-      "rotation": 270
+      "rotation": 270,
+      "accessLevel": "3"
     },
     {
       "schemeId": "hard-elevator-zone-1",
@@ -693,7 +701,8 @@
         0,
         -115
       ],
-      "rotation": 90
+      "rotation": 90,
+      "accessLevel": ""
     },
     {
       "schemeId": "office-crossroads-1",
@@ -723,7 +732,8 @@
         0,
         -155
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "4"
     },
     {
       "schemeId": "office-door",
@@ -793,7 +803,8 @@
         0,
         -115
       ],
-      "rotation": 90
+      "rotation": 90,
+      "accessLevel": "4"
     },
     {
       "schemeId": "office-t-like-2",
@@ -1057,7 +1068,8 @@
         0,
         81
       ],
-      "rotation": 90
+      "rotation": 90,
+      "accessLevel": "3"
     },
     {
       "schemeId": "light-elevator-zone-0",
@@ -1231,7 +1243,8 @@
         0,
         -13
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "3"
     },
     {
       "schemeId": "light-elevator-zone-1",
@@ -1345,7 +1358,8 @@
         0,
         0
       ],
-      "rotation": 90
+      "rotation": 90,
+      "accessLevel": "1"
     },
     {
       "schemeId": "light-road-1",
@@ -1365,7 +1379,8 @@
         0,
         28
       ],
-      "rotation": 270
+      "rotation": 270,
+      "accessLevel": "4"
     },
     {
       "schemeId": "light-crossroads-2",
@@ -1508,16 +1523,6 @@
       "rotation": 180
     },
     {
-      "schemeId": "light-scp914",
-      "type": "scp-914",
-      "pos": [
-        -232,
-        0,
-        1
-      ],
-      "rotation": 0
-    },
-    {
       "schemeId": "hard-door",
       "type": "door",
       "pos": [
@@ -1525,7 +1530,8 @@
         0,
         7
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": "5"
     },
     {
       "schemeId": "hard-door",
@@ -1545,7 +1551,8 @@
         0,
         -74
       ],
-      "rotation": 180
+      "rotation": 180,
+      "accessLevel": ""
     },
     {
       "schemeId": "office-door",
@@ -1594,6 +1601,16 @@
         -253,
         0,
         37
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-scp914",
+      "type": "scp-914",
+      "pos": [
+        -232,
+        0,
+        1
       ],
       "rotation": 0
     }
