@@ -5,8 +5,8 @@
         {
           "name": "scp-268",
           "group": "OTHER",
-          "actionDuration": "pt20s",
-          "cooldown": "pt2m",
+          "actionDuration": "pt15s",
+          "cooldown": "pt150s",
           "type": "scp-268"
         }
       ]
