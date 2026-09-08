@@ -263,13 +263,15 @@ public class SCP914Manager implements GameLifecycle {
             var recipes = getRecipes(inputItem).get(mode);
 
             ItemStack outputItem;
+            String productName = null;
             if (recipes == null) { // In case if player changed mode and item was dropped
                 outputItem = inputItem;
             } else {
                 var map = recipes.stream()
                         .collect(Collectors.toMap(v -> v, SCP914ProductProperties::getProbability));
                 var product = new ProbabilityMap<>(map).get();
-                outputItem = itemService.getItemStack(product.getItemName());
+                productName = product.getItemName();
+                outputItem = itemService.getItemStack(productName);
                 outputItem.setAmount(inputItem.getAmount());
             }
 
@@ -277,16 +279,40 @@ public class SCP914Manager implements GameLifecycle {
             if (structure.getPlayersInInput().contains(playerId)) {
                 player.teleport(outputLocation);
             }
-            if (wasDropped || tied || !scpPlayer.getRole().isCanPickupItems()) {
-                var droppedItem = world.dropItem(outputLocation, outputItem);
-                droppedItem.setVelocity(new Vector());
-                NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
+
+            var outputsToGive = new ArrayList<ItemStack>();
+            if (NBTUtils.hasKey(outputItem, SCPNBT.ANTI_STACK) && outputItem.getAmount() > 1) {
+                // Unstackable items (guns) must never share one stack / one anti-stack tag.
+                // Split into singles, each with its own unique tag; drop leftovers.
+                var count = outputItem.getAmount();
+                for (var i = 0; i < count; i++) {
+                    ItemStack single;
+                    if (productName != null) {
+                        single = itemService.getItemStack(productName);
+                    } else {
+                        single = outputItem.clone();
+                        single = NBTUtils.setString(single, SCPNBT.ANTI_STACK, UUID.randomUUID().toString());
+                    }
+                    single.setAmount(1);
+                    outputsToGive.add(single);
+                }
             } else {
-                var leftover = itemLimitService.addItem(player, outputItem, true);
-                if (leftover.getAmount() > 0) {
-                    var droppedItem = world.dropItem(outputLocation, leftover);
+                outputsToGive.add(outputItem);
+            }
+
+            var forceDrop = wasDropped || tied || !scpPlayer.getRole().isCanPickupItems();
+            for (var singleOutput : outputsToGive) {
+                if (forceDrop) {
+                    var droppedItem = world.dropItem(outputLocation, singleOutput);
                     droppedItem.setVelocity(new Vector());
                     NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
+                } else {
+                    var leftover = itemLimitService.addItem(player, singleOutput, true);
+                    if (leftover.getAmount() > 0) {
+                        var droppedItem = world.dropItem(outputLocation, leftover);
+                        droppedItem.setVelocity(new Vector());
+                        NBTUtils.setUUID(droppedItem, SCPNBT.SCP_914_PLAYER, playerId);
+                    }
                 }
             }
         }

@@ -12,6 +12,7 @@ import net.minecraft.server.v1_12_R1.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
         extends ItemNbtProvider<T> {
@@ -32,6 +33,7 @@ public abstract class AbstractGunNbtProvider<T extends AbstractGunDefinition>
     @Override
     public Map<String, NBTBase> getNbt(T itemDefinition) {
         var nbtMap = super.getNbt(itemDefinition);
+        nbtMap.put(SCPNBT.ANTI_STACK, new NBTTagString(UUID.randomUUID().toString()));
         nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.GUN_TYPE));
         nbtMap.put(SCPNBT.GUN_RECHARGE_DURATION, new NBTTagLong(itemDefinition.getRechargeDuration().toMillis()));
         nbtMap.put(SCPNBT.GUN_SHOOT_COOLDOWN, new NBTTagLong(itemDefinition.getShootCooldown().toMillis()));

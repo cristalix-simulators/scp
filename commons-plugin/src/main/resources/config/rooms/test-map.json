@@ -106,7 +106,7 @@
         50
       ],
       "rotation": 0,
-      "accessLevel": "4"
+      "accessLevel": "5"
     },
     {
       "schemeId": "hard-door-empty",
@@ -443,7 +443,7 @@
         40
       ],
       "rotation": 90,
-      "accessLevel": "5"
+      "accessLevel": "4"
     },
     {
       "schemeId": "hard-door-wall",
@@ -474,7 +474,9 @@
         -60
       ],
       "rotation": 180,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "check-point"
     },
     {
       "schemeId": "hard-door",
@@ -485,7 +487,9 @@
         -60
       ],
       "rotation": 180,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "check-point"
     },
     {
       "schemeId": "hard-scp939",
@@ -506,7 +510,9 @@
         -47
       ],
       "rotation": 180,
-      "accessLevel": "5"
+      "accessLevel": "",
+      "autoCloseDelay": "",
+      "linkId": ""
     },
     {
       "schemeId": "hard-crossroads-0",
@@ -1531,7 +1537,7 @@
         7
       ],
       "rotation": 180,
-      "accessLevel": "5"
+      "accessLevel": "4"
     },
     {
       "schemeId": "hard-door",

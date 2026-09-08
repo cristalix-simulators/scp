@@ -244,6 +244,8 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.doorService = new DoorService(scpMapService, messageService, new ObjectPermissionService(), configModule.getMapConfig());
         this.elevatorService = new ElevatorService(scpMapService, doorService, messageService);
         this.timerService = new TimerService(gameService, configModule.getTimerConfig());
+        this.scp207Manager = new SCP207ManagerImpl(damageService);
+        this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);
         this.scp914Manager = new SCP914Manager(itemService, messageService, configModule.getMapConfig(), itemLimitService);
         this.scp939Manager = new SCP939Manager(plugin, gameChatService, configModule.getScp939Config());
         this.scp343Manager = new SCP343Manager(configModule.getScp343Config());
@@ -252,8 +254,6 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
         this.scp049Manager = new SCP049Manager(corpseService, (GameRoleService) roleService, rebornService, scp207Manager, configModule.getScp049Config());
         this.scp106Manager = new SCP106Manager(damageService, plugin, doorService, configModule.getScp106Config());
         this.scp035Manager = new SCP035Manager(damageService, configModule.getScp035Config());
-        this.scp207Manager = new SCP207ManagerImpl(damageService);
-        this.scp428VManager = new SCP428VManagerImpl(itemCooldownService);
 
         this.animationService = new AnimationService();
         this.containerService = new ContainerService((GameSCPMapService) mapService, itemService, new ObjectPermissionService(), itemLimitService);
