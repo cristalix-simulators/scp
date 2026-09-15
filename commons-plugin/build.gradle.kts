@@ -38,4 +38,10 @@ tasks {
             add("-parameters")
         }
     }
+    jar {
+        dependsOn(":commons:jar")
+        dependsOn(":cosmetics-data:jar")
+        dependsOn(":commons-game:jar")
+        dependsOn(":commons-lobby:jar")
+    }
 }
