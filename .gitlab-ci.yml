@@ -1,0 +1,83 @@
+# Деплой артефактов в server-builds.
+# Маппинг веток: prod сюда -> main там, test сюда -> dev там.
+# Пуш в server-builds запускает их пайплайн и пересобирает образ (latest / release-dev).
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "prod" || $CI_COMMIT_BRANCH == "test"'
+    - when: never
+
+stages: [build, deliver]
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  # Заглушки для фазы конфигурации (deployment.gradle требует значения, деплой по SSH из CI не используется)
+  SCP_HOST: "dummy"
+  C7X_SSH_USER: "dummy"
+  C7X_SSH_PASSPHRASE: "dummy"
+  C7X_SSH_IDENTITY: "dummy"
+  SCP_DEST: "dummy"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG-gradle"
+  paths:
+    - .gradle/
+    - ${GRADLE_USER_HOME}/caches/
+
+build-jars:
+  stage: build
+  image: gradle:9.6-jdk25
+  script:
+    - ./gradlew :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build --parallel
+    - mkdir -p deliver
+    - cp lobby-plugin/build/libs/lobby-plugin-*.jar deliver/
+    - cp game-plugin/build/libs/game-plugin-*.jar deliver/
+    - cp map-loader-plugin/build/libs/map-loader-plugin-*.jar deliver/
+    - cp queue-service/build/libs/queue-service-*.jar deliver/
+    - find game-mod lobby-mod -name "*-bundle-*.jar" -exec cp {} deliver/ \;
+    - ls -la deliver/
+  artifacts:
+    paths: [deliver/]
+    expire_in: 1 day
+
+deliver-to-kuber:
+  stage: deliver
+  image: alpine:latest
+  needs:
+    - job: build-jars
+      artifacts: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "prod"'
+      variables: { TARGET_BRANCH: "main" }
+    - if: '$CI_COMMIT_BRANCH == "test"'
+      variables: { TARGET_BRANCH: "dev" }
+  before_script:
+    - apk add --no-cache git bash
+    - git config --global user.name "scp-ci"
+    - git config --global user.email "scp-ci@c7x.dev"
+    - git config --global init.defaultBranch main
+  script:
+    - set -e
+    - ls -la deliver/
+    # SCPL: lobby-plugin + lobby-mod
+    - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPL.git" sb
+    - cp deliver/lobby-plugin-*.jar sb/plugins/lobby-plugin.jar
+    - cp deliver/lobby-mod-bundle-*.jar sb/mods/mod.jar
+    - git -C sb add -A
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPL: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    # SCPG: game-plugin + game-mod
+    - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPG.git" sb
+    - cp deliver/game-plugin-*.jar sb/plugins/game-plugin.jar
+    - cp deliver/game-mod-bundle-*.jar sb/mods/mod.jar
+    - git -C sb add -A
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPG: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    # SCPM: map-loader-plugin
+    - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPM.git" sb
+    - cp deliver/map-loader-plugin-*.jar sb/plugins/map-loader-plugin.jar
+    - git -C sb add -A
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPM: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    # SCPQ: queue-service
+    - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPQ.git" sb
+    - cp deliver/queue-service-*.jar sb/service.jar
+    - git -C sb add -A
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPQ: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
