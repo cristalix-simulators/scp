@@ -9,3 +9,10 @@ java {
         languageVersion = JavaLanguageVersion.of(8)
     }
 }
+
+
+tasks {
+    jar {
+        dependsOn(":commons:jar")
+    }
+}
