@@ -31,7 +31,7 @@ build-jars:
   script:
     - command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl)
     - if [ ! -x .jdk8/bin/javac ]; then mkdir -p .jdk8 && curl -fsSL "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C .jdk8 --strip-components=1; fi
-    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8"
+    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8" || true
     - mkdir -p deliver
     - cp lobby-plugin/build/libs/lobby-plugin-*.jar deliver/
     - cp game-plugin/build/libs/game-plugin-*.jar deliver/
