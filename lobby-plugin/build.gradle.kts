@@ -43,5 +43,6 @@ tasks {
 
     jar {
         dependsOn(":commons:jar")
+        dependsOn(":commons-plugin:jar")
     }
 }
