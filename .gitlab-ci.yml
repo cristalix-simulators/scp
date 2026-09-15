@@ -42,7 +42,9 @@ build-jars:
     - echo "--- proguard-configuration head ---"
     - head -n 120 game-mod/build/proguard-configuration.txt || echo NO_PG_CONFIG
     - echo "--- java homes ---"
-    - echo $JAVA_HOME; ls $CI_PROJECT_DIR/.jdk8; ls /opt 2>/dev/null || true
+    - ./gradlew --version
+    - echo $JAVA_HOME; ls $CI_PROJECT_DIR/.jdk8; ls /opt/java/openjdk/ | head -n 20; ls /opt/java/openjdk/jmods 2>&1 | head -n 3
+    - grep -a -c libraryjars game-mod/build/proguard-configuration.txt; grep -a jmods game-mod/build/proguard-configuration.txt || echo NO_JMODS_LINE
     - ls -la deliver/
   artifacts:
     paths: [deliver/]
