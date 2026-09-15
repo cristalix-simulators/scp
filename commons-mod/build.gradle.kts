@@ -19,6 +19,7 @@ dependencies {
     api(rootProject.libs.message.mod)
 }
 
+
 tasks {
     jar {
         dependsOn(":commons:jar")

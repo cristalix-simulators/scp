@@ -10,6 +10,7 @@ java {
     }
 }
 
+
 tasks {
     jar {
         dependsOn(":commons:jar")
