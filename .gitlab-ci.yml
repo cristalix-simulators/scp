@@ -24,6 +24,7 @@ cache:
     - .gradle/
     - ${GRADLE_USER_HOME}/caches/
     - .jdk8/
+    - .jdk21/
 
 build-jars:
   stage: build
@@ -31,20 +32,16 @@ build-jars:
   script:
     - command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl)
     - if [ ! -x .jdk8/bin/javac ]; then mkdir -p .jdk8 && curl -fsSL "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C .jdk8 --strip-components=1; fi
-    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8" || true
+    # Полный JDK для демона: в образе урезанный JRE без jmods, а бандлер кормит ProGuard именно $java.home/jmods
+    - if [ ! -d .jdk21/jmods ]; then rm -rf .jdk21 && mkdir -p .jdk21 && curl -fsSL "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C .jdk21 --strip-components=1; fi
+    - export JAVA_HOME="$CI_PROJECT_DIR/.jdk21"
+    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8"
     - mkdir -p deliver
     - cp lobby-plugin/build/libs/lobby-plugin-*.jar deliver/
     - cp game-plugin/build/libs/game-plugin-*.jar deliver/
     - cp map-loader-plugin/build/libs/map-loader-plugin-*.jar deliver/
     - cp queue-service/build/libs/queue-service-*.jar deliver/
     - find game-mod lobby-mod -name "*-bundle-*.jar" -exec cp {} deliver/ \;
-    - ./gradlew :game-mod:bundle "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8" || true
-    - echo "--- proguard-configuration head ---"
-    - head -n 120 game-mod/build/proguard-configuration.txt || echo NO_PG_CONFIG
-    - echo "--- java homes ---"
-    - ./gradlew --version
-    - echo $JAVA_HOME; ls $CI_PROJECT_DIR/.jdk8; ls /opt/java/openjdk/ | head -n 20; ls /opt/java/openjdk/jmods 2>&1 | head -n 3
-    - grep -a -c libraryjars game-mod/build/proguard-configuration.txt; grep -a jmods game-mod/build/proguard-configuration.txt || echo NO_JMODS_LINE
     - ls -la deliver/
   artifacts:
     paths: [deliver/]
