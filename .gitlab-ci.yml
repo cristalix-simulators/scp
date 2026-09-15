@@ -23,11 +23,15 @@ cache:
   paths:
     - .gradle/
     - ${GRADLE_USER_HOME}/caches/
+    - .jdk8/
 
 build-jars:
   stage: build
   image: gradle:9.6-jdk25
   script:
+    - command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl)
+    - if [ ! -x .jdk8/bin/javac ]; then mkdir -p .jdk8 && curl -fsSL "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C .jdk8 --strip-components=1; fi
+    - export GRADLE_OPTS="$GRADLE_OPTS -Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8"
     - ./gradlew :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build --parallel
     - mkdir -p deliver
     - cp lobby-plugin/build/libs/lobby-plugin-*.jar deliver/
