@@ -31,13 +31,18 @@ build-jars:
   script:
     - command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl)
     - if [ ! -x .jdk8/bin/javac ]; then mkdir -p .jdk8 && curl -fsSL "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C .jdk8 --strip-components=1; fi
-    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8" --info
+    - ./gradlew :commons:jar :commons-plugin:jar :lobby-plugin:build :game-plugin:build :map-loader-plugin:build :queue-service:jar :game-mod:build :lobby-mod:build "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8"
     - mkdir -p deliver
     - cp lobby-plugin/build/libs/lobby-plugin-*.jar deliver/
     - cp game-plugin/build/libs/game-plugin-*.jar deliver/
     - cp map-loader-plugin/build/libs/map-loader-plugin-*.jar deliver/
     - cp queue-service/build/libs/queue-service-*.jar deliver/
     - find game-mod lobby-mod -name "*-bundle-*.jar" -exec cp {} deliver/ \;
+    - ./gradlew :game-mod:bundle "-Porg.gradle.java.installations.paths=$CI_PROJECT_DIR/.jdk8" || true
+    - echo "--- proguard-configuration head ---"
+    - head -n 120 game-mod/build/proguard-configuration.txt || echo NO_PG_CONFIG
+    - echo "--- java homes ---"
+    - echo $JAVA_HOME; ls $CI_PROJECT_DIR/.jdk8; ls /opt 2>/dev/null || true
     - ls -la deliver/
   artifacts:
     paths: [deliver/]
