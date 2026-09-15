@@ -41,6 +41,10 @@ tasks {
 
     jar {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        dependsOn(":commons-mod:jar")
+        dependsOn(":commons-game:jar")
+        dependsOn(":commons:jar")
+        dependsOn(":cosmetics-data:jar")
     }
 }
 

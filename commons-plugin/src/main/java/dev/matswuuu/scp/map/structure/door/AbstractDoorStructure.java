@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.map.structure.door;
 
 import com.google.common.collect.Lists;
+import dev.matswuuu.scp.map.annotation.MetadataValue;
 import dev.matswuuu.scp.map.scheme.door.AbstractDoorScheme;
 import dev.matswuuu.scp.map.structure.MapStructure;
 import dev.matswuuu.scp.util.BlockUtils;
@@ -40,6 +41,12 @@ public abstract class AbstractDoorStructure<T extends AbstractDoorScheme> extend
      * Interaction is blocked until this time
      */
     protected long lockedUntil;
+
+    /**
+     * If true, any SCP (except SCP-035) can open this door without a keycard
+     */
+    @MetadataValue
+    private boolean availableForSCP;
 
     @Override
     public void init() {

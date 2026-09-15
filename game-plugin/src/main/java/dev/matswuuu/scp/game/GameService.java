@@ -189,6 +189,18 @@ public class GameService implements PlayerGameLifecycle {
         ModTransfer.sendEmptyBuffer(SCPChannel.GAME_STARTED, players);
     }
 
+    /**
+     * Re-sends everything a player normally receives on game start but misses
+     * on rejoin because {@code PlayerJoinArenaDataEventListener} returns early
+     * for rejoined players: key bindings, tab state and the game-started
+     * mod channel (timer UI, etc.).
+     */
+    public void sendRejoinData(GameSCPArena arena, Player player) {
+        Wada.get().getKeyBindingManager().add(player, keyBindings);
+        updatePlayers(arena, arena.getPlayers());
+        sendGameStarted(arena, Set.of(player));
+    }
+
     public void endGame(GameSCPArena arena) {
         var players = arena.getPlayersIds();
         if (SCPPlugin.PROFILE.equalsIgnoreCase("prod")) {

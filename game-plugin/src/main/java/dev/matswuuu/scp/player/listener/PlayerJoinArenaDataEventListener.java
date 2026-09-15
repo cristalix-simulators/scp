@@ -14,7 +14,9 @@ import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.rejoin.RejoinService;
+import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.RoleService;
+import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.util.MetadataKey;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -175,6 +177,23 @@ public class PlayerJoinArenaDataEventListener implements Listener {
             JsonObject playerMetadata = resolvePlayerMetadata(player, arena, playerId);
             setRole(scpPlayer, playerMetadata);
             setCosmetics(scpPlayer, playerMetadata);
+
+            // Late join / post-expiry rejoin during a running match: the fresh
+            // Bukkit entity has vanilla attributes (20 HP) and no role state.
+            // initializePlayerRole is for match start (it wipes inventory), so
+            // only re-apply per-entity role properties + health and unfreeze.
+            var role = scpPlayer.getRole();
+            if (arena.getStatus() == ArenaStatus.STARTED && role != null) {
+                ((GameRoleService) roleService).restoreRoleAttributes(scpPlayer);
+                player.setHealth(role.getHealth());
+
+                player.setAllowFlight(false);
+                player.setFlying(false);
+                player.setNoDamageTicks(0);
+                player.setFlySpeed(1);
+                displayService.sendMovementInput(playerId,
+                        GameUtil.getMovementInput(role.getDisableMovements()));
+            }
         }
 
         if (arena.getStatus() == ArenaStatus.STARTED) {

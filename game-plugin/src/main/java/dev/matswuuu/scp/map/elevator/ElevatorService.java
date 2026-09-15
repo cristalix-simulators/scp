@@ -49,9 +49,12 @@ public class ElevatorService implements GameLifecycle {
     private static final Duration CLOSE_COOLDOWN = Duration.ofSeconds(6);
     private static final Duration WAIT_COOLDOWN = Duration.ofMillis(2_500);
     private static final ScreenDimmer TELEPORT_SCREEN_DIMMER = ScreenDimmer.builder()
-            .displayTime(0.75)
+//            .displayTime(0.75)
+//            .fadeInTime(0)
+//            .fadeOutTime(0.1)
+            .displayTime(0.01)
             .fadeInTime(0)
-            .fadeOutTime(0.1)
+            .fadeOutTime(0.01)
             .build();
 
     // LinkID + world name

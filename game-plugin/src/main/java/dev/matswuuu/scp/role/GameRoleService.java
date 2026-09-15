@@ -12,6 +12,7 @@ import dev.matswuuu.scp.role.configuration.PossibleRole;
 import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.role.configuration.RoleConfig;
 import dev.matswuuu.scp.player.PlayerState;
+import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.item.config.GameItem;
@@ -140,6 +141,32 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
             equipPlayerHead(scpPlayer);
         }
         chatService.initializeChats(scpPlayer);
+    }
+
+    /**
+     * Re-applies per-entity role properties that are lost when the Bukkit
+     * {@link Player} instance is recreated on re-login (attributes, model,
+     * NBT flags, walk speed, stamina). Unlike {@link #initializePlayerRole}, it does
+     * NOT touch inventory, state map, health value or chats, so it is safe
+     * to call on rejoin where those are restored separately.
+     */
+    public void restoreRoleAttributes(SCPSessionPlayer scpPlayer) {
+        var player = scpPlayer.getPlayer();
+        var role = scpPlayer.getRole();
+        if (player == null || role == null) return;
+
+        setModel(player, role.getModel());
+
+        NBTUtils.setBoolean(player, SCPNBT.UNLIMITED_STAMINA,
+                role.getStates().contains(PlayerState.UNLIMITED_STAMINA));
+
+        player.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).setBaseValue(role.getDamage());
+        player.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(role.getHealth());
+        scpPlayer.setWalkSpeed(role.getWalkSpeed());
+        // Fresh entities have no STAMINA tag (client shows empty bar and blocks
+        // sprint while it holds a stale 0); sync immediately instead of waiting
+        // for the periodic StaminaService sync.
+        scpPlayer.setStamina(SCPPlayer.MAX_STAMINA);
     }
 
     private void equipPlayerHead(SCPSessionPlayer scpPlayer) {

@@ -18,3 +18,11 @@ dependencies {
     api("gg.cristalix:particle-system:2.2.1")
     api(rootProject.libs.message.mod)
 }
+
+tasks {
+    jar {
+        dependsOn(":commons:jar")
+        dependsOn(":commons-game:jar")
+        dependsOn(":cosmetics-data:jar")
+    }
+}

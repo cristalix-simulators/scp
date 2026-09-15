@@ -2,6 +2,7 @@ package dev.matswuuu.scp.map.door;
 
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.message.MessageService;
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.GameLifecycle;
@@ -256,9 +257,18 @@ public class DoorService implements GameLifecycle {
         if (!(structure instanceof DoorStructure door)) return;
         if (door.isLocked() || updatingDoors.contains(door)) return;
 
-        if (permissionService.hasEnoughPermission(player, door)) {
+        if (door.isAvailableForSCP() && isScpBypass(scpPlayer)) {
+            handleDoorDelayed(door);
+        } else if (permissionService.hasEnoughPermission(player, door)) {
             handleDoorDelayed(door);
         }
+    }
+
+    private boolean isScpBypass(SCPSessionPlayer scpPlayer) {
+        var role = scpPlayer.getRole();
+        if (role == null || !GameClass.SCP.equals(role.getGroup())) return false;
+        return !GameClass.SCP_035.equals(role.getName())
+                && !GameClass.SCP_035.equals(role.getSubgroup());
     }
 
     public void onPlayerInteract(PlayerInteractEvent event) {

@@ -212,6 +212,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                 plugin,
                 rejoinService,
                 gameService,
+                (GameRoleService) roleService,
                 configModule.getRejoinConfig(),
                 IDisplayService.get()
         );

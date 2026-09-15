@@ -13,6 +13,7 @@ import dev.matswuuu.scp.player.PlayerState;
 import dev.matswuuu.scp.player.SCPPlayer;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import dev.matswuuu.scp.player.StatisticsKey;
+import dev.matswuuu.scp.role.GameRoleService;
 import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.util.GameUtil;
 import dev.matswuuu.scp.util.NBTUtils;
@@ -63,6 +64,7 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
     Plugin plugin;
     RejoinService rejoinService;
     GameService gameService;
+    GameRoleService roleService;
     ConfigSupplier<RejoinConfig> rejoinConfig;
     IDisplayService displayService;
 
@@ -71,11 +73,13 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
     public DisconnectNpcService(Plugin plugin,
                                 RejoinService rejoinService,
                                 GameService gameService,
+                                GameRoleService roleService,
                                 ConfigSupplier<RejoinConfig> rejoinConfig,
                                 IDisplayService displayService) {
         this.plugin = plugin;
         this.rejoinService = rejoinService;
         this.gameService = gameService;
+        this.roleService = roleService;
         this.rejoinConfig = rejoinConfig;
         this.displayService = displayService;
     }
@@ -152,6 +156,11 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
             return;
         }
 
+        // New Bukkit Player entity after re-login has vanilla default attributes
+        // (attack damage 1.0, max health 20). Re-apply role values first, otherwise
+        // the player deals just 1 damage and the health clamp below is wrong.
+        roleService.restoreRoleAttributes(scpPlayer);
+
         player.setHealth(Math.min(health, player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue()));
 
         var inventory = player.getInventory();
@@ -168,8 +177,11 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
             player.setFlying(false);
             player.setNoDamageTicks(0);
             player.setFlySpeed(1);
-            displayService.sendMovementInput(scpPlayer.getId(),
-                    MovementInput.builder()
+            // Same movement restrictions as a fresh role init (e.g. SCP-049
+            // cannot jump); fall back to fully allowed if role is missing.
+            var role = scpPlayer.getRole();
+            var movementInput = role == null
+                    ? MovementInput.builder()
                             .allowForward(true)
                             .allowBackwards(true)
                             .allowLeft(true)
@@ -177,7 +189,13 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
                             .allowJumps(true)
                             .allowShift(true)
                             .allowSprint(true)
-                            .build());
+                            .build()
+                    : GameUtil.getMovementInput(role.getDisableMovements());
+            displayService.sendMovementInput(scpPlayer.getId(), movementInput);
+            // PlayerJoinArenaDataEventListener returns early for rejoined players,
+            // so re-send what fresh joins get on game start: key bindings,
+            // tab state and the game-started mod channel.
+            gameService.sendRejoinData(arena, player);
         }
     }
 

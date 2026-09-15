@@ -42,5 +42,9 @@ tasks {
 
     jar {
         dependsOn(":commons:jar")
+        dependsOn(":commons-plugin:jar")
+        dependsOn(":cosmetics-data:jar")
+        dependsOn(":commons-game:jar")
+        dependsOn(":commons-lobby:jar")
     }
 }

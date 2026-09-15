@@ -35,7 +35,11 @@
         0,
         -6
       ],
-      "rotation": 270
+      "rotation": 270,
+      "accessLevel": "",
+      "autoCloseDelay": "",
+      "linkId": "",
+      "availableForSCP": ""
     },
     {
       "schemeId": "hard-door",
@@ -298,7 +302,10 @@
         -20
       ],
       "rotation": 180,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "hard-elevator-zone-0",
@@ -476,7 +483,8 @@
       "rotation": 180,
       "accessLevel": "3",
       "autoCloseDelay": "pt4s",
-      "linkId": "check-point"
+      "linkId": "check-point",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "hard-door",
@@ -489,7 +497,8 @@
       "rotation": 180,
       "accessLevel": "3",
       "autoCloseDelay": "pt4s",
-      "linkId": "check-point"
+      "linkId": "check-point",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "hard-scp939",
@@ -533,7 +542,10 @@
         -6
       ],
       "rotation": 270,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "hard-elevator-zone-1",
@@ -1075,7 +1087,10 @@
         81
       ],
       "rotation": 90,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "light-elevator-zone-0",
@@ -1250,7 +1265,10 @@
         -13
       ],
       "rotation": 180,
-      "accessLevel": "3"
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
     },
     {
       "schemeId": "light-elevator-zone-1",

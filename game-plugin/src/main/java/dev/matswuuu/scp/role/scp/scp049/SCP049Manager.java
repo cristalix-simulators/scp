@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.role.scp.scp049;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.SCPi18n;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.corpse.CorpseData;
@@ -68,6 +69,23 @@ public class SCP049Manager implements PlayerGameLifecycle {
         });
     }
 
+    /**
+     * Проверяет, может ли владелец трупа быть превращён в SCP-049-2.
+     * SCP (например SCP-035) иммунны к обращению — превращаются только
+     * не-SCP роли и уже существующие SCP-049-2 (цепочка scp-049-2-0/1/2).
+     */
+    private boolean isRevivalAllowed(SCPSessionPlayer targetPlayer) {
+        if (targetPlayer == null
+                || targetPlayer.isAlive()
+                || rebornService.isWaitingRespawn(targetPlayer.getId())) return false;
+
+        var role = targetPlayer.getRole();
+        if (role == null) return false;
+
+        return !GameClass.SCP.equals(role.getGroup())
+                || GameClass.SCP_049.equals(role.getSubgroup());
+    }
+
     private void revive(CorpseData corpse, Location rescuerLocation) {
         corpseService.removeCorpse(corpse);
 
@@ -75,8 +93,9 @@ public class SCP049Manager implements PlayerGameLifecycle {
         if (player == null) return;
         SCPSessionPlayer targetPlayer = player.getBungeePlayer();
 
-        // Владелец трупа уже возрождается волной или жив — превращение в 049-2 невозможно
-        if (targetPlayer.isAlive() || rebornService.isWaitingRespawn(targetPlayer.getId())) return;
+        // Владелец трупа уже возрождается волной, жив или не может стать 049-2 —
+        // превращение в 049-2 невозможно
+        if (!isRevivalAllowed(targetPlayer)) return;
 
         targetPlayer.getStateMap().clear();
         scp207Manager.removeEffect(targetPlayer);
@@ -127,12 +146,12 @@ public class SCP049Manager implements PlayerGameLifecycle {
         var corpse = corpseService.getCorpse(targetId);
         if (corpse == null) return;
 
-        // Не даём начинать оживление, если владелец трупа возрождается волной или уже жив
+        // Не даём начинать оживление, если владелец трупа оффлайн, возрождается
+        // волной, уже жив или не может стать 049-2 (SCP, кроме 049-2, иммунны)
         var owner = Bukkit.getPlayer(targetId);
-        if (owner != null) {
-            SCPSessionPlayer ownerPlayer = owner.getBungeePlayer();
-            if (ownerPlayer.isAlive() || rebornService.isWaitingRespawn(targetId)) return;
-        }
+        if (owner == null) return;
+        SCPSessionPlayer ownerPlayer = owner.getBungeePlayer();
+        if (!isRevivalAllowed(ownerPlayer)) return;
 
         var reviveDuration = scp049Config.get().getReviveDuration().toMillis();
         scpPlayer.getStateMap().put(PlayerState.SLOT_FOCUSED,
