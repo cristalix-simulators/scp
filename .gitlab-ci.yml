@@ -64,20 +64,20 @@ deliver-to-kuber:
     - cp deliver/lobby-plugin-*.jar sb/plugins/lobby-plugin.jar
     - cp deliver/lobby-mod-bundle-*.jar sb/mods/mod.jar
     - git -C sb add -A
-    - if git -C sb diff-index --quiet HEAD --; then echo "SCPL: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPL - no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
     # SCPG: game-plugin + game-mod
     - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPG.git" sb
     - cp deliver/game-plugin-*.jar sb/plugins/game-plugin.jar
     - cp deliver/game-mod-bundle-*.jar sb/mods/mod.jar
     - git -C sb add -A
-    - if git -C sb diff-index --quiet HEAD --; then echo "SCPG: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPG - no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
     # SCPM: map-loader-plugin
     - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPM.git" sb
     - cp deliver/map-loader-plugin-*.jar sb/plugins/map-loader-plugin.jar
     - git -C sb add -A
-    - if git -C sb diff-index --quiet HEAD --; then echo "SCPM: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPM - no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
     # SCPQ: queue-service
     - rm -rf sb && git clone --depth 1 --branch "$TARGET_BRANCH" "https://oauth2:${SERVER_BUILDS_PUSH_TOKEN}@git.c7x.dev/scp/server-builds/SCPQ.git" sb
     - cp deliver/queue-service-*.jar sb/service.jar
     - git -C sb add -A
-    - if git -C sb diff-index --quiet HEAD --; then echo "SCPQ: no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
+    - if git -C sb diff-index --quiet HEAD --; then echo "SCPQ - no changes"; else git -C sb commit -qm "deliver from scp/scp@${CI_COMMIT_SHORT_SHA}" && git -C sb push origin "$TARGET_BRANCH"; fi
