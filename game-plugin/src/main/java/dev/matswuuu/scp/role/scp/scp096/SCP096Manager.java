@@ -1,6 +1,7 @@
 package dev.matswuuu.scp.role.scp.scp096;
 
 import dev.matswuuu.config.ConfigSupplier;
+import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -34,6 +35,22 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
     ConfigSupplier<SCP096Properties> scp096Config;
 
+    /**
+     * Only humans and SCP-343 may trigger SCP-096 rage. SCP-035 is explicitly
+     * excluded by name and subgroup (same pattern as DoorService): its role
+     * keeps SCP group, but after rejoin a stale/transient role must never
+     * count as a human trigger.
+     */
+    private boolean canTriggerRage(SCPPlayer player) {
+        if (player == null || player.getRole() == null) return false;
+        var role = player.getRole();
+        if (GameClass.SCP_035.equals(role.getName())
+                || GameClass.SCP_035.equals(role.getSubgroup())) return false;
+        if (player instanceof SCPSessionPlayer sessionPlayer && !sessionPlayer.isAlive()) return false;
+        return GameUtil.isHuman(player)
+                || GameClass.SCP_343.equals(role.getName());
+    }
+
     public void checkPlayersInCone(Set<UUID> uuids) {
         var props = scp096Config.get();
         for (var id : uuids) {
@@ -45,7 +62,7 @@ public class SCP096Manager implements PlayerGameLifecycle {
 
             var arena = scp096.getArena();
             GameUtil.getPlayersInCone(arena, player, props.getRageDistance()).stream()
-                    .filter(GameUtil::isHumanOr343)
+                    .filter(this::canTriggerRage)
                     .filter(v -> !v.getStateMap().containsKey(PlayerState.SCP_173_BLINKING))
                     .findFirst()
                     .ifPresent(target -> tryRage(scp096, target));
@@ -118,9 +135,11 @@ public class SCP096Manager implements PlayerGameLifecycle {
         if (!(targetEntity instanceof Player player)) return;
 
         SCPSessionPlayer target = player.getBungeePlayer();
+        if (target == null || target.getRole() == null) return;
         if (!target.getRole().getName().equals(SCP_096)) return;
 
         var shooter = event.getGamePlayer();
+        if (!canTriggerRage(shooter)) return;
 
         var shooterPlayer = shooter.getPlayer();
         var targetPlayer = target.getPlayer();

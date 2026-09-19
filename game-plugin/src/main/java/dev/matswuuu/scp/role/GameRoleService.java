@@ -146,8 +146,8 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
     /**
      * Re-applies per-entity role properties that are lost when the Bukkit
      * {@link Player} instance is recreated on re-login (attributes, model,
-     * NBT flags, walk speed, stamina). Unlike {@link #initializePlayerRole}, it does
-     * NOT touch inventory, state map, health value or chats, so it is safe
+     * NBT flags, walk speed, stamina, chats). Unlike {@link #initializePlayerRole}, it does
+     * NOT touch inventory, state map or health value, so it is safe
      * to call on rejoin where those are restored separately.
      */
     public void restoreRoleAttributes(SCPSessionPlayer scpPlayer) {
@@ -167,6 +167,9 @@ public class GameRoleService extends RoleService implements PlayerGameLifecycle 
         // sprint while it holds a stale 0); sync immediately instead of waiting
         // for the periodic StaminaService sync.
         scpPlayer.setStamina(SCPPlayer.MAX_STAMINA);
+        // New Bukkit Player entity after re-login has no multichat membership,
+        // so re-add role chats (HUMAN/SCP). Without this they disappear after rejoin.
+        chatService.initializeChats(scpPlayer);
     }
 
     private void equipPlayerHead(SCPSessionPlayer scpPlayer) {

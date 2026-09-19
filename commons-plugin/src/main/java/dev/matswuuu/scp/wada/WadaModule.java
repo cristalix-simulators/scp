@@ -18,6 +18,8 @@ public class WadaModule implements AppModule {
         Wada wada = Wada.initialize(plugin);
         wada.getModLoader().loadModsFromFolder(true);
         WadaAddons.initialize(wada);
+
+        wada.getHealthDisplayManager().enableEntityDamageDisplay();
     }
 
 }

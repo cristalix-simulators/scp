@@ -169,8 +169,20 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
         if (state.offhand != null && state.offhand.getType() != Material.AIR) {
             inventory.setItemInOffHand(state.offhand);
         }
-        var location = state.location.clone();
-        Bukkit.getScheduler().runTask(plugin, () -> player.teleport(location));
+        // Guard against cross-world teleports: the saved NPC location belongs to the
+        // arena the player disconnected from. If they rejoined a different arena
+        // (stale entry), teleporting would throw them into another world, so only
+        // restore the position when the arenas match.
+        if (state.arena == arena && locationLoaded(state)) {
+            var location = state.location.clone();
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!player.isOnline()) return;
+                player.teleport(location);
+            });
+        } else {
+            log.warn("Skipping rejoin teleport for player {}: saved NPC arena differs from join arena",
+                    scpPlayer.getId());
+        }
 
         if (arena.getStatus() == ArenaStatus.STARTED) {
             player.setAllowFlight(false);
@@ -340,6 +352,12 @@ public class DisconnectNpcService implements PlayerGameLifecycle {
             if (state.entityId == entityId) return state;
         }
         return null;
+    }
+
+    private boolean locationLoaded(NpcState state) {
+        var world = state.location.getWorld();
+        if (world == null) return false;
+        return Bukkit.getWorld(world.getName()) != null;
     }
 
     private void removeNpc(SCPSessionPlayer scpPlayer, GameSCPArena arena, NpcState state) {

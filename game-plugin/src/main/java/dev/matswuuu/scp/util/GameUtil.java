@@ -4,7 +4,9 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.scp.GameClass;
 import dev.matswuuu.scp.arena.GameSCPArena;
+import dev.matswuuu.scp.item.SCPNBT;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
+import dev.matswuuu.scp.util.NBTUtils;
 import dev.matswuuu.scp.role.configuration.Role;
 import dev.matswuuu.scp.player.SCPPlayer;
 import gg.cristalix.wada.transfer.ModTransfer;
@@ -162,6 +164,9 @@ public class GameUtil {
     }
 
     public void dropItem(Player player, ItemStack itemStack) {
+        if (itemStack == null || itemStack.getType() == Material.AIR) return;
+        if (!NBTUtils.getBoolean(itemStack, SCPNBT.CAN_BE_DROPPED, true)) return;
+
         var location = player.getLocation();
         var world = WorldUtil.getNMSWorld(location);
         var entity = new EntityItem(world,
@@ -179,15 +184,33 @@ public class GameUtil {
 
     public void dropItems(Player player) {
         var playerInventory = player.getInventory();
-        for (var armor : playerInventory.getArmorContents()) {
-            dropItem(player, armor);
-        }
-        for (var item : playerInventory.getContents()) {
-            dropItem(player, item);
-        }
 
-        playerInventory.clear();
-        playerInventory.setArmorContents(new ItemStack[4]);
+        var armor = playerInventory.getArmorContents();
+        for (int i = 0; i < armor.length; i++) {
+            var stack = armor[i];
+            if (stack == null || stack.getType() == Material.AIR) continue;
+            if (!NBTUtils.getBoolean(stack, SCPNBT.CAN_BE_DROPPED, true)) continue;
+            dropItem(player, stack);
+            armor[i] = null;
+        }
+        playerInventory.setArmorContents(armor);
+
+        var contents = playerInventory.getContents();
+        for (int i = 0; i < contents.length; i++) {
+            var stack = contents[i];
+            if (stack == null || stack.getType() == Material.AIR) continue;
+            if (!NBTUtils.getBoolean(stack, SCPNBT.CAN_BE_DROPPED, true)) continue;
+            dropItem(player, stack);
+            contents[i] = null;
+        }
+        playerInventory.setContents(contents);
+
+        var offhand = playerInventory.getItemInOffHand();
+        if (offhand != null && offhand.getType() != Material.AIR
+                && NBTUtils.getBoolean(offhand, SCPNBT.CAN_BE_DROPPED, true)) {
+            dropItem(player, offhand);
+            playerInventory.setItemInOffHand(null);
+        }
     }
 
     public void dropItems(Location location, Collection<ItemStack> items) {

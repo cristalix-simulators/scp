@@ -4,7 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import dev.matswuuu.config.ConfigSupplier;
 import dev.matswuuu.scp.arena.GameSCPArena;
-import dev.matswuuu.scp.lifecycle.GameLifecycle;
+import dev.matswuuu.scp.lifecycle.PlayerGameLifecycle;
 import dev.matswuuu.scp.map.door.DoorService;
 import dev.matswuuu.scp.map.structure.SCP106DimensionStructure;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
@@ -39,12 +39,16 @@ import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class SCP106Manager implements GameLifecycle {
+public class SCP106Manager implements PlayerGameLifecycle {
 
     private static final String SCP_106 = "scp-106";
     private static final String LAST_ZONE_KEY = "last-zone";
 
     Multimap<SCPSessionPlayer, SCPSessionPlayer> playersInDimension = HashMultimap.create();
+    // Origin zone per victim, kept server-side: entity NBT (LAST_ZONE_KEY) lives on the
+    // Bukkit entity and is lost when it is recreated on rejoin, so the escape teleport
+    // would resolve to an empty zone and strand/send the player to the wrong world.
+    Map<UUID, String> lastZoneByPlayer = new HashMap<>();
     DamageService damageService;
     Plugin plugin;
     DoorService doorService;
@@ -88,7 +92,30 @@ public class SCP106Manager implements GameLifecycle {
     public void stop(GameSCPArena arena) {
         for (var scpPlayer : arena.getSCPPlayers()) {
             playersInDimension.removeAll(scpPlayer);
+            lastZoneByPlayer.remove(scpPlayer.getId());
         }
+    }
+
+    @Override
+    public void onPlayerJoin(SCPSessionPlayer scpPlayer, GameSCPArena arena) {
+        // The Bukkit entity is recreated on rejoin, losing the LAST_ZONE_KEY NBT.
+        // DisconnectNpcService teleports the player back to the saved pocket-dimension
+        // location, so restore the entity state here; without it the escape teleport
+        // resolves to an empty zone and the player ends up in the wrong world.
+        var lastZone = lastZoneByPlayer.get(scpPlayer.getId());
+        if (lastZone == null) return;
+        var stillInside = playersInDimension.values().stream()
+                .anyMatch(victim -> victim.getId().equals(scpPlayer.getId()));
+        if (!stillInside) {
+            lastZoneByPlayer.remove(scpPlayer.getId());
+            return;
+        }
+
+        var player = scpPlayer.getPlayer();
+        if (player == null) return;
+
+        NBTUtils.setString(player, LAST_ZONE_KEY, lastZone);
+        GameUtil.hidePlayers(plugin, arena, player);
     }
 
     public void damage() {
@@ -96,10 +123,15 @@ public class SCP106Manager implements GameLifecycle {
         playersInDimension.entries().removeIf(e -> {
             var scpPlayer = e.getValue();
             var player = scpPlayer.getPlayer();
-            if (player == null) return true;
+            // Keep offline players tracked: DisconnectNpcService teleports them back to
+            // the saved dimension location on rejoin and onPlayerJoin restores the NBT.
+            // Dropping them here used to leave them physically in the pocket dimension
+            // but logically outside of it (or vice versa) after rejoin.
+            if (player == null) return false;
 
             if (player.getHealth() - config.getDamage() <= config.getMinHealthThreshold()) {
                 damageService.damage(player, null, config.getDamage(), false);
+                cleanupDimensionState(e.getKey().getArena(), scpPlayer);
                 return true;
             }
 
@@ -156,6 +188,7 @@ public class SCP106Manager implements GameLifecycle {
         }
 
         NBTUtils.setString(player, LAST_ZONE_KEY, zone);
+        lastZoneByPlayer.put(scpPlayer.getId(), zone);
         playersInDimension.put(scp106, scpPlayer);
         GameUtil.hidePlayers(plugin, arena, player);
         player.teleport(spawn);
@@ -176,7 +209,16 @@ public class SCP106Manager implements GameLifecycle {
         stateMap.remove(PlayerState.SCP_106_CORROSION);
 
         var player = scpPlayer.getPlayer();
+        if (player == null) return;
         var lastZone = NBTUtils.getString(player, LAST_ZONE_KEY);
+        if (lastZone == null || lastZone.isEmpty()) {
+            // Entity NBT is lost on rejoin; fall back to the server-side record.
+            lastZone = lastZoneByPlayer.get(scpPlayer.getId());
+        }
+        if (lastZone == null || lastZone.isEmpty()) {
+            log.warn("No saved zone for player {}, cannot move out from dimension", scpPlayer.getId());
+            return;
+        }
         var arena = scp106.getArena();
         var structure = getDimensionStructure(arena);
         if (structure == null) return;
@@ -187,13 +229,34 @@ public class SCP106Manager implements GameLifecycle {
             return;
         }
         var location = CollectionRandomUtils.getRandomElement(locations);
+        // Guard against cross-world teleports: never send the player to a location
+        // in a different world than the one they are currently in.
+        if (location.getWorld() == null || player.getWorld() == null
+                || !location.getWorld().equals(player.getWorld())) {
+            log.warn("Refusing cross-world escape teleport for player {}", scpPlayer.getId());
+            return;
+        }
         player.teleport(location);
 
         new ModTransfer()
                 .send(SCPChannel.REMOVE_CORROSION, player);
 
         NBTUtils.removeKey(player, LAST_ZONE_KEY);
-        GameUtil.glow(scp106.getPlayer(), player, Long.MAX_VALUE);
+        lastZoneByPlayer.remove(scpPlayer.getId());
+        var scp106Player = scp106.getPlayer();
+        if (scp106Player != null) {
+            GameUtil.glow(scp106Player, player, Long.MAX_VALUE);
+        }
+    }
+
+    private void cleanupDimensionState(GameSCPArena arena, SCPSessionPlayer scpPlayer) {
+        lastZoneByPlayer.remove(scpPlayer.getId());
+        var player = scpPlayer.getPlayer();
+        if (player == null) return;
+        if (NBTUtils.hasKey(player, LAST_ZONE_KEY)) {
+            NBTUtils.removeKey(player, LAST_ZONE_KEY);
+        }
+        GameUtil.showPlayers(plugin, arena, player);
     }
 
     private void onPacketBlockChange(PacketEvent<PacketPlayOutBlockChange> event) {
@@ -251,6 +314,7 @@ public class SCP106Manager implements GameLifecycle {
     }
 
     private void removePlayer(SCPSessionPlayer scpPlayer) {
+        lastZoneByPlayer.remove(scpPlayer.getId());
         playersInDimension.entries().removeIf(e -> {
             if (!e.getValue().getId().equals(scpPlayer.getId())) return false;
             var arena = e.getKey().getArena();
@@ -272,11 +336,12 @@ public class SCP106Manager implements GameLifecycle {
         stateMap.remove(PlayerState.SCP_106_CORROSION);
         stateMap.remove(PlayerState.SCP_106_INJURY);
 
-        if (NBTUtils.hasKey(player, LAST_ZONE_KEY)) {
+        if (NBTUtils.hasKey(player, LAST_ZONE_KEY) || lastZoneByPlayer.containsKey(scpPlayer.getId())) {
             event.getDrops().clear();
             // К моменту смерти запись в playersInDimension уже удалена в damage(),
             // поэтому снимаем ключ напрямую, а не только через removePlayer
             NBTUtils.removeKey(player, LAST_ZONE_KEY);
+            lastZoneByPlayer.remove(scpPlayer.getId());
             removePlayer(scpPlayer);
         }
     }
