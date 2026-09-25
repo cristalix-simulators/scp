@@ -1,6 +1,7 @@
 package dev.matswuuu.scp;
 
 import com.destroystokyo.paper.PaperConfig;
+import dev.matswuuu.scp.config.MapGeneratorConfigModule;
 import dev.matswuuu.scp.jackson.ObjectMapperModule;
 import net.cristalix.paper.DefaultChunkData;
 import net.cristalix.paper.biome.EmptyChunkBiome;
@@ -25,7 +26,8 @@ public class MapSCPPlugin extends SCPPlugin {
         MinecraftServer.SERVER.autosavePeriod = 0;
 
         var objectMapper = registerModule(new ObjectMapperModule()).buildMapper();
-        new RootSCPMapService(objectMapper, new MapService(), this);
+        var configModule = registerModule(new MapGeneratorConfigModule(objectMapper));
+        new RootSCPMapService(objectMapper, new MapService(), this, configModule.getMapGeneratorConfig().get());
     }
 
 }

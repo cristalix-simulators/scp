@@ -63,6 +63,8 @@ services:
       REALM_ID: 0
       PROFILE: test
       SCP_NAMESPACE: scp-test
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: test
       JVM_OPTS: >
         -Xms2G
         -Xmx2G

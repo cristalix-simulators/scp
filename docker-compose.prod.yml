@@ -63,6 +63,8 @@ services:
       REALM_ID: 0
       PROFILE: prod
       SCP_NAMESPACE: scp-prod
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
       JVM_OPTS: >
         -Xms2G
         -Xmx2G

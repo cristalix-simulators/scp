@@ -56,7 +56,8 @@ public class RootSCPMapService extends SCPMapService {
     private final Map<String, String> pregenPathToName = new ConcurrentHashMap<>();
     private volatile boolean pregenFailed;
 
-    public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin) {
+    public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin,
+                              MapGeneratorConfig generatorConfig) {
         super(objectMapper, mapService);
         this.socketClient = ISocketClient.get();
 
@@ -73,7 +74,7 @@ public class RootSCPMapService extends SCPMapService {
         } else {
             socketClient.addListener(RequestLoadGameMapPackage.class, (_, packet) ->
                     handlePregenRequest(packet));
-            startPregeneration(plugin, MapGeneratorConfig.load(objectMapper, plugin.getDataFolder()));
+            startPregeneration(plugin, generatorConfig);
         }
 
         init();
@@ -143,8 +144,8 @@ public class RootSCPMapService extends SCPMapService {
             }
         }
         if (jobs.isEmpty()) {
-            log.warn("No maps configured for pregeneration, expected {} in plugin data folder",
-                    MapGeneratorConfig.FILE_NAME);
+            log.warn("No maps configured for pregeneration ({}), nothing to generate",
+                    MapGeneratorConfig.CONFIG_KEY);
             log.info("KUBE_DATA_READY");
             return;
         }
