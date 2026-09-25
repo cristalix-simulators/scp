@@ -160,7 +160,7 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         var targetPos = new Vector(0, 100, 0);
         var worldPath = Bukkit.getWorldContainer().getAbsolutePath() + "/arena";
         var packet = new RequestLoadGameMapPackage(
-                arena.getId(), jsonMap, worldPath, targetPos);
+                arena.getId(), mapData.getPath(), jsonMap, worldPath, targetPos);
         gameService.setLoadingState((GameSCPArena) arena, LoadingState.LOADING_MAP);
         socketClient.write(NAMESPACE, packet);
 
@@ -170,7 +170,7 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
     public void loadMap(GameSCPArena arena,
                         String worldName,
                         Vector offset) {
-        String fullPath = "arena/" + worldName;
+        String fullPath = worldName;
         log.info("Loading world {}", fullPath);
         var world = Bukkit.createWorld(new WorldCreator(fullPath));
         var gameWorld = new BaseWorld(world, new BuildWorldState());

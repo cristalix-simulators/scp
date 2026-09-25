@@ -6,6 +6,8 @@ import dev.matswuuu.scp.map.packet.LoadGameMapPackage;
 import dev.matswuuu.scp.map.packet.RequestLoadGameMapPackage;
 import dev.matswuuu.scp.map.scheme.GameScheme;
 import dev.matswuuu.scp.map.structure.GameMap;
+import dev.matswuuu.scp.mapgen.MapGeneratorConfig;
+import dev.matswuuu.scp.mapgen.PregenPaths;
 import dev.matswuuu.scp.util.WorldUtil;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -28,11 +30,17 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 @Slf4j
 public class RootSCPMapService extends SCPMapService {
@@ -40,9 +48,13 @@ public class RootSCPMapService extends SCPMapService {
     private static final List<Integer> ROTATIONS = List.of(0, 90, 180, 270);
     private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
     private static final String CACHE_PATH = "/server/scheme-cache";
+    private static final Vector PREGEN_OFFSET = new Vector(0, 100, 0);
 
     private final ISocketClient socketClient;
     private final Map<Long, CompletableFuture<?>> schemeLoads = new ConcurrentHashMap<>();
+    private final Map<String, Queue<PregenEntry>> pregenPool = new ConcurrentHashMap<>();
+    private final Map<String, String> pregenPathToName = new ConcurrentHashMap<>();
+    private volatile boolean pregenFailed;
 
     public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin) {
         super(objectMapper, mapService);
@@ -55,42 +67,161 @@ public class RootSCPMapService extends SCPMapService {
                         .notification(true)
                         .build()
         );
-        socketClient.addListener(RequestLoadGameMapPackage.class, (_, packet) -> {
-            var jsonMap = packet.getGameMap();
-            var gameMap = fromJson(jsonMap);
-            log.info("Creating world for map {}", jsonMap);
-
-            Bukkit.getScheduler().runTask(plugin, () -> {
-                var offset = packet.getOffset();
-                var worldName = "arena-" + jsonMap.hashCode();
-                UUID arenaId = packet.getArenaId();
-
-                boolean exists = Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName));
-                log.info("Existence state for {}: {}", worldName, exists);
-                if (!exists) {
-                    var world = UtilWorld.createWorld(null, worldName, false, false);
-                    var targetLocation = WorldUtil.getLocation(world, offset);
-                    try {
-                        loadMap(gameMap, targetLocation).join();
-                    } catch (Exception e) {
-                        log.error("Failed to load map {}, aborting arena {}", jsonMap, arenaId, e);
-                        Bukkit.unloadWorld(world, false);
-                        try {
-                            FileUtils.deleteDirectory(world.getWorldFolder());
-                        } catch (IOException ex) {
-                            log.error("Failed to delete world folder '{}'", world.getWorldFolder(), ex);
-                        }
-                        return;
-                    }
-                    world.save();
-                    Bukkit.unloadWorld(world, true);
-                }
-
-                copyWorld(arenaId, "/server/arena", worldName, offset);
-            });
-        });
+        if (SCPPlugin.PROFILE.equalsIgnoreCase("dev")) {
+            socketClient.addListener(RequestLoadGameMapPackage.class, (_, packet) ->
+                    handleOnDemandRequest(plugin, packet));
+        } else {
+            socketClient.addListener(RequestLoadGameMapPackage.class, (_, packet) ->
+                    handlePregenRequest(packet));
+            startPregeneration(plugin, MapGeneratorConfig.load(objectMapper, plugin.getDataFolder()));
+        }
 
         init();
+    }
+
+    private void handleOnDemandRequest(Plugin plugin, RequestLoadGameMapPackage packet) {
+        var jsonMap = packet.getGameMap();
+        var gameMap = fromJson(jsonMap);
+        log.info("Creating world for map {}", jsonMap);
+
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            var offset = packet.getOffset();
+            var worldName = "arena-" + jsonMap.hashCode();
+            UUID arenaId = packet.getArenaId();
+
+            boolean exists = Files.exists(Bukkit.getWorldContainer().toPath().resolve(worldName));
+            log.info("Existence state for {}: {}", worldName, exists);
+            if (!exists) {
+                var world = UtilWorld.createWorld(null, worldName, false, false);
+                var targetLocation = WorldUtil.getLocation(world, offset);
+                try {
+                    loadMap(gameMap, targetLocation).join();
+                } catch (Exception e) {
+                    log.error("Failed to load map {}, aborting arena {}", jsonMap, arenaId, e);
+                    Bukkit.unloadWorld(world, false);
+                    try {
+                        FileUtils.deleteDirectory(world.getWorldFolder());
+                    } catch (IOException ex) {
+                        log.error("Failed to delete world folder '{}'", world.getWorldFolder(), ex);
+                    }
+                    return;
+                }
+                world.save();
+                Bukkit.unloadWorld(world, true);
+            }
+
+            copyWorld(arenaId, "/server/arena", worldName, offset);
+        });
+    }
+
+    private void handlePregenRequest(RequestLoadGameMapPackage packet) {
+        var mapName = packet.getMapName();
+        var queue = pregenPool.get(mapName);
+        if (queue == null) {
+            var resolved = pregenPathToName.get(mapName);
+            queue = resolved == null ? null : pregenPool.get(resolved);
+        }
+        var entry = queue == null ? null : queue.poll();
+        if (entry == null) {
+            log.error("No pregenerated map for '{}' (arena {}), ignoring request", mapName, packet.getArenaId());
+            return;
+        }
+        log.info("Serving pregenerated map '{}' ({}) to arena {}", mapName, entry.worldName(), packet.getArenaId());
+        socketClient.write(NAMESPACE,
+                new LoadGameMapPackage(packet.getArenaId(), entry.worldName(), entry.offset().clone()));
+    }
+
+    private void startPregeneration(Plugin plugin, MapGeneratorConfig config) {
+        var jobs = new ArrayDeque<PregenJob>();
+        var taken = new HashSet<String>();
+        for (var e : config.getMaps().entrySet()) {
+            var mapName = e.getKey();
+            for (var mapPath : e.getValue()) {
+                var worldName = PregenPaths.uniqueName(PregenPaths.relativeWorldName(mapName, mapPath), taken);
+                pregenPathToName.put(mapPath, mapName);
+                jobs.add(new PregenJob(mapName, mapPath, worldName));
+            }
+        }
+        if (jobs.isEmpty()) {
+            log.warn("No maps configured for pregeneration, expected {} in plugin data folder",
+                    MapGeneratorConfig.FILE_NAME);
+            log.info("KUBE_DATA_READY");
+            return;
+        }
+        this.pregenFailed = false;
+        if (!cleanPregenDirs(jobs)) {
+            pregenFailed = true;
+            log.error("Pregeneration aborted, KUBE_DATA_READY will not be printed");
+            return;
+        }
+        generateNext(plugin, jobs);
+    }
+
+    private boolean cleanPregenDirs(Deque<PregenJob> jobs) {
+        var ok = true;
+        for (var job : jobs) {
+            var dir = Bukkit.getWorldContainer().toPath().resolve(job.worldName());
+            if (Files.exists(dir)) {
+                try {
+                    FileUtils.deleteDirectory(dir.toFile());
+                    log.info("Deleted stale pregenerated world '{}'", job.worldName());
+                } catch (IOException e) {
+                    log.error("Failed to delete stale pregenerated world '{}'", job.worldName(), e);
+                    ok = false;
+                }
+            }
+        }
+        return ok;
+    }
+
+    private void generateNext(Plugin plugin, Deque<PregenJob> jobs) {
+        var job = jobs.poll();
+        if (job == null) {
+            if (pregenFailed) {
+                log.error("Pregeneration finished with failures, KUBE_DATA_READY will not be printed");
+            } else {
+                log.info("KUBE_DATA_READY");
+            }
+            return;
+        }
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            try {
+                var gameMap = getGameMap(job.mapPath());
+                var world = UtilWorld.createWorld(null, job.worldName(), false, false);
+                var targetLocation = WorldUtil.getLocation(world, PREGEN_OFFSET);
+                loadMap(gameMap, targetLocation).whenComplete((_, error) -> {
+                    if (error != null) {
+                        pregenFailed = true;
+                        log.error("Failed to pregenerate map '{}' ({})", job.mapName(), job.mapPath(), error);
+                        Bukkit.getScheduler().runTask(plugin, () -> generateNext(plugin, jobs));
+                        return;
+                    }
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        try {
+                            world.save();
+                            Bukkit.unloadWorld(world, true);
+                            pregenPool.computeIfAbsent(job.mapName(), _ -> new ConcurrentLinkedQueue<>())
+                                    .add(new PregenEntry(job.worldName(), PREGEN_OFFSET));
+                            log.info("Pregenerated map '{}' as '{}'", job.mapName(), job.worldName());
+                        } catch (Exception e) {
+                            pregenFailed = true;
+                            log.error("Failed to save pregenerated map '{}' ({})", job.mapName(), job.mapPath(), e);
+                        }
+                        generateNext(plugin, jobs);
+                    });
+                });
+            } catch (Exception e) {
+                pregenFailed = true;
+                log.error("Failed to pregenerate map '{}' ({})", job.mapName(), job.mapPath(), e);
+                generateNext(plugin, jobs);
+            }
+        });
+    }
+
+    private record PregenJob(String mapName, String mapPath, String worldName) {
+    }
+
+    private record PregenEntry(String worldName, Vector offset) {
     }
 
     @SneakyThrows
@@ -107,7 +238,7 @@ public class RootSCPMapService extends SCPMapService {
         Files.deleteIfExists(targetDir.toPath().resolve("uid.dat"));
 
         log.info("Copied world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
-        socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, targetWorldName, offset));
+        socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, "arena/" + targetWorldName, offset));
     }
 
     public void init() {

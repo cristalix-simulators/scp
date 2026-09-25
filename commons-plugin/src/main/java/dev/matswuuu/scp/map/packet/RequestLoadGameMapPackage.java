@@ -16,6 +16,7 @@ import java.util.UUID;
 public class RequestLoadGameMapPackage extends CorePackage {
 
     UUID arenaId;
+    String mapName;
     String gameMap;
     String worldPath;
     Vector offset;

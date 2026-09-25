@@ -18,9 +18,15 @@ ext {
 
 dependencies {
     implementation(project(":commons-plugin"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("org.assertj:assertj-core:3.26.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
 
 tasks {
+    withType<Test> {
+        useJUnitPlatform()
+    }
     named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
         archiveFileName.set(ext.get("sourcePath") as String)
         archiveClassifier.set("")
