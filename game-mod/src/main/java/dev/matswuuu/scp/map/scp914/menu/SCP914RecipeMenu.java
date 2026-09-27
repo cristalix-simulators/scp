@@ -174,18 +174,30 @@ public class SCP914RecipeMenu extends AbstractMenu {
         return detailsPanel;
     }
 
+    /**
+     * Builds the element behind one graph node.
+     *
+     * <p>{@code entry} is null for a product that is not a recipe input in this
+     * tab. That node still exists, so the graph keeps its shape, but it has no
+     * item to draw and nothing to click or tooltip. A null payload is safe here:
+     * the container only hands {@code data} to this factory and does nothing
+     * else with it.
+     */
     private AbstractElement<?> createNode(RecipeEntry entry) {
-        RecipeNode node = new RecipeNode(getTemplateName(entry.getInputItem()), entry);
+        ItemStack item = entry == null ? null : entry.getInputItem();
+        RecipeNode node = new RecipeNode(item == null ? null : getTemplateName(item), entry);
         node.setButtonColor(ButtonColor.GRAY_62);
-        node.addChild(new ItemRender(entry.getInputItem())
+        node.addChild((item == null ? new ItemRender() : new ItemRender(item))
                 .setSize(new V3(NODE_IMAGE_SIZE, NODE_IMAGE_SIZE))
                 .setOriginAndAlign(Relative.CENTER));
-        node.registerEvent(ButtonLeftActionEvent.class, event -> selectNode(entry));
-        node.registerEvent(PreRenderEvent.class, event -> {
-            if (node.isHover()) {
-                ItemTooltip.update(entry.getInputItem());
-            }
-        });
+        if (entry != null) {
+            node.registerEvent(ButtonLeftActionEvent.class, event -> selectNode(entry));
+            node.registerEvent(PreRenderEvent.class, event -> {
+                if (node.isHover()) {
+                    ItemTooltip.update(item);
+                }
+            });
+        }
         return node;
     }
 
@@ -265,19 +277,19 @@ public class SCP914RecipeMenu extends AbstractMenu {
             entryMap.put(getTemplateName(entry.getInputItem()), entry);
         }
 
-        // Products that are not recipe inputs in this tab have no RecipeEntry and
-        // cannot be clicked. With the shipped config every product is an input, so
-        // this never happens; it would need a payload change to render properly.
+        // A product that is not a recipe input *in this tab* has no RecipeEntry, so
+        // it gets a blank, inert node rather than no node at all: dropping it would
+        // leave a silent hole in the graph, and its links with it. The load-bearing
+        // property is per-tab, not global — the shipped config has every product as
+        // an input in the same tab, so this never fires, but a cross-category recipe
+        // would break it and would need a payload schema change to render properly,
+        // which is out of scope here.
         List<GraphNode<RecipeEntry>> nodes = new ArrayList<>();
         for (Map.Entry<String, V3> entry : positions.entrySet()) {
-            String name = entry.getKey();
-            RecipeEntry recipe = entryMap.get(name);
-            if (recipe == null) {
-                continue;
-            }
             GraphNode<RecipeEntry> node = new GraphNode<>();
-            node.setId(name);
-            node.setData(recipe);
+            node.setId(entry.getKey());
+            // Null for the product-only case above; createNode handles it.
+            node.setData(entryMap.get(entry.getKey()));
             node.setPos(entry.getValue());
             node.setSize(NODE_SIZE);
             nodes.add(node);
