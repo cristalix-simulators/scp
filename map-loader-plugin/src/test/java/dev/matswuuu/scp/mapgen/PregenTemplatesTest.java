@@ -113,6 +113,30 @@ class PregenTemplatesTest {
     }
 
     @Test
+    @DisplayName("resolves a relative world container, which is what Bukkit actually reports, against an absolute world path")
+    void acceptsRelativeWorldContainer() {
+        // Bukkit.getWorldContainer() is the default "." on these servers, so the container arrives
+        // RELATIVE while the game server sends an ABSOLUTE world path. Normalising "." alone
+        // collapses it to the empty path, which then matches nothing and rejects every request.
+        var relative = Paths.get(".");
+        var sentFromGameServer = relative.toAbsolutePath().normalize().resolve("arena").toString();
+        var sent = Paths.get(sentFromGameServer).normalize();
+
+        var arenaWorld = PregenTemplates.arenaWorld(relative, sentFromGameServer, ARENA_ID);
+
+        assertThat(arenaWorld.dir()).isEqualTo(sent.resolve(ARENA_ID.toString()));
+        assertThat(arenaWorld.name()).isEqualTo("arena/" + ARENA_ID);
+    }
+
+    @Test
+    @DisplayName("still rejects a world path outside a relative world container")
+    void rejectsWorldPathOutsideRelativeContainer() {
+        assertThatThrownBy(() -> PregenTemplates.arenaWorld(Paths.get("."), "/etc", ARENA_ID))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageStartingWith(CONTAINMENT_PREFIX);
+    }
+
+    @Test
     @DisplayName("rejects a world path outside the container because the copy deletes the destination first")
     void rejectsWorldPathOutsideContainer() {
         assertThatThrownBy(() -> PregenTemplates.arenaWorld(Paths.get(CONTAINER), "/etc", ARENA_ID))

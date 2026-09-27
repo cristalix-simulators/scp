@@ -73,8 +73,9 @@ public final class PregenTemplates {
      * the game server would load a world that does not exist.
      * <p>
      * Because the name is derived by relativising, the sent world path MUST be a strict descendant
-     * of the generator's world container. Both sides are normalised first, so {@code ..} segments
-     * cannot escape either, and anything outside the container is rejected loudly rather than
+     * of the generator's world container. Both sides are resolved to absolute and normalised first,
+     * so a relative container such as Bukkit's default {@code "."} is handled and {@code ..}
+     * segments cannot escape either; anything outside the container is rejected loudly rather than
      * producing a name the game server resolves somewhere else. Confining it also matters because
      * the copy deletes its destination directory before writing.
      *
@@ -89,8 +90,13 @@ public final class PregenTemplates {
         Objects.requireNonNull(worldContainer, "worldContainer must not be null");
         Objects.requireNonNull(arenaId, "arenaId must not be null");
 
-        var container = worldContainer.normalize();
-        var sent = requireWorldPath(worldPath).normalize();
+        // Bukkit.getWorldContainer() is the default "." on these servers, so the container arrives
+        // RELATIVE while the game server sends an ABSOLUTE world path. Both sides are resolved to
+        // absolute before they are compared: normalising "." on its own collapses it to the EMPTY
+        // path, which prefixes nothing and would reject every request. The pregenerated templates
+        // already resolve against the same working directory, so this introduces no new assumption.
+        var container = worldContainer.toAbsolutePath().normalize();
+        var sent = requireWorldPath(worldPath).toAbsolutePath().normalize();
         if (sent.equals(container) || !sent.startsWith(container)) {
             throw new IllegalArgumentException("World path must be a strict descendant of the generator"
                     + " world container '" + container + "', got '" + worldPath + "'");
