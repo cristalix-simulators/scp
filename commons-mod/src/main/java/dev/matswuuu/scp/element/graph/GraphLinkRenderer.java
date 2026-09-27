@@ -9,6 +9,7 @@ import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;
 import org.lwjgl.opengl.GL11;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,7 +25,7 @@ import java.util.List;
  */
 public final class GraphLinkRenderer {
 
-    private static final double SEGMENT_BASE = 3.0;
+    static final double SEGMENT_BASE = 3.0;
     static final double ARROW_LENGTH = 9.0;
     static final double ARROW_HALF_WIDTH = 5.0;
 
@@ -79,9 +80,15 @@ public final class GraphLinkRenderer {
         for (int i = 0; i + 1 < points.size(); i++) {
             V3 from = points.get(i);
             V3 to = points.get(i + 1);
-            // Later legs skip their first square; the previous leg's last square
-            // already covers the corner.
-            emitLeg(buffer, from.getX(), from.getY(), to.getX(), to.getY(), rgba, i > 0);
+            for (double[] center : squareCenters(from.getX(), from.getY(), to.getX(), to.getY())) {
+                emitSquare(buffer, center[0], center[1], rgba);
+            }
+        }
+        // A leg's squares stop on its own endpoints, so the quadrant past a joint
+        // belongs to neither of the legs meeting there. Stamp every joint once to
+        // fill the corner in; stamping one twice would blend its alpha twice.
+        for (double[] joint : interiorVertices(points)) {
+            emitSquare(buffer, joint[0], joint[1], rgba);
         }
     }
 
@@ -101,29 +108,66 @@ public final class GraphLinkRenderer {
         }
     }
 
-    private static void emitLeg(BufferBuilder buffer, double fromX, double fromY,
-                                double toX, double toY, int[] rgba, boolean skipStart) {
+    private static void emitSquare(BufferBuilder buffer, double centerX, double centerY, int[] rgba) {
+        double half = SEGMENT_BASE / 2.0;
+        buffer.pos(centerX - half, centerY + half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
+        buffer.pos(centerX + half, centerY + half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
+        buffer.pos(centerX + half, centerY - half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
+        buffer.pos(centerX - half, centerY - half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
+    }
+
+    /**
+     * Centres of the squares that make up one leg of a polyline.
+     *
+     * <p>The run is inset half a square at both ends, so the first square starts
+     * at {@code from} and the last one finishes at {@code to} without overshooting
+     * either. Squares are spaced no more than {@link #SEGMENT_BASE} apart, so the
+     * leg is solid. Inset ends leave the joints between legs for
+     * {@link #interiorVertices} to fill in. A leg too short to hold a square gets
+     * one square centred on it, which necessarily overhangs both ends.
+     *
+     * @return one {@code {x, y}} per square, or an empty array for a zero-length leg
+     */
+    static double[][] squareCenters(double fromX, double fromY, double toX, double toY) {
         double vectorX = toX - fromX;
         double vectorY = toY - fromY;
         double length = Math.sqrt(vectorX * vectorX + vectorY * vectorY);
         if (length <= 0) {
-            return;
+            return new double[0][];
         }
-        int count = segmentCount(length, SEGMENT_BASE);
-        if (count <= 0) {
-            return;
-        }
-        double stepX = vectorX / count;
-        double stepY = vectorY / count;
         double half = SEGMENT_BASE / 2.0;
-        for (int i = skipStart ? 1 : 0; i < count; i++) {
-            double x = fromX + stepX * i;
-            double y = fromY + stepY * i;
-            buffer.pos(x - half, y + half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
-            buffer.pos(x + half, y + half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
-            buffer.pos(x + half, y - half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
-            buffer.pos(x - half, y - half, 0).color(rgba[0], rgba[1], rgba[2], rgba[3]).endVertex();
+        double usable = length - SEGMENT_BASE;
+        if (usable <= 0) {
+            // Shorter than a single square, so one square centred on the leg
+            // covers all of it rather than the leg being dropped.
+            return new double[][]{{fromX + vectorX / 2, fromY + vectorY / 2}};
         }
+        // One interval more than segmentCount reports, which keeps the spacing
+        // strictly below SEGMENT_BASE and so keeps consecutive squares overlapping.
+        int intervals = segmentCount(usable, SEGMENT_BASE) + 1;
+        double spacing = usable / intervals;
+        double unitX = vectorX / length;
+        double unitY = vectorY / length;
+        double[][] centers = new double[intervals + 1][2];
+        for (int i = 0; i <= intervals; i++) {
+            double along = half + spacing * i;
+            centers[i][0] = fromX + unitX * along;
+            centers[i][1] = fromY + unitY * along;
+        }
+        return centers;
+    }
+
+    /**
+     * The joints of a polyline: every point that two legs meet at, each once. The
+     * two endpoints are not joints, they are where the link starts and ends.
+     */
+    static List<double[]> interiorVertices(List<V3> points) {
+        List<double[]> joints = new ArrayList<>();
+        for (int i = 1; i < points.size() - 1; i++) {
+            V3 point = points.get(i);
+            joints.add(new double[]{point.getX(), point.getY()});
+        }
+        return joints;
     }
 
     /**

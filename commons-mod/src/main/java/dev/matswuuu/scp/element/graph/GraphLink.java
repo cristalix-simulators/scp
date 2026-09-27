@@ -6,6 +6,7 @@ import gg.cristalix.enginex.math.V3;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * A routed link between two graph nodes: an ordered polyline in the viewport's
@@ -26,6 +27,9 @@ public final class GraphLink {
         if (points == null || points.size() < 2) {
             throw new IllegalArgumentException("GraphLink requires at least two points");
         }
+        // Reject a null colour here rather than letting it reach the renderer,
+        // where it would throw with a vertex buffer already open.
+        Objects.requireNonNull(color, "color");
         this.points = Collections.unmodifiableList(new ArrayList<>(points));
         this.color = color;
         this.arrowAtStart = arrowAtStart;
