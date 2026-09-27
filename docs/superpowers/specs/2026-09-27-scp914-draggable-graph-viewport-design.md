@@ -195,6 +195,23 @@ intra-layer index to X, and enginex screen coordinates have +Y downward. So inpu
 sit at the top and products flow downward. Arrows therefore point down on every
 forward link, which is why routing B was chosen over side-entry elbow routing.
 
+**Correction, added during implementation.** "Every forward link" is not true. A
+layered layout puts several nodes at the same layer, so a pair can share a row. An
+earlier draft of this spec asserted arrows always point down and did not consider
+that case. It is real: in the shipped config's card tab, `card-5`, `hacking-device`
+and `card-6` are all at layer 4. For a same-row pair the route above is wrong twice
+over — the final leg points up by a node height, and the horizontal leg runs at the
+target's *centre* height, straight across the target's own box, which the border
+requirement above forbids.
+
+`ElbowRouter` therefore has a third branch: `|to.y - from.y| < 2` routes a single
+straight horizontal leg between the two facing side edges, with the lane offset
+applied to Y so lanes still separate. The forward arrowhead points **down** for a
+layer-straddling pair and **horizontally** for a same-row pair. That asymmetry is
+stated in the router's javadoc rather than left to be inferred. Same-column is
+tested first, so the same-column shape stays independent of vertical arrangement and
+a coincident pair cannot draw a leg through the node body.
+
 For a lane at index `i` of `n` lanes, with parent centre `a`, child centre `b`, and
 node size `s`:
 

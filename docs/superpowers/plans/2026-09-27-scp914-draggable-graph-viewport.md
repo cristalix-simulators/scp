@@ -629,6 +629,12 @@ class ElbowRouterTest {
 Run: `./gradlew :commons-mod:test --tests '*ElbowRouterTest'`
 Expected: compilation failure — `cannot find symbol: class ElbowRouter`.
 
+> **Superseded in part by commit `9452dba`.** The code block below is the original
+> two-branch router. Implementation added a third `sameRow` branch for pairs that share
+> a BFS layer, which the spec had assumed away; the class javadoc was rewritten and
+> `COLLINEAR_EPSILON` renamed `SAME_AXIS_EPSILON`. Read `ElbowRouter.java` as the
+> authority, not this block. The spec's "Routing" section describes all three shapes.
+
 - [ ] **Step 3: Create `ElbowRouter`**
 
 Create `commons-mod/src/main/java/dev/matswuuu/scp/element/graph/ElbowRouter.java`:
