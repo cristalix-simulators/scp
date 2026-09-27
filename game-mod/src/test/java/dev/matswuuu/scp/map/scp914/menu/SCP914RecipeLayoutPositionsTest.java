@@ -5,6 +5,7 @@ import gg.cristalix.enginex.math.V3;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,6 +32,34 @@ class SCP914RecipeLayoutPositionsTest {
 
     private static Map<String, V3> positions(Map<String, Map<SCP914Mode, List<String>>> graph) {
         return SCP914RecipeLayout.computePositions(graph, NODE_SIZE, SPACING, SPACING);
+    }
+
+    /**
+     * A weakly-connected component with no root at all: {@code a <-> b}, a chain
+     * {@code a -> c -> d}, and {@code d <-> e}. Every node has an in-edge, so the
+     * root list is empty and the walk has to be seeded from somewhere by hand.
+     *
+     * <p>{@code first} chooses which node leads the graph map, which is the node the
+     * walk ends up seeded from — see
+     * {@link #aComponentWithNoRootPlacesEveryNodeWhateverTheSeedIs}.
+     */
+    private static Map<String, Map<SCP914Mode, List<String>>> chainedMutualCycles(String first) {
+        Map<String, List<String>> products = new LinkedHashMap<>();
+        products.put("a", Arrays.asList("b", "c"));
+        products.put("b", Collections.singletonList("a"));
+        products.put("c", Collections.singletonList("d"));
+        products.put("d", Collections.singletonList("e"));
+        products.put("e", Collections.singletonList("d"));
+
+        List<String> order = new ArrayList<>(products.keySet());
+        order.remove(first);
+        order.add(0, first);
+
+        Map<String, Map<SCP914Mode, List<String>>> graph = new LinkedHashMap<>();
+        for (String from : order) {
+            graph.put(from, Collections.singletonMap(SCP914Mode.UPGRADE, products.get(from)));
+        }
+        return graph;
     }
 
     @Test
@@ -93,6 +122,111 @@ class SCP914RecipeLayoutPositionsTest {
                 "b", SCP914Mode.UPGRADE, "a"));
 
         assertThat(pos).hasSize(2);
+    }
+
+    @Test
+    void aComponentWithNoRootPlacesEveryNodeWhateverTheSeedIs() {
+        // a <-> b, a -> c -> d, d <-> e. One weakly-connected component, and no root
+        // in it: a and b each have an in-edge from the other, and so do d and e, so
+        // the root list comes out empty and the walk is seeded by hand instead.
+        //
+        // One arbitrary seed is not enough, because a seed only walks forwards. From
+        // c, d or e the walk covers c, d and e and can never reach a or b — those
+        // are reachable only *from* a, and a is reachable only from b. So the walk
+        // has to be re-seeded from whatever it did not reach, repeatedly, until the
+        // component is covered.
+        //
+        // Which node it is seeded from is deterministic rather than incidental, which
+        // is what makes this a reproduction and not a coin flip: the adjacency map is
+        // keyed in graph order, findConnectedComponents begins its depth-first walk at
+        // the first key, and the component set is filled in discovery order, so
+        // component.iterator().next() is always the node `first` put first. Seeding
+        // from c, d or e therefore misses nodes, and seeding from a or b happens to
+        // cover the component. The test runs all five so it cannot pass by luck of
+        // which order a refactor happens to leave first.
+        for (String first : new String[]{"a", "b", "c", "d", "e"}) {
+            Map<String, V3> pos = positions(chainedMutualCycles(first));
+            assertThat(pos.keySet())
+                    .as("graph map led by '%s' seeds the walk there, and that walk "
+                            + "cannot reach a and b forwards", first)
+                    .containsExactlyInAnyOrder("a", "b", "c", "d", "e");
+        }
+    }
+
+    @Test
+    void aComponentNeedingSeveralSeedsStillStacksClearOfTheNext() {
+        // The component-stacking arithmetic reads the deepest node of the component it
+        // just laid out, so it has to survive a component that was laid out by more
+        // than one seed walk — re-seeding puts extra nodes on layer 0, and if the
+        // offset were computed from the first layer rather than the deepest, the
+        // component below would be drawn on top of this one's chain.
+        //
+        // The counterexample is the first component precisely because it is the shape
+        // that needs a second seed; a1/b1 is an ordinary chain below it.
+        Map<String, Map<SCP914Mode, List<String>>> graph = new LinkedHashMap<>();
+        graph.putAll(chainedMutualCycles("e"));
+        graph.put("a1", Collections.singletonMap(SCP914Mode.UPGRADE, Arrays.asList("a2")));
+        graph.put("a2", Collections.singletonMap(SCP914Mode.UPGRADE, Arrays.asList("a3")));
+        graph.put("a3", Collections.singletonMap(SCP914Mode.UPGRADE, Collections.<String>emptyList()));
+
+        Map<String, V3> pos = positions(graph);
+        assertThat(pos.keySet())
+                .containsExactlyInAnyOrder("a", "b", "c", "d", "e", "a1", "a2", "a3");
+
+        // The deepest node of the first component, which is what the offset below has
+        // to clear. The re-seeding puts extra nodes on layer 0, so this is not the
+        // component's first row and the difference matters.
+        double deepest = Double.NEGATIVE_INFINITY;
+        for (String node : new String[]{"a", "b", "c", "d", "e"}) {
+            deepest = Math.max(deepest, pos.get(node).getY());
+        }
+
+        // The next component starts a whole node below this one's deepest row, plus
+        // the component gap. Computed from the deepest node and not the first, which
+        // is what keeps the two components from overlapping however many seeds the
+        // first one needed: an offset taken from layer 0 would put a1 at 136, inside
+        // this component's chain.
+        assertThat(pos.get("a1").getY())
+                .isGreaterThanOrEqualTo(deepest + NODE_SIZE.getY());
+        // And nothing in the second component shares a row with anything in the first.
+        for (String below : new String[]{"a1", "a2", "a3"}) {
+            for (String above : new String[]{"a", "b", "c", "d", "e"}) {
+                assertThat(pos.get(below).getY() - pos.get(above).getY())
+                        .as("%s must sit clear of %s", below, above)
+                        .isGreaterThanOrEqualTo(NODE_SIZE.getY());
+            }
+        }
+
+        // The second component is still an ordinary chain, so the offset did not
+        // squash its own layers.
+        assertThat(pos.get("a2").getY()).isCloseTo(pos.get("a1").getY() + SPACING, within(1e-9));
+        assertThat(pos.get("a3").getY()).isCloseTo(pos.get("a1").getY() + 2 * SPACING, within(1e-9));
+    }
+
+    @Test
+    void reSeededNodesLayOutInComponentDiscoveryOrder() {
+        // Which node a re-seed walk starts from is a decision, so it is pinned rather
+        // than left to whatever iteration order the implementation happens to use.
+        // Led by 'e', the component's discovery order is e, d, c, a, b, the first walk
+        // covers e and d, the first re-seed starts at c and covers nothing new, and
+        // the second starts at a and covers b. So layer 0 is {e, c, a} and layer 1 is
+        // {d, b}.
+        //
+        // Scanning the component for the first unplaced node, rather than an unordered
+        // set, is what makes that reproducible: an unordered set would make the seed,
+        // and therefore every Y here, depend on hash order.
+        Map<String, V3> pos = positions(chainedMutualCycles("e"));
+
+        for (String onLayerZero : new String[]{"e", "c", "a"}) {
+            assertThat(pos.get(onLayerZero).getY())
+                    .as("%s is a seed, so it sits on layer 0", onLayerZero)
+                    .isCloseTo(0, within(1e-9));
+        }
+        for (String onLayerOne : new String[]{"d", "b"}) {
+            assertThat(pos.get(onLayerOne).getY())
+                    .as("%s is one hop below its seed", onLayerOne)
+                    .isCloseTo(SPACING, within(1e-9));
+        }
     }
 
     @Test

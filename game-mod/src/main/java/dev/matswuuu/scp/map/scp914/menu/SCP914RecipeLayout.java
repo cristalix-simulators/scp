@@ -182,8 +182,10 @@ public final class SCP914RecipeLayout {
     /**
      * Layered breadth-first layout: roots are nodes with no in-edge inside their
      * component, each BFS hop advances one layer, and the layer index maps to Y.
-     * Components with no root at all (a pure cycle) fall back to one arbitrary
-     * node. Disconnected components stack vertically.
+     * Every node of the component ends up with a layer. A component with no root at
+     * all is seeded from one arbitrary node and then re-seeded from whatever the walk
+     * could not reach, because a walk only goes forwards and one seed does not cover
+     * such a component. Disconnected components stack vertically.
      *
      * <p>Iteration order is BFS discovery order, not {@code HashMap} order, so the
      * layout is intentional and stable.
@@ -292,7 +294,12 @@ public final class SCP914RecipeLayout {
             }
         }
         if (roots.isEmpty() && !component.isEmpty()) {
-            // A pure cycle: every node has an in-edge. Any of them works as a seed.
+            // No node in this component has in-degree zero, so there is nothing to
+            // start from. That is weaker than "this is a cycle" — a cycle with a chain
+            // hanging off it also has no root — and it is why the node picked here
+            // cannot be the whole answer. A walk only goes forwards, so seeding on the
+            // far end of such a chain reaches nothing before it. This is the first
+            // seed; the re-seed loop below covers whatever it cannot reach.
             roots.add(component.iterator().next());
         }
 
@@ -302,29 +309,34 @@ public final class SCP914RecipeLayout {
             queue.add(root);
             layerMap.put(root, 0);
         }
+        walk(queue, layerMap, graph);
 
-        Set<String> seen = new HashSet<>(roots);
-        while (!queue.isEmpty()) {
-            String current = queue.poll();
-            int childLayer = layerMap.get(current) + 1;
-            for (String product : productsOf(graph, current)) {
-                // First reach wins, which is what makes cycles terminate.
-                if (seen.add(product)) {
-                    layerMap.put(product, childLayer);
-                    queue.add(product);
-                }
+        // Re-seed from the first node still without a layer and walk again, until
+        // there is none. A node is placed exactly when it enters layerMap, so
+        // layerMap's keys are the "seen" set the walk needs — no second set to keep in
+        // step with it.
+        while (true) {
+            String unplaced = firstUnplaced(component, layerMap);
+            if (unplaced == null) {
+                break;
             }
+            queue.add(unplaced);
+            layerMap.put(unplaced, 0);
+            walk(queue, layerMap, graph);
         }
 
-        // No fix-up pass for a node the BFS did not reach. A node with no in-edge
-        // inside the component is a root and is pre-seeded above, so a node missing
-        // here is one the single-seed fallback could not walk to. The removed loop
-        // papered that over by parking such a node at layer 0, which contradicted the
-        // "each BFS hop advances one layer" contract this method documents and hid
-        // the gap. The shipped config never reaches it — its components are each one
-        // weakly-connected structure that one seed covers — but a graph chaining two
-        // mutually-cyclic pairs together can, and that is a real fix for this method
-        // rather than something to bury in a loop.
+        // Every node of the component is in layerMap. That is the invariant, and it
+        // is coverage rather than a single seed that delivers it: one walk reaches
+        // only what is forwards-reachable, and the shapes that need more than one
+        // walk are the ones with a cycle plus something behind it.
+        //
+        // Within one walk, first reach wins, so a node's layer is its shortest
+        // forward distance from a seed and a cycle cannot loop. Across seeds that no
+        // longer holds, and cannot: a node only reachable backwards from a later seed
+        // is placed above the edge pointing at it, so a cycle spanning two seeds has a
+        // backward edge by construction. That is the honest depiction of a graph which
+        // does not reduce to layers, and the router copes — it attaches every link at
+        // node edges, so the endpoints still land on the two nodes either way.
         Map<Integer, List<String>> layerNodes = new TreeMap<>();
         for (Map.Entry<String, Integer> entry : layerMap.entrySet()) {
             layerNodes.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
@@ -343,6 +355,45 @@ public final class SCP914RecipeLayout {
             }
         }
         return positions;
+    }
+
+    /**
+     * Drains {@code queue}, giving every node it reaches for the first time the layer
+     * one below the node that reached it.
+     *
+     * <p>First reach wins, which is what makes a cycle terminate: the back edge finds
+     * its target already in {@code layerMap} and is dropped. {@code layerMap} doubles
+     * as the seen set, so a node is placed exactly when it gains an entry.
+     */
+    private static void walk(Queue<String> queue, Map<String, Integer> layerMap,
+                             Map<String, Map<SCP914Mode, List<String>>> graph) {
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+            int childLayer = layerMap.get(current) + 1;
+            for (String product : productsOf(graph, current)) {
+                if (!layerMap.containsKey(product)) {
+                    layerMap.put(product, childLayer);
+                    queue.add(product);
+                }
+            }
+        }
+    }
+
+    /**
+     * The component's first node with no layer yet, or null when it is fully covered.
+     *
+     * <p>Scans {@code component} itself rather than any other collection, so the
+     * choice is the component's own depth-first discovery order: stable for a given
+     * input, and the same order {@code layerMap} is filled in, so a re-seeded
+     * component lays out the same way every time.
+     */
+    private static String firstUnplaced(Set<String> component, Map<String, Integer> layerMap) {
+        for (String node : component) {
+            if (!layerMap.containsKey(node)) {
+                return node;
+            }
+        }
+        return null;
     }
 
     private static List<String> productsOf(Map<String, Map<SCP914Mode, List<String>>> graph, String node) {
