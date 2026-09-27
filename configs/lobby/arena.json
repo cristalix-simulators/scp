@@ -13,9 +13,9 @@
             "maxPlayers": 16
           },
           "TEST": {
-            "minPlayers": 6,
-            "initPlayers": 6,
-            "maxPlayers": 6,
+            "minPlayers": 24,
+            "initPlayers": 24,
+            "maxPlayers": 32,
             "bannerProperties": {
               "type": "BANNER",
               "title": "test",
