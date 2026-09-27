@@ -1864,16 +1864,23 @@ public class DraggableContainer<T> extends Mask {
      * accumulated scale, since {@code getMousePos()} is in screen space while
      * {@code setPos} is in the parent's scaled space.
      */
-    private void updateMove() {
+    private void updateMove(double mouseX, double mouseY) {
         V3 mouse = GLUtils.getMousePos();
 
+        // Two terms, both needed.
+        //
         // isHoveredOrHasHoveredChild, not isHover: hovered elements are keyed by
         // hoverLayer (default 0, one winner per layer, deepest first) and every
         // loser is forced to setHoverState(false). This container's own
         // updateHoverState runs before postRender recurses into children, so a
-        // node under the cursor would displace it and bare isHover would stop
-        // panning dead over interactive nodes.
-        if (!isHoveredOrHasHoveredChild()) {
+        // node under the cursor displaces it and bare isHover would stop panning
+        // dead over interactive nodes.
+        //
+        // getHover2d, because the first term is not containment: Mask.clipsHover
+        // defaults to false, so a node outside the mask rect is still hoverable.
+        // This tests the cursor against the container's own box, fresh, in the
+        // same matrix and frame that updateHoverState used.
+        if (!isHoveredOrHasHoveredChild() || !getHover2d(mouseX, mouseY)) {
             pressed = false;
             return;
         }
@@ -1906,7 +1913,7 @@ public class DraggableContainer<T> extends Mask {
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
-        updateMove();
+        updateMove(mouseX, mouseY);
         super.render(partialTicks, mouseX, mouseY);
     }
 

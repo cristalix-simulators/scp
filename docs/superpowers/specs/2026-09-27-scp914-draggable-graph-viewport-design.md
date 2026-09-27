@@ -289,6 +289,15 @@ Applied to the ported `DraggableContainer`:
   raw `Mouse.isButtonDown(0)` rather than relying on element-dispatched
   `isLeftPressed`.
 
+  That predicate is not containment on its own, so it takes a second term:
+  `getHover2d(mouseX, mouseY)` against the container's own box. Without it, the
+  default `Mask.clipsHover == false` lets a node outside the mask rect stay
+  hoverable, and a drag begun there pans the viewport. The two terms together
+  give: panning never happens with the cursor outside the mask's own rect, and a
+  drag may have begun on a node. `updateMove` therefore takes the render-time
+  mouse coordinates, which are the same values `updateHoverState` used for this
+  element in the same matrix and frame.
+
 Deliberately unchanged, with explanatory comments added:
 
 - **`getNodeCenter()`.** It is correct only because `context.getSize()` is never
