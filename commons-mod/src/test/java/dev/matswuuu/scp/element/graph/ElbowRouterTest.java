@@ -109,12 +109,20 @@ class ElbowRouterTest {
     }
 
     @Test
-    void arrowheadFlagsAreCarriedThroughUnchanged() {
+    void flagsAndColoursAreCarriedThroughPerLane() {
+        // Opposite flags on the two lanes, so a swap, a negation or a hardcode in
+        // the GraphLink construction is visible. Asserting (true, true) alone
+        // would survive all three.
         List<GraphLink> links = ElbowRouter.route(
                 new V3(0, 0, 0), new V3(100, 100, 0), SIZE,
-                Collections.singletonList(lane(GREEN, true, true)));
-        assertThat(links.get(0).isArrowAtStart()).isTrue();
+                Arrays.asList(lane(GREEN, false, true), lane(RED, true, false)));
+        assertThat(links.get(0).isArrowAtStart()).isFalse();
         assertThat(links.get(0).isArrowAtEnd()).isTrue();
+        assertThat(links.get(1).isArrowAtStart()).isTrue();
+        assertThat(links.get(1).isArrowAtEnd()).isFalse();
+        // Each colour must stay on the lane that declared it, not merely be
+        // present somewhere in the list.
         assertThat(links.get(0).getColor()).isSameAs(GREEN);
+        assertThat(links.get(1).getColor()).isSameAs(RED);
     }
 }

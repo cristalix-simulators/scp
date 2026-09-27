@@ -54,6 +54,7 @@ public final class ElbowRouter {
         public boolean isArrowAtEnd() {
             return arrowAtEnd;
         }
+
     }
 
     /**
