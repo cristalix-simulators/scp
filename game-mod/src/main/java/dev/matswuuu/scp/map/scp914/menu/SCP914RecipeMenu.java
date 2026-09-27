@@ -2,7 +2,12 @@ package dev.matswuuu.scp.map.scp914.menu;
 
 import dev.matswuuu.message.MessageService;
 import dev.matswuuu.scp.element.AbstractMenu;
+import dev.matswuuu.scp.element.graph.DraggableContainer;
+import dev.matswuuu.scp.element.graph.ElbowRouter;
+import dev.matswuuu.scp.element.graph.GraphLink;
+import dev.matswuuu.scp.element.graph.GraphNode;
 import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.map.scp914.SCP914Mode;
 import dev.matswuuu.scp.map.scp914.payload.SCP914RecipeMenuPayload;
 import dev.matswuuu.scp.map.scp914.payload.SCP914RecipeMenuPayload.RecipeCategory;
 import dev.matswuuu.scp.map.scp914.payload.SCP914RecipeMenuPayload.RecipeEntry;
@@ -14,11 +19,9 @@ import dev.xdark.clientapi.render.font.Font;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.color.palette.ButtonColor;
-import gg.cristalix.enginex.color.palette.C7xColor;
 import gg.cristalix.enginex.color.palette.Palette;
-import gg.cristalix.enginex.Texture;
+import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
-import gg.cristalix.enginex.element.Image;
 import gg.cristalix.enginex.element.Rectangle;
 import gg.cristalix.enginex.element.Text;
 import gg.cristalix.enginex.element.button.Button;
@@ -28,13 +31,9 @@ import gg.cristalix.enginex.element.layout.type.HorizontalLayout;
 import gg.cristalix.enginex.element.layout.type.VerticalLayout;
 import gg.cristalix.enginex.element.mask.Mask;
 import gg.cristalix.enginex.event.element.ButtonLeftActionEvent;
-import gg.cristalix.enginex.event.input.MouseLeftClickEvent;
-import gg.cristalix.enginex.event.input.MouseWheelEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
-import gg.cristalix.enginex.render.LayeredFrameBuffer;
-import gg.cristalix.enginex.render.util.GLUtils;
 
 import java.util.*;
 
@@ -44,6 +43,8 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private static final double NODE_IMAGE_SIZE = 48;
     private static final double NODE_SPACING_X = 140;
     private static final double NODE_SPACING_Y = 140;
+    private static final double MIN_ZOOM = 0.3;
+    private static final double MAX_ZOOM = 3.0;
     private static final int TREE_PANEL_WIDTH = 892;
     private static final int TREE_PANEL_HEIGHT = 526;
     private static final int DETAILS_PANEL_WIDTH = 340;
@@ -51,12 +52,11 @@ public class SCP914RecipeMenu extends AbstractMenu {
 
     private static final Color LINE_COLOR_UPGRADE = new Color(0xFF49DF74);
     private static final Color LINE_COLOR_DOWNGRADE = new Color(0xFFE73D4B);
-    private static final double LINE_THICKNESS = 2;
 
     final SCP914RecipeMenuPayload payload;
 
     private HorizontalLayout tabBar;
-    private Container treeContainer;
+    private DraggableContainer<RecipeEntry> treeContainer;
     private CarvedRectangle detailsPanel;
     private Text itemNameText;
     private VerticalLayout statsLayout;
@@ -64,9 +64,8 @@ public class SCP914RecipeMenu extends AbstractMenu {
 
     private int selectedTabIndex = 0;
     private Button selectedTab;
-    private V3 dragStart = new V3(0, 0, 0);
-    private V3 dragOffset = new V3(0, 0, 0);
-    private boolean dragging;
+
+    private List<SCP914RecipeLayout.Lane> currentLanes = Collections.emptyList();
 
     public SCP914RecipeMenu(SCP914RecipeMenuPayload payload) {
         this.payload = payload;
@@ -127,37 +126,14 @@ public class SCP914RecipeMenu extends AbstractMenu {
     }
 
     private Mask setupTreePanel() {
-        treeContainer = new Container()
-                .setSize(new V3(TREE_PANEL_WIDTH * 3, TREE_PANEL_HEIGHT * 3));
-
-        treeContainer.registerEvent(MouseLeftClickEvent.class, event -> {
-            dragging = true;
-            dragStart = GLUtils.getMousePos();
-            dragOffset = treeContainer.getPos();
-        });
-
-        treeContainer.registerEvent(PreRenderEvent.class, event -> {
-            if (dragging && treeContainer.isLeftPressed()) {
-                V3 current = GLUtils.getMousePos();
-                V3 delta = current.subtract(dragStart);
-                treeContainer.setPos(dragOffset.add(delta));
-            } else {
-                dragging = false;
-            }
-        });
-
-        treeContainer.registerEvent(MouseWheelEvent.class, event -> {
-            double factor = event.getDWheel() < 0 ? 0.9 : 1.1;
-            double currentScale = treeContainer.getScale().getX();
-            double newScale = Math.max(0.3, Math.min(3.0, currentScale * factor));
-            treeContainer.setScale(new V3(newScale, newScale, 1));
-        });
-
-        return new Mask()
-                .setCarveCorners(false, false, false, true)
-                .setSize(new V3(904, 534))
-                .setColor(AbstractMenu.BACKGROUND_COLOR)
-                .addChild(treeContainer);
+        treeContainer = new DraggableContainer<>();
+        treeContainer.setClipsHover(true);
+        treeContainer.setSize(new V3(904, 534));
+        treeContainer.setMinScale(MIN_ZOOM);
+        treeContainer.setMaxScale(MAX_ZOOM);
+        treeContainer.setNodeFactory(this::createNode);
+        treeContainer.setLinkProvider(connections -> createLinks());
+        return treeContainer;
     }
 
     private CarvedRectangle setupDetailsPanel() {
@@ -198,141 +174,144 @@ public class SCP914RecipeMenu extends AbstractMenu {
         return detailsPanel;
     }
 
+    private AbstractElement<?> createNode(RecipeEntry entry) {
+        RecipeNode node = new RecipeNode(getTemplateName(entry.getInputItem()), entry);
+        node.setButtonColor(ButtonColor.GRAY_62);
+        node.addChild(new ItemRender(entry.getInputItem())
+                .setSize(new V3(NODE_IMAGE_SIZE, NODE_IMAGE_SIZE))
+                .setOriginAndAlign(Relative.CENTER));
+        node.registerEvent(ButtonLeftActionEvent.class, event -> selectNode(entry));
+        node.registerEvent(PreRenderEvent.class, event -> {
+            if (node.isHover()) {
+                ItemTooltip.update(entry.getInputItem());
+            }
+        });
+        return node;
+    }
+
+    /**
+     * Builds this frame's link geometry. The connection list is deliberately
+     * ignored: lanes come from the recipe data in {@link #currentLanes}, and
+     * {@code GraphNode.parents} is left empty so there is only ever one
+     * representation of a link.
+     */
+    private List<GraphLink> createLinks() {
+        Map<String, AbstractElement<?>> elementsByName = new HashMap<>();
+        for (AbstractElement<?> element : treeContainer.getNodeElements()) {
+            elementsByName.put(element.getId(), element);
+        }
+
+        // Group lanes by their unordered node pair, so each pair's links share a
+        // consistent start node and the lane offsets separate them cleanly.
+        Map<String, List<ElbowRouter.Lane>> lanesByPair = new HashMap<>();
+        for (SCP914RecipeLayout.Lane lane : currentLanes) {
+            AbstractElement<?> from = elementsByName.get(lane.getA());
+            AbstractElement<?> to = elementsByName.get(lane.getB());
+            if (from == null || to == null) {
+                continue;
+            }
+            String key = lane.getA() + "\u0000" + lane.getB();
+            lanesByPair.computeIfAbsent(key, k -> new ArrayList<>()).add(new ElbowRouter.Lane(
+                    lane.getMode() == SCP914Mode.UPGRADE ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE,
+                    lane.isArrowToA(),
+                    lane.isArrowToB()));
+        }
+
+        List<GraphLink> links = new ArrayList<>();
+        for (Map.Entry<String, List<ElbowRouter.Lane>> entry : lanesByPair.entrySet()) {
+            int separator = entry.getKey().indexOf('\u0000');
+            String a = entry.getKey().substring(0, separator);
+            String b = entry.getKey().substring(separator + 1);
+            AbstractElement<?> from = elementsByName.get(a);
+            AbstractElement<?> to = elementsByName.get(b);
+            if (from == null || to == null) {
+                continue;
+            }
+            links.addAll(ElbowRouter.route(
+                    treeContainer.getNodeCenter(from),
+                    treeContainer.getNodeCenter(to),
+                    NODE_SIZE,
+                    entry.getValue()));
+        }
+        return links;
+    }
+
     private void selectTab(int index) {
         selectedTabIndex = index;
         rebuildTree();
     }
 
     private void rebuildTree() {
-        treeContainer.clearChildren();
-        treeContainer.setPos(new V3(0, 0, 0));
-        treeContainer.setScale(new V3(1, 1, 1));
-
-        if (selectedTabIndex >= payload.getCategories().size()) return;
+        currentLanes = Collections.emptyList();
+        if (selectedTabIndex >= payload.getCategories().size()) {
+            treeContainer.setNodes(Collections.<GraphNode<RecipeEntry>>emptyList());
+            return;
+        }
 
         RecipeCategory category = payload.getCategories().get(selectedTabIndex);
         List<RecipeEntry> entries = category.getEntries();
-        if (entries.isEmpty()) return;
+        if (entries.isEmpty()) {
+            treeContainer.setNodes(Collections.<GraphNode<RecipeEntry>>emptyList());
+            return;
+        }
 
-        Map<String, List<Edge>> graph = buildGraph(entries);
-        Map<String, V3> positions = computeLayout(graph);
+        Map<String, Map<SCP914Mode, List<String>>> graph = buildGraph(entries);
+        currentLanes = SCP914RecipeLayout.computeLanes(graph);
+        Map<String, V3> positions = SCP914RecipeLayout.computePositions(
+                graph, NODE_SIZE, NODE_SPACING_X, NODE_SPACING_Y);
 
         Map<String, RecipeEntry> entryMap = new HashMap<>();
         for (RecipeEntry entry : entries) {
             entryMap.put(getTemplateName(entry.getInputItem()), entry);
         }
 
-        double half = NODE_SIZE.getX() / 2.0;
-
-        Map<String, List<Edge>> pairEdges = buildPairEdges(graph);
-
-        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
-            V3 parentPos = positions.get(e.getKey());
-            if (parentPos == null) continue;
-            for (Edge edge : e.getValue()) {
-                V3 childPos = positions.get(edge.name);
-                if (childPos == null) continue;
-
-                double ccX = childPos.getX() + half;
-                double ccY = childPos.getY() + half;
-                double pcX = parentPos.getX() + half;
-                double pcY = parentPos.getY() + half;
-                double dx = pcX - ccX;
-                double dy = pcY - ccY;
-                double dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 2) continue;
-
-                V3 shift = parallelShift(e.getKey(), edge, positions, pairEdges);
-                ccX += shift.getX();
-                ccY += shift.getY();
-
-                double angle = Math.toDegrees(Math.atan2(pcY - ccY, pcX - ccX));
-
-                Color lineColor = edge.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
-                Rectangle line = new Rectangle()
-                        .setSize(new V3(dist, LINE_THICKNESS))
-                        .setOrigin(new V3(0, 0.5))
-                        .setPos(new V3(ccX, ccY))
-                        .setRotation(new V3(0, 0, angle))
-                        .setColor(lineColor.alpha(0.9))
-                        .setInteractive(false);
-                treeContainer.addChild(line);
+        // Products that are not recipe inputs in this tab have no RecipeEntry and
+        // cannot be clicked. With the shipped config every product is an input, so
+        // this never happens; it would need a payload change to render properly.
+        List<GraphNode<RecipeEntry>> nodes = new ArrayList<>();
+        for (Map.Entry<String, V3> entry : positions.entrySet()) {
+            String name = entry.getKey();
+            RecipeEntry recipe = entryMap.get(name);
+            if (recipe == null) {
+                continue;
             }
-        }
-
-        Map<String, RecipeNode> nodeMap = new HashMap<>();
-        for (Map.Entry<String, V3> e : positions.entrySet()) {
-            String name = e.getKey();
-            V3 pos = e.getValue();
-            RecipeEntry entry = entryMap.get(name);
-
-            RecipeNode node = new RecipeNode(name, entry);
-            node.setButtonColor(ButtonColor.GRAY_62);
+            GraphNode<RecipeEntry> node = new GraphNode<>();
+            node.setId(name);
+            node.setData(recipe);
+            node.setPos(entry.getValue());
             node.setSize(NODE_SIZE);
-            node.setPos(pos);
-
-            ItemStack itemStack = entry != null ? entry.getInputItem() : null;
-            ItemRender itemRender = itemStack != null
-                    ? new ItemRender(itemStack).setSize(new V3(NODE_IMAGE_SIZE, NODE_IMAGE_SIZE)).setOriginAndAlign(Relative.CENTER)
-                    : new ItemRender().setSize(new V3(NODE_IMAGE_SIZE, NODE_IMAGE_SIZE)).setOriginAndAlign(Relative.CENTER);
-            node.addChild(itemRender);
-
-            if (entry != null) {
-                node.registerEvent(ButtonLeftActionEvent.class, event -> selectNode(entry));
-                node.registerEvent(PreRenderEvent.class, event -> {
-                    if (node.isHover()) {
-                        ItemTooltip.update(entry.getInputItem());
-                    }
-                });
-            }
-
-            nodeMap.put(name, node);
-            treeContainer.addChild(node);
+            nodes.add(node);
         }
 
-        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
-            V3 parentPos = positions.get(e.getKey());
-            if (parentPos == null) continue;
-            for (Edge edge : e.getValue()) {
-                V3 childPos = positions.get(edge.name);
-                if (childPos == null) continue;
+        // Parents are left empty on purpose: the container builds connections from
+        // them, but this menu derives link geometry from currentLanes instead, and
+        // populating both would be two representations of one link that can drift.
+        treeContainer.setNodes(nodes);
+        treeContainer.setContextPos(new V3(0, 0, 0));
+        treeContainer.setContextScale(1);
 
-                double ccX = childPos.getX() + half;
-                double ccY = childPos.getY() + half;
-                double pcX = parentPos.getX() + half;
-                double pcY = parentPos.getY() + half;
-                double dx = pcX - ccX;
-                double dy = pcY - ccY;
-                double len = Math.sqrt(dx * dx + dy * dy);
-                if (len < 1) continue;
-                double nx = dx / len;
-                double ny = dy / len;
-
-                V3 shift = parallelShift(e.getKey(), edge, positions, pairEdges);
-                ccX += shift.getX();
-                ccY += shift.getY();
-
-                double arrowX = ccX + nx * NODE_SIZE.getX() / 2;
-                double arrowY = ccY + ny * NODE_SIZE.getY() / 2;
-
-                Color arrowColor = edge.upgrade ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE;
-                drawArrow(arrowX, arrowY, pcX, pcY, arrowColor.alpha(0.9));
-            }
-        }
-
-        if (!entries.isEmpty()) {
-            selectNode(entries.get(0));
-        }
+        selectNode(entries.get(0));
     }
 
-    private static class Edge {
-        final String name;
-        final boolean upgrade;
-
-        Edge(String name, boolean upgrade) {
-            this.name = name;
-            this.upgrade = upgrade;
+    private Map<String, Map<SCP914Mode, List<String>>> buildGraph(List<RecipeEntry> entries) {
+        Map<String, Map<SCP914Mode, List<String>>> graph = new LinkedHashMap<>();
+        for (RecipeEntry entry : entries) {
+            Map<SCP914Mode, List<String>> byMode = graph.computeIfAbsent(
+                    getTemplateName(entry.getInputItem()), k -> new LinkedHashMap<>());
+            byMode.computeIfAbsent(SCP914Mode.UPGRADE, k -> new ArrayList<>())
+                    .addAll(templateNames(entry.getUpgradeOutputs()));
+            byMode.computeIfAbsent(SCP914Mode.DOWNGRADE, k -> new ArrayList<>())
+                    .addAll(templateNames(entry.getDowngradeOutputs()));
         }
+        return graph;
+    }
+
+    private static List<String> templateNames(List<ItemStack> items) {
+        List<String> names = new ArrayList<>();
+        for (ItemStack item : items) {
+            names.add(getTemplateName(item));
+        }
+        return names;
     }
 
     private static class RecipeNode extends Button {
@@ -343,179 +322,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
             this.name = name;
             this.entry = entry;
         }
-    }
-
-    private static String pairKey(String a, String b) {
-        return a.compareTo(b) <= 0 ? a + "\u0000" + b : b + "\u0000" + a;
-    }
-
-    private static Map<String, List<Edge>> buildPairEdges(Map<String, List<Edge>> graph) {
-        Map<String, List<Edge>> pairEdges = new HashMap<>();
-        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
-            for (Edge edge : e.getValue()) {
-                String key = pairKey(e.getKey(), edge.name);
-                pairEdges.computeIfAbsent(key, k -> new ArrayList<>()).add(edge);
-            }
-        }
-        return pairEdges;
-    }
-
-    private V3 parallelShift(String parent, Edge edge, Map<String, V3> positions, Map<String, List<Edge>> pairEdges) {
-        String key = pairKey(parent, edge.name);
-        List<Edge> pair = pairEdges.get(key);
-        if (pair == null || pair.size() < 2) return new V3();
-        int idx = pair.indexOf(edge);
-        double offset = (idx - (pair.size() - 1) / 2.0) * 8;
-        int sep = key.indexOf('\u0000');
-        V3 a = positions.get(key.substring(0, sep));
-        V3 b = positions.get(key.substring(sep + 1));
-        if (a == null || b == null) return new V3();
-        double dxs = b.getX() - a.getX();
-        double dys = b.getY() - a.getY();
-        double plen = Math.sqrt(dxs * dxs + dys * dys);
-        if (plen < 1) return new V3();
-        return new V3(-dys / plen * offset, dxs / plen * offset);
-    }
-
-    private Map<String, List<Edge>> buildGraph(List<RecipeEntry> entries) {
-        Map<String, List<Edge>> graph = new LinkedHashMap<>();
-        for (RecipeEntry entry : entries) {
-            String inputName = getTemplateName(entry.getInputItem());
-            List<Edge> outputs = new ArrayList<>();
-            for (ItemStack output : entry.getUpgradeOutputs()) {
-                outputs.add(new Edge(getTemplateName(output), true));
-            }
-            for (ItemStack output : entry.getDowngradeOutputs()) {
-                outputs.add(new Edge(getTemplateName(output), false));
-            }
-            graph.computeIfAbsent(inputName, k -> new ArrayList<>()).addAll(outputs);
-        }
-        return graph;
-    }
-
-    private List<Set<String>> findConnectedComponents(Map<String, List<Edge>> graph) {
-        Map<String, Set<String>> adjacency = new HashMap<>();
-        for (Map.Entry<String, List<Edge>> e : graph.entrySet()) {
-            String parent = e.getKey();
-            adjacency.computeIfAbsent(parent, k -> new HashSet<>());
-            for (Edge edge : e.getValue()) {
-                adjacency.get(parent).add(edge.name);
-                adjacency.computeIfAbsent(edge.name, k -> new HashSet<>()).add(parent);
-            }
-        }
-
-        Set<String> visited = new HashSet<>();
-        List<Set<String>> components = new ArrayList<>();
-        for (String node : adjacency.keySet()) {
-            if (visited.contains(node)) continue;
-            Set<String> component = new LinkedHashSet<>();
-            Deque<String> stack = new ArrayDeque<>();
-            stack.push(node);
-            visited.add(node);
-            while (!stack.isEmpty()) {
-                String current = stack.pop();
-                component.add(current);
-                for (String neighbor : adjacency.getOrDefault(current, Collections.emptySet())) {
-                    if (visited.add(neighbor)) stack.push(neighbor);
-                }
-            }
-            components.add(component);
-        }
-        return components;
-    }
-
-    private Map<String, V3> layoutComponent(Set<String> component, Map<String, List<Edge>> graph) {
-        Set<String> targets = new HashSet<>();
-        for (String node : component) {
-            for (Edge edge : graph.getOrDefault(node, Collections.emptyList())) {
-                if (component.contains(edge.name)) targets.add(edge.name);
-            }
-        }
-
-        List<String> compRoots = new ArrayList<>();
-        for (String node : component) {
-            if (!targets.contains(node)) compRoots.add(node);
-        }
-        if (compRoots.isEmpty() && !component.isEmpty()) {
-            compRoots.add(component.iterator().next());
-        }
-
-        Map<String, Integer> layerMap = new HashMap<>();
-        Queue<String> queue = new LinkedList<>();
-        for (String root : compRoots) {
-            queue.add(root);
-            layerMap.put(root, 0);
-        }
-
-        Set<String> visited = new HashSet<>(compRoots);
-        while (!queue.isEmpty()) {
-            String current = queue.poll();
-            int childLayer = layerMap.get(current) + 1;
-            for (Edge edge : graph.getOrDefault(current, Collections.emptyList())) {
-                if (!visited.contains(edge.name)) {
-                    visited.add(edge.name);
-                    layerMap.put(edge.name, childLayer);
-                    queue.add(edge.name);
-                }
-            }
-        }
-
-        for (String node : component) {
-            if (!visited.contains(node)) layerMap.put(node, 0);
-        }
-
-        Map<String, V3> positions = new LinkedHashMap<>();
-        Map<Integer, List<String>> layerNodes = new TreeMap<>();
-        for (Map.Entry<String, Integer> e : layerMap.entrySet()) {
-            layerNodes.computeIfAbsent(e.getValue(), k -> new ArrayList<>()).add(e.getKey());
-        }
-
-        for (Map.Entry<Integer, List<String>> e : layerNodes.entrySet()) {
-            int layer = e.getKey();
-            List<String> nodes = e.getValue();
-            double totalWidth = nodes.size() * NODE_SPACING_X;
-            double startX = -totalWidth / 2.0;
-            for (int i = 0; i < nodes.size(); i++) {
-                double x = startX + i * NODE_SPACING_X + NODE_SPACING_X / 2.0;
-                double y = layer * NODE_SPACING_Y;
-                positions.put(nodes.get(i), new V3(x, y, 0));
-            }
-        }
-        return positions;
-    }
-
-    private Map<String, V3> computeLayout(Map<String, List<Edge>> graph) {
-        Map<String, V3> positions = new LinkedHashMap<>();
-        List<Set<String>> components = findConnectedComponents(graph);
-
-        double yOffset = 0;
-        for (Set<String> component : components) {
-            Map<String, V3> cp = layoutComponent(component, graph);
-            double maxY = 0;
-            for (V3 p : cp.values()) maxY = Math.max(maxY, p.getY());
-            for (Map.Entry<String, V3> e : cp.entrySet()) {
-                positions.put(e.getKey(), new V3(e.getValue().getX(), e.getValue().getY() + yOffset, 0));
-            }
-            yOffset += maxY + NODE_SIZE.getY() + 60;
-        }
-
-        return positions;
-    }
-
-    private void drawArrow(double x, double y, double fromX, double fromY, Color color) {
-        double dx = fromX - x;
-        double dy = fromY - y;
-        double angle = Math.toDegrees(Math.atan2(dx, dy));
-
-        Image arrow = new Image(Texture.DROP_DOWN_ARROW.getPath())
-                .setSize(new V3(18, 18))
-                .setPos(new V3(x, y))
-                .setOrigin(new V3(0.5, 0.5))
-                .setRotation(new V3(0, 0, angle))
-                .setColor(color)
-                .setRenderLayer(1)
-                .setRenderLayerBlending(LayeredFrameBuffer.Blending.TRANSLUCENT);
-        treeContainer.addChild(arrow);
     }
 
     private void selectNode(RecipeEntry entry) {
@@ -531,7 +337,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         }
     }
 
-    private String getTemplateName(ItemStack itemStack) {
+    private static String getTemplateName(ItemStack itemStack) {
         NBTTagCompound nbt = itemStack.getTagCompound();
         if (nbt != null && nbt.hasKey(SCPNBT.NAME)) {
             return nbt.getString(SCPNBT.NAME);
