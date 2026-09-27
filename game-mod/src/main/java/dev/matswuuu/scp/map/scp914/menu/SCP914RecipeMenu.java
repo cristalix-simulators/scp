@@ -45,8 +45,6 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private static final double NODE_SPACING_Y = 140;
     private static final double MIN_ZOOM = 0.3;
     private static final double MAX_ZOOM = 3.0;
-    private static final int TREE_PANEL_WIDTH = 892;
-    private static final int TREE_PANEL_HEIGHT = 526;
     private static final int DETAILS_PANEL_WIDTH = 340;
     private static final int DETAILS_PANEL_HEIGHT = 592;
 
@@ -128,7 +126,9 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private Mask setupTreePanel() {
         treeContainer = new DraggableContainer<>();
         treeContainer.setClipsHover(true);
+        treeContainer.setCarveCorners(false, false, false, true);
         treeContainer.setSize(new V3(904, 534));
+        treeContainer.setColor(AbstractMenu.BACKGROUND_COLOR);
         treeContainer.setMinScale(MIN_ZOOM);
         treeContainer.setMaxScale(MAX_ZOOM);
         treeContainer.setNodeFactory(this::createNode);
@@ -283,12 +283,16 @@ public class SCP914RecipeMenu extends AbstractMenu {
             nodes.add(node);
         }
 
+        // The camera is reset before the nodes arrive, not after: setNodes derives
+        // the pan limits from the context's current scale, so resetting afterwards
+        // would leave them computed for the outgoing tab's zoom.
+        treeContainer.setContextPos(new V3(0, 0, 0));
+        treeContainer.setContextScale(1);
+
         // Parents are left empty on purpose: the container builds connections from
         // them, but this menu derives link geometry from currentLanes instead, and
         // populating both would be two representations of one link that can drift.
         treeContainer.setNodes(nodes);
-        treeContainer.setContextPos(new V3(0, 0, 0));
-        treeContainer.setContextScale(1);
 
         selectNode(entries.get(0));
     }
