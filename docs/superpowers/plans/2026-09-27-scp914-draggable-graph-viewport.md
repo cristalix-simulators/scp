@@ -114,7 +114,10 @@ import static org.assertj.core.api.Assertions.within;
 
 class GraphLinkRendererGeometryTest {
 
-    private static final Color RED = new Color(1, 0, 0, 1);
+    // Opaque red via Color(int, int, int, double): 0-255 components with a
+    // 0.0-1.0 alpha. All-int literals would bind to Color(int,int,int,int),
+    // which divides all four components by 255 and yield a near-transparent black.
+    private static final Color RED = new Color(255, 0, 0, 1.0);
 
     @Test
     void graphLinkRejectsDegeneratePolylines() {
@@ -158,12 +161,14 @@ class GraphLinkRendererGeometryTest {
         assertThat(tri).hasSize(6);
         assertThat(tri[0]).isCloseTo(0, within(1e-9));
         assertThat(tri[1]).isCloseTo(0, within(1e-9));
+        // Interleaved {x0,y0,x1,y1,x2,y2}, so the base's two points are
+        // tri[2..3] and tri[4..5], not tri[2] and tri[4].
         // base sits 9px back up the Y axis
         assertThat(tri[3]).isCloseTo(-9, within(1e-9));
-        assertThat(tri[4]).isCloseTo(-9, within(1e-9));
+        assertThat(tri[5]).isCloseTo(-9, within(1e-9));
         // base is 5px either side of the axis (perpendicular of (0,1) is (-1,0))
         assertThat(tri[2]).isCloseTo(-5, within(1e-9));
-        assertThat(tri[5]).isCloseTo(5, within(1e-9));
+        assertThat(tri[4]).isCloseTo(5, within(1e-9));
     }
 
     @Test
@@ -512,8 +517,10 @@ import static org.assertj.core.api.Assertions.within;
 
 class ElbowRouterTest {
 
-    private static final Color GREEN = new Color(0, 1, 0, 1);
-    private static final Color RED = new Color(1, 0, 0, 1);
+    // 0-255 components with a 0.0-1.0 alpha; all-int literals would bind to
+    // Color(int,int,int,int), which divides all four by 255.
+    private static final Color GREEN = new Color(0, 255, 0, 1.0);
+    private static final Color RED = new Color(255, 0, 0, 1.0);
     private static final V3 SIZE = new V3(76, 76, 0);
 
     private static ElbowRouter.Lane lane(Color color, boolean start, boolean end) {
