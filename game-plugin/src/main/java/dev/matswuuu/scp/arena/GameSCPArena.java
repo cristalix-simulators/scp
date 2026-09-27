@@ -17,6 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.Nullable;
 import ru.cristalix.core.GlobalSerializers;
 import ru.cristalix.core.map.IMapService;
 import ru.cristalix.core.multiarena.Arena;
@@ -70,9 +71,19 @@ public class GameSCPArena extends Arena implements SCPArena {
         return getData().getId();
     }
 
+    /**
+     * @return the arena's map world, or {@code null} until the map world has been loaded. A map load
+     *         can legitimately end without one (the map folder on disk is not a usable world), so
+     *         this is a real state and callers MUST handle {@code null}.
+     */
     @Override
+    @Nullable
     public BaseWorld getMap() {
-        return maps.values().iterator().next();
+        // HashMultimap holds no null, so the old unconditional next() threw NoSuchElementException on
+        // an arena whose map was refused, which aborted the remaining teardown steps of the arena
+        // that was stopping. The existing null checks in ElevatorService and TimerService are only
+        // correct because of this.
+        return maps.isEmpty() ? null : maps.values().iterator().next();
     }
 
     @Override
