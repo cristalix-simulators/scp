@@ -28,9 +28,11 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
@@ -290,15 +292,35 @@ public class RootSCPMapService extends SCPMapService {
     /**
      * Copies a world folder into a per-arena folder, replacing whatever was there before. Both the
      * on-demand and the pregenerated path go through here so they cannot drift apart.
+     * <p>
+     * The copy is staged next to the target and published with a single rename, so the destination
+     * is never observed half-populated. Copying straight into the live folder could otherwise leave
+     * a {@code level.dat} plus one surviving chunk behind after an interrupted copy (or after the
+     * game server deleted the folder from another process), and such a folder passes validation and
+     * loads as a mostly-void world: the same symptom class as a copy that never arrived.
      */
     private void copyWorldDir(File sourceDir, File targetDir) throws IOException {
+        // A SIBLING of the target, so the publishing move stays within one filesystem and is a rename.
+        var staging = new File(targetDir.getParentFile(), targetDir.getName() + ".staging");
+        FileUtils.deleteDirectory(staging);
         Files.createDirectories(targetDir.getParentFile().toPath());
         FileUtils.deleteDirectory(targetDir);
-        FileUtils.copyDirectory(sourceDir, targetDir);
-        Files.deleteIfExists(targetDir.toPath().resolve("session.lock"));
-        Files.deleteIfExists(targetDir.toPath().resolve("uid.dat"));
+        FileUtils.copyDirectory(sourceDir, staging);
+        Files.deleteIfExists(staging.toPath().resolve("session.lock"));
+        Files.deleteIfExists(staging.toPath().resolve("uid.dat"));
+        publishStaging(staging, targetDir);
 
         log.info("Copied world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
+    }
+
+    private static void publishStaging(File staging, File targetDir) throws IOException {
+        try {
+            Files.move(staging.toPath(), targetDir.toPath(), StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException e) {
+            // Some mounts (and some container overlay/network filesystems) cannot rename; the plain
+            // move is the best that can be done there.
+            Files.move(staging.toPath(), targetDir.toPath());
+        }
     }
 
     public void init() {
