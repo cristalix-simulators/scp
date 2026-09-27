@@ -87,6 +87,15 @@ public class DraggableContainer<T> extends Mask {
     private double lastMouseY;
 
     public DraggableContainer() {
+        // Nothing below registers an InteractiveEvent, and registerEvent only sets
+        // interactive for one of those, so the flag has to be set here. It is what lets
+        // this container be hovered at all: AbstractElement.updateHoverState resolves
+        // hover to false for a non-interactive element every frame, which left
+        // isMouseOverViewport's first term true only while a node was hovered, and
+        // pressing the empty background panned nothing. This is how enginex's own
+        // AbstractScrollView, the same kind of clipping viewport, becomes interactive.
+        setInteractive(true);
+
         this.context = new Container().setOriginAndAlign(Relative.CENTER);
         super.addChild(context);
 
