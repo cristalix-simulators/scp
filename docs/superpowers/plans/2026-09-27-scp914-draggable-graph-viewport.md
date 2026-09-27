@@ -1867,7 +1867,13 @@ public class DraggableContainer<T> extends Mask {
     private void updateMove() {
         V3 mouse = GLUtils.getMousePos();
 
-        if (!isHover()) {
+        // isHoveredOrHasHoveredChild, not isHover: hovered elements are keyed by
+        // hoverLayer (default 0, one winner per layer, deepest first) and every
+        // loser is forced to setHoverState(false). This container's own
+        // updateHoverState runs before postRender recurses into children, so a
+        // node under the cursor would displace it and bare isHover would stop
+        // panning dead over interactive nodes.
+        if (!isHoveredOrHasHoveredChild()) {
             pressed = false;
             return;
         }
@@ -1881,7 +1887,14 @@ public class DraggableContainer<T> extends Mask {
         }
 
         if (pressed) {
-            V3 scale = new V3(1, 1, 1).divide(context.getAbsoluteScale());
+            // Ported as-is. Chain rule: a context-local point maps to screen
+            // t + P*pos + S*p, so d(pos) = d(screen)/P. getAbsoluteScale() is S*P,
+            // so the multiply by S cancels S out of it and leaves the parent
+            // divisor that setPos needs. Dividing by getAbsoluteScale() alone
+            // would be short by a factor of S - a 30% cursor lag at S=1.4,
+            // invisible at the S=1 default.
+            V3 scale = new V3(1, 1, 1).divide(context.getAbsoluteScale())
+                    .multiply(context.getScale());
             V3 offset = mouse.subtract(pressMousePos)
                     .multiply(scale)
                     .add(pressOffset);

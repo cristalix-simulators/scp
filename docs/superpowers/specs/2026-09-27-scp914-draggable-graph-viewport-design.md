@@ -277,9 +277,17 @@ Applied to the ported `DraggableContainer`:
 - **`Mask.setClipsHover(true)`.** `Mask.clipsHover` defaults to `false`, so nodes
   scrolled outside the 904x534 viewport still receive hover and clicks. This is the
   likely cause of phantom node interactions.
-- **Screen-to-local delta.** `GLUtils.getMousePos()` is in screen space while
-  `setPos` is in the parent's space scaled by `getAbsoluteScale()`. Dividing the
-  delta by the accumulated scale makes panning track the cursor at any zoom.
+- **Hover predicate.** Panning is gated on the viewport being hovered. An earlier
+  draft gated on bare `isHover()`; that is wrong, because `InteractionManager` keys
+  hovered elements by `hoverLayer` (default `0`, one winner per layer, deepest
+  first) and forces every loser to `setHoverState(false)`. The container's own
+  `updateHoverState` runs before `postRender` recurses into children, so any node
+  under the cursor displaces it and panning stops dead over interactive nodes. Gate
+  on `isHoveredOrHasHoveredChild()` instead, which is true when the cursor is over
+  the viewport or any node. This is also a strict improvement on the menu it
+  replaces, which could not even *start* a drag on a node: the pan handler polls
+  raw `Mouse.isButtonDown(0)` rather than relying on element-dispatched
+  `isLeftPressed`.
 
 Deliberately unchanged, with explanatory comments added:
 
