@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class SCP914RecipeLayoutLanesTest {
 
@@ -114,6 +115,10 @@ class SCP914RecipeLayoutLanesTest {
                 "com-18", SCP914Mode.UPGRADE, "fsp-9",
                 "fsp-9", SCP914Mode.DOWNGRADE, "com-15");
 
+        // com-15/com-18, com-18/fsp-9 and com-15/fsp-9 are three distinct pairs, so
+        // the invariant below is checked over real lanes rather than an empty result.
+        assertThat(lanesOf(g)).hasSize(3);
+
         for (SCP914RecipeLayout.Lane lane : lanesOf(g)) {
             assertThat(lane.isArrowToA() || lane.isArrowToB())
                     .as("lane %s -> %s in %s must carry an arrowhead",
@@ -169,5 +174,36 @@ class SCP914RecipeLayoutLanesTest {
         modes.put(SCP914Mode.UPGRADE, Arrays.asList("b", null));
         withNulls.put("c", modes);
         assertThat(lanesOf(withNulls)).hasSize(1);
+    }
+
+    @Test
+    void everyModeInTheEnumReachesALane() {
+        // LANE_ORDER deliberately hardcodes [UPGRADE, DOWNGRADE] so emission order
+        // does not follow the enum's declaration order. The cost of that choice is
+        // that a third constant would match no lane, dropping every pair that uses
+        // it from the graph while the rest of this suite stayed green. This test is
+        // the guard: it walks values(), so adding a constant turns it red.
+        for (SCP914Mode mode : SCP914Mode.values()) {
+            List<SCP914RecipeLayout.Lane> lanes = lanesOf(graph("alpha", mode, "beta"));
+
+            assertThat(lanes)
+                    .as("mode %s must reach a lane, or its pairs vanish from the graph", mode)
+                    .anyMatch(lane -> lane.getMode() == mode);
+        }
+    }
+
+    @Test
+    void returnedLanesAreImmutableOnBothTheEmptyAndPopulatedPath() {
+        assertThatThrownBy(() -> addProbe(lanesOf(
+                Collections.<String, Map<SCP914Mode, List<String>>>emptyMap())))
+                .isInstanceOf(UnsupportedOperationException.class);
+
+        assertThatThrownBy(() -> addProbe(
+                lanesOf(graph("com-15", SCP914Mode.UPGRADE, "com-18"))))
+                .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    private static void addProbe(List<SCP914RecipeLayout.Lane> lanes) {
+        lanes.add(new SCP914RecipeLayout.Lane("x", "y", SCP914Mode.UPGRADE, true, false));
     }
 }

@@ -78,6 +78,7 @@ public final class SCP914RecipeLayout {
 
     }
 
+    /** One arc inside a pair bucket: both endpoints plus the mode it transforms in. */
     private static final class Arc {
 
         private final String from;
@@ -98,7 +99,9 @@ public final class SCP914RecipeLayout {
      * product produces no lane.
      *
      * @param graph input name to mode to product names; null values are tolerated
-     * @return lanes ordered by canonical pair key, then by {@link #LANE_ORDER}
+     * @return an immutable list of lanes ordered by canonical pair key, then by
+     *         {@link #LANE_ORDER}. Both return paths are immutable, so a caller may
+     *         add or sort in place neither here nor on the empty result.
      */
     public static List<Lane> computeLanes(Map<String, Map<SCP914Mode, List<String>>> graph) {
         if (graph == null || graph.isEmpty()) {
@@ -141,10 +144,14 @@ public final class SCP914RecipeLayout {
                     if (arc.mode != mode) {
                         continue;
                     }
+                    // Test each endpoint explicitly instead of assuming the origin
+                    // is the other one. A loop arc would satisfy both, and get an
+                    // arrowhead at each end, rather than being mislabelled.
+                    if (arc.to.equals(a)) {
+                        arrowToA = true;
+                    }
                     if (arc.from.equals(a)) {
                         arrowToB = true;
-                    } else {
-                        arrowToA = true;
                     }
                 }
                 // A mode only reaches here if some arc used it, so a lane is never arrowless.
@@ -153,7 +160,7 @@ public final class SCP914RecipeLayout {
                 }
             }
         }
-        return lanes;
+        return Collections.unmodifiableList(lanes);
     }
 
     private static String pairKey(String a, String b) {
