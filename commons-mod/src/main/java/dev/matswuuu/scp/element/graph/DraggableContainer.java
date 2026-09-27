@@ -27,6 +27,10 @@ import java.util.function.Function;
  * layer sits above the links. Call {@link #setClipsHover(boolean)} with {@code true}
  * or nodes scrolled out of view will still take clicks.
  *
+ * <p>Panning is gated on {@link #isHover()}, which enginex leaves {@code false}
+ * unless the element is itself interactive. Call {@link #setInteractive(boolean)} with
+ * {@code true} or the viewport will not pan.
+ *
  * <p>The caller supplies elements through {@link #setNodeFactory} and link geometry
  * through {@link #setLinkProvider}; this class owns link rendering, panning, and
  * zooming, and never lays nodes out.
