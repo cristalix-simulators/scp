@@ -1,11 +1,20 @@
 package dev.matswuuu.scp.map.scp914.menu;
 
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
+import gg.cristalix.enginex.math.V3;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -161,6 +170,179 @@ public final class SCP914RecipeLayout {
             }
         }
         return Collections.unmodifiableList(lanes);
+    }
+
+    /**
+     * Layered breadth-first layout: roots are nodes with no in-edge inside their
+     * component, each BFS hop advances one layer, and the layer index maps to Y.
+     * Components with no root at all (a pure cycle) fall back to one arbitrary
+     * node. Disconnected components stack vertically.
+     *
+     * <p>Iteration order is BFS discovery order, not {@code HashMap} order, so the
+     * layout is intentional and stable.
+     *
+     * @return insertion-ordered item name to top-left position
+     */
+    public static Map<String, V3> computePositions(
+            Map<String, Map<SCP914Mode, List<String>>> graph,
+            V3 nodeSize, double spacingX, double spacingY) {
+
+        Map<String, V3> positions = new LinkedHashMap<>();
+        if (graph == null || graph.isEmpty()) {
+            return positions;
+        }
+
+        double componentGap = nodeSize.getY() + 60;
+        double yOffset = 0;
+        for (Set<String> component : findConnectedComponents(graph)) {
+            Map<String, V3> local = layoutComponent(component, graph, spacingX, spacingY);
+            double maxY = 0;
+            for (V3 position : local.values()) {
+                maxY = Math.max(maxY, position.getY());
+            }
+            for (Map.Entry<String, V3> entry : local.entrySet()) {
+                positions.put(entry.getKey(), new V3(entry.getValue().getX(), entry.getValue().getY() + yOffset, 0));
+            }
+            yOffset += maxY + componentGap;
+        }
+        return positions;
+    }
+
+    private static List<Set<String>> findConnectedComponents(
+            Map<String, Map<SCP914Mode, List<String>>> graph) {
+
+        Map<String, Set<String>> adjacency = new LinkedHashMap<>();
+        for (Map.Entry<String, Map<SCP914Mode, List<String>>> input : graph.entrySet()) {
+            String from = input.getKey();
+            if (from == null || input.getValue() == null) {
+                continue;
+            }
+            adjacency.computeIfAbsent(from, k -> new LinkedHashSet<>());
+            for (List<String> products : input.getValue().values()) {
+                if (products == null) {
+                    continue;
+                }
+                for (String to : products) {
+                    if (to == null) {
+                        continue;
+                    }
+                    adjacency.get(from).add(to);
+                    adjacency.computeIfAbsent(to, k -> new LinkedHashSet<>()).add(from);
+                }
+            }
+        }
+
+        Set<String> visited = new HashSet<>();
+        List<Set<String>> components = new ArrayList<>();
+        for (String node : adjacency.keySet()) {
+            if (visited.contains(node)) {
+                continue;
+            }
+            Set<String> component = new LinkedHashSet<>();
+            Deque<String> stack = new ArrayDeque<>();
+            stack.push(node);
+            visited.add(node);
+            while (!stack.isEmpty()) {
+                String current = stack.pop();
+                component.add(current);
+                for (String neighbour : adjacency.get(current)) {
+                    if (visited.add(neighbour)) {
+                        stack.push(neighbour);
+                    }
+                }
+            }
+            components.add(component);
+        }
+        return components;
+    }
+
+    private static Map<String, V3> layoutComponent(Set<String> component,
+                                                   Map<String, Map<SCP914Mode, List<String>>> graph,
+                                                   double spacingX, double spacingY) {
+
+        Set<String> targets = new HashSet<>();
+        for (String node : component) {
+            for (String product : productsOf(graph, node)) {
+                if (component.contains(product)) {
+                    targets.add(product);
+                }
+            }
+        }
+
+        List<String> roots = new ArrayList<>();
+        for (String node : component) {
+            if (!targets.contains(node)) {
+                roots.add(node);
+            }
+        }
+        if (roots.isEmpty() && !component.isEmpty()) {
+            // A pure cycle: every node has an in-edge. Any of them works as a seed.
+            roots.add(component.iterator().next());
+        }
+
+        Map<String, Integer> layerMap = new LinkedHashMap<>();
+        Queue<String> queue = new LinkedList<>();
+        for (String root : roots) {
+            queue.add(root);
+            layerMap.put(root, 0);
+        }
+
+        Set<String> seen = new HashSet<>(roots);
+        while (!queue.isEmpty()) {
+            String current = queue.poll();
+            int childLayer = layerMap.get(current) + 1;
+            for (String product : productsOf(graph, current)) {
+                // First reach wins, which is what makes cycles terminate.
+                if (seen.add(product)) {
+                    layerMap.put(product, childLayer);
+                    queue.add(product);
+                }
+            }
+        }
+
+        for (String node : component) {
+            if (!layerMap.containsKey(node)) {
+                layerMap.put(node, 0);
+            }
+        }
+
+        Map<Integer, List<String>> layerNodes = new TreeMap<>();
+        for (Map.Entry<String, Integer> entry : layerMap.entrySet()) {
+            layerNodes.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());
+        }
+
+        Map<String, V3> positions = new LinkedHashMap<>();
+        for (Map.Entry<Integer, List<String>> entry : layerNodes.entrySet()) {
+            int layer = entry.getKey();
+            List<String> nodes = entry.getValue();
+            double startX = -(nodes.size() * spacingX) / 2.0;
+            for (int i = 0; i < nodes.size(); i++) {
+                positions.put(nodes.get(i), new V3(
+                        startX + i * spacingX + spacingX / 2.0,
+                        layer * spacingY,
+                        0));
+            }
+        }
+        return positions;
+    }
+
+    private static List<String> productsOf(Map<String, Map<SCP914Mode, List<String>>> graph, String node) {
+        Map<SCP914Mode, List<String>> byMode = graph.get(node);
+        if (byMode == null) {
+            return Collections.emptyList();
+        }
+        List<String> products = new ArrayList<>();
+        for (List<String> names : byMode.values()) {
+            if (names == null) {
+                continue;
+            }
+            for (String name : names) {
+                if (name != null) {
+                    products.add(name);
+                }
+            }
+        }
+        return products;
     }
 
     private static String pairKey(String a, String b) {
