@@ -9,6 +9,7 @@ import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.mapgen.MapGeneratorConfig;
 import dev.matswuuu.scp.mapgen.PregenPaths;
 import dev.matswuuu.scp.mapgen.PregenTemplates;
+import dev.matswuuu.scp.util.WorldFolder;
 import dev.matswuuu.scp.util.WorldUtil;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -162,6 +163,24 @@ public class RootSCPMapService extends SCPMapService {
                             container, packet.getWorldPath(), arenaId);
                     var sourceDir = container.resolve(template.worldName()).toFile();
                     copyWorldDir(sourceDir, arenaWorld.dir().toFile());
+                    // The copy is judged here too, on the same directory the game server will judge,
+                    // so both ends of the handoff log a broken copy and the operator can tell which
+                    // side is holding it. This check only describes the folder as it is RIGHT NOW: it
+                    // cannot see anything that happens to the copy afterwards (the game server clears
+                    // its arena folder on enable, from another process and without a lock).
+                    // It deliberately does not gate the reply: the game server runs the identical
+                    // predicate on the identical directory and refuses the load itself, with a better
+                    // message because it knows the arena id. Refusing here instead would turn a
+                    // per-request problem into a per-map permanent outage, and the protocol has no
+                    // failure packet, so a refusal here could only be a log line while every request
+                    // for that map left an arena waiting forever (as the catch below shows).
+                    var destination = arenaWorld.dir().toAbsolutePath().normalize();
+                    var problems = WorldFolder.validate(destination);
+                    if (!problems.isEmpty()) {
+                        log.warn("Pregenerated map '{}' ({}) copied for arena {} is not a usable Minecraft"
+                                        + " world ('{}': {}). The game server will refuse to load it.",
+                                mapKey, template.worldName(), arenaId, destination, String.join("; ", problems));
+                    }
                     log.info("Serving pregenerated map '{}' ({}) to arena {}", mapKey, template.worldName(), arenaId);
                     socketClient.write(NAMESPACE, new LoadGameMapPackage(
                             arenaId,
