@@ -39,6 +39,14 @@ tasks {
 
     withType<Test> {
         useJUnitPlatform()
+        // enginex declares the client API only in its java-api variant, so
+        // compileClasspath carries it and testRuntimeClasspath does not. A test that
+        // reaches a menu class then cannot be linked at all: the interface the screen
+        // hierarchy implements is missing and the JVM throws NoClassDefFoundError.
+        // Handing the test task the main source set's compile classpath gives it
+        // exactly what the code under test compiles against, so an enginex version
+        // bump cannot leave the two out of step.
+        classpath += sourceSets.main.get().compileClasspath
     }
 
     build {

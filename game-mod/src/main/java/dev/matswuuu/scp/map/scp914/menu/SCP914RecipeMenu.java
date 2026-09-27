@@ -268,8 +268,13 @@ public class SCP914RecipeMenu extends AbstractMenu {
      * pair agree on the source and stay parallel. Equal Ys, which is a same-row
      * pair, keep the alphabetical order, so that shape's shared geometry is left as
      * it was.
+     *
+     * <p>Package-private rather than private so the same-package test can reach it:
+     * {@code createLinks} builds enginex elements and cannot be called headless, so
+     * this and {@link #linkArrowFlags} are the whole decision and are covered
+     * directly instead.
      */
-    private static boolean sourceIsB(double yA, double yB) {
+    static boolean sourceIsB(double yA, double yB) {
         return yB < yA;
     }
 
@@ -285,9 +290,11 @@ public class SCP914RecipeMenu extends AbstractMenu {
      * of the graph pointing at the wrong node while the link still looked
      * correctly drawn.
      *
+     * <p>Package-private for the same reason as {@link #sourceIsB}.
+     *
      * @return {@code {arrowAtStart, arrowAtEnd}}
      */
-    private static boolean[] linkArrowFlags(boolean sourceIsB, boolean arrowToA, boolean arrowToB) {
+    static boolean[] linkArrowFlags(boolean sourceIsB, boolean arrowToA, boolean arrowToB) {
         return sourceIsB
                 ? new boolean[]{arrowToB, arrowToA}
                 : new boolean[]{arrowToA, arrowToB};
