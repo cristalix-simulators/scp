@@ -1165,7 +1165,7 @@ git commit -m "feat(game-mod): derive one link lane per SCP914Mode per item pair
 
 **Interfaces:**
 - Consumes: `SCP914RecipeLayout` and its `graph` shape from Task 3.
-- Produces: `public static Map<String, V3> computePositions(Map<String, Map<SCP914Mode, List<String>>> graph, V3 nodeSize, double spacingX, double spacingY)` — an insertion-ordered map of item name to top-left position, using the layered BFS layout: layer index maps to Y, intra-layer index to X, and disconnected components stack vertically.
+- Produces: `public static Map<String, V3> computePositions(Map<String, Map<SCP914Mode, List<String>>> graph, V3 nodeSize, double spacingX, double spacingY)` — an unmodifiable, insertion-ordered map of item name to node **centre** position, using the layered BFS layout: layer index maps to Y (enginex screen space, +Y downward), intra-layer index to X, and disconnected components stack vertically. Positions are centres, not corners, so a caller hands them straight to `ElbowRouter.route(fromCenter, toCenter, nodeSize, lanes)` without halving the node size.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -1377,7 +1377,7 @@ Add this method inside the class, after `computeLanes`:
      * <p>Iteration order is BFS discovery order, not {@code HashMap} order, so the
      * layout is intentional and stable.
      *
-     * @return insertion-ordered item name to top-left position
+     * @return insertion-ordered item name to node centre position
      */
     public static Map<String, V3> computePositions(
             Map<String, Map<SCP914Mode, List<String>>> graph,
