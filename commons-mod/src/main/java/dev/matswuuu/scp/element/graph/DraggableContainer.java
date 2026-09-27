@@ -27,10 +27,6 @@ import java.util.function.Function;
  * layer sits above the links. Call {@link #setClipsHover(boolean)} with {@code true}
  * or nodes scrolled out of view will still take clicks.
  *
- * <p>Panning is gated on {@link #isHover()}, which enginex leaves {@code false}
- * unless the element is itself interactive. Call {@link #setInteractive(boolean)} with
- * {@code true} or the viewport will not pan.
- *
  * <p>The caller supplies elements through {@link #setNodeFactory} and link geometry
  * through {@link #setLinkProvider}; this class owns link rendering, panning, and
  * zooming, and never lays nodes out.
@@ -235,15 +231,21 @@ public class DraggableContainer<T> extends Mask {
     /**
      * Follows the mouse while the left button is held.
      *
-     * <p>Gated on hover: the port polled the button unconditionally, which panned the
-     * graph even with the cursor outside the mask. The delta is divided by the
-     * accumulated scale, since {@code getMousePos()} is in screen space while
-     * {@code setPos} is in the parent's scaled space.
+     * <p>Gated on hover, including a node's: enginex awards a hover to one element per
+     * hover layer, so a node deeper than this container would otherwise force
+     * {@code isHover()} false and kill the drag the moment the cursor crossed a node.
+     * {@code isHoveredOrHasHoveredChild()} covers both, so a drag can begin on a node as
+     * well as on empty space, but never with the cursor outside the mask.
+     *
+     * <p>{@code getMousePos()} is in screen space and {@code setPos} is in the parent's
+     * scaled space, so the delta is divided by the parent's absolute scale. That is
+     * {@code getAbsoluteScale()} with this container's own scale divided back out.
      */
     private void updateMove() {
         V3 mouse = GLUtils.getMousePos();
+        V3 scale = new V3(1, 1, 1).divide(context.getAbsoluteScale()).multiply(context.getScale());
 
-        if (!isHover()) {
+        if (!isHoveredOrHasHoveredChild()) {
             pressed = false;
             return;
         }
@@ -257,7 +259,6 @@ public class DraggableContainer<T> extends Mask {
         }
 
         if (pressed) {
-            V3 scale = new V3(1, 1, 1).divide(context.getAbsoluteScale());
             V3 offset = mouse.subtract(pressMousePos)
                     .multiply(scale)
                     .add(pressOffset);
