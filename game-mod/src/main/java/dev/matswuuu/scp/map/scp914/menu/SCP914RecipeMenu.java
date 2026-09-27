@@ -213,39 +213,84 @@ public class SCP914RecipeMenu extends AbstractMenu {
             elementsByName.put(element.getId(), element);
         }
 
-        // Group lanes by their unordered node pair, so each pair's links share a
-        // consistent start node and the lane offsets separate them cleanly.
-        Map<String, List<ElbowRouter.Lane>> lanesByPair = new HashMap<>();
+        // Group lanes by their unordered node pair, so each pair's links leave from
+        // one source and the lane offsets separate them cleanly. The layout's own
+        // lanes are kept rather than router lanes: a lane's arrow flags still have
+        // to be mapped onto the link's start and end, and that mapping is not known
+        // until the pair's source is.
+        Map<String, List<SCP914RecipeLayout.Lane>> lanesByPair = new HashMap<>();
         for (SCP914RecipeLayout.Lane lane : currentLanes) {
-            AbstractElement<?> from = elementsByName.get(lane.getA());
-            AbstractElement<?> to = elementsByName.get(lane.getB());
-            if (from == null || to == null) {
+            if (elementsByName.get(lane.getA()) == null || elementsByName.get(lane.getB()) == null) {
                 continue;
             }
             String key = lane.getA() + "\u0000" + lane.getB();
-            lanesByPair.computeIfAbsent(key, k -> new ArrayList<>()).add(new ElbowRouter.Lane(
-                    lane.getMode() == SCP914Mode.UPGRADE ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE,
-                    lane.isArrowToA(),
-                    lane.isArrowToB()));
+            lanesByPair.computeIfAbsent(key, k -> new ArrayList<>()).add(lane);
         }
 
         List<GraphLink> links = new ArrayList<>();
-        for (Map.Entry<String, List<ElbowRouter.Lane>> entry : lanesByPair.entrySet()) {
+        for (Map.Entry<String, List<SCP914RecipeLayout.Lane>> entry : lanesByPair.entrySet()) {
             int separator = entry.getKey().indexOf('\u0000');
-            String a = entry.getKey().substring(0, separator);
-            String b = entry.getKey().substring(separator + 1);
-            AbstractElement<?> from = elementsByName.get(a);
-            AbstractElement<?> to = elementsByName.get(b);
-            if (from == null || to == null) {
-                continue;
+            AbstractElement<?> elementA = elementsByName.get(entry.getKey().substring(0, separator));
+            AbstractElement<?> elementB = elementsByName.get(entry.getKey().substring(separator + 1));
+            V3 centerA = treeContainer.getNodeCenter(elementA);
+            V3 centerB = treeContainer.getNodeCenter(elementB);
+            boolean sourceIsB = sourceIsB(centerA.getY(), centerB.getY());
+
+            List<ElbowRouter.Lane> lanes = new ArrayList<>(entry.getValue().size());
+            for (SCP914RecipeLayout.Lane lane : entry.getValue()) {
+                boolean[] flags = linkArrowFlags(sourceIsB, lane.isArrowToA(), lane.isArrowToB());
+                lanes.add(new ElbowRouter.Lane(
+                        lane.getMode() == SCP914Mode.UPGRADE ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE,
+                        flags[0],
+                        flags[1]));
             }
+
             links.addAll(ElbowRouter.route(
-                    treeContainer.getNodeCenter(from),
-                    treeContainer.getNodeCenter(to),
+                    sourceIsB ? centerB : centerA,
+                    sourceIsB ? centerA : centerB,
                     NODE_SIZE,
-                    entry.getValue()));
+                    lanes));
         }
         return links;
+    }
+
+    /**
+     * Whether a node pair's second endpoint, {@code b}, is the link's source.
+     *
+     * <p>A link leaves the earlier layer and enters the later one, and the layout
+     * turns a layer index into Y, so the smaller Y is the source. That is not the
+     * order {@link SCP914RecipeLayout} gives its two endpoints: {@code a} and
+     * {@code b} are the alphabetically first and second names of the pair, which
+     * is only sometimes the earlier layer, so roughly half of all pairs are the
+     * other way round.
+     *
+     * <p>Reads the two positions and nothing else, never a lane, so both lanes of a
+     * pair agree on the source and stay parallel. Equal Ys, which is a same-row
+     * pair, keep the alphabetical order, so that shape's shared geometry is left as
+     * it was.
+     */
+    private static boolean sourceIsB(double yA, double yB) {
+        return yB < yA;
+    }
+
+    /**
+     * Maps a lane's arrow flags onto the start and end of the link built from it.
+     *
+     * <p>The two flag pairs are named for different things. {@code arrowToA} and
+     * {@code arrowToB} say the flag points at the node the layout called A and B;
+     * the router's start and end say it points at the link's first and last point.
+     * With A as the source, A's flag is the start's; with B as the source the link
+     * runs B to A, so B's flag becomes the start flag and A's the end flag. Pairing
+     * the names up straight instead would leave every arrowhead on the swapped half
+     * of the graph pointing at the wrong node while the link still looked
+     * correctly drawn.
+     *
+     * @return {@code {arrowAtStart, arrowAtEnd}}
+     */
+    private static boolean[] linkArrowFlags(boolean sourceIsB, boolean arrowToA, boolean arrowToB) {
+        return sourceIsB
+                ? new boolean[]{arrowToB, arrowToA}
+                : new boolean[]{arrowToA, arrowToB};
     }
 
     private void selectTab(int index) {

@@ -11,11 +11,11 @@ import java.util.List;
  * arranged. The shapes are tested in this order:
  *
  * <ol>
- *   <li><b>Same column</b> — |dx| under {@link #SAME_AXIS_EPSILON}. One vertical
- *       segment, from the source's bottom edge to the target's top edge.</li>
- *   <li><b>Same row</b> — |dy| under {@link #SAME_AXIS_EPSILON}. One horizontal
- *       segment, between the two facing side edges. Peers of a single BFS layer
- *       land here, so this is an everyday case rather than a corner case.</li>
+ *   <li><b>Same column</b> — |dx| under 2 pixels. One vertical segment, from the
+ *       source's bottom edge to the target's top edge.</li>
+ *   <li><b>Same row</b> — |dy| under 2 pixels. One horizontal segment, between
+ *       the two facing side edges. Peers of a single BFS layer land here, so this
+ *       is an everyday case rather than a corner case.</li>
  *   <li><b>Otherwise</b> — an elbow: out of the facing side edge, across at the
  *       source's row, then down into the target's top edge. The shape for a pair
  *       that straddles two layers.</li>
@@ -28,11 +28,19 @@ import java.util.List;
  * coincident nodes is meaningful, so the choice only has to be a defined one.
  *
  * <p>Every shape attaches at node edges and never at a centre, so no line runs
- * over a node body.
+ * over a node body as long as the target is below the source — the case a
+ * top-to-bottom layered graph always produces. An upward target keeps the edge
+ * attachment but loses the clearance: the same-column segment then runs from the
+ * source's bottom edge back up to the target's top edge, through the source's own
+ * box, and the elbow's last leg stops at {@code to.y - halfHeight}, inside the
+ * target's. The shape descriptions above are the precise statement; this is the
+ * summary.
  *
  * <p>Arrowheads are therefore not uniformly oriented. A layer-straddling pair's
- * forward arrowhead points down; a same-row pair has no vertical leg, so its
- * arrowheads point horizontally, outward along the run.
+ * forward arrowhead points down when the target is below the source, which is
+ * what suits a top-to-bottom layered graph, and up when the target is above it.
+ * A same-row pair has no vertical leg, so its arrowheads point horizontally,
+ * outward along the run.
  *
  * <p>Several lanes may share one node pair, spread by {@link #LANE_PITCH} so that
  * none of them overlap. The offset goes on whichever axis keeps them apart: X for
@@ -86,7 +94,11 @@ public final class ElbowRouter {
     /**
      * @param fromCenter centre of the source node, in the viewport's inner context space
      * @param toCenter   centre of the target node, in the same space
-     * @param nodeSize   node edge length; X for the horizontal exit, Y for the vertical drop
+     * @param nodeSize   node edge length; X for the horizontal exit, Y for the vertical drop.
+     *                    The same-row shape also needs the two centres to be more than one
+     *                    node width apart in X: at that spacing its leg is zero-length, and
+     *                    any closer it runs backwards across both boxes with the forward
+     *                    arrowhead pointing at the source
      * @param lanes      lanes in stable order; index decides the offset
      * @return one {@link GraphLink} per lane, in the same order
      */
@@ -112,6 +124,10 @@ public final class ElbowRouter {
             double offset = (i - (count - 1) / 2.0) * LANE_PITCH;
             List<V3> points = new ArrayList<>(3);
 
+            // Same column before same row, and coincident centres take the first:
+            // that order keeps the same-column shape independent of the vertical
+            // arrangement, and centres sharing both axes are coincident, where no
+            // shape is meaningful either way, so the choice only has to be defined.
             if (sameColumn) {
                 points.add(new V3(fromCenter.getX() + offset, fromCenter.getY() + halfHeight, 0));
                 points.add(new V3(toCenter.getX() + offset, toCenter.getY() - halfHeight, 0));
