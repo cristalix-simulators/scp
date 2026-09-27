@@ -280,6 +280,14 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
                         .onPlayerPressed((player, _) -> mapItemMenu.open(player.getBungeePlayer()))
                         .build()
         );
+        gameService.addKeyBinding(
+                KeyBinding.builder()
+                        .defaultKey(0x16) // U
+                        .category("SCP")
+                        .description("Механики")
+                        .onPlayerPressed((player, _) -> WadaAddons.get().getMenuManager().getTutorialMenu().openArchive(player))
+                        .build()
+        );
     }
 
     @Override
