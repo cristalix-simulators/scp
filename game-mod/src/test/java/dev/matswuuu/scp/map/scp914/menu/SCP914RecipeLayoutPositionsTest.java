@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.within;
 
 class SCP914RecipeLayoutPositionsTest {
@@ -161,5 +162,40 @@ class SCP914RecipeLayoutPositionsTest {
                 "mmm", SCP914Mode.UPGRADE, "leaf"));
 
         assertThat(pos.keySet()).containsExactly("zzz", "aaa", "mid", "mmm", "leaf");
+    }
+
+    @Test
+    void everyModeInTheEnumReachesALayer() {
+        // productsOf flattens every mode into one adjacency list, so a mode that
+        // stopped being read would silently delete its recipes from the layout
+        // without turning the other tests red: in the eleven-node fixture every
+        // node already has an UPGRADE path, so its DOWNGRADE arcs are inert. This
+        // walks values(), so a mode that stops being read -- or a new constant
+        // that is never read -- turns it red.
+        for (SCP914Mode mode : SCP914Mode.values()) {
+            // a -> b in UPGRADE, then b -> c in `mode`. Nothing but `mode` connects
+            // c to the graph, so c reaches layer 2 exactly when productsOf reads
+            // that mode: productsOf(b) is [c], and first reach wins.
+            Map<String, V3> pos = positions(graph(
+                    "a", SCP914Mode.UPGRADE, "b",
+                    "b", mode, "c"));
+
+            assertThat(pos.get("c").getY())
+                    .as("mode %s must reach a layer, or its recipes vanish from the layout", mode)
+                    .isCloseTo(2 * SPACING, within(1e-9));
+        }
+    }
+
+    @Test
+    void returnedPositionsAreUnmodifiableOnBothTheEmptyAndPopulatedPath() {
+        assertThatThrownBy(() -> positions(
+                Collections.<String, Map<SCP914Mode, List<String>>>emptyMap())
+                .put("x", new V3(0, 0)))
+                .isInstanceOf(UnsupportedOperationException.class);
+
+        assertThatThrownBy(() -> positions(
+                graph("com-15", SCP914Mode.UPGRADE, "com-18"))
+                .put("x", new V3(0, 0)))
+                .isInstanceOf(UnsupportedOperationException.class);
     }
 }

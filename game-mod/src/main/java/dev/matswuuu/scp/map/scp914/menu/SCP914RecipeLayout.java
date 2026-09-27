@@ -181,7 +181,16 @@ public final class SCP914RecipeLayout {
      * <p>Iteration order is BFS discovery order, not {@code HashMap} order, so the
      * layout is intentional and stable.
      *
-     * @return insertion-ordered item name to top-left position
+     * <p>Positions are node <em>centres</em>, not corners, so a caller can hand
+     * them straight to a link router without halving the node size. Y grows
+     * downward, matching enginex screen space, so inputs sit at the top and
+     * products flow below them.
+     *
+     * @return an unmodifiable, insertion-ordered map of item name to node centre.
+     *         Both return paths are unmodifiable, so a caller may neither add,
+     *         remove nor re-sort in place, here or on the empty result. The
+     *         unmodifiable view is shallow: the {@code V3} values belong to
+     *         enginex and are not defensively copied.
      */
     public static Map<String, V3> computePositions(
             Map<String, Map<SCP914Mode, List<String>>> graph,
@@ -189,7 +198,7 @@ public final class SCP914RecipeLayout {
 
         Map<String, V3> positions = new LinkedHashMap<>();
         if (graph == null || graph.isEmpty()) {
-            return positions;
+            return Collections.unmodifiableMap(positions);
         }
 
         double componentGap = nodeSize.getY() + 60;
@@ -205,7 +214,7 @@ public final class SCP914RecipeLayout {
             }
             yOffset += maxY + componentGap;
         }
-        return positions;
+        return Collections.unmodifiableMap(positions);
     }
 
     private static List<Set<String>> findConnectedComponents(
