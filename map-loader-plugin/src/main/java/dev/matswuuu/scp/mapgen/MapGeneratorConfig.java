@@ -1,5 +1,7 @@
 package dev.matswuuu.scp.mapgen;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import lombok.SneakyThrows;
 import tools.jackson.databind.DeserializationFeature;
@@ -14,7 +16,7 @@ public class MapGeneratorConfig {
     public static final String DEFAULT_TARGET_DIR = "/server/maps";
     public static final String CONFIG_KEY = "scp.mapGenerator";
 
-    private Map<String, List<String>> maps = Map.of();
+    private Map<@NotBlank String, @NotEmpty List<@NotBlank String>> maps = Map.of();
     private String targetDir = DEFAULT_TARGET_DIR;
 
     @SneakyThrows
