@@ -13,6 +13,7 @@ import dev.matswuuu.scp.map.packet.LoadGameMapPackage;
 import dev.matswuuu.scp.map.packet.RequestLoadGameMapPackage;
 import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.map.structure.MapStructure;
+import dev.matswuuu.scp.util.WorldFolder;
 import dev.matswuuu.scp.util.WorldUtil;
 import dev.matswuuu.world.BaseWorld;
 import lombok.AccessLevel;
@@ -43,6 +44,8 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.Arrays;
 
 @Slf4j
@@ -84,7 +87,11 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
                     .filter(a -> a.getData().getId().equals(packet.getArenaId()))
                     .findFirst()
                     .orElse(null);
-            if (arena == null) return;
+            if (arena == null) {
+                log.warn("Discarded map '{}' for arena {}: no active arena matched the load reply",
+                        worldName, packet.getArenaId());
+                return;
+            }
 
             arena.getContext().after(_ -> loadMap(arena, worldName, offset));
         });
@@ -171,6 +178,42 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
                         String worldName,
                         Vector offset) {
         String fullPath = worldName;
+        // The name arrives over the network, so it is checked before it is resolved: Bukkit resolves
+        // it as new File(getWorldContainer(), name) and java.io.File APPENDS an absolute child, so
+        // "/etc" or "../x" would make the two resolvers disagree and this validator would judge a
+        // DIFFERENT directory than the one Bukkit loads (it could pass while Bukkit still fabricates
+        // a world). The check is load-bearing, so the two must not be allowed to diverge.
+        Path relative;
+        try {
+            relative = Path.of(worldName);
+        } catch (InvalidPathException e) {
+            // A malformed name straight off the socket would otherwise throw out of the listener.
+            log.error("Refusing to load world '{}' for arena {}: the name is not a usable path ({})."
+                            + " NO world was loaded and NO world was generated.",
+                    worldName, arena.getId(), e.getReason());
+            return;
+        }
+        if (relative.isAbsolute() || relative.normalize().startsWith("..")) {
+            log.error("Refusing to load world '{}' for arena {}: the name is not relative to the world"
+                            + " container, so it cannot be validated against it. NO world was loaded and"
+                            + " NO world was generated.",
+                    worldName, arena.getId());
+            return;
+        }
+        // The container is the default "." here, so it MUST be resolved before the folder is checked:
+        // a relative path in the log would not tell anyone which folder on disk is broken. Bukkit
+        // silently fabricates a brand new vanilla world when the folder is missing or has no
+        // level.dat, so the folder is judged BEFORE createWorld and a broken one aborts the load.
+        var worldDir = Bukkit.getWorldContainer().toPath().toAbsolutePath().normalize()
+                .resolve(relative.normalize());
+        var problems = WorldFolder.validate(worldDir);
+        if (!problems.isEmpty()) {
+            log.error("Refusing to load world '{}' for arena {}: the world folder '{}' is not a usable"
+                            + " Minecraft world ({}). The map world was NOT loaded and NO world was generated,"
+                            + " the arena is left waiting for a map.",
+                    fullPath, arena.getId(), worldDir, String.join("; ", problems));
+            return;
+        }
         log.info("Loading world {}", fullPath);
         var world = Bukkit.createWorld(new WorldCreator(fullPath));
         var gameWorld = new BaseWorld(world, new BuildWorldState());
