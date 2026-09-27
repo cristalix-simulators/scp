@@ -87,6 +87,27 @@ direction flags, and returns positioned `GraphLink`s. Deriving lanes from
 keeps the `commons-mod` graph package free of SCP types and reusable, and it is
 what lets the lane model be unit-tested without an enginex element tree.
 
+### The container's link seam
+
+The port exposes
+`setLineRenderer(BiConsumer<AbstractElement<?>, AbstractElement<?>>)`, called once
+per connection from `renderConnections()`. That seam cannot batch, and the port's
+own `renderLine` fallback is a straight grey line SCP-914 never wants.
+
+Replace it with a batching seam and delete the fallback:
+
+```java
+@Setter
+private Function<List<Connection>, List<GraphLink>> linkProvider = connections -> Collections.emptyList();
+```
+
+`renderConnections()` calls `linkProvider.apply(getConnections())` once and hands
+the whole list to a `GraphLinkRenderer` owned by the container. The container keeps
+ownership of link rendering, which preserves its z-order: links are emitted from the
+inner context's `PreRenderEvent`, so they draw before the node children and nodes
+stay on top. The menu supplies geometry only. `getConnections()` and the `Connection`
+class are ported as they are — the port already exposes them for exactly this use.
+
 ### Not ported
 
 `GraphBackgroundElement` (457 lines: parallax scene, decor sprites, halos, dotted
@@ -276,13 +297,24 @@ Deliberately unchanged, with explanatory comments added:
 
 ## Layout determinism
 
-Extracted to `SCP914RecipeLayout` (package-visible statics, unit-testable) and
+Extracted to `SCP914RecipeLayout` (package-private statics, unit-testable) and
 corrected: `layoutComponent` builds `layerMap` as a `HashMap` and
 `findConnectedComponents` derives its component order from a `HashMap` keyset, so
-**intra-layer X order and the vertical stacking order of disconnected components
-jitter between JVM runs**. Link geometry is a function of these positions, so the
-jitter is visible in the link layout too. Fix: insertion-ordered maps where order
-is observable.
+the **intra-layer X order and the vertical stacking order of disconnected components
+are determined by `HashMap` iteration order rather than by anything intentional.**
+
+Correction to an earlier draft of this spec: this is *not* run-to-run jitter.
+`String.hashCode()` is specified and stable, and `HashMap` iteration order is a pure
+function of hash, capacity, and insertion sequence — so the order is stable in
+practice. The defect is that it is **unspecified and accidental**: it is an
+undocumented consequence of the map type, it looks arbitrary to anyone reading the
+layout, and it would reorder silently on a JDK change, a capacity change from a
+different map size, or a refactor that swaps the map type. Link geometry is a
+function of these positions, so the fix matters.
+
+Fix: `LinkedHashMap` where iteration order is observable, so the layout order is
+the BFS discovery order and is intentional. `layerNodes` is already a `TreeMap` and
+keeps ascending layer order.
 
 Also removed: `pair.indexOf(edge)`'s dependence on `Edge` reference identity.
 `Edge` does not override `equals`/`hashCode`, so `indexOf` only worked because
@@ -389,8 +421,9 @@ Covered, all in the GL-free half (`ElbowRouter` and `GraphLink` in `commons-mod`
 
 **Layout** (`SCP914RecipeLayout`)
 
-- Determinism: the same input yields identical positions across repeated runs, and
-  the test asserts this over the real 11-node GUN component.
+- Order is intentional, not incidental: positions come out in BFS discovery order
+  for the real 11-node GUN component, and the test asserts the exact expected
+  mapping so a swap back to `HashMap` is caught.
 - Layer assignment for the shipped recipes, including the two same-mode cycles,
   which must terminate rather than loop.
 
