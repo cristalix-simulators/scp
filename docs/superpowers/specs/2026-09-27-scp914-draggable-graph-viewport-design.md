@@ -370,6 +370,16 @@ Applied to the ported `DraggableContainer`:
   `isMouseInsideViewport` rather than `getHover2d`, which is equivalent here and is
   explained in the next bullet — it is the wheel, not the pan, that forced the change.
 
+  Both terms presuppose the container can be hovered, which it could not until
+  `setInteractive(true)` was added to the constructor. `AbstractElement.updateHoverState`
+  resolves hover to `false` for any element that is not interactive, and
+  `registerEvent` only sets that flag for an `InteractiveEvent` — the container's one
+  registration is a `PreRenderEvent`, so the flag was never set. A non-interactive
+  container keeps no hover of its own, and `isHoveredOrHasHoveredChild()` then reduces
+  to "a node is hovered": panning worked over a node and nowhere else, which is the
+  inverse of what the first draft of this document predicted. `DraggableContainerHoverTest`
+  pins the flag, since the rest of the gate needs a GL modelview to exercise.
+
 - **The same two-term gate on the wheel, and not a registered event.**
   `AbstractElement.wheel` fires a registered `MouseWheelEvent` only `if (isHover())`,
   and the hover displacement described above applies to it exactly as it applies to
@@ -504,11 +514,13 @@ oversight.
 in the widget, and `SCP914RecipeMenu` **sets `0.3`–`3.0` explicitly** to preserve
 the zoom range players are used to. The widget default is not tuned to this menu.
 
-**Panning starts on empty space only.** Enginex dispatches mouse clicks
-children-first with an early return, so a drag that begins on a node button never
-reaches the container. Panning still only works when the drag starts on background.
-**Preserved.** Fixing it means handling drag on the screen root rather than the
-clipped container, which changes focus semantics and is out of scope.
+**A drag may begin on a node or on background.** The earlier draft claimed the
+opposite was a preserved limitation — that a drag beginning on a node button never
+reaches the container — on the grounds that enginex dispatches mouse clicks
+children-first with an early return. That reasoning does not apply here: `updateMove`
+polls `Mouse.isButtonDown(0)` from `render(...)` and never sees a click event, so no
+click dispatch stands between a press on a node and the pan. Both start points work, and
+the hover gate — not click dispatch — is what decides them.
 
 ## Files
 
