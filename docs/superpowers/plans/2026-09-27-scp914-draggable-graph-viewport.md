@@ -1137,7 +1137,7 @@ public final class SCP914RecipeLayout {
 - [ ] **Step 5: Run the test to verify it passes**
 
 Run: `./gradlew :game-mod:test --tests '*SCP914RecipeLayoutLanesTest'`
-Expected: `BUILD SUCCESSFUL`, 9 tests pass. Note this is a clean rebuild of `game-mod`; allow extra time.
+Expected: `BUILD SUCCESSFUL`, 10 tests pass. Note this is a clean rebuild of `game-mod`; allow extra time.
 
 - [ ] **Step 6: Commit**
 
@@ -1543,7 +1543,7 @@ Expected: `BUILD SUCCESSFUL`, 9 tests pass.
 - [ ] **Step 5: Run all `game-mod` tests**
 
 Run: `./gradlew :game-mod:test`
-Expected: `BUILD SUCCESSFUL`, 18 tests pass across both layout test classes.
+Expected: `BUILD SUCCESSFUL`, 19 tests pass across both layout test classes (10 lanes + 9 positions).
 
 - [ ] **Step 6: Commit**
 
@@ -2184,7 +2184,7 @@ compiler flags. Full clean rebuild, so allow time.
 - [ ] **Step 5: Run the test suites**
 
 Run: `./gradlew :commons-mod:test :game-mod:test`
-Expected: `BUILD SUCCESSFUL`, 17 tests in `commons-mod` and 18 in `game-mod`.
+Expected: `BUILD SUCCESSFUL`, 17 tests in `commons-mod` and 19 in `game-mod`.
 
 - [ ] **Step 6: Commit**
 
