@@ -361,36 +361,66 @@ Applied to the ported `DraggableContainer`:
   raw `Mouse.isButtonDown(0)` rather than relying on element-dispatched
   `isLeftPressed`.
 
-  That predicate is not containment on its own, so it takes a second term:
-  `getHover2d(mouseX, mouseY)` against the container's own box. Without it, the
-  default `Mask.clipsHover == false` lets a node outside the mask rect stay
-  hoverable, and a drag begun there pans the viewport. The two terms together
-  give: panning never happens with the cursor outside the mask's own rect, and a
-  drag may have begun on a node. `updateMove` therefore takes the render-time
-  mouse coordinates, which are the same values `updateHoverState` used for this
-  element in the same matrix and frame.
+  That predicate is not containment on its own, so it takes a second term testing the
+  container's own box. Without it, the default `Mask.clipsHover == false` lets a node
+  outside the mask rect stay hoverable, and a drag begun there pans the viewport. The
+  two terms together give: panning never happens with the cursor outside the mask's own
+  rect, and a drag may have begun on a node. `updateMove` therefore takes the mouse
+  coordinates `render(...)` was called with. The second term is
+  `isMouseInsideViewport` rather than `getHover2d`, which is equivalent here and is
+  explained in the next bullet — it is the wheel, not the pan, that forced the change.
 
 - **The same two-term gate on the wheel, and not a registered event.**
   `AbstractElement.wheel` fires a registered `MouseWheelEvent` only `if (isHover())`,
   and the hover displacement described above applies to it exactly as it applies to
   the pan: any node under the cursor takes hover layer 0 away from the container, so
   the ported zoom was dead over a node while the pan worked over one. Zooming now
-  overrides `wheel(int)` and applies the same `isHoveredOrHasHoveredChild() &&
-  getHover2d(...)` gate `updateMove` uses, then falls through to `super.wheel(dWheel)`
-  so the children still see the notch. `wheel(int)` carries no coordinates, so the
-  containment term reads the render-time mouse position cached by `render(...)` —
-  the same two doubles `updateMove` and `updateHoverState` already used for this
-  element. This is not a regression against the menu it replaces, which had the same
-  dead zone; it is here because this branch widened the *pan* gate to fix the same
-  problem, and shipping a viewport where one works over a node and the other does
+  overrides `wheel(int)` and applies the same gate `updateMove` uses. `wheel(int)`
+  carries no coordinates, so the containment term reads the mouse position cached by
+  `render(...)`. This is not a regression against the menu it replaces, which had the
+  same dead zone; it is here because this branch widened the *pan* gate to fix the
+  same problem, and shipping a viewport where one works over a node and the other does
   not would be this branch's own asymmetry.
+
+- **The containment term is not `getHover2d`, and the two gates share one helper for
+  that reason.** `getHover2d` builds its rectangle from `GLUtils.getRenderPos()`, which
+  reads the **live** GL modelview. That is only this element's rectangle between
+  `preTransform` and `postRender`, which is why every enginex call site lives inside
+  that window. `updateMove` is called from `render(...)` and is inside it, so
+  `getHover2d` is correct there. `wheel(int)` is dispatched by `InteractionManager`
+  from the input-event bus, after `postTransform` has popped — there the matrix is not
+  this element's transform, so the rect is the container's *size anchored at the
+  ambient origin*. For a container that is not at the origin that is a strict subset
+  of the real box: the viewport here sits right of centre with a 340px details panel
+  beside it and below a header and a 58px tab bar, so zoom would still die over the
+  right and bottom of the panel, and the outside-the-mask case the second term exists
+  to close would reopen for any caller leaving `clipsHover` false.
+
+  The replacement is `isMouseInsideViewport(mouseX, mouseY)`: the same predicate as
+  `getHover2d` with the rectangle's origin read from `getAbsolutePos2d()`, i.e. the
+  `bakedMatrix` that `transform()` writes after applying this element's own
+  translation, scale, rotation and origin. Inside the transform window that is the
+  *same value* the live matrix holds, so the pan gate's behaviour is unchanged; outside
+  it, the baked matrix persists between frames and still describes the real rectangle.
+  `getAbsoluteScale()` and the focus check are field and state reads, valid any time.
+
+  Both gates call it through one method, `isMouseOverViewport`, so "inside the
+  viewport" has a single definition and the next caller cannot inherit the asymmetry
+  that came from the two entry points having different ambient matrix state.
+
+  The notch is forwarded with `super.wheel(dWheel)` whether or not the gate passed.
+  The node factory is caller-supplied and `AbstractScrollView` handles the wheel by
+  registering a `MouseWheelEvent`, which only arrives through that recursion, so
+  consuming the notch would silently stop a `ScrollView` node scrolling. The one cost
+  is a nested `DraggableContainer` node zooming as well as scrolling, which no caller
+  does.
 
   One consequence worth stating: that gate makes a **non-zero size on the container
   functionally required**, where the port tolerated the default `(0, 0, 0)`. `Mask`
-  only clips *children*, so a zero-size container's own nodes stay hoverable, but
-  `getHover2d` builds the hover rect from the container's `size`, so with a zero size
-  the containment term is always false and the viewport neither pans nor zooms. The
-  class javadoc now says both halves: leave the inner context at zero, set this one.
+  only clips *children*, so a zero-size container's own nodes stay hoverable, but the
+  containment rect is built from the container's `size`, so with a zero size that term
+  is always false and the viewport neither pans nor zooms. The class javadoc now says
+  both halves: leave the inner context at zero, set this one.
 
 Deliberately unchanged, with explanatory comments added:
 

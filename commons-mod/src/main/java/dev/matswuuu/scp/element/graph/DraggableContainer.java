@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.element.graph;
 
+import gg.cristalix.enginex.Enginex;
 import gg.cristalix.enginex.animation.Animation;
 import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.element.AbstractElement;
@@ -35,11 +36,10 @@ import java.util.function.Function;
  * size there would shift every node position and every link endpoint.
  *
  * <p><strong>Do set a size on this container.</strong> The pan and zoom gates both
- * keep a {@link #getHover2d} term, and that term tests the cursor against this
- * element's own box, which {@code getHover2d} derives from {@code size} and the
- * absolute scale. A container left at the default {@code (0, 0, 0)} therefore
- * contains nothing: the second term is always false and the viewport never pans or
- * zooms, whatever the node layer says.
+ * keep a containment term, and that term tests the cursor against this element's own
+ * box, which is {@code size} multiplied by the absolute scale. A container left at the
+ * default {@code (0, 0, 0)} therefore contains nothing: that term is always false and
+ * the viewport never pans or zooms, whatever the node layer says.
  */
 public class DraggableContainer<T> extends Mask {
 
@@ -73,10 +73,16 @@ public class DraggableContainer<T> extends Mask {
     private V3 pressOffset = new V3();
     private V3 pressMousePos = new V3();
     private boolean pressed;
-    // The render-time mouse position. wheel(int) carries no coordinates, so the
-    // containment term in the zoom gate has to read them from somewhere; these are
-    // the same two doubles updateMove and updateHoverState already used for this
-    // element, from the last render, so the gate sees the same frame's mouse.
+    // The most recent mouse position the input pump saw. wheel(int) carries no
+    // coordinates, so the zoom gate reads them from here; this is what render(...)
+    // captured, and render(..., mouseX, mouseY) is called with that frame's own
+    // position. The wheel is dispatched from the input-event bus *before* the frame it
+    // belongs to renders, so at wheel time these are always the previous frame's
+    // values — the freshest an out-of-render callback can get, not the same frame's.
+    //
+    // Before the first render they are (0, 0), which is harmless: a screen has to draw
+    // before it can take input, and isHoveredOrHasHoveredChild() is false until
+    // updateHoverState has run at least once, so the gate is shut either way.
     private double lastMouseX;
     private double lastMouseY;
 
@@ -106,8 +112,7 @@ public class DraggableContainer<T> extends Mask {
     }
 
     /**
-     * Zooms when the cursor is over the viewport, and forwards the notch to the
-     * children either way.
+     * Zooms when the cursor is over the viewport, and always forwards the notch.
      *
      * <p>Overridden rather than served by a registered
      * {@link gg.cristalix.enginex.event.input.MouseWheelEvent} listener, because
@@ -120,25 +125,78 @@ public class DraggableContainer<T> extends Mask {
      * same displacement {@link #updateMove} already works around, and it made
      * zooming dead over a node while panning over one worked.
      *
-     * <p>The gate has the same two terms as {@code updateMove} for the same
-     * reason, and it keeps both: {@code isHoveredOrHasHoveredChild()} alone would
-     * let a node outside the mask rect start a zoom from outside the viewport, and
-     * {@link #getHover2d} alone would stop the zoom the moment the cursor is over a
-     * node. {@code getHover2d} needs coordinates and {@code wheel(int)} has none,
-     * hence {@link #lastMouseX}/{@link #lastMouseY}.
-     *
-     * <p>{@code super.wheel(dWheel)} still recurses into the children, which is
-     * what that path is for: with the wheel registration gone there is nothing left
-     * for it to fire here, and a node that listens for the wheel must keep getting
-     * it.
+     * <p>{@code super.wheel(dWheel)} runs whether or not the gate passed, so a node
+     * that scrolls on the wheel keeps scrolling. The node factory is caller-supplied
+     * and {@code AbstractScrollView} handles the wheel by registering a
+     * {@code MouseWheelEvent}, which only ever arrives through this recursion — a
+     * {@code ScrollView} node would silently stop scrolling if the notch were consumed
+     * here. The one cost is a nested {@code DraggableContainer} node zooming as well
+     * as scrolling, which no caller does.
      */
     @Override
     public void wheel(int dWheel) {
-        if (isHoveredOrHasHoveredChild() && getHover2d(lastMouseX, lastMouseY)) {
+        if (isMouseOverViewport(lastMouseX, lastMouseY)) {
             applyZoom(dWheel);
-            return;
         }
         super.wheel(dWheel);
+    }
+
+    /**
+     * The gate both pan and zoom use: the cursor is over this container or over a node
+     * inside it, and not over a node outside it.
+     *
+     * <p>Both terms are needed and neither is sufficient.
+     * {@code isHoveredOrHasHoveredChild()} is what makes the gate work over a node at
+     * all, since a node takes this container's hover away; on its own it is not
+     * containment, because {@link Mask} does not clip hover unless the caller passes
+     * {@code true} to {@link #setClipsHover(boolean)}, so a node scrolled outside the
+     * mask can still be the hovered one. {@link #isMouseInsideViewport} closes exactly
+     * that, and nothing else.
+     *
+     * <p>One method, both callers, on purpose. The two gates are entered from different
+     * places — this one from {@code render}, the zoom from the input bus — and
+     * "inside the viewport" must not come to mean two different things just because of
+     * that.
+     */
+    private boolean isMouseOverViewport(double mouseX, double mouseY) {
+        return isHoveredOrHasHoveredChild() && isMouseInsideViewport(mouseX, mouseY);
+    }
+
+    /**
+     * Whether the given screen-space point is inside this container's own rectangle.
+     *
+     * <p>This is {@link #getHover2d} with the rectangle's origin read from
+     * {@link #getAbsolutePos2d()} instead of the live GL modelview matrix, and the
+     * substitution is exact rather than approximate. {@code transform()} applies this
+     * element's translation, scale, rotation and origin, then bakes the resulting
+     * matrix into {@code bakedMatrix}, and nothing pushes or pops between there and
+     * {@code render} — so inside the transform window the live matrix <em>is</em> the
+     * baked one and the two origins are the same value, rounding included.
+     *
+     * <p>Outside that window they diverge, and that is the whole reason this method
+     * exists. {@code getHover2d} reads whatever the matrix holds at the moment it is
+     * called, which is only this element's rectangle from {@code preTransform} through
+     * {@code postRender}; {@code wheel} is dispatched from the input-event bus, after
+     * {@code postTransform} has popped, so there the matrix is not this element's
+     * transform and the rect {@code getHover2d} builds is this container's size
+     * anchored at the ambient origin — a strict subset of the real box for any
+     * container not at the origin, which silently kills the right and bottom of the
+     * panel and reopens the outside-the-mask case this method is here to close.
+     * {@code bakedMatrix} persists between frames, so the last frame's rectangle is
+     * still there to be read.
+     *
+     * <p>{@code getAbsoluteScale()} is field arithmetic up the parent chain, so like
+     * {@code getAbsolutePos2d()} it is valid at any time, as is the focus check.
+     *
+     * <p>If enginex ever changes what {@code getHover2d} considers a hit, this has to
+     * follow it; the two are the same predicate deliberately.
+     */
+    private boolean isMouseInsideViewport(double mouseX, double mouseY) {
+        V3 min = getAbsolutePos2d();
+        V3 max = min.add(size.multiply(getAbsoluteScale()));
+        return mouseX >= min.getX() && mouseX <= max.getX()
+                && mouseY >= min.getY() && mouseY <= max.getY()
+                && !Enginex.getMinecraft().inGameHasFocus();
     }
 
     public void setContextScale(double scale) {
@@ -293,16 +351,9 @@ public class DraggableContainer<T> extends Mask {
     /**
      * Follows the mouse while the left button is held.
      *
-     * <p>The gate has two terms, because neither alone is the containment we want.
-     * {@code isHoveredOrHasHoveredChild()} is true over the container or any node:
-     * enginex awards a hover to one element per hover layer, so a node deeper than this
-     * container would otherwise force {@code isHover()} false and kill the drag the
-     * moment the cursor crossed a node. But {@link Mask} does not clip hover unless the
-     * caller passes {@code true} to {@link #setClipsHover(boolean)}, so on its own that
-     * term also lets a node outside the mask rect start a drag from outside the
-     * viewport. {@code getHover2d} supplies that missing half. Together: a drag runs
-     * when the cursor is within the mask's own rect, and the drag may have begun on a
-     * node.
+     * <p>The gate is {@link #isMouseOverViewport}, shared with the zoom, so pan and
+     * zoom agree on what "inside the viewport" means — see that method for why it has
+     * two terms and why one of them cannot be {@link #getHover2d} here but can there.
      *
      * <p>{@code getMousePos()} is in screen space and {@code setPos} is in the parent's
      * scaled space, so the delta is divided by the parent's absolute scale. That is
@@ -311,7 +362,7 @@ public class DraggableContainer<T> extends Mask {
     private void updateMove(double mouseX, double mouseY) {
         V3 mouse = GLUtils.getMousePos();
 
-        if (!isHoveredOrHasHoveredChild() || !getHover2d(mouseX, mouseY)) {
+        if (!isMouseOverViewport(mouseX, mouseY)) {
             pressed = false;
             return;
         }

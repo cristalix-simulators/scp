@@ -258,8 +258,11 @@ public class SCP914RecipeMenu extends AbstractMenu {
      *                 whose endpoint is missing here produces no link
      * @param lanes    the layout's lanes, any order; grouped by their own pair
      * @param nodeSize node edge length, as the router wants it
-     * @return one link per lane, in pair-key order then lane order; empty for a null
-     *         or empty {@code lanes}
+     * @return one link per lane, grouped by pair in the order each pair is first seen
+     *         in {@code lanes} and, within a pair, in the order its lanes appear there.
+     *         That matches {@code computeLanes}' canonical pair-key order because that
+     *         is the order it happens to emit in — not because this method sorts. An
+     *         empty or null {@code lanes} gives an empty result.
      */
     static List<GraphLink> buildLinks(Map<String, V3> centers,
                                       List<SCP914RecipeLayout.Lane> lanes,

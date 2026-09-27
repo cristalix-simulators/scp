@@ -2242,11 +2242,13 @@ graph):
 3. Nodes scrolled outside the panel do not react to clicks (the `setClipsHover(true)`
    fix).
 4. Every link is one of three shapes: a straight vertical segment between two nodes in
-   the same column (the common case — `com-15`→`com-18`); a single horizontal segment
-   between two nodes in the same BFS row (`ak`↔`mtf-e11-sr`, `card-5`↔`card-6`); or an
-   elbow leaving sideways, running across, and dropping into the target's top
-   (`card-4`→`card-6`). Arrowheads point down on a vertical leg and on an elbow's last
-   leg, and horizontally on a same-row link. No line crosses a node body.
+   the same column (the common case — `com-15`→`com-18` on Оружие); a single horizontal
+   segment between two nodes in the same BFS row (`ak`↔`mtf-e11-sr` on Оружие,
+   `card-5`↔`card-6` on Карты доступа); or an elbow leaving sideways, running across,
+   and dropping into the target's top (`card-4`→`card-6` on Карты доступа). Arrowheads
+   point down on a vertical leg and on an elbow's last leg, and horizontally on a
+   same-row link. No line crosses a node body. The examples are spread over two tabs, so
+   switch tabs to see all three shapes.
 5. `com-15` and `com-18` show two parallel lines, green and red, arrows pointing
    opposite ways.
 6. `ak` and `mtf-e11-sr` show a single green line with an arrowhead at each end.

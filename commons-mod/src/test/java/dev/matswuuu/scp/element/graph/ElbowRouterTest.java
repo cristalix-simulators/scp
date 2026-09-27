@@ -210,12 +210,9 @@ class ElbowRouterTest {
     @Test
     void flagsAndColoursAreCarriedThroughPerLane() {
         // Opposite flags on the two lanes, so each lane's own pair of flags has to
-        // land on its own GraphLink. A swap of the two lanes' flags, or of the
-        // GraphLink construction's two fields, is visible; asserting one lane's
-        // (true, true) would survive both. A negation and a hardcode to `true` are
-        // also caught, but they were already caught before these opposite flags were
-        // added — by the old assertions, which only ever compared against
-        // (true, true) — so this test is not what guards those two.
+        // land on its own GraphLink. A swap of the two lanes' flags, or of the two
+        // fields in the GraphLink construction, is visible here; asserting a single
+        // lane's (true, true) would survive both.
         List<GraphLink> links = ElbowRouter.route(
                 new V3(0, 0, 0), new V3(100, 100, 0), SIZE,
                 Arrays.asList(lane(GREEN, false, true), lane(RED, true, false)));
