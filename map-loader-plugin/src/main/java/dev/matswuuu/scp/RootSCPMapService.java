@@ -152,10 +152,13 @@ public class RootSCPMapService extends SCPMapService {
         try {
             PREGEN_COPY_EXECUTOR.execute(() -> {
                 try {
+                    // Anchor both the template and the copy on the same resolved container: the
+                    // pregenerated world is written by UtilWorld.createWorld into the container
+                    // and the arena copy must be judged against that very directory.
+                    var container = Bukkit.getWorldContainer().toPath().toAbsolutePath().normalize();
                     var arenaWorld = PregenTemplates.arenaWorld(
-                            Bukkit.getWorldContainer().toPath(), packet.getWorldPath(), arenaId);
-                    var sourceDir = Bukkit.getWorldContainer().toPath()
-                            .resolve(template.worldName()).toFile();
+                            container, packet.getWorldPath(), arenaId);
+                    var sourceDir = container.resolve(template.worldName()).toFile();
                     copyWorldDir(sourceDir, arenaWorld.dir().toFile());
                     log.info("Serving pregenerated map '{}' ({}) to arena {}", mapKey, template.worldName(), arenaId);
                     socketClient.write(NAMESPACE, new LoadGameMapPackage(
