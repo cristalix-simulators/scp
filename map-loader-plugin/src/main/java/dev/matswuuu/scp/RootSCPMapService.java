@@ -8,6 +8,7 @@ import dev.matswuuu.scp.map.scheme.GameScheme;
 import dev.matswuuu.scp.map.structure.GameMap;
 import dev.matswuuu.scp.mapgen.MapGeneratorConfig;
 import dev.matswuuu.scp.mapgen.PregenPaths;
+import dev.matswuuu.scp.mapgen.PregenTemplates;
 import dev.matswuuu.scp.util.WorldUtil;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -35,12 +36,12 @@ import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Slf4j
 public class RootSCPMapService extends SCPMapService {
@@ -49,11 +50,21 @@ public class RootSCPMapService extends SCPMapService {
     private static final String NAMESPACE = System.getenv("SCP_NAMESPACE");
     private static final String CACHE_PATH = "/server/scheme-cache";
     private static final Vector PREGEN_OFFSET = new Vector(0, 100, 0);
+    /**
+     * Single-threaded on purpose: world copies are large and serialising them keeps concurrent
+     * arena requests from thrashing the same disk, and keeps copy order deterministic.
+     */
+    private static final ExecutorService PREGEN_COPY_EXECUTOR =
+            Executors.newSingleThreadExecutor(runnable -> {
+                var thread = new Thread(runnable, "pregen-world-copy");
+                thread.setDaemon(true);
+                return thread;
+            });
 
     private final ISocketClient socketClient;
     private final Map<Long, CompletableFuture<?>> schemeLoads = new ConcurrentHashMap<>();
-    private final Map<String, Queue<PregenEntry>> pregenPool = new ConcurrentHashMap<>();
-    private final Map<String, String> pregenPathToName = new ConcurrentHashMap<>();
+    private final PregenTemplates pregenTemplates = new PregenTemplates();
+    private final Set<UUID> servingArenas = ConcurrentHashMap.newKeySet();
     private volatile boolean pregenFailed;
 
     public RootSCPMapService(ObjectMapper objectMapper, IMapService mapService, Plugin plugin,
@@ -116,30 +127,70 @@ public class RootSCPMapService extends SCPMapService {
     }
 
     private void handlePregenRequest(RequestLoadGameMapPackage packet) {
-        var mapName = packet.getMapName();
-        var queue = pregenPool.get(mapName);
-        if (queue == null) {
-            var resolved = pregenPathToName.get(mapName);
-            queue = resolved == null ? null : pregenPool.get(resolved);
-        }
-        var entry = queue == null ? null : queue.poll();
-        if (entry == null) {
-            log.error("No pregenerated map for '{}' (arena {}), ignoring request", mapName, packet.getArenaId());
+        var mapKey = packet.getMapName();
+        var template = pregenTemplates.find(mapKey);
+        if (template == null) {
+            log.error("No pregenerated map for '{}' (arena {}), ignoring request", mapKey, packet.getArenaId());
             return;
         }
-        log.info("Serving pregenerated map '{}' ({}) to arena {}", mapName, entry.worldName(), packet.getArenaId());
-        socketClient.write(NAMESPACE,
-                new LoadGameMapPackage(packet.getArenaId(), entry.worldName(), entry.offset().clone()));
+        var arenaId = packet.getArenaId();
+        if (arenaId == null) {
+            log.error("Load request for map '{}' has no arena id, ignoring request", mapKey);
+            return;
+        }
+        // Suppresses a duplicate LoadGameMapPackage reply to an arena that is already being served;
+        // concurrent copies of *different* arenas are serialised by the single-threaded executor.
+        if (!servingArenas.add(arenaId)) {
+            log.warn("Already serving a pregenerated map to arena {}, ignoring duplicate request", arenaId);
+            return;
+        }
+        // Copying a pregenerated world is large, blocking filesystem I/O, so it runs on its own
+        // thread: on the tick loop it would stall every other server task (and trip Paper's
+        // watchdog when several arenas start at once), and on the P13N netty listener it would
+        // block all inter-server traffic for the duration. socketClient.write is safe here too:
+        // it was issued from the netty thread before, so it has no main-thread requirement.
+        try {
+            PREGEN_COPY_EXECUTOR.execute(() -> {
+                try {
+                    var arenaWorld = PregenTemplates.arenaWorld(
+                            Bukkit.getWorldContainer().toPath(), packet.getWorldPath(), arenaId);
+                    var sourceDir = Bukkit.getWorldContainer().toPath()
+                            .resolve(template.worldName()).toFile();
+                    copyWorldDir(sourceDir, arenaWorld.dir().toFile());
+                    log.info("Serving pregenerated map '{}' ({}) to arena {}", mapKey, template.worldName(), arenaId);
+                    socketClient.write(NAMESPACE, new LoadGameMapPackage(
+                            arenaId,
+                            arenaWorld.name(),
+                            PREGEN_OFFSET.clone()));
+                } catch (Exception e) {
+                    // There is no failure packet in the protocol, so the arena can only be left waiting.
+                    log.error("Failed to serve pregenerated map '{}' to arena {}, arena is left waiting for a map",
+                            mapKey, arenaId, e);
+                } finally {
+                    servingArenas.remove(arenaId);
+                }
+            });
+        } catch (Exception e) {
+            servingArenas.remove(arenaId);
+            log.error("Failed to schedule the pregenerated world copy for arena {}, arena is left waiting for a map",
+                    arenaId, e);
+        }
     }
 
     private void startPregeneration(Plugin plugin, MapGeneratorConfig config) {
         var jobs = new ArrayDeque<PregenJob>();
         var taken = new HashSet<String>();
+        var queuedPaths = new HashSet<String>();
         for (var e : config.getMaps().entrySet()) {
             var mapName = e.getKey();
             for (var mapPath : e.getValue()) {
+                // A duplicated path would be pregenerated under a fresh unique world name and then
+                // be unreachable, because registering it cannot displace the first one.
+                if (!queuedPaths.add(mapPath)) {
+                    log.warn("Map '{}' lists '{}' more than once, skipping the duplicate", mapName, mapPath);
+                    continue;
+                }
                 var worldName = PregenPaths.uniqueName(PregenPaths.relativeWorldName(mapName, mapPath), taken);
-                pregenPathToName.put(mapPath, mapName);
                 jobs.add(new PregenJob(mapName, mapPath, worldName));
             }
         }
@@ -178,6 +229,7 @@ public class RootSCPMapService extends SCPMapService {
     private void generateNext(Plugin plugin, Deque<PregenJob> jobs) {
         var job = jobs.poll();
         if (job == null) {
+            log.info("Pregeneration finished, {} pregenerated templates available", pregenTemplates.size());
             if (pregenFailed) {
                 log.error("Pregeneration finished with failures, KUBE_DATA_READY will not be printed");
             } else {
@@ -201,8 +253,7 @@ public class RootSCPMapService extends SCPMapService {
                         try {
                             world.save();
                             Bukkit.unloadWorld(world, true);
-                            pregenPool.computeIfAbsent(job.mapName(), _ -> new ConcurrentLinkedQueue<>())
-                                    .add(new PregenEntry(job.worldName(), PREGEN_OFFSET));
+                            pregenTemplates.register(job.mapName(), job.mapPath(), job.worldName());
                             log.info("Pregenerated map '{}' as '{}'", job.mapName(), job.worldName());
                         } catch (Exception e) {
                             pregenFailed = true;
@@ -222,9 +273,6 @@ public class RootSCPMapService extends SCPMapService {
     private record PregenJob(String mapName, String mapPath, String worldName) {
     }
 
-    private record PregenEntry(String worldName, Vector offset) {
-    }
-
     @SneakyThrows
     private void copyWorld(UUID arenaId, String worldPath,
                            String sourceWorld, Vector offset) {
@@ -232,14 +280,22 @@ public class RootSCPMapService extends SCPMapService {
         File sourceDir = new File("/server/" + sourceWorld);
         File targetDir = new File(worldPath, targetWorldName);
 
-        Files.createDirectories(Paths.get(worldPath));
+        copyWorldDir(sourceDir, targetDir);
+        socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, "arena/" + targetWorldName, offset));
+    }
+
+    /**
+     * Copies a world folder into a per-arena folder, replacing whatever was there before. Both the
+     * on-demand and the pregenerated path go through here so they cannot drift apart.
+     */
+    private void copyWorldDir(File sourceDir, File targetDir) throws IOException {
+        Files.createDirectories(targetDir.getParentFile().toPath());
         FileUtils.deleteDirectory(targetDir);
         FileUtils.copyDirectory(sourceDir, targetDir);
         Files.deleteIfExists(targetDir.toPath().resolve("session.lock"));
         Files.deleteIfExists(targetDir.toPath().resolve("uid.dat"));
 
         log.info("Copied world from '{}' to '{}'", sourceDir.getAbsolutePath(), targetDir.getAbsolutePath());
-        socketClient.write(NAMESPACE, new LoadGameMapPackage(arenaId, "arena/" + targetWorldName, offset));
     }
 
     public void init() {
