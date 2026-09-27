@@ -3,7 +3,6 @@ package dev.matswuuu.scp.map.scp914.menu;
 import dev.matswuuu.scp.element.graph.ElbowRouter;
 import dev.matswuuu.scp.element.graph.GraphLink;
 import dev.matswuuu.scp.map.scp914.SCP914Mode;
-import gg.cristalix.enginex.color.Color;
 import gg.cristalix.enginex.math.V3;
 import org.junit.jupiter.api.Test;
 
@@ -16,27 +15,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
 /**
- * Covers the link direction {@code SCP914RecipeMenu.createLinks} derives for a
- * node pair.
+ * Covers the link direction {@code SCP914RecipeMenu.buildLinks} derives for a node
+ * pair.
  *
- * <p>{@code createLinks} itself builds enginex elements, so it cannot be called
- * headless and is not called here. What it does for a pair is three steps — decide
- * the source, map the lane's arrow flags onto the link's ends, route — and all
- * three are the shipped ones: {@link SCP914RecipeMenu#sourceIsB} and
- * {@link SCP914RecipeMenu#linkArrowFlags} directly, plus the real
- * {@link SCP914RecipeLayout#computePositions} and the real
- * {@link ElbowRouter#route}. Positions are never hand-fed, so the Ys a pair is
- * compared on are the layout's own.
+ * <p>That method is the whole composition — group the lanes by pair, decide the
+ * source, map the arrow flags onto the link's ends, route — and it is pure, so the
+ * tests drive the shipped one rather than a copy. Only {@code createLinks} still
+ * needs an element tree, and all it adds is reading the node centres, which the
+ * layout already hands over.
+ *
+ * <p>Every case goes through the real {@link SCP914RecipeLayout#computeLanes} and
+ * {@link SCP914RecipeLayout#computePositions} and the real {@link ElbowRouter#route}.
+ * Positions are never hand-fed, so the Ys a pair is compared on are the layout's own.
  */
 class SCP914RecipeMenuLinkDirectionTest {
 
     private static final V3 NODE_SIZE = new V3(76, 76, 0);
     private static final double SPACING = 140;
     private static final double HALF_NODE = 38;
-    // 0-255 components with a 0.0-1.0 alpha; all-int literals would bind to
-    // Color(int,int,int,int), which divides all four by 255. One colour for every
-    // lane: colour is not what this test is about.
-    private static final Color LANE_COLOR = new Color(0, 255, 0, 1.0);
 
     private static Map<String, Map<SCP914Mode, List<String>>> graph(Object... pairs) {
         Map<String, Map<SCP914Mode, List<String>>> graph = new LinkedHashMap<>();
@@ -59,23 +55,10 @@ class SCP914RecipeMenuLinkDirectionTest {
         return lanes;
     }
 
-    /** The three steps {@code createLinks} runs for one pair, and nothing else. */
-    private static List<GraphLink> routePair(Map<String, V3> positions,
-                                             List<SCP914RecipeLayout.Lane> lanes) {
-        V3 centerA = positions.get(lanes.get(0).getA());
-        V3 centerB = positions.get(lanes.get(0).getB());
-        boolean sourceIsB = SCP914RecipeMenu.sourceIsB(centerA.getY(), centerB.getY());
-
-        List<ElbowRouter.Lane> routerLanes = new ArrayList<>();
-        for (SCP914RecipeLayout.Lane lane : lanes) {
-            boolean[] flags = SCP914RecipeMenu.linkArrowFlags(sourceIsB, lane.isArrowToA(), lane.isArrowToB());
-            routerLanes.add(new ElbowRouter.Lane(LANE_COLOR, flags[0], flags[1]));
-        }
-        return ElbowRouter.route(
-                sourceIsB ? centerB : centerA,
-                sourceIsB ? centerA : centerB,
-                NODE_SIZE,
-                routerLanes);
+    /** The shipped composition, for one pair or for every pair in a graph. */
+    private static List<GraphLink> buildLinks(Map<String, V3> positions,
+                                              List<SCP914RecipeLayout.Lane> lanes) {
+        return SCP914RecipeMenu.buildLinks(positions, lanes, NODE_SIZE);
     }
 
     @Test
@@ -130,7 +113,7 @@ class SCP914RecipeMenuLinkDirectionTest {
         assertThat(lanes.get(0).isArrowToA()).isTrue();
         assertThat(lanes.get(0).isArrowToB()).isFalse();
 
-        List<GraphLink> links = routePair(positions, lanes);
+        List<GraphLink> links = buildLinks(positions, lanes);
         assertThat(links).hasSize(1);
         GraphLink link = links.get(0);
         assertThat(link.getPoints()).hasSize(3);
@@ -179,7 +162,7 @@ class SCP914RecipeMenuLinkDirectionTest {
         assertThat(lanes.get(0).isArrowToA()).isFalse();
         assertThat(lanes.get(0).isArrowToB()).isTrue();
 
-        List<GraphLink> links = routePair(positions, lanes);
+        List<GraphLink> links = buildLinks(positions, lanes);
         assertThat(links).hasSize(1);
         GraphLink link = links.get(0);
         assertThat(link.getPoints()).hasSize(3);
@@ -204,6 +187,12 @@ class SCP914RecipeMenuLinkDirectionTest {
         // One pair, both modes, so two lanes. The alphabetically first endpoint is
         // the earlier layer here, which is the direction where a flag bug would show
         // up as the two lanes leaving by opposite edges.
+        //
+        // This also covers the grouping, which used to be the test's own doing
+        // rather than the shipped code's: buildLinks now receives the two lanes as
+        // one flat list and has to put them in a single routing call itself. If it
+        // routed them separately, each call would see a lane count of one, so each
+        // would take a zero offset and the two links would land on the same column.
         Map<String, Map<SCP914Mode, List<String>>> graph = graph(
                 "staple", SCP914Mode.UPGRADE, "556x45mm",
                 "556x45mm", SCP914Mode.UPGRADE, "9x19mm",
@@ -214,7 +203,7 @@ class SCP914RecipeMenuLinkDirectionTest {
         List<SCP914RecipeLayout.Lane> lanes = lanesOf(graph, "556x45mm", "9x19mm");
         assertThat(lanes).hasSize(2);
 
-        List<GraphLink> links = routePair(positions, lanes);
+        List<GraphLink> links = buildLinks(positions, lanes);
         assertThat(links).hasSize(2);
         V3 firstExit = links.get(0).getPoints().get(0);
         V3 secondExit = links.get(1).getPoints().get(0);
@@ -259,7 +248,7 @@ class SCP914RecipeMenuLinkDirectionTest {
         assertThat(positions.get("556x45mm").getY())
                 .isEqualTo(positions.get("9x19mm").getY());
 
-        List<GraphLink> links = routePair(positions, lanes);
+        List<GraphLink> links = buildLinks(positions, lanes);
         assertThat(links).hasSize(1);
         GraphLink link = links.get(0);
 
@@ -304,7 +293,7 @@ class SCP914RecipeMenuLinkDirectionTest {
             assertThat(lane.isArrowToB()).isTrue();
         }
 
-        List<GraphLink> links = routePair(positions, lanes);
+        List<GraphLink> links = buildLinks(positions, lanes);
         assertThat(links).hasSize(2);
         for (GraphLink link : links) {
             // Four arcs across the two lanes, so every lane is arrowed at both
@@ -334,5 +323,131 @@ class SCP914RecipeMenuLinkDirectionTest {
         // And their drops straddle 556x45mm's column, so they stay spread.
         assertThat(links.get(0).getPoints().get(2).getX()).isLessThan(0);
         assertThat(links.get(1).getPoints().get(2).getX()).isGreaterThan(0);
+    }
+
+    @Test
+    void groupsLanesByPairSoOnlyTheSharedPairIsSpread() {
+        // Three pairs, one of them two-mode, from one flat lane list — the shape
+        // buildLinks actually receives. Grouping on anything coarser than the pair
+        // (the shared endpoint here, or the mode) would fold the other pairs in, and
+        // then this pair's two lanes would be a subset of one longer lane list whose
+        // offsets are spread over three slots instead of two.
+        Map<String, Map<SCP914Mode, List<String>>> graph = graph(
+                "staple", SCP914Mode.UPGRADE, "556x45mm",
+                "556x45mm", SCP914Mode.UPGRADE, "9x19mm",
+                "556x45mm", SCP914Mode.UPGRADE, "45x17mm",
+                "556x45mm", SCP914Mode.DOWNGRADE, "9x19mm");
+        Map<String, V3> positions =
+                SCP914RecipeLayout.computePositions(graph, NODE_SIZE, SPACING, SPACING);
+        // The whole lane list, unfiltered, so the grouping is the code's job.
+        List<SCP914RecipeLayout.Lane> lanes = SCP914RecipeLayout.computeLanes(graph);
+        assertThat(lanes).hasSize(4);
+
+        List<GraphLink> links = buildLinks(positions, lanes);
+        // One link per lane: 1 for {45x17mm, 556x45mm}, 2 for {556x45mm, 9x19mm},
+        // 1 for {556x45mm, staple}. A group keyed wrongly would not add or drop
+        // links, so the count alone does not catch it — the pitch below does.
+        assertThat(links).hasSize(4);
+
+        // The two links of the shared pair are the ones leaving 556x45mm's left
+        // edge, so they are found by that rather than by an index into the list.
+        // The exit X is exact — it is 0 plus -1 times half of 76, with no offset on
+        // that axis for an elbow — so this compares without a tolerance.
+        List<GraphLink> shared = new ArrayList<>();
+        for (GraphLink link : links) {
+            if (link.getPoints().size() == 3
+                    && link.getPoints().get(0).getX() == 0 - HALF_NODE) {
+                shared.add(link);
+            }
+        }
+        assertThat(shared).hasSize(2);
+
+        // Same source, so both leave the same edge on rows either side of 556x45mm's
+        // own row, and both drop into 9x19mm's column one LANE_PITCH apart.
+        //
+        // Folding the other pairs in is caught by the straddle rather than by the
+        // pitch: a merged three-lane list would draw its offsets from {-8, 0, +8}
+        // instead of {-4, +4}, so this pair's two drops would still be 8 apart in
+        // some seatings but would sit 4px off 9x19mm's column in all of them.
+        assertThat(shared.get(0).getPoints().get(0).getX())
+                .isEqualTo(shared.get(1).getPoints().get(0).getX());
+        assertThat(shared.get(0).getPoints().get(0).getY())
+                .isCloseTo(140 - ElbowRouter.LANE_PITCH / 2.0, within(1e-9));
+        assertThat(shared.get(1).getPoints().get(0).getY())
+                .isCloseTo(140 + ElbowRouter.LANE_PITCH / 2.0, within(1e-9));
+
+        double firstDrop = shared.get(0).getPoints().get(2).getX();
+        double secondDrop = shared.get(1).getPoints().get(2).getX();
+        assertThat(secondDrop - firstDrop).isCloseTo(ElbowRouter.LANE_PITCH, within(1e-9));
+        assertThat((firstDrop + secondDrop) / 2.0).isCloseTo(-70, within(1e-9));
+
+        // Both arcs of this pair run the same way — one UPGRADE, one DOWNGRADE, each
+        // 556x45mm -> 9x19mm — so both lanes are arrowed at the far end only, and the
+        // two arrowheads land on 9x19mm. That is the one-direction-both-modes row of
+        // the link model, which the shipped config does not contain.
+        //
+        // It is the case a mapping done once per *group* rather than per lane would
+        // get wrong in a way a per-lane mapping cannot: a group-level map would have
+        // to invent the flag for the second mode, and the two lanes would come out
+        // with opposite flags, drawing one arc backwards.
+        for (GraphLink link : shared) {
+            assertThat(link.isArrowAtStart()).isFalse();
+            assertThat(link.isArrowAtEnd()).isTrue();
+        }
+
+        // And the two single-lane pairs kept their own shapes rather than borrowing
+        // the shared pair's: the same-column pair collapses to a vertical segment,
+        // the other is a three-point elbow.
+        int verticals = 0;
+        int elbows = 0;
+        for (GraphLink link : links) {
+            if (link.getPoints().size() == 2) {
+                verticals++;
+            } else if (link.getPoints().size() == 3) {
+                elbows++;
+            }
+        }
+        assertThat(verticals).isEqualTo(1);
+        assertThat(elbows).isEqualTo(3);
+    }
+
+    @Test
+    void aLaneWhoseEndpointHasNoNodeIsDroppedAndTheRestSurvive() {
+        // The null filter: a lane needs a centre for both of its endpoints, and a
+        // pair missing one has nothing to attach to. This is the one branch the
+        // pre-extraction composition could not reach, because the test built the
+        // centres itself from the lanes it was given.
+        //
+        // {556x45mm, staple} and {45x17mm, 556x45mm} both name a node this map
+        // leaves out, so both must vanish without taking the third pair with them.
+        Map<String, Map<SCP914Mode, List<String>>> graph = graph(
+                "staple", SCP914Mode.UPGRADE, "556x45mm",
+                "556x45mm", SCP914Mode.UPGRADE, "9x19mm",
+                "556x45mm", SCP914Mode.UPGRADE, "45x17mm");
+        Map<String, V3> positions =
+                SCP914RecipeLayout.computePositions(graph, NODE_SIZE, SPACING, SPACING);
+        List<SCP914RecipeLayout.Lane> lanes = SCP914RecipeLayout.computeLanes(graph);
+        assertThat(lanes).hasSize(3);
+
+        Map<String, V3> centers = new LinkedHashMap<>();
+        centers.put("556x45mm", positions.get("556x45mm"));
+        centers.put("9x19mm", positions.get("9x19mm"));
+
+        List<GraphLink> links = buildLinks(centers, lanes);
+        // Two lanes dropped, one routed — so the filter skips a pair rather than
+        // bailing out of the whole list.
+        assertThat(links).hasSize(1);
+
+        // The survivor is the only complete pair, still routed from the earlier
+        // layer through 556x45mm's left edge into 9x19mm's top, with the single
+        // arc's arrowhead on the far end.
+        GraphLink link = links.get(0);
+        assertThat(link.getPoints()).hasSize(3);
+        assertThat(link.getPoints().get(0).getX()).isCloseTo(0 - HALF_NODE, within(1e-9));
+        assertThat(link.getPoints().get(0).getY()).isCloseTo(140, within(1e-9));
+        assertThat(link.getPoints().get(2).getX()).isCloseTo(-70, within(1e-9));
+        assertThat(link.getPoints().get(2).getY()).isCloseTo(280 - HALF_NODE, within(1e-9));
+        assertThat(link.isArrowAtStart()).isFalse();
+        assertThat(link.isArrowAtEnd()).isTrue();
     }
 }

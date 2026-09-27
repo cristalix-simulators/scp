@@ -51,6 +51,9 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private static final Color LINE_COLOR_UPGRADE = new Color(0xFF49DF74);
     private static final Color LINE_COLOR_DOWNGRADE = new Color(0xFFE73D4B);
 
+    /** Joins a pair's two endpoint names into a {@link #buildLinks} grouping key. */
+    private static final String PAIR_SEPARATOR = "\u0000";
+
     final SCP914RecipeMenuPayload payload;
 
     private HorizontalLayout tabBar;
@@ -64,6 +67,20 @@ public class SCP914RecipeMenu extends AbstractMenu {
     private Button selectedTab;
 
     private List<SCP914RecipeLayout.Lane> currentLanes = Collections.emptyList();
+
+    /**
+     * Link geometry for {@link #currentLanes}, built once per {@link #rebuildTree()}
+     * rather than once per frame.
+     *
+     * <p>{@code getNodeCenter} returns context-<em>local</em> coordinates, and the
+     * context's own pos and scale are applied by the GL transform at draw time, never
+     * baked into the points. The geometry is therefore camera-independent and constant
+     * between two rebuilds, so a per-frame provider rebuilt an identical list sixty
+     * times a second — two maps, a substring pair per pair, a list per lane, and a
+     * {@link GraphLink} that defensively copies its points, which is roughly four
+     * hundred objects a frame on the Оружие tab for nothing.
+     */
+    private List<GraphLink> cachedLinks = Collections.emptyList();
 
     public SCP914RecipeMenu(SCP914RecipeMenuPayload payload) {
         this.payload = payload;
@@ -132,7 +149,7 @@ public class SCP914RecipeMenu extends AbstractMenu {
         treeContainer.setMinScale(MIN_ZOOM);
         treeContainer.setMaxScale(MAX_ZOOM);
         treeContainer.setNodeFactory(this::createNode);
-        treeContainer.setLinkProvider(connections -> createLinks());
+        treeContainer.setLinkProvider(connections -> cachedLinks);
         return treeContainer;
     }
 
@@ -202,44 +219,85 @@ public class SCP914RecipeMenu extends AbstractMenu {
     }
 
     /**
-     * Builds this frame's link geometry. The connection list is deliberately
-     * ignored: lanes come from the recipe data in {@link #currentLanes}, and
-     * {@code GraphNode.parents} is left empty so there is only ever one
-     * representation of a link.
+     * Builds this tab's link geometry, once, for {@link #cachedLinks}.
+     *
+     * <p>Only the enginex work is left here: reading a centre for each node the
+     * container holds. Every decision is in {@link #buildLinks}, which is why this can
+     * stay untested and that one does not have to. The container's own connection list
+     * is deliberately unused, because {@code GraphNode.parents} is left empty and
+     * lanes come from the recipe data in {@link #currentLanes} — there is only ever
+     * one representation of a link.
      */
     private List<GraphLink> createLinks() {
-        Map<String, AbstractElement<?>> elementsByName = new HashMap<>();
+        Map<String, V3> centers = new HashMap<>();
         for (AbstractElement<?> element : treeContainer.getNodeElements()) {
-            elementsByName.put(element.getId(), element);
+            centers.put(element.getId(), treeContainer.getNodeCenter(element));
         }
+        return buildLinks(centers, currentLanes, NODE_SIZE);
+    }
 
-        // Group lanes by their unordered node pair, so each pair's links leave from
-        // one source and the lane offsets separate them cleanly. The layout's own
-        // lanes are kept rather than router lanes: a lane's arrow flags still have
-        // to be mapped onto the link's start and end, and that mapping is not known
-        // until the pair's source is.
-        Map<String, List<SCP914RecipeLayout.Lane>> lanesByPair = new HashMap<>();
-        for (SCP914RecipeLayout.Lane lane : currentLanes) {
-            if (elementsByName.get(lane.getA()) == null || elementsByName.get(lane.getB()) == null) {
-                continue;
+    /**
+     * Turns lanes plus node centres into link geometry: group the lanes by unordered
+     * pair, pick each pair's source, map its arrow flags onto the link's ends, route.
+     *
+     * <p>Pure and static, and the only place the whole decision lives. It touches
+     * nothing but {@link V3}, {@link Color} and the two graph-package types, so it
+     * runs headless — which is why the same-package test drives the shipped
+     * composition instead of re-implementing it.
+     *
+     * <p>Grouping is per pair, not per lane, so both lanes of a pair leave from one
+     * source and the router's lane offsets keep them parallel. The layout's own lanes
+     * are kept rather than router lanes: a lane's arrow flags still have to be mapped
+     * onto the link's start and end, and that mapping is not known until the pair's
+     * source is.
+     *
+     * <p>Package-private rather than private, for the same reason as
+     * {@link #sourceIsB}.
+     *
+     * @param centers  node name to its centre in the context's local space; a lane
+     *                 whose endpoint is missing here produces no link
+     * @param lanes    the layout's lanes, any order; grouped by their own pair
+     * @param nodeSize node edge length, as the router wants it
+     * @return one link per lane, in pair-key order then lane order; empty for a null
+     *         or empty {@code lanes}
+     */
+    static List<GraphLink> buildLinks(Map<String, V3> centers,
+                                      List<SCP914RecipeLayout.Lane> lanes,
+                                      V3 nodeSize) {
+        Map<String, PairLanes> lanesByPair = new LinkedHashMap<>();
+        if (lanes != null) {
+            for (SCP914RecipeLayout.Lane lane : lanes) {
+                // A lane whose endpoint has no node has nowhere to attach, so it is
+                // dropped rather than routed to a null centre. The menu's node list
+                // and its lane list come out of one layout pass, so this only fires
+                // if a caller hands buildLinks two unrelated collections.
+                if (centers == null || centers.get(lane.getA()) == null || centers.get(lane.getB()) == null) {
+                    continue;
+                }
+                // Lane.getA()/getB() are already the canonical, sorted pair, so the
+                // grouping key needs no sorting of its own — and the endpoints are
+                // carried in the value rather than split back out of the key, which
+                // is what the previous version did with indexOf and substring.
+                String key = lane.getA() + PAIR_SEPARATOR + lane.getB();
+                PairLanes group = lanesByPair.get(key);
+                if (group == null) {
+                    group = new PairLanes(lane.getA(), lane.getB());
+                    lanesByPair.put(key, group);
+                }
+                group.lanes.add(lane);
             }
-            String key = lane.getA() + "\u0000" + lane.getB();
-            lanesByPair.computeIfAbsent(key, k -> new ArrayList<>()).add(lane);
         }
 
         List<GraphLink> links = new ArrayList<>();
-        for (Map.Entry<String, List<SCP914RecipeLayout.Lane>> entry : lanesByPair.entrySet()) {
-            int separator = entry.getKey().indexOf('\u0000');
-            AbstractElement<?> elementA = elementsByName.get(entry.getKey().substring(0, separator));
-            AbstractElement<?> elementB = elementsByName.get(entry.getKey().substring(separator + 1));
-            V3 centerA = treeContainer.getNodeCenter(elementA);
-            V3 centerB = treeContainer.getNodeCenter(elementB);
+        for (PairLanes group : lanesByPair.values()) {
+            V3 centerA = centers.get(group.a);
+            V3 centerB = centers.get(group.b);
             boolean sourceIsB = sourceIsB(centerA.getY(), centerB.getY());
 
-            List<ElbowRouter.Lane> lanes = new ArrayList<>(entry.getValue().size());
-            for (SCP914RecipeLayout.Lane lane : entry.getValue()) {
+            List<ElbowRouter.Lane> routerLanes = new ArrayList<>(group.lanes.size());
+            for (SCP914RecipeLayout.Lane lane : group.lanes) {
                 boolean[] flags = linkArrowFlags(sourceIsB, lane.isArrowToA(), lane.isArrowToB());
-                lanes.add(new ElbowRouter.Lane(
+                routerLanes.add(new ElbowRouter.Lane(
                         lane.getMode() == SCP914Mode.UPGRADE ? LINE_COLOR_UPGRADE : LINE_COLOR_DOWNGRADE,
                         flags[0],
                         flags[1]));
@@ -248,10 +306,24 @@ public class SCP914RecipeMenu extends AbstractMenu {
             links.addAll(ElbowRouter.route(
                     sourceIsB ? centerB : centerA,
                     sourceIsB ? centerA : centerB,
-                    NODE_SIZE,
-                    lanes));
+                    nodeSize,
+                    routerLanes));
         }
         return links;
+    }
+
+    /** The lanes of one unordered pair, kept together so they share a source. */
+    private static final class PairLanes {
+
+        private final String a;
+        private final String b;
+        private final List<SCP914RecipeLayout.Lane> lanes = new ArrayList<>();
+
+        private PairLanes(String a, String b) {
+            this.a = a;
+            this.b = b;
+        }
+
     }
 
     /**
@@ -269,10 +341,11 @@ public class SCP914RecipeMenu extends AbstractMenu {
      * pair, keep the alphabetical order, so that shape's shared geometry is left as
      * it was.
      *
-     * <p>Package-private rather than private so the same-package test can reach it:
-     * {@code createLinks} builds enginex elements and cannot be called headless, so
-     * this and {@link #linkArrowFlags} are the whole decision and are covered
-     * directly instead.
+     * <p>Package-private rather than private so the same-package test can reach it.
+     * {@code buildLinks} above is the whole composition and is itself package-private
+     * for the same reason, so the test can drive all of it; these two are the pieces
+     * worth pinning on their own, because their failures are not always visible in
+     * the geometry they produce.
      */
     static boolean sourceIsB(double yA, double yB) {
         return yB < yA;
@@ -306,7 +379,12 @@ public class SCP914RecipeMenu extends AbstractMenu {
     }
 
     private void rebuildTree() {
+        // Cleared first, so every path out of here leaves no stale geometry behind
+        // and not just the two that return early with an empty node list. The
+        // provider reads this field every frame, so a leftover list would otherwise
+        // keep the outgoing tab's links on screen over an empty panel.
         currentLanes = Collections.emptyList();
+        cachedLinks = Collections.emptyList();
         if (selectedTabIndex >= payload.getCategories().size()) {
             treeContainer.setNodes(Collections.<GraphNode<RecipeEntry>>emptyList());
             return;
@@ -357,6 +435,9 @@ public class SCP914RecipeMenu extends AbstractMenu {
         // them, but this menu derives link geometry from currentLanes instead, and
         // populating both would be two representations of one link that can drift.
         treeContainer.setNodes(nodes);
+
+        // Last, because createLinks reads the node centres setNodes just installed.
+        cachedLinks = createLinks();
 
         selectNode(entries.get(0));
     }

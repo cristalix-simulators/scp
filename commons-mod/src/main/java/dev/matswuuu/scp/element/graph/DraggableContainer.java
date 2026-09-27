@@ -5,7 +5,6 @@ import gg.cristalix.enginex.animation.easing.EasingFunc;
 import gg.cristalix.enginex.element.AbstractElement;
 import gg.cristalix.enginex.element.Container;
 import gg.cristalix.enginex.element.mask.Mask;
-import gg.cristalix.enginex.event.input.MouseWheelEvent;
 import gg.cristalix.enginex.event.tick.PreRenderEvent;
 import gg.cristalix.enginex.math.Relative;
 import gg.cristalix.enginex.math.V3;
@@ -34,6 +33,13 @@ import java.util.function.Function;
  * <p><strong>Do not set a size on the inner context.</strong> {@link #getNodeCenter}
  * is correct only because the context size stays {@code (0, 0, 0)}; propagating a
  * size there would shift every node position and every link endpoint.
+ *
+ * <p><strong>Do set a size on this container.</strong> The pan and zoom gates both
+ * keep a {@link #getHover2d} term, and that term tests the cursor against this
+ * element's own box, which {@code getHover2d} derives from {@code size} and the
+ * absolute scale. A container left at the default {@code (0, 0, 0)} therefore
+ * contains nothing: the second term is always false and the viewport never pans or
+ * zooms, whatever the node layer says.
  */
 public class DraggableContainer<T> extends Mask {
 
@@ -48,7 +54,10 @@ public class DraggableContainer<T> extends Mask {
 
     /**
      * Turns the current connections into link geometry. Called once per frame with
-     * the whole list, so every link renders in a single batched pass.
+     * the whole list, so the list reaches the renderer in one call. That is one
+     * <em>draw</em> per pass, not one draw: the renderer batches the list twice,
+     * once for the {@code GL_QUADS} bodies and once for the {@code GL_TRIANGLES}
+     * arrowheads.
      */
     @Setter
     private Function<List<Connection>, List<GraphLink>> linkProvider =
@@ -64,6 +73,12 @@ public class DraggableContainer<T> extends Mask {
     private V3 pressOffset = new V3();
     private V3 pressMousePos = new V3();
     private boolean pressed;
+    // The render-time mouse position. wheel(int) carries no coordinates, so the
+    // containment term in the zoom gate has to read them from somewhere; these are
+    // the same two doubles updateMove and updateHoverState already used for this
+    // element, from the last render, so the gate sees the same frame's mouse.
+    private double lastMouseX;
+    private double lastMouseY;
 
     public DraggableContainer() {
         this.context = new Container().setOriginAndAlign(Relative.CENTER);
@@ -72,19 +87,66 @@ public class DraggableContainer<T> extends Mask {
         // Links are emitted from the context's PreRenderEvent, which runs before the
         // node children render, so nodes stay on top of the links.
         context.registerEvent(PreRenderEvent.class, event -> renderConnections());
+    }
 
-        registerEvent(MouseWheelEvent.class, event -> {
-            if (pressed) {
-                return;
-            }
-            double scale = context.getScale().getX() + event.getDWheel() / 1200d;
-            scale = Math.min(Math.max(scale, minScale), maxScale);
-            context.setScale(new V3(scale, scale, scale));
-        });
+    /**
+     * Zooms by one wheel notch, clamped to [{@link #minScale}, {@link #maxScale}].
+     *
+     * <p>Split out of {@link #wheel(int)} so the gate and the arithmetic are
+     * separate: the gate is why the arithmetic exists at all, and a future
+     * programmatic zoom wants the arithmetic without the gate.
+     */
+    private void applyZoom(int dWheel) {
+        if (pressed) {
+            return;
+        }
+        double scale = context.getScale().getX() + dWheel / 1200d;
+        scale = Math.min(Math.max(scale, minScale), maxScale);
+        context.setScale(new V3(scale, scale, scale));
+    }
+
+    /**
+     * Zooms when the cursor is over the viewport, and forwards the notch to the
+     * children either way.
+     *
+     * <p>Overridden rather than served by a registered
+     * {@link gg.cristalix.enginex.event.input.MouseWheelEvent} listener, because
+     * {@code AbstractElement.wheel} only fires a registered event
+     * {@code if (isHover())}. This container claims hover layer 0 before
+     * {@code postRender} recurses into the node children, and
+     * {@code InteractionManager} awards that layer to one element, deepest first,
+     * forcing the loser to {@code setHoverState(false)} — so any node under the
+     * cursor takes the hover away and the listener would never run. That is the
+     * same displacement {@link #updateMove} already works around, and it made
+     * zooming dead over a node while panning over one worked.
+     *
+     * <p>The gate has the same two terms as {@code updateMove} for the same
+     * reason, and it keeps both: {@code isHoveredOrHasHoveredChild()} alone would
+     * let a node outside the mask rect start a zoom from outside the viewport, and
+     * {@link #getHover2d} alone would stop the zoom the moment the cursor is over a
+     * node. {@code getHover2d} needs coordinates and {@code wheel(int)} has none,
+     * hence {@link #lastMouseX}/{@link #lastMouseY}.
+     *
+     * <p>{@code super.wheel(dWheel)} still recurses into the children, which is
+     * what that path is for: with the wheel registration gone there is nothing left
+     * for it to fire here, and a node that listens for the wheel must keep getting
+     * it.
+     */
+    @Override
+    public void wheel(int dWheel) {
+        if (isHoveredOrHasHoveredChild() && getHover2d(lastMouseX, lastMouseY)) {
+            applyZoom(dWheel);
+            return;
+        }
+        super.wheel(dWheel);
     }
 
     public void setContextScale(double scale) {
-        context.setScale(new V3(scale, scale, scale));
+        // Clamped like the wheel and focusOn paths, and not only for symmetry:
+        // updateBounds divides by this value, so an unclamped 0 makes both pan
+        // bounds infinite and the next drag is unconstrained.
+        double clamped = Math.min(Math.max(scale, minScale), maxScale);
+        context.setScale(new V3(clamped, clamped, clamped));
     }
 
     public void setContextPos(V3 pos) {
@@ -275,6 +337,8 @@ public class DraggableContainer<T> extends Mask {
 
     @Override
     public void render(double partialTicks, double mouseX, double mouseY) {
+        lastMouseX = mouseX;
+        lastMouseY = mouseY;
         updateMove(mouseX, mouseY);
         super.render(partialTicks, mouseX, mouseY);
     }

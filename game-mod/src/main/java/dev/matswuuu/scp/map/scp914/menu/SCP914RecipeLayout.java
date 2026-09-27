@@ -37,6 +37,13 @@ public final class SCP914RecipeLayout {
      */
     private static final SCP914Mode[] LANE_ORDER = {SCP914Mode.UPGRADE, SCP914Mode.DOWNGRADE};
 
+    /**
+     * Vertical gap between two stacked components, in pixels, on top of the
+     * component's own height. A whole node height plus a small margin, so the next
+     * component starts clear of the previous one's last row rather than beside it.
+     */
+    private static final double COMPONENT_GAP_PADDING = 60;
+
     private SCP914RecipeLayout() {
     }
 
@@ -109,8 +116,8 @@ public final class SCP914RecipeLayout {
      *
      * @param graph input name to mode to product names; null values are tolerated
      * @return an immutable list of lanes ordered by canonical pair key, then by
-     *         {@link #LANE_ORDER}. Both return paths are immutable, so a caller may
-     *         add or sort in place neither here nor on the empty result.
+     *         {@link #LANE_ORDER}. Every return value is immutable, including the
+     *         empty one, so a caller must not add to or sort any of them in place.
      */
     public static List<Lane> computeLanes(Map<String, Map<SCP914Mode, List<String>>> graph) {
         if (graph == null || graph.isEmpty()) {
@@ -201,7 +208,7 @@ public final class SCP914RecipeLayout {
             return Collections.unmodifiableMap(positions);
         }
 
-        double componentGap = nodeSize.getY() + 60;
+        double componentGap = nodeSize.getY() + COMPONENT_GAP_PADDING;
         double yOffset = 0;
         for (Set<String> component : findConnectedComponents(graph)) {
             Map<String, V3> local = layoutComponent(component, graph, spacingX, spacingY);
@@ -309,12 +316,15 @@ public final class SCP914RecipeLayout {
             }
         }
 
-        for (String node : component) {
-            if (!layerMap.containsKey(node)) {
-                layerMap.put(node, 0);
-            }
-        }
-
+        // No fix-up pass for a node the BFS did not reach. A node with no in-edge
+        // inside the component is a root and is pre-seeded above, so a node missing
+        // here is one the single-seed fallback could not walk to. The removed loop
+        // papered that over by parking such a node at layer 0, which contradicted the
+        // "each BFS hop advances one layer" contract this method documents and hid
+        // the gap. The shipped config never reaches it — its components are each one
+        // weakly-connected structure that one seed covers — but a graph chaining two
+        // mutually-cyclic pairs together can, and that is a real fix for this method
+        // rather than something to bury in a loop.
         Map<Integer, List<String>> layerNodes = new TreeMap<>();
         for (Map.Entry<String, Integer> entry : layerMap.entrySet()) {
             layerNodes.computeIfAbsent(entry.getValue(), k -> new ArrayList<>()).add(entry.getKey());

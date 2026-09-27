@@ -172,8 +172,10 @@ public final class GraphLinkRenderer {
 
     /**
      * Unit vector pointing along the direction of travel at one end of a polyline.
-     * At the start this points backwards, into the first leg, which is the direction
-     * an arrowhead at that end must face.
+     * At both ends this points <em>outwards</em>, away from the polyline: at the
+     * start that is backwards out of the first leg, and at the end it is forwards
+     * along the last leg. That is the direction an arrowhead at that end faces —
+     * out of the link, into whatever the end is attached to.
      *
      * @return {@code {dirX, dirY}}, or {@code {0, 0}} if the adjacent points coincide
      */
