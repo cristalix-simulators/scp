@@ -109,6 +109,105 @@ class ElbowRouterTest {
     }
 
     @Test
+    void sameRowPairToTheRightRunsBetweenTheFacingEdges() {
+        List<GraphLink> links = ElbowRouter.route(
+                new V3(0, 0, 0), new V3(100, 0, 0), SIZE,
+                Collections.singletonList(lane(GREEN, false, true)));
+        assertThat(links).hasSize(1);
+
+        List<V3> points = links.get(0).getPoints();
+        // One straight horizontal leg, source's right edge to target's left edge.
+        // Landing on the target's left edge at all is the point: a run that
+        // continued to the target's centre would cross its own box.
+        assertThat(points).hasSize(2);
+        assertThat(points.get(0).getX()).isCloseTo(38, within(1e-9));
+        assertThat(points.get(0).getY()).isCloseTo(0, within(1e-9));
+        assertThat(points.get(1).getX()).isCloseTo(62, within(1e-9));
+        assertThat(points.get(1).getY()).isCloseTo(0, within(1e-9));
+
+        // There is no vertical leg here, so the arrowheads cannot point down;
+        // they point outward along the run. endDirection is the renderer's, so
+        // this pins the composition the viewport actually draws rather than
+        // restating the router's geometry.
+        double[] atEnd = GraphLinkRenderer.endDirection(points, false);
+        assertThat(atEnd[0]).isCloseTo(1, within(1e-9));
+        assertThat(atEnd[1]).isCloseTo(0, within(1e-9));
+        double[] atStart = GraphLinkRenderer.endDirection(points, true);
+        assertThat(atStart[0]).isCloseTo(-1, within(1e-9));
+        assertThat(atStart[1]).isCloseTo(0, within(1e-9));
+    }
+
+    @Test
+    void sameRowPairToTheLeftRunsBetweenTheFacingEdges() {
+        List<GraphLink> links = ElbowRouter.route(
+                new V3(0, 0, 0), new V3(-100, 0, 0), SIZE,
+                Collections.singletonList(lane(GREEN, false, true)));
+        List<V3> points = links.get(0).getPoints();
+        assertThat(points).hasSize(2);
+        assertThat(points.get(0).getX()).isCloseTo(-38, within(1e-9));
+        assertThat(points.get(0).getY()).isCloseTo(0, within(1e-9));
+        assertThat(points.get(1).getX()).isCloseTo(-62, within(1e-9));
+        assertThat(points.get(1).getY()).isCloseTo(0, within(1e-9));
+
+        // The forward arrowhead still points away from the source, which for a
+        // leftward pair means left.
+        double[] atEnd = GraphLinkRenderer.endDirection(points, false);
+        assertThat(atEnd[0]).isCloseTo(-1, within(1e-9));
+        assertThat(atEnd[1]).isCloseTo(0, within(1e-9));
+    }
+
+    @Test
+    void sameRowPairSeparatesTwoLanesOnY() {
+        // Deliberately its own test: this is the case that would pass silently.
+        // Forgetting the offset here makes both lanes the identical horizontal
+        // leg, and one lane is then drawn exactly over the other.
+        //
+        // The target sits a pixel below the source's row, which is still within
+        // the same-row tolerance. The leg has to be level at the source's row
+        // rather than slanted between the two centres' Ys, so this also pins
+        // that both ends of the leg share one Y.
+        List<GraphLink> links = ElbowRouter.route(
+                new V3(0, 0, 0), new V3(100, 1, 0), SIZE,
+                Arrays.asList(lane(GREEN, false, true), lane(RED, true, false)));
+        assertThat(links).hasSize(2);
+
+        // first lane offsets by (0 - 0.5) * 8 = -4
+        List<V3> first = links.get(0).getPoints();
+        assertThat(first).hasSize(2);
+        assertThat(first.get(0).getX()).isCloseTo(38, within(1e-9));
+        assertThat(first.get(0).getY()).isCloseTo(-4, within(1e-9));
+        assertThat(first.get(1).getX()).isCloseTo(62, within(1e-9));
+        assertThat(first.get(1).getY()).isCloseTo(-4, within(1e-9));
+        // second lane offsets by (1 - 0.5) * 8 = +4
+        List<V3> second = links.get(1).getPoints();
+        assertThat(second).hasSize(2);
+        assertThat(second.get(0).getX()).isCloseTo(38, within(1e-9));
+        assertThat(second.get(0).getY()).isCloseTo(4, within(1e-9));
+        assertThat(second.get(1).getX()).isCloseTo(62, within(1e-9));
+        assertThat(second.get(1).getY()).isCloseTo(4, within(1e-9));
+    }
+
+    @Test
+    void coincidentNodesTakeTheSameColumnRoute() {
+        // Both axes are shared within the epsilon, so the nodes overlap and no
+        // route between them is meaningful. Same-column is tested first and wins:
+        // that keeps the same-column branch independent of the vertical
+        // arrangement, and it avoids the same-row route's horizontal run straight
+        // through the node's own body. Pinning it here fixes the choice, so a
+        // later reordering of the branches is a deliberate act and not a
+        // behaviour change.
+        List<GraphLink> links = ElbowRouter.route(
+                new V3(0, 0, 0), new V3(0, 0, 0), SIZE,
+                Collections.singletonList(lane(GREEN, false, true)));
+        List<V3> points = links.get(0).getPoints();
+        assertThat(points).hasSize(2);
+        assertThat(points.get(0).getX()).isCloseTo(0, within(1e-9));
+        assertThat(points.get(0).getY()).isCloseTo(38, within(1e-9));
+        assertThat(points.get(1).getX()).isCloseTo(0, within(1e-9));
+        assertThat(points.get(1).getY()).isCloseTo(-38, within(1e-9));
+    }
+
+    @Test
     void flagsAndColoursAreCarriedThroughPerLane() {
         // Opposite flags on the two lanes, so a swap, a negation or a hardcode in
         // the GraphLink construction is visible. Asserting (true, true) alone
