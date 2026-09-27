@@ -40,3 +40,6 @@ bin/
 
 /beeswarm-resourcepack-bundler/cache
 /storage-link-helper/out.json
+
+### Superpowers ###
+/.superpowers/
