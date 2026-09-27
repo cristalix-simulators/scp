@@ -49,12 +49,17 @@ Analysis of all 53 product entries across 28 recipe inputs:
   is lossless. Grouping happens in
   `SCP914RecipeMenuOpenListener.buildCategories`, which reads `ItemDefinition.getGroup()`
   from the *input* item only.
-- **23 of ~26 pairs are bidirectional**, so the two-line case is the dominant case,
-  not an edge case.
+- **23 of the 24 non-self-loop pairs are bidirectional.** The config has 24 distinct
+  non-self-loop item pairs carrying 51 arcs between them, and 45 emitted lanes across
+  those pairs; 23 of the pairs have an arc in both directions, so the two-line case
+  is the dominant case, not an edge case.
 - **Two same-mode 2-cycles**: `ak <-> mtf-e11-sr` and `logicer <-> fr-mg-0` are UPGRADE
   in both directions.
 - **Two four-arc pairs**: `9x19mm <-> 556x45mm` and `flash-grenade <-> frag-grenade`
   have all four arcs (both modes, both directions).
+- **One one-directional pair**: `card-4` -> `card-6` is UPGRADE only. `card-4` lists
+  `card-6` under `UPGRADE`; `card-6` has only a `DOWNGRADE` list, and it points at
+  `card-5` and `hacking-device`, never back at `card-4`.
 - **Two self-loops**: `micro-hid` is its own product in both modes.
 - **One disconnected node**: `micro-hid` is the only GUN with no other edge, so it
   renders as a 1-node connected component.
@@ -137,6 +142,29 @@ its output and turns it into geometry.
 The layout stays out of `DraggableContainer`: the container accepts positions, it
 does not compute them.
 
+### Where the link decision lives
+
+`ElbowRouter` takes a node pair and a lane list. Who supplies the lanes, picks which
+endpoint is the source, and maps a lane's arrow flags onto the link's start and end is
+the menu's business, and it is a decision, not plumbing: getting the source backwards
+draws links that look right and put every arrowhead on the wrong node.
+
+That decision is `SCP914RecipeMenu.buildLinks(Map<String, V3> centers, List<Lane> lanes,
+V3 nodeSize)`, a pure static taking node centres rather than enginex elements, so the
+whole composition is unit-testable. `createLinks` is left as the part that cannot be —
+it reads the centres off `treeContainer.getNodeElements()` and delegates, and that is
+all it does.
+
+The provider returns a **cached** list rather than rebuilding. `getNodeCenter` returns
+context-*local* coordinates and the context's pos and scale are applied by the GL
+transform at draw time, never baked into the points, so the geometry is constant
+between `rebuildTree()` calls. Rebuilding it per frame was roughly four hundred
+allocations a frame on the Оружие tab — two maps, a substring pair per pair, a list
+per lane, and a `GraphLink` that defensively copies its points — to produce an equal
+list every time. `rebuildTree()` populates the field at the end, where both inputs
+already exist, and every early return resets it, so switching to an empty tab cannot
+leave the outgoing tab's links on screen.
+
 ## Link model
 
 For an unordered pair `{A, B}` within one tab, where `A` is the one that sorts first
@@ -159,20 +187,32 @@ arc uses it, so every lane carries at least one direction.
 
 **Invariant: lane count is 1 or 2.** `SCP914Mode` has exactly two constants.
 
-Resulting behaviour on the real data:
+Resulting behaviour on the real data, counting what the 24 non-self-loop pairs actually
+contribute:
 
-| Pair class | Arcs | Lanes | Result |
-|---|---|---|---|
-| One direction, one mode | 1 | 1 | one line, one arrowhead |
-| One direction, both modes | 2 | 2 | two differently-coloured lines, one arrowhead each |
-| 21 mixed-mode bidirectional pairs | 2 | 2 | two differently-coloured lines, one arrowhead each |
-| 2 same-mode cycles (`ak <-> mtf-e11-sr`) | 2 | 1 | one line, two arrowheads, one at each end |
-| 2 four-arc pairs (`9x19mm <-> 556x45mm`) | 4 | 2 | two lines, two arrowheads each |
+| Pair class | Pairs | Arcs each | Lanes | Result |
+|---|---|---|---|---|
+| One direction, one mode | 1 (`card-4` -> `card-6`) | 1 | 1 | one line, one arrowhead |
+| One direction, both modes | 0 | 2 | 2 | two differently-coloured lines, one arrowhead each |
+| 19 mixed-mode bidirectional pairs | 19 | 2 | 2 | two differently-coloured lines, one arrowhead each |
+| 2 same-mode cycles (`ak <-> mtf-e11-sr`) | 2 | 2 | 1 | one line, two arrowheads, one at each end |
+| 2 four-arc pairs (`9x19mm <-> 556x45mm`) | 2 | 4 | 2 | two lines, two arrowheads each |
 
-No one-direction pair occurs in the shipped config: every product is also a recipe
-input in the same tab, so the 23 bidirectional pairs account for all of them. The
-one-direction rows are specified for correctness, not because the current data
-exercises them.
+Those account for all 24 non-self-loop pairs, 23 of them bidirectional, and for the 51
+non-self-loop arcs and 45 lanes they emit. An earlier draft of this spec stated "23 of
+~26" and gave the mixed-mode row a count of 21, so its rows accounted for 25 pairs
+against the 23 it had just asserted; both figures are superseded by the table above,
+which was re-derived from the config rather than from the earlier count.
+
+**The one-direction case is not hypothetical.** An earlier draft asserted that no
+one-direction pair occurs in the shipped config, on the grounds that every product is
+also a recipe input in the same tab, and annotated both one-direction rows as
+"specified for correctness, not because the current data exercises them". Being an
+input is not the same as pointing back: `card-4` -> `card-6` is one-directional in a
+config where every product *is* an input, because `card-6`'s only outputs are
+`card-5` and `hacking-device`. The one-direction, one-mode row is therefore the one
+case this data does exercise, and it is exercised on the card tab. The one-direction,
+both-modes row is the one nothing exercises.
 
 The four-arc case is why the model is *lane per mode* rather than *lane per
 direction*. A lane-per-direction model would have to either drop two of the four
@@ -188,29 +228,44 @@ side-and-back path plus its own lane, for one item.
 ## Routing
 
 Routing B: leave the parent's side at the parent's row, run across, drop into the
-child's **top** edge. Arrow points **down**, matching the graph's top-to-bottom flow.
+child's **top** edge. The forward arrow points **down**, matching the graph's
+top-to-bottom flow.
 
 The layout maps the BFS layer index to Y (`y = layer * NODE_SPACING_Y`) and the
 intra-layer index to X, and enginex screen coordinates have +Y downward. So inputs
-sit at the top and products flow downward. Arrows therefore point down on every
-forward link, which is why routing B was chosen over side-entry elbow routing.
+sit at the top and products flow downward, and routing B — which enters the child
+from above — is what carries that flow. That is why routing B was chosen over
+side-entry elbow routing. It is the shape for a pair that straddles two layers; a pair
+that shares a column or a row cannot use it, and the correction below says what those
+do instead.
 
-**Correction, added during implementation.** "Every forward link" is not true. A
-layered layout puts several nodes at the same layer, so a pair can share a row. An
-earlier draft of this spec asserted arrows always point down and did not consider
-that case. It is real: in the shipped config's card tab, `card-5`, `hacking-device`
-and `card-6` are all at layer 4. For a same-row pair the route above is wrong twice
-over — the final leg points up by a node height, and the horizontal leg runs at the
-target's *centre* height, straight across the target's own box, which the border
-requirement above forbids.
+**Correction, added during implementation.** "The forward arrow points down" holds
+for a pair that straddles two layers, and not in general. A layered layout puts
+several nodes at the same layer, so a pair can share a row. An earlier draft of this
+spec asserted arrows always point down and did not consider that case. It is real: in
+the shipped config's card tab, `card-5`, `hacking-device` and `card-6` are all at
+layer 4. For a same-row pair the route above is wrong twice over — the final leg
+points up by a node height, and the horizontal leg runs at the target's *centre*
+height, straight across the target's own box, which the border requirement above
+forbids.
 
-`ElbowRouter` therefore has a third branch: `|to.y - from.y| < 2` routes a single
-straight horizontal leg between the two facing side edges, with the lane offset
-applied to Y so lanes still separate. The forward arrowhead points **down** for a
-layer-straddling pair and **horizontally** for a same-row pair. That asymmetry is
-stated in the router's javadoc rather than left to be inferred. Same-column is
-tested first, so the same-column shape stays independent of vertical arrangement and
-a coincident pair cannot draw a leg through the node body.
+A pair that shares a **column** is wrong in the same way for a different reason:
+routing B's horizontal leg is zero-length, so the elbow degenerates and the link
+becomes a plain vertical segment. That is not a special case to handle, it is
+routing B evaluated on a pair whose two centres are already in line — and it is the
+*common* case here, not a corner case. Re-deriving the shipped config's layout, the
+Оружие tab's ten pairs are 4 same-column, 2 same-row and 4 elbows, and `com-15` ->
+`com-18`, the first link on that tab, is a same-column vertical segment.
+
+`ElbowRouter` therefore has two further branches, tested in this order: `|to.x -
+from.x| < 2` collapses to a single vertical segment between the two facing top and
+bottom edges, and `|to.y - from.y| < 2` routes a single straight horizontal leg
+between the two facing side edges, with the lane offset applied to Y so lanes still
+separate. The forward arrowhead points **down** for a pair that straddles layers and
+**horizontally** for a same-row pair. That asymmetry is stated in the router's
+javadoc rather than left to be inferred. Same-column is tested first, so the
+same-column shape stays independent of vertical arrangement and a coincident pair
+cannot draw a leg through the node body.
 
 For a lane at index `i` of `n` lanes, with parent centre `a`, child centre `b`, and
 node size `s`:
@@ -315,6 +370,28 @@ Applied to the ported `DraggableContainer`:
   mouse coordinates, which are the same values `updateHoverState` used for this
   element in the same matrix and frame.
 
+- **The same two-term gate on the wheel, and not a registered event.**
+  `AbstractElement.wheel` fires a registered `MouseWheelEvent` only `if (isHover())`,
+  and the hover displacement described above applies to it exactly as it applies to
+  the pan: any node under the cursor takes hover layer 0 away from the container, so
+  the ported zoom was dead over a node while the pan worked over one. Zooming now
+  overrides `wheel(int)` and applies the same `isHoveredOrHasHoveredChild() &&
+  getHover2d(...)` gate `updateMove` uses, then falls through to `super.wheel(dWheel)`
+  so the children still see the notch. `wheel(int)` carries no coordinates, so the
+  containment term reads the render-time mouse position cached by `render(...)` —
+  the same two doubles `updateMove` and `updateHoverState` already used for this
+  element. This is not a regression against the menu it replaces, which had the same
+  dead zone; it is here because this branch widened the *pan* gate to fix the same
+  problem, and shipping a viewport where one works over a node and the other does
+  not would be this branch's own asymmetry.
+
+  One consequence worth stating: that gate makes a **non-zero size on the container
+  functionally required**, where the port tolerated the default `(0, 0, 0)`. `Mask`
+  only clips *children*, so a zero-size container's own nodes stay hoverable, but
+  `getHover2d` builds the hover rect from the container's `size`, so with a zero size
+  the containment term is always false and the viewport neither pans nor zooms. The
+  class javadoc now says both halves: leave the inner context at zero, set this one.
+
 Deliberately unchanged, with explanatory comments added:
 
 - **`getNodeCenter()`.** It is correct only because `context.getSize()` is never
@@ -331,15 +408,25 @@ Deliberately unchanged, with explanatory comments added:
 
 ## Layout determinism
 
-Extracted to `SCP914RecipeLayout` (package-private statics, unit-testable) and
-corrected: `layoutComponent` builds `layerMap` as a `HashMap` and
-`findConnectedComponents` derives its component order from a `HashMap` keyset, so
-the **intra-layer X order and the vertical stacking order of disconnected components
-are determined by `HashMap` iteration order rather than by anything intentional.**
+Extracted to `SCP914RecipeLayout` (unit-testable) and corrected: `layoutComponent`
+builds `layerMap` as a `HashMap` and `findConnectedComponents` derives its component
+order from a `HashMap` keyset, so the **intra-layer X order and the vertical stacking
+order of disconnected components are determined by `HashMap` iteration order rather
+than by anything intentional.**
 
-Correction to an earlier draft of this spec: this is *not* run-to-run jitter.
-`String.hashCode()` is specified and stable, and `HashMap` iteration order is a pure
-function of hash, capacity, and insertion sequence — so the order is stable in
+The earlier draft called these "package-private statics": the class and its two entry
+points are `public`, and that is deliberate rather than a leftover. It is a read-only
+boundary — `Lane`'s constructor is package-private, so a `Lane` can be read from
+anywhere but only minted here — and narrowing the class to package-private would leave
+its `public` getters unreachable from outside while changing nothing that is actually
+enforced. Its inputs and outputs are all strings, enums and `V3`, so publishing it
+exposes no SCP-914 internals. `ElbowRouter` next door is public too, but it is
+generic and domain-free, so it has no such contract to protect.
+
+Worth being clear about which half of the original claim survives: it is *not*
+run-to-run jitter. `String.hashCode()` is specified and stable, and `HashMap`
+iteration order is a pure function of hash, capacity, and insertion sequence — so the
+order is stable in
 practice. The defect is that it is **unspecified and accidental**: it is an
 undocumented consequence of the map type, it looks arbitrary to anyone reading the
 layout, and it would reorder silently on a JDK change, a capacity change from a
@@ -452,6 +539,20 @@ Covered, all in the GL-free half (`ElbowRouter` and `GraphLink` in `commons-mod`
 - Lane separation: n=1 gives zero offset, n=2 gives -4 and +4.
 - Left-hand routing when `b.x < a.x`.
 - Arrowheads present at exactly the ends that have an arc.
+
+**Link direction** (`SCP914RecipeMenu.buildLinks`)
+
+- The whole shipped composition, not a re-implementation of it: group by pair, pick
+  the source, map the arrow flags, route. Positions come from the real
+  `computePositions`, so the Ys a pair is compared on are the layout's own.
+- The two one-directional cases in both directions, which between them are what a
+  swapped `from`/`to` cannot survive: a swap that left the geometry mirrored and the
+  flags unmirrored would still look right on screen, so the arrowhead assertions are
+  pinned separately from the point coordinates.
+- Grouping: a flat multi-pair lane list gives the shared pair its two parallel lanes
+  one `LANE_PITCH` apart while the other pairs keep their own shapes, which fails if
+  the grouping key is coarser than the pair.
+- The missing-endpoint filter drops that pair and no other.
 
 **Layout** (`SCP914RecipeLayout`)
 

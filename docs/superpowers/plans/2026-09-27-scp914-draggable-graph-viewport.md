@@ -2235,17 +2235,26 @@ graph):
 1. Panning by LMB drag on empty background moves the graph, and does not move it when
    the cursor is outside the panel.
 2. The wheel zooms between 0.3 and 3.0, and panning still tracks the cursor at a
-   non-1.0 zoom.
+   non-1.0 zoom. Zoom with the cursor **over a node**, not just over bare background:
+   the wheel path is gated on the same two terms as the pan, and a node that takes
+   the hover away from the container is the case that dead zone hides. Pan over a
+   node at the same time and check both happen on the same frame.
 3. Nodes scrolled outside the panel do not react to clicks (the `setClipsHover(true)`
    fix).
-4. Every link is an elbow: it leaves a node sideways, runs across, and drops into the
-   next node's top with a downward arrowhead.
+4. Every link is one of three shapes: a straight vertical segment between two nodes in
+   the same column (the common case — `com-15`→`com-18`); a single horizontal segment
+   between two nodes in the same BFS row (`ak`↔`mtf-e11-sr`, `card-5`↔`card-6`); or an
+   elbow leaving sideways, running across, and dropping into the target's top
+   (`card-4`→`card-6`). Arrowheads point down on a vertical leg and on an elbow's last
+   leg, and horizontally on a same-row link. No line crosses a node body.
 5. `com-15` and `com-18` show two parallel lines, green and red, arrows pointing
    opposite ways.
 6. `ak` and `mtf-e11-sr` show a single green line with an arrowhead at each end.
 7. The Патроны tab shows `9x19mm` and `556x45mm` joined by two lines, green and red,
    each with an arrowhead at both ends.
-8. Lines do not pass under node buttons.
+8. Lines do not pass under node buttons. Two lanes' arrowheads overlap by about 2px and
+   therefore blend twice, but only during the open animation, while the links fade in.
+   That is expected and not a bug; once the fade completes the overlap is gone.
 9. Clicking a node still updates the details panel, and hovering still shows the
    tooltip.
 10. Switching tabs resets the camera and shows the new tab's graph.
