@@ -408,6 +408,7 @@ public class GameSCPModule extends SCPModule<GameConfigModule> {
     @Override
     protected SCPMapService getMapService() {
         return new GameSCPMapService(
+                plugin,
                 objectMapper,
                 IMapService.get(),
                 arenaController,

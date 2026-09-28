@@ -81,14 +81,23 @@ SCPArenaCreator
                                                                             └─ мира нет → создать, loadMap (схематики),        │
                                                                                           save, unloadWorld  (ответа НЕТ)      │
 GameSCPMapService listener  ◄──────────────────────────────────────────────────────────────────────────────────────────────────┘
-  arena.getContext().after(… loadMap(arena, worldName, offset))
+  Bukkit.getScheduler().runTask(plugin, …)   ← слушатель приходит из сетевого пула потоков
+    найти arena по id в getActiveArenas()     ← только в следующем тике, на main thread
+    loadMap(arena, worldName, offset)
     Bukkit.createWorld("arena/<worldName>")  → BaseWorld → arena.addWorld
     getGameScheme(schemeData.path) → gameMap.setScheme
     для каждой sourceStructure: initializeStructure (рекурсивно с presetStructures)
     lifecycleManager.onMapLoaded(arena)
 ```
 
-Якоря: [`requestLoadMap`](../game-plugin/src/main/java/dev/matswuuu/scp/map/GameSCPMapService.java) — `GameSCPMapService.java:149-158`; слушатель генератора — `RootSCPMapService.java:52-78`; `copyWorld` — `RootSCPMapService.java:84-97`; слушатель игры — `GameSCPMapService.java:76-87`; `loadMap` — `GameSCPMapService.java:160-183`.
+**Почему ответ ищется не сразу в слушателе.** Ответ приходит в сетевом пуле потоков
+(`JavaTaskScheduler` → `ExecutorService.execute`), а арену создаёт main thread: `requestLoadMap` пишет
+запрос изнутри `createArena`, а ядро добавляет арену в список на несколько строк ниже. Готовый
+преген-мир отдаётся примерно в ту же миллисекунду, что ушёл запрос, поэтому поиск арены прямо в
+слушателе мог не найти её и выбросить нормальную карту. Переход на main thread этого не допускает:
+задача не начнётся, пока текущий стек main thread не вернётся, а арена регистрируется в этом же стеке.
+
+Якоря: [`requestLoadMap`](../game-plugin/src/main/java/dev/matswuuu/scp/map/GameSCPMapService.java) — `GameSCPMapService.java:189-199`; слушатель генератора — `RootSCPMapService.java:52-78`; `copyWorld` — `RootSCPMapService.java:84-97`; слушатель игры — `GameSCPMapService.java:86-119`; `loadMap` — `GameSCPMapService.java:256-334`.
 
 **Первый запрос карты не получает ответа.** В ветке «мира нет» ([`RootSCPMapService.java:65-76`](../map-loader-plugin/src/main/java/dev/matswuuu/scp/RootSCPMapService.java)) мир создаётся, сохраняется и выгружается, но `LoadGameMapPackage` **не отправляется** — он есть только в `copyWorld`. Ответ приходит лишь на повторный запрос, когда сгенерированный мир уже лежит на диске.
 

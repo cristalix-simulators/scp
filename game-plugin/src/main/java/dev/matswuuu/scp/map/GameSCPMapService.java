@@ -1,5 +1,6 @@
 package dev.matswuuu.scp.map;
 
+import dev.matswuuu.scp.arena.ArenaIdlePolicy;
 import dev.matswuuu.scp.arena.GameSCPArena;
 import dev.matswuuu.scp.game.GameService;
 import dev.matswuuu.scp.game.LoadingState;
@@ -28,6 +29,7 @@ import org.bukkit.WorldCreator;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -46,7 +48,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.util.Arrays;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -56,18 +57,21 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
 
     @Setter
     @NonFinal RebornService rebornService;
-    IArenaController<IArena> arenaController;
-    ISocketClient socketClient;
     @Setter
     @NonFinal LifecycleManager lifecycleManager;
     @Setter
     @NonFinal GameService gameService;
+    Plugin plugin;
+    IArenaController<IArena> arenaController;
+    ISocketClient socketClient;
 
-    public GameSCPMapService(ObjectMapper objectMapper,
+    public GameSCPMapService(Plugin plugin,
+                             ObjectMapper objectMapper,
                              IMapService mapService,
                              IArenaController<IArena> arenaController,
                              ISocketClient socketClient) {
         super(objectMapper, mapService);
+        this.plugin = plugin;
         this.arenaController = arenaController;
         this.socketClient = socketClient;
 
@@ -82,18 +86,39 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         socketClient.addListener(LoadGameMapPackage.class, (_, packet) -> {
             var worldName = packet.getWorldName();
             var offset = packet.getOffset();
-
-            var arena = (GameSCPArena) arenaController.getActiveArenas().stream()
-                    .filter(a -> a.getData().getId().equals(packet.getArenaId()))
-                    .findFirst()
-                    .orElse(null);
-            if (arena == null) {
-                log.warn("Discarded map '{}' for arena {}: no active arena matched the load reply",
-                        worldName, packet.getArenaId());
+            var arenaId = packet.getArenaId();
+            // The reply is delivered on a network thread pool, but the arena it names is registered on
+            // the main thread by the core, several statements AFTER requestLoadMap sent the request for
+            // it. A pregenerated world is served in about the same millisecond the request goes out, so
+            // looking the arena up here can lose that race: the map is discarded as belonging to no
+            // active arena, and the arena then waits for a map that has already been sent. Hopping to
+            // the main thread cannot lose it - a scheduled task cannot begin before the main thread's
+            // current call stack returns, and the core registers the arena inside that same stack. The
+            // delay itself is incidental and must not be optimised away. It also keeps a pool thread
+            // from reading the controller's live arena list while the main thread is mutating it.
+            if (!plugin.isEnabled()) {
+                // runTask throws once the plugin is disabled, and there is nothing left to load a map
+                // into during shutdown anyway.
                 return;
             }
-
-            arena.getContext().after(_ -> loadMap(arena, worldName, offset));
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                var arena = (GameSCPArena) arenaController.getActiveArenas().stream()
+                        .filter(a -> a.getData().getId().equals(arenaId))
+                        .findFirst()
+                        .orElse(null);
+                if (arena == null) {
+                    // The reply is broadcast to every game server in the realm, so a server that never
+                    // asked for this map sees one for an arena that is not its own. That is expected
+                    // once there is more than one game server, so this line only means a real loss on
+                    // the server that did ask - cross-reference the "Requesting map" line for the id.
+                    log.warn("Discarded map '{}' for arena {}: this server has no active arena with that"
+                                    + " id. Expected when the map was served to another game server; on the"
+                                    + " server that asked for it the arena was closed before the reply.",
+                            worldName, arenaId);
+                    return;
+                }
+                loadMap(arena, worldName, offset);
+            });
         });
     }
 
@@ -171,7 +196,9 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         gameService.setLoadingState((GameSCPArena) arena, LoadingState.LOADING_MAP);
         socketClient.write(NAMESPACE, packet);
 
-        log.info("Requesting map generation");
+        log.info("Requesting map '{}' for arena {}; the arena is held out of the idle close until the"
+                        + " map arrives or it is {} ms old",
+                mapData.getPath(), arena.getId(), ArenaIdlePolicy.MAP_LOAD_MAX_WAIT_MILLIS);
     }
 
     /**
@@ -229,10 +256,10 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
     public void loadMap(GameSCPArena arena,
                         String worldName,
                         Vector offset) {
-        // The reply is handled a tick before the load runs, so the arena can be closed in between -
-        // by the map wait cap, or by an earlier bad reply. Loading into a closed arena would leak: its
+        // The load runs on a later tick than the reply, so the arena can be closed in between - by
+        // the map wait cap, or by an earlier bad reply. Loading into a closed arena would leak: its
         // world cleanup has already run, and no terminate event will fire again to stop the
-        // structures. It also rejects a duplicate reply, of which there is one to a successful load.
+        // structures. It also rejects a duplicate reply, should one arrive.
         if (arena.isClosed() || arena.getLoadingState() != LoadingState.LOADING_MAP) {
             log.warn("Discarded map '{}' for arena {}: the arena is not waiting for a map any more"
                             + " (closed: {})", worldName, arena.getId(), arena.isClosed());
