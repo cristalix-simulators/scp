@@ -40,6 +40,12 @@ public class GameSCPArena extends Arena implements SCPArena {
     private final WaveRebornData rebornData = new WaveRebornData();
     private final Map<ChatType, ChatData> chats = new EnumMap<>(ChatType.class);
     private final GameMap gameMap;
+    /**
+     * Deliberately not the core's own {@code initializationTime}, which is private and has no
+     * getter. It is stamped by this field initialiser, immediately after the super constructor, so it
+     * is the same instant to within microseconds - which is what lets {@link #isNeedClose()} compare
+     * an age against the core's own idle rule without the two clocks disagreeing.
+     */
     private final long initializationTime = System.currentTimeMillis();
 
     private long timerStart;
@@ -89,6 +95,22 @@ public class GameSCPArena extends Arena implements SCPArena {
     @Override
     public void initialize() {
         setStatus(ArenaStatus.WAITING_PLAYERS);
+    }
+
+    /**
+     * The core closes a playerless arena after {@code MAX_IDLE_TIME} (10s), but this arena is created
+     * empty and only gets its map once the map service has generated or copied a world and this
+     * server has loaded it, which takes far longer. Left to the core rule the arena was closed and
+     * dropped from the active list long before the map reply arrived, and the reply was discarded as
+     * belonging to no active arena. An arena waiting for its map is not idle, so it is kept for as
+     * long as the wait is allowed to take, and the core rule resumes the moment the map arrives.
+     */
+    @Override
+    public boolean isNeedClose() {
+        return ArenaIdlePolicy.shouldClose(
+                super.isNeedClose(),
+                loadingState == LoadingState.LOADING_MAP,
+                System.currentTimeMillis() - initializationTime);
     }
 
     public Object addPlayer(Player player) {

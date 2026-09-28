@@ -6,6 +6,7 @@ import dev.matswuuu.scp.game.LoadingState;
 import dev.matswuuu.scp.map.GameSCPMapService;
 import dev.matswuuu.scp.player.SCPSessionPlayer;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -19,6 +20,7 @@ import ru.cristalix.core.multiarena.event.PlayerLeaveArenaEvent;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+@Slf4j
 public class LifecycleManager implements Listener {
 
     private final Set<GameLifecycle> gameLifecycles = new LinkedHashSet<>();
@@ -49,7 +51,16 @@ public class LifecycleManager implements Listener {
     public void onArenaTerminated(ArenaTerminateEvent event) {
         var arena = (GameSCPArena) event.getArena();
         for (var gameLifecycle : gameLifecycles) {
-            gameLifecycle.stop(arena);
+            // Isolated on purpose. An arena can now be closed part way through its map load, so a
+            // lifecycle may meet structures it never got to initialise and throw. One such throw would
+            // otherwise skip every lifecycle after it and the reset below, leaving the arena half torn
+            // down, and Bukkit only reports it as an event exception.
+            try {
+                gameLifecycle.stop(arena);
+            } catch (Exception e) {
+                log.error("Lifecycle {} failed to stop arena {}",
+                        gameLifecycle.getClass().getName(), arena.getId(), e);
+            }
         }
         arena.reset();
     }

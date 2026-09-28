@@ -174,10 +174,79 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         log.info("Requesting map generation");
     }
 
+    /**
+     * Ends the wait for a map that will never arrive and drops the arena. An arena waiting for its
+     * map is deliberately kept out of the core's idle close (see {@code ArenaIdlePolicy}), so ending
+     * the wait has to close the arena as well: the core's rule spares any arena that has a player,
+     * and the queued players are exactly who is in here. Left to the core they would sit in an arena
+     * with no world that can never start, and the queue service would keep feeding it because a
+     * waiting arena with players in it looks like a usable game. {@code close} is the core's own
+     * teardown, and it refuses a second one: it kicks the players out, unloads and deletes the world,
+     * and fires the terminate event that reaps the arena from the controller.
+     */
+    private void giveUpWaitingForMap(GameSCPArena arena) {
+        gameService.setLoadingState(arena, null);
+        arena.close();
+    }
+
+    /**
+     * Loads the validated world and its structures. Split out of {@link #loadMap} so each guard there
+     * covers one stage and can say what actually failed. The lifecycle bring-up deliberately runs
+     * outside this method: a lifecycle that throws must not be reported as a bad map world, and
+     * Bukkit logs a throw out of a scheduled task and abandons it, so without a guard a failure here
+     * would leave the arena waiting for a map that has already failed.
+     */
+    private void loadMapWorld(GameSCPArena arena,
+                              String worldName,
+                              Vector offset) {
+        log.info("Loading world {}", worldName);
+        var world = Bukkit.createWorld(new WorldCreator(worldName));
+        // Paper logs and returns null instead of throwing when it refuses a world, which would
+        // otherwise surface much later as a null map world inside a lifecycle hook.
+        Validate.notNull(world, "Bukkit refused to create world '%s'", worldName);
+        var gameWorld = new BaseWorld(world, new BuildWorldState());
+        arena.getMaps().put(worldName, gameWorld);
+        arena.addWorld(world);
+        log.info("Loaded world {}", worldName);
+
+        log.info("Loading structures for {}", worldName);
+        var gameMap = arena.getGameMap();
+        var mapData = gameMap.getData();
+
+        var gameScheme = getGameScheme(mapData.getSchemeData().getPath());
+        gameMap.setScheme(gameScheme);
+        for (var structure : gameMap.getSourceStructures()) {
+            initializeStructure(arena, gameMap, structure, offset);
+        }
+        log.info("Loaded structures for {}", worldName);
+    }
+
+    /**
+     * Loads the arena's map world. Either the world and its structures come up and the arena is
+     * brought online, or the arena is dropped - there is no third outcome, because every failure
+     * below ends the map wait that {@code ArenaIdlePolicy} otherwise holds open.
+     */
     public void loadMap(GameSCPArena arena,
                         String worldName,
                         Vector offset) {
-        String fullPath = worldName;
+        // The reply is handled a tick before the load runs, so the arena can be closed in between -
+        // by the map wait cap, or by an earlier bad reply. Loading into a closed arena would leak: its
+        // world cleanup has already run, and no terminate event will fire again to stop the
+        // structures. It also rejects a duplicate reply, of which there is one to a successful load.
+        if (arena.isClosed() || arena.getLoadingState() != LoadingState.LOADING_MAP) {
+            log.warn("Discarded map '{}' for arena {}: the arena is not waiting for a map any more"
+                            + " (closed: {})", worldName, arena.getId(), arena.isClosed());
+            return;
+        }
+        // Path.of throws NullPointerException, not InvalidPathException, for a null name, so a reply
+        // that carries no world name has to be turned away here rather than by the path check below.
+        if (worldName == null) {
+            log.error("Refusing to load a world for arena {}: the load reply carried no world name."
+                            + " NO world was loaded and NO world was generated, and the arena is dropped.",
+                    arena.getId());
+            giveUpWaitingForMap(arena);
+            return;
+        }
         // The name arrives over the network, so it is checked before it is resolved: Bukkit resolves
         // it as new File(getWorldContainer(), name) and java.io.File APPENDS an absolute child, so
         // "/etc" or "../x" would make the two resolvers disagree and this validator would judge a
@@ -189,15 +258,17 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         } catch (InvalidPathException e) {
             // A malformed name straight off the socket would otherwise throw out of the listener.
             log.error("Refusing to load world '{}' for arena {}: the name is not a usable path ({})."
-                            + " NO world was loaded and NO world was generated.",
+                            + " NO world was loaded and NO world was generated, and the arena is dropped.",
                     worldName, arena.getId(), e.getReason());
+            giveUpWaitingForMap(arena);
             return;
         }
         if (relative.isAbsolute() || relative.normalize().startsWith("..")) {
             log.error("Refusing to load world '{}' for arena {}: the name is not relative to the world"
                             + " container, so it cannot be validated against it. NO world was loaded and"
-                            + " NO world was generated.",
+                            + " NO world was generated, and the arena is dropped.",
                     worldName, arena.getId());
+            giveUpWaitingForMap(arena);
             return;
         }
         // The container is the default "." here, so it MUST be resolved before the folder is checked:
@@ -209,30 +280,31 @@ public class GameSCPMapService extends SCPMapService implements GameLifecycle {
         var problems = WorldFolder.validate(worldDir);
         if (!problems.isEmpty()) {
             log.error("Refusing to load world '{}' for arena {}: the world folder '{}' is not a usable"
-                            + " Minecraft world ({}). The map world was NOT loaded and NO world was generated,"
-                            + " the arena is left waiting for a map.",
-                    fullPath, arena.getId(), worldDir, String.join("; ", problems));
+                            + " Minecraft world ({}). The map world was NOT loaded and NO world was"
+                            + " generated, and the arena is dropped.",
+                    worldName, arena.getId(), worldDir, String.join("; ", problems));
+            giveUpWaitingForMap(arena);
             return;
         }
-        log.info("Loading world {}", fullPath);
-        var world = Bukkit.createWorld(new WorldCreator(fullPath));
-        var gameWorld = new BaseWorld(world, new BuildWorldState());
-        arena.getMaps().put(worldName, gameWorld);
-        arena.addWorld(world);
-        log.info("Loaded world {}", fullPath);
-
-        log.info("Loading structures for {}", fullPath);
-        var gameMap = arena.getGameMap();
-        var mapData = gameMap.getData();
-
-        var gameScheme = getGameScheme(mapData.getSchemeData().getPath());
-        gameMap.setScheme(gameScheme);
-        for (var structure : gameMap.getSourceStructures()) {
-            initializeStructure(arena, gameMap, structure, offset);
+        try {
+            loadMapWorld(arena, worldName, offset);
+        } catch (Exception e) {
+            log.error("Failed to load world '{}' for arena {}: {}. NO map world is available, and the"
+                            + " arena is dropped.",
+                    worldName, arena.getId(), e.toString(), e);
+            giveUpWaitingForMap(arena);
+            return;
         }
-        log.info("Loaded structures for {}", fullPath);
-
-        lifecycleManager.onMapLoaded(arena);
+        // The world is up, so the arena is only dropped if it cannot be brought online. Reported apart
+        // from a bad map world above, because that is what it is: the world loaded, a lifecycle did not.
+        try {
+            lifecycleManager.onMapLoaded(arena);
+        } catch (Exception e) {
+            log.error("Loaded world '{}' for arena {} but failed to bring the arena online: {}. The"
+                            + " arena is dropped.",
+                    worldName, arena.getId(), e.toString(), e);
+            giveUpWaitingForMap(arena);
+        }
     }
 
     @NotNull
