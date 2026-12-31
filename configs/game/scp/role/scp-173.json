@@ -1,0 +1,13 @@
+{
+  "scp": {
+    "role": {
+      "scp173": {
+        "blinkRadius": 32,
+        "blinkPeriodTicks": 100,
+        "blinkTime": "pt1s",
+        "damageRadius": 0.2,
+        "updateIntervalTicks": 10
+      }
+    }
+  }
+}

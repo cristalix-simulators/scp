@@ -1,0 +1,14 @@
+{
+  "scp": {
+    "role": {
+      "scp096": {
+        "rageDistance": 32,
+        "rageDuration": "pt20s",
+        "rageCooldown": "pt20s",
+        "rageSpeed": 0.4,
+        "rageAnimationDuration": "pt3s",
+        "updateIntervalTicks": 10
+      }
+    }
+  }
+}

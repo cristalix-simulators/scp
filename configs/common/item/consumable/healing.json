@@ -1,0 +1,44 @@
+{
+  "scp": {
+    "item": {
+      "items": [
+        {
+          "name": "first-aid",
+          "group": "CONSUMABLE",
+          "usageDuration": "pt4s",
+          "healthRegeneration": 60,
+          "type": "healing"
+        },
+        {
+          "name": "adrenaline-syringe",
+          "group": "CONSUMABLE",
+          "usageDuration": "pt0.1s",
+          "healthRegeneration": 30,
+          "staminaRegeneration": 1,
+          "type": "healing"
+        },
+        {
+          "name": "painkiller",
+          "group": "CONSUMABLE",
+          "usageDuration": "pt4s",
+          "actionDuration": "pt11s",
+          "healthRegeneration": 5,
+          "type": "healing"
+        },
+        {
+          "name": "scp-500",
+          "group": "CONSUMABLE",
+          "usageDuration": "pt0.1s",
+          "actionDuration": "pt10s",
+          "healthRegeneration": 10,
+          "instantHealthRegeneration": 10000,
+          "removeEffects": [
+            "SCP_207",
+            "SCP_106_CORROSION"
+          ],
+          "type": "healing"
+        }
+      ]
+    }
+  }
+}

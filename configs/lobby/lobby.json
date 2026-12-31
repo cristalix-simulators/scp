@@ -1,0 +1,101 @@
+{
+  "scp": {
+    "lobby": {
+      "defaultSlot": 1,
+      "speed": 0.7,
+      "items": {
+        "0": {
+          "material": "COMPASS",
+          "displayName": "scp.lobby.item.navigator.localized-name",
+          "nbt": {
+            "menu": "navigator",
+            "glob": "navigator"
+          }
+        },
+        "3": {
+          "material": "COMMAND",
+          "displayName": "scp.lobby.item.test-panel.localized-name",
+          "nbt": {
+            "glow_color": -1070080
+          }
+        },
+        "6": {
+          "material": "CLAY_BALL",
+          "displayName": "scp.lobby.item.special.localized-name",
+          "nbt": {
+            "other": "clothes",
+            "scp": "cosmetics"
+          }
+        },
+        "7": {
+          "material": "CLAY_BALL",
+          "displayName": "scp.lobby.item.donate.localized-name",
+          "nbt": {
+            "skyblock": "donate"
+          }
+        },
+        "8": {
+          "material": "CLAY_BALL",
+          "displayName": "scp.lobby.item.leave.localized-name",
+          "nbt": {
+            "other": "arrow_back"
+          }
+        }
+      },
+      "banners": [
+        {
+          "location": "banner-1",
+          "arenaType": "SCP_NEW",
+          "arenaName": "GAME",
+          "text": {
+            "key": "i18n.scp.lobby.queue.banner|!|SCP",
+            "args": [
+              "$playing",
+              "$waiting"
+            ]
+          }
+        },
+        {
+          "location": "test-banner",
+          "arenaType": "SCP_NEW",
+          "arenaName": "TEST_SOLO",
+          "text": {
+            "key": "i18n.scp.lobby.queue.banner|!|SCP Тестовый",
+            "args": [
+              "$playing",
+              "$waiting"
+            ]
+          }
+        }
+      ],
+      "hud": {
+        "SCP_NEW": {
+          "GAME": {
+            "material": "BANNER",
+            "title": "scp.lobby.queue.title",
+            "description": {
+              "key": "scp.lobby.queue.description",
+              "args": [
+                "$waiting",
+                "$left"
+              ]
+            },
+            "image": "${scp.storage}/textures/map/test-map-preview.png"
+          },
+          "TEST": {
+            "material": "BANNER",
+            "title": "scp.lobby.queue.title",
+            "description": {
+              "key": "scp.lobby.queue.description",
+              "args": [
+                "$waiting",
+                "$left"
+              ]
+            },
+            "image": "${scp.storage}/textures/map/test-map-preview.png"
+          }
+        }
+      }
+    }
+  }
+}

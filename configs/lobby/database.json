@@ -1,0 +1,19 @@
+{
+  "scp": {
+    "database": {
+      "mongo": {
+        "user": "${MONGO_USER}",
+        "password": "${MONGO_PASSWORD}",
+        "database": "${MONGO_DATABASE}",
+        "playerCollection": "${MONGO_PLAYER_COLLECTION}",
+        "hosts": [
+          "db2.hive.c7x.dev:27017",
+          "db3.hive.c7x.dev:27017",
+          "db4.hive.c7x.dev:27017",
+          "db5.hive.c7x.dev:27017",
+          "db6.hive.c7x.dev:27017"
+        ]
+      }
+    }
+  }
+}

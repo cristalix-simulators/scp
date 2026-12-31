@@ -1,0 +1,11 @@
+{
+  "scp": {
+    "role": {
+      "scp343": {
+        "radius": 6,
+        "heal": 3,
+        "updateIntervalTicks": 20
+      }
+    }
+  }
+}

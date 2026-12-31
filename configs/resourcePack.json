@@ -1,0 +1,7 @@
+{
+  "scp": {
+    "resourcePack": {
+      "url": "${scp.storage}/rp/6c416f50c5f0fb00124c2cb17df7057b1858ec0d.zip"
+    }
+  }
+}

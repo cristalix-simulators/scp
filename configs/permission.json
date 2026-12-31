@@ -1,0 +1,85 @@
+{
+  "scp": {
+    "core": {
+      "permission": {
+        "permissions": {
+          "b05e4b16-2b9c-11ee-8a22-a620890c036c": [
+            "*"
+          ],
+          "f3d2e648-91b1-11ed-bb13-1cb72cb014ae": [
+            "*"
+          ]
+        }
+      }
+    }
+  },
+  "profiles": {
+    "dev": {
+      "scp": {
+        "core": {
+          "permission": {
+            "globalPermissions": [
+              "scp.admin-panel",
+              "scp.admin.nbt",
+              "scp.coins",
+              "scp.coins.get",
+              "scp.coins.add",
+              "scp.map",
+              "scp.scale",
+              "scp.walk-speed",
+              "scp.xp",
+              "scp.xp.get",
+              "scp.xp.add",
+              "scp.multi-arena.command.queue.list",
+              "scp.donate.bypass",
+              "lobby.fly",
+              "scp.config.reload",
+              "leaderboard.update",
+              "scp.role",
+              "scp.role.get",
+              "scp.role.set",
+              "scp.test-panel",
+              "scp.item.give",
+              "scp.item.menu",
+              "scp.item.list",
+              "scp.arena.tp.all",
+              "scp.map.set",
+              "scp.donate.free-donate"
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "scp": {
+        "core": {
+          "permission": {
+            "globalPermissions": [
+              "scp.admin-panel",
+              "scp.admin.nbt",
+              "scp.coins",
+              "scp.coins.get",
+              "scp.coins.add",
+              "scp.map",
+              "scp.xp",
+              "scp.xp.get",
+              "scp.xp.add",
+              "scp.multi-arena.command.queue.list",
+              "scp.donate.bypass",
+              "scp.role",
+              "scp.role.get",
+              "scp.role.set",
+              "scp.test-panel",
+              "scp.item.give",
+              "scp.item.menu",
+              "scp.item.list",
+              "scp.arena.tp.all",
+              "scp.map.set",
+              "scp.donate.free-donate"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

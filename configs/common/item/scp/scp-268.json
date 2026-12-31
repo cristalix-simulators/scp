@@ -1,0 +1,15 @@
+{
+  "scp": {
+    "item": {
+      "items": [
+        {
+          "name": "scp-268",
+          "group": "OTHER",
+          "actionDuration": "pt15s",
+          "cooldown": "pt150s",
+          "type": "scp-268"
+        }
+      ]
+    }
+  }
+}

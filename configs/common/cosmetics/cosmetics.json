@@ -1,0 +1,1432 @@
+{
+  "scp": {
+    "cosmetics": {
+      "currencyMap": {
+        "coins": {
+          "emoji": "\uE0FC"
+        }
+      },
+      "categories": [
+        {
+          "name": "tags",
+          "type": "TAG",
+          "items": [
+            {
+              "name": "0-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "1-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "2-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "3-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "4-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "5-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "6-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "7-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "8-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "9-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "10-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "11-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "12-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "13-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "14-tag",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 1499
+              }
+            },
+            {
+              "name": "15-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "16-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "17-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "18-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "19-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "20-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "21-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "22-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "23-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "24-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "25-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "26-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "27-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "28-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "29-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "30-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "31-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "32-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "33-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "34-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "35-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "36-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "37-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "38-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "39-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "40-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "41-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "42-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "43-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "44-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "45-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "46-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "47-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "48-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "49-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "50-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "51-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "52-tag",
+              "rarity": "UNCOMMON",
+              "priceMap": {
+                "coins": 3499
+              }
+            },
+            {
+              "name": "53-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "54-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "55-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "56-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "57-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "58-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "59-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "60-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "61-tag",
+              "rarity": "RARE",
+              "priceMap": {
+                "coins": 9499
+              }
+            },
+            {
+              "name": "62-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "63-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "64-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "65-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "66-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "67-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "68-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "69-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "70-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "71-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "72-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "73-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "74-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "75-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "76-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "77-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "78-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "79-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "80-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "81-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "82-tag",
+              "rarity": "EPIC",
+              "priceMap": {
+                "coins": 14999
+              }
+            },
+            {
+              "name": "83-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "84-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "85-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "86-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "87-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "88-tag",
+              "rarity": "LEGENDARY",
+              "priceMap": {
+                "coins": 24999
+              }
+            },
+            {
+              "name": "89-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "90-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "91-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "92-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "93-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "94-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "95-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "96-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "97-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "98-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "99-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            },
+            {
+              "name": "100-tag",
+              "rarity": "MYTHIC",
+              "priceMap": {
+                "coins": 34990
+              }
+            }
+          ]
+        },
+        {
+          "name": "particles",
+          "type": "PARTICLE",
+          "items": [
+            {
+              "name": "fire_explosion-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "flake-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "cat_cap-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "heart-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "falling_cherry6-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "ice_cream_drip_land-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "mailbot-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "required-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "magic_impact_arcane-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "forsaken_spit_land-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "generic_vertical_stripe-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "coin_1_reverse-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "joy-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "dice-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "landing_cherry7-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "malevolent_embers-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "sga_n-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "small_slime_blob-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "note-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "vault_connection-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "totemofregenerationrunes_3-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "sunken_chest-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "resin_droplet_flat-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "nerd-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "hardcore_full-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "totemofregenerationrunes_7-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "cold_face-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "potion_mining_fatigue-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "friends-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "vault-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "flame_medium_b-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "sga_m-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "simple_emerald-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "relic_experience-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "potion_jump_boost-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "falling_cherry8-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "poison_dying-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "white_flag-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "dripping_cherry4-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "smirk-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "glitter_yellow-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "vomiting-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "flushed-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "gold_chain-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "soul-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "explosion-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "orange_flower-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "dripping_cherry2-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "social_interactions-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "levelup-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "error_highlighted-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "sga_v-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "small_purple_flower-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "void_eye-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "circle_quad-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "smile_tear-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "locker-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "tremorzilla_tectonic_lightning-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "wood_totem-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "spark-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "sga_b-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "angry-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "absorbing_full-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "shield_small-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "landing_cherry8-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "remove_player-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "luxtructosaurus_spit-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "innocent-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "landing_cherry11-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "green_carved_circle-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "landing_cherry10-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "flame-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "big_purple_leaf-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "landing_cherry5-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "accessibility-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "small_lighblue_flower-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "hardcore_full_blinking-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "dizzy_face-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "withered_hardcore_full_blinking-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "effect-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "conflict-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "purple_magic-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "fireside-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "scroll-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "withered_hardcore_full-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "captains_hat-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "harvester_gearicon-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "potion_fire_resistance-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "propeller-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "container_hardcore_blinking-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "glint-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "tremorzilla_lightning-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "elf_hat-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "witch_cookie-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "radgill_splash-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "shine-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "spiralsmall-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "potion_weakness-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "endolotl_buddy-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            },
+            {
+              "name": "shriek-particle",
+              "rarity": "COMMON",
+              "priceMap": {
+                "coins": 14499
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

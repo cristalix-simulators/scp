@@ -1,0 +1,10 @@
+{
+  "scp": {
+    "map": {
+      "door": {
+        "openDelay": "pt0.75s",
+        "cooldown": "pt2s"
+      }
+    }
+  }
+}

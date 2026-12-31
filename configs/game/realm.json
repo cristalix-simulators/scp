@@ -1,0 +1,17 @@
+{
+  "core": {
+    "realm": {
+      "maxPlayers": 100,
+      "readableName": "SCP #%REALM_ID%"
+    }
+  },
+  "profiles": {
+    "prod": {
+      "core": {
+        "realm": {
+          "groupName": "SCP"
+        }
+      }
+    }
+  }
+}

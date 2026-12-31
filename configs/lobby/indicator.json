@@ -1,0 +1,18 @@
+{
+  "wada": {
+    "indicator": {
+      "disabled": [
+        "HEALTH",
+        "EXP",
+        "HUNGER",
+        "ARMOR",
+        "VEHICLE",
+        "AIR_BAR",
+        "POTIONS",
+        "BOSS_BAR",
+        "INVENTORY_RECIPE_BOOK",
+        "INVENTORY_POTION_EFFECTS"
+      ]
+    }
+  }
+}
