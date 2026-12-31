@@ -1,0 +1,66 @@
+{
+	"credit": "Made by Luttuce_M",
+	"texture_size": [64, 64],
+	"textures": {
+		"2": "./nimb_3"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"faces": {
+				"north": {"uv": [3.5, 5, 7, 5.5], "texture": "#2"},
+				"east": {"uv": [3.5, 5.5, 7, 6], "texture": "#2"},
+				"south": {"uv": [6, 0, 9.5, 0.5], "texture": "#2"},
+				"west": {"uv": [6, 0.5, 9.5, 1], "texture": "#2"},
+				"up": {"uv": [3.5, 3.5, 0, 0], "texture": "#2"},
+				"down": {"uv": [3.5, 3.5, 0, 7], "texture": "#2"}
+			}
+		},
+		{
+			"from": [3, 2, 3],
+			"to": [13, 0, 13],
+			"faces": {
+				"north": {"uv": [6, 1, 8.5, 1.5], "texture": "#2"},
+				"east": {"uv": [6, 1.5, 8.5, 2], "texture": "#2"},
+				"south": {"uv": [6, 2, 8.5, 2.5], "texture": "#2"},
+				"west": {"uv": [6, 2.5, 8.5, 3], "texture": "#2"},
+				"up": {"uv": [6, 2.5, 3.5, 0], "texture": "#2"},
+				"down": {"uv": [6, 2.5, 3.5, 5], "texture": "#2"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [34, 0, 0],
+			"translation": [0, 3.25, -1],
+			"scale": [0.48, 0.48, 0.48]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [34, 0, 0],
+			"translation": [0, 3.25, -1],
+			"scale": [0.48, 0.48, 0.48]
+		},
+		"firstperson_righthand": {
+			"rotation": [34, 29, 8],
+			"translation": [2.75, 5.75, -1],
+			"scale": [0.48, 0.48, 0.48]
+		},
+		"firstperson_lefthand": {
+			"rotation": [34, 29, 8],
+			"translation": [2.75, 5.75, -1],
+			"scale": [0.48, 0.48, 0.48]
+		},
+		"ground": {
+			"scale": [0.41, 0.41, 0.41]
+		},
+		"gui": {
+			"rotation": [35, -30, 0],
+			"translation": [0, 4.5, 0],
+			"scale": [0.81, 0.81, 0.81]
+		},
+		"head": {
+			"translation": [0, 16.25, 0]
+		}
+	}
+}

@@ -1,0 +1,192 @@
+{
+	"custom.rage_096": {
+		"sounds": [
+			"custom/rage_096"
+		]
+	},
+	"custom.tesla_shot": {
+		"sounds": [
+			"custom/tesla_shot"
+		]
+	},
+	"custom.room_106": {
+		"sounds": [
+			"custom/room_106"
+		]
+	},
+	"custom.work_914": {
+		"sounds": [
+			"custom/work_914"
+		]
+	},
+	"custom.kill_173": {
+		"sounds": [
+			"custom/kill_173"
+		]
+	},
+	"custom.cry_096": {
+		"sounds": [
+			"custom/cry_096"
+		]
+	},
+	"custom.door_ok": {
+		"sounds": [
+			"custom/door_ok"
+		]
+	},
+	"custom.near_106": {
+		"sounds": [
+			"custom/near_106"
+		]
+	},
+	"custom.door_no": {
+		"sounds": [
+			"custom/door_no"
+		]
+	},
+	"custom.weapon_shot": {
+		"sounds": [
+			"custom/weapon_shot"
+		]
+	},
+	"custom.main_door_open": {
+		"sounds": [
+			"custom/main_door_open"
+		]
+	},
+	"custom.main_door_close": {
+		"sounds": [
+			"custom/main_door_close"
+		]
+	},
+	"custom.attack_scp_chaos": {
+		"sounds": [
+			"custom/attack_scp_chaos"
+		]
+	},
+	"custom.attack_scp_mtf": {
+		"sounds": [
+			"custom/attack_scp_mtf"
+		]
+	},
+	"custom.bound_d_class_mtf": {
+		"sounds": [
+			"custom/bound_d_class_mtf"
+		]
+	},
+	"custom.bound_scientist_chaos": {
+		"sounds": [
+			"custom/bound_scientist_chaos"
+		]
+	},
+	"custom.enemy_near_chaos": {
+		"sounds": [
+			"custom/enemy_near_chaos"
+		]
+	},
+	"custom.enemy_near_mtf": {
+		"sounds": [
+			"custom/enemy_near_mtf"
+		]
+	},
+	"custom.follow_chaos": {
+		"sounds": [
+			"custom/follow_chaos"
+		]
+	},
+	"custom.follow_d_class": {
+		"sounds": [
+			"custom/follow_d_class"
+		]
+	},
+	"custom.follow_scientist": {
+		"sounds": [
+			"custom/follow_scientist"
+		]
+	},
+	"custom.give_up_d_class": {
+		"sounds": [
+			"custom/give_up_d_class"
+		]
+	},
+	"custom.give_up_scientist": {
+		"sounds": [
+			"custom/give_up_scientist"
+		]
+	},
+	"custom.go_exit_d_class": {
+		"sounds": [
+			"custom/go_exit_d_class"
+		]
+	},
+	"custom.go_exit_scientist": {
+		"sounds": [
+			"custom/go_exit_scientist"
+		]
+	},
+	"custom.here_card_d_class": {
+		"sounds": [
+			"custom/here_card_d_class"
+		]
+	},
+	"custom.here_guard_d_class": {
+		"sounds": [
+			"custom/here_guard_d_class"
+		]
+	},
+	"custom.hurt_chaos": {
+		"sounds": [
+			"custom/hurt_chaos"
+		]
+	},
+	"custom.hurt_d_class": {
+		"sounds": [
+			"custom/hurt_d_class"
+		]
+	},
+	"custom.hurt_scientist": {
+		"sounds": [
+			"custom/hurt_scientist"
+		]
+	},
+	"custom.no_bullets_chaos": {
+		"sounds": [
+			"custom/no_bullets_chaos"
+		]
+	},
+	"custom.no_bullets_mtf": {
+		"sounds": [
+			"custom/no_bullets_mtf"
+		]
+	},
+	"custom.stand_chaos": {
+		"sounds": [
+			"custom/stand_chaos"
+		]
+	},
+	"custom.stand_mtf": {
+		"sounds": [
+			"custom/stand_mtf"
+		]
+	},
+	"custom.where_914_scientist": {
+		"sounds": [
+			"custom/where_914_scientist"
+		]
+	},
+	"custom.where_exit_scientist": {
+		"sounds": [
+			"custom/where_exit_scientist"
+		]
+	},
+	"custom.hurt_mtf": {
+		"sounds": [
+			"custom/hurt_mtf"
+		]
+	},
+	"custom.follow_mtf": {
+		"sounds": [
+			"custom/follow_mtf"
+		]
+	}
+}
