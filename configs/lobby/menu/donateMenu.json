@@ -1,0 +1,123 @@
+{
+  "wada": {
+    "addons": {
+      "donateMenu": {
+        "settings": {
+          "title": "Донат-магазин",
+          "currencies": [
+            {
+              "key": "donate",
+              "emoji": "",
+              "tooltip": "Донат-валюта"
+            }
+          ],
+          "categories": [
+            {
+              "name": "Роли",
+              "items": [
+                {
+                  "key": "scp-035",
+                  "name": "SCP-035",
+                  "description": [
+                    "Аномальный паразит, захватывающий человеческое тело и медленно его разлагающий. Теряет 1 здоровье в секунду.",
+                    "",
+                    "Является единственным SCP-Объектом, который обладает возможностью подбирать и использовать вещи, а также имеющий шкалу выносливости"
+                  ],
+                  "image": "${scp.storage}/donate/scp-035.png",
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "donate": {
+                        "1": "${scp.donate.price.scp-035.1}"
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "key": "time-traveller",
+                  "name": "Путешественник",
+                  "description": [
+                    "Аномальный солдат, обладающий способностью возвращаться на место, где был 1 минуту назад. Перезарядка: 2 минуты"
+                  ],
+                  "image": "${scp.storage}/donate/time-traveller.png",
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "donate": {
+                        "1": "${scp.donate.price.time-traveller.1}"
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  }
+                },
+                {
+                  "key": "spy-chaos",
+                  "name": "Шпион хаоса",
+                  "description": [
+                    "Агент с устройством смены облика (перезарядка: 2 минуты)",
+                    "При всей скрытности вооружён комплекснее других Повстанцев"
+                  ],
+                  "image": "${scp.storage}/donate/spy-chaos.png",
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "donate": {
+                        "1": "${scp.donate.price.spy-chaos.1}"
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Валюта",
+              "items": [
+                {
+                  "key": "coin",
+                  "name": "Монеты",
+                  "description": "Внутриигровая валюта для покупок косметики и лутбоксов с косметикой",
+                  "image": "${scp.storage}/donate/coin.png",
+                  "price": {
+                    "type": "dynamic",
+                    "price": {
+                      "donate": {
+                        "1500": "${scp.donate.price.coin.1500}",
+                        "5000": "${scp.donate.price.coin.5000}",
+                        "7500": "${scp.donate.price.coin.7500}"
+                      }
+                    }
+                  },
+                  "amount": {
+                    "type": "dropDown",
+                    "amounts": [
+                      1500,
+                      5000,
+                      7500
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+package dev.matswuuu.scp.hud;
+
+import dev.matswuuu.scp.Bean;
+import dev.matswuuu.scp.SCPi18n;
+import dev.matswuuu.scp.item.SCPNBT;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.element.Text;
+import gg.cristalix.enginex.element.layout.type.VerticalLayout;
+import gg.cristalix.enginex.event.tick.PreTickEvent;
+import gg.cristalix.enginex.math.Relative;
+import gg.cristalix.enginex.math.V3;
+import gg.cristalix.enginex.render.context.type.Overlay;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import lombok.var;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class GunHudService implements Bean {
+
+    VerticalLayout bulletsLayout = new VerticalLayout();
+
+    private int countBullets(String bulletType) {
+        val player = Enginex.getPlayer();
+        val playerInventory = player.getInventory();
+
+        var totalBullets = 0;
+        for (var slot = 0; slot < 36; slot++) {
+            val itemStack = playerInventory.getStackInSlot(slot);
+            val nbt = itemStack.getTagCompound();
+            if (nbt == null) continue;
+
+            val itemName = nbt.getString(SCPNBT.NAME);
+            val itemType = nbt.getString(SCPNBT.TYPE);
+            if (itemType.equals(SCPNBT.BULLET_TYPE) && itemName.equals(bulletType)) {
+                totalBullets += itemStack.getCount();
+            }
+        }
+
+        return totalBullets;
+    }
+
+    @Override
+    public void init() {
+        val bulletsText = new Text();
+
+        bulletsLayout.setInset(12)
+                .setColor(Palette.BLACK_62)
+                .setCarveSize(2)
+                .setPos(new V3(364 / 2D + 10, -2))
+                .setOrigin(Relative.BOTTOM_LEFT)
+                .setAlign(Relative.BOTTOM)
+                .addChild(bulletsText)
+                .setTooltip(SCPi18n.SCP_GAME_HUD_BULLETS);
+        Overlay.add(bulletsLayout);
+
+        bulletsText.registerEvent(PreTickEvent.class, event -> {
+            val player = Enginex.getPlayer();
+            val playerInventory = player.getInventory();
+
+            val currentItem = playerInventory.getCurrentItem();
+            val itemNbt = currentItem.getTagCompound();
+            if (itemNbt == null) {
+                bulletsLayout.setEnabled(false);
+                return;
+            }
+
+            val type = itemNbt.getString(SCPNBT.TYPE);
+            if (type.equals(SCPNBT.GUN_TYPE)) {
+                val gunBullets = itemNbt.getInteger(SCPNBT.GUN_BULLETS);
+                val bulletType = itemNbt.getString(SCPNBT.GUN_BULLET_TYPE);
+                val totalBullets = countBullets(bulletType);
+
+                bulletsText.setValue(String.format("%s/%s", gunBullets, totalBullets));
+                bulletsLayout.setEnabled(true);
+            } else if (type.equals(SCPNBT.MICRO_HID_TYPE)) {
+                val gunBullets = itemNbt.getInteger(SCPNBT.GUN_BULLETS);
+                bulletsText.setValue(String.valueOf(gunBullets));
+                bulletsLayout.setEnabled(true);
+            } else {
+                bulletsLayout.setEnabled(false);
+            }
+        });
+    }
+
+}

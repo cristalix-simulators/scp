@@ -1,0 +1,576 @@
+{
+  "wada": {
+    "npc": {
+      "npcs": [
+        {
+          "location": "complex-guard",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/complex-guard.png"
+          },
+          "metadata": {
+            "role": "complex-guard"
+          }
+        },
+        {
+          "location": "scientist",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scientist.png"
+          },
+          "metadata": {
+            "role": "scientist"
+          }
+        },
+        {
+          "location": "specialist",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/specialist.png"
+          },
+          "metadata": {
+            "role": "specialist"
+          }
+        },
+        {
+          "location": "private",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/private.png"
+          },
+          "metadata": {
+            "role": "private"
+          }
+        },
+        {
+          "location": "sergeant",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/sergeant.png"
+          },
+          "metadata": {
+            "role": "sergeant"
+          }
+        },
+        {
+          "location": "captain",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/captain.png"
+          },
+          "metadata": {
+            "role": "captain"
+          }
+        },
+        {
+          "location": "d-class",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/d-class.png"
+          },
+          "metadata": {
+            "role": "d-class"
+          }
+        },
+        {
+          "location": "spy-chaos",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/spy-chaos.png"
+          },
+          "metadata": {
+            "role": "spy-chaos"
+          }
+        },
+        {
+          "location": "time-traveller",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/time-traveller.png"
+          },
+          "metadata": {
+            "role": "time-traveller"
+          }
+        },
+        {
+          "location": "marauder",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/marauder.png"
+          },
+          "metadata": {
+            "role": "marauder"
+          }
+        },
+        {
+          "location": "conscript",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/conscript.png"
+          },
+          "metadata": {
+            "role": "conscript"
+          }
+        },
+        {
+          "location": "rifleman",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/rifleman.png"
+          },
+          "metadata": {
+            "role": "rifleman"
+          }
+        },
+        {
+          "location": "repressor",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/repressor.png"
+          },
+          "metadata": {
+            "role": "repressor"
+          }
+        },
+
+        {
+          "location": "scp-173",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "modelResourcePath": "bedrock/scp-173/scp-173.model",
+          "modelVersion": "bedrockModel2",
+          "hitboxWidth": 1,
+          "hitboxHeight": 2,
+          "metadata": {
+            "role": "scp-173"
+          }
+        },
+        {
+          "location": "scp-939",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "modelResourcePath": "bedrock/scp-939/scp-939.model",
+          "modelVersion": "bedrockModel2",
+          "hitboxWidth": 2,
+          "hitboxHeight": 1.3,
+          "bodyRotation": 45,
+          "entityScale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "metadata": {
+            "role": "scp-939"
+          }
+        },
+        {
+          "location": "scp-049",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "modelResourcePath": "bedrock/scp-049/scp-049.model",
+          "modelVersion": "bedrockModel2",
+          "hitboxWidth": 1,
+          "hitboxHeight": 2.1,
+          "entityScale": {
+            "x": 1,
+            "y": 1.3,
+            "z": 1
+          },
+          "metadata": {
+            "role": "scp-049"
+          }
+        },
+        {
+          "location": "scp-049-2",
+          "customName": "scp.util.press-rmb",
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-049-2.png"
+          },
+          "shouldLookAtPlayer": false,
+          "metadata": {
+            "role": "scp-049-2-0"
+          }
+        },
+        {
+          "location": "scp-096",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "modelResourcePath": "bedrock/scp-096/scp-096.model",
+          "modelVersion": "bedrockModel2",
+          "hitboxWidth": 1,
+          "hitboxHeight": 2.9,
+          "entityScale": {
+            "x": 1,
+            "y": 1.8,
+            "z": 1
+          },
+          "metadata": {
+            "role": "scp-096"
+          }
+        },
+        {
+          "location": "scp-106",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "modelResourcePath": "bedrock/scp-106/scp-106.model",
+          "modelVersion": "bedrockModel2",
+          "hitboxWidth": 1,
+          "hitboxHeight": 1.9,
+          "metadata": {
+            "role": "scp-106"
+          }
+        },
+        {
+          "location": "scp-035",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-035.png"
+          },
+          "metadata": {
+            "role": "scp-035"
+          }
+        },
+        {
+          "location": "scp-343",
+          "customName": "scp.util.press-rmb",
+          "shouldLookAtPlayer": false,
+          "skin": {
+            "url": "${scp.storage}/textures/skin/scp-343.png"
+          },
+          "metadata": {
+            "role": "scp-343"
+          }
+        }
+      ]
+    },
+    "worldText": {
+      "worldTexts": [
+        {
+          "location": "private-info",
+          "text": [
+            "§9Рядовой",
+            "Дисциплинированные солдаты,",
+            "помимо прочего обладающие",
+            "знаниями об аномальном"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "complex-g-info",
+          "text": [
+            "§9Охрана Комплекса",
+            "Сотрудники безопасности,",
+            "являющиеся первым эшелоном",
+            "защиты от аномальных угроз"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "time-trav-info",
+          "text": [
+            "§2Путешественник",
+            "Аномальный солдат,",
+            "способный контролировать",
+            "время. Раз в 2 минуты",
+            "может перенестись на",
+            "1 минуту назад"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scientist-info",
+          "text": [
+            "§9Учёные",
+            "Величайшие умы планеты,",
+            "нанятые секретной",
+            "организацией ради изучения",
+            "и защиты мира от аномалий"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "specialist-info",
+          "text": [
+            "§9Специалист",
+            "Ценные исследователи, чей",
+            "аналитический подход и",
+            "знания на практике",
+            "зачастую оказываются",
+            "полезнее силовых методов"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "sergeant-info",
+          "text": [
+            "§9Сержант",
+            "Опытный боец,",
+            "удерживающий строй",
+            "Хотя требователен к",
+            "дисциплине, остается",
+            "опорой для своих солдат"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "captain-info",
+          "text": [
+            "§9Капитан",
+            "Лидер, на чьих плечах",
+            "лежит судьба миссии,",
+            "судьба команды и, в",
+            "конечном счете, судьба",
+            "всего человечества"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "d-class-info",
+          "text": [
+            "§2D-Класс",
+            "Расходный материал Фонда",
+            "Бывшие смертники,",
+            "используемые для опасных",
+            "экспериментов"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "spy-chaos-info",
+          "text": [
+            "§2Шпион Хаоса",
+            "Агент с устройством",
+            "смены облика (откат 2 мин)",
+            "При всей скрытности,",
+            "вооружён комплекснее",
+            "других Повстанцев"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "marauder-info",
+          "text": [
+            "§2Мародёр",
+            "Мастера ближнего боя",
+            "В узких коридорах их",
+            "дробовик и граната почти",
+            "не оставляют шансов",
+            "на выживание"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "conscript-info",
+          "text": [
+            "§2Призывник",
+            "Бывший D-Класс,",
+            "завербованный Повстанцами",
+            "во время рейдов",
+            "Террористы, привыкшие",
+            "к насилию"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "rifleman-info",
+          "text": [
+            "§2Стрелок",
+            "Специалисты по",
+            "дальнобойному огню",
+            "Занимают позиции снаружи,",
+            "ведя беспощадный огонь",
+            "на поражение"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "repressor-info",
+          "text": [
+            "§2Репрессор",
+            "Самодостаточный боец",
+            "Повстанцев. Не лидер,",
+            "а автономная единица,",
+            "способная действовать",
+            "самостоятельно"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-173-info",
+          "text": [
+            "§cSCP-173 — Скульптура",
+            "Молниеносная аномалия,",
+            "убивающая мгновенно",
+            "Останавливается только",
+            "при прямом зрительном",
+            "контакте"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-939-info",
+          "text": [
+            "§cSCP-939 — Собака",
+            "Быстрый охотник с",
+            "отличным слухом, но",
+            "отсутствующим зрением",
+            "Передвигайтесь бесшумно",
+            "(Shift)"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-049-info",
+          "text": [
+            "§cSCP-049 — Чумной Доктор",
+            "Медленный, но бьёт",
+            "сильно. Способен",
+            "воскрешать жертв в",
+            "качестве союзников"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-049-2-info",
+          "text": [
+            "§cSCP-049-2",
+            "Так выглядят те, кого",
+            "\"излечил\" SCP-049",
+            "Избавляя их от \"поветрия\",",
+            "Доктор забирает",
+            "и остатки человечности"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-096-info",
+          "text": [
+            "§cSCP-096 — Скромник",
+            "Медленный и безобидный,",
+            "пока на него не посмотрят",
+            "Ярость, провоцируемая",
+            "взглядом и атаками, имеет",
+            "перезарядку в 20 секунд"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-106-info",
+          "text": [
+            "§cSCP-106 — Старик",
+            "Проходит сквозь двери",
+            "1-й удар накладывает",
+            "коррозию, ограничивая",
+            "выносливость",
+            "2-й удар уводит жертв",
+            "в карманное измерение"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-035-info",
+          "text": [
+            "§cSCP-035 — Маска",
+            "Теряет 1HP в секунду",
+            "Может использовать вещи",
+            "и имеет шкалу выносливости"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        },
+        {
+          "location": "scp-343-info",
+          "text": [
+            "§cSCP-343 — Бог",
+            "Играет за людей",
+            "Открывает двери чекпоинтов",
+            "и лечит союзников рядом"
+          ],
+          "font": "Minecraft Five",
+          "scale": 1.8,
+          "lookAtPlayerX": false,
+          "lookAtPlayerY": false
+        }
+      ]
+    }
+  },
+  "scp": {
+    "role": {
+      "lastMatch": 10,
+      "minMatch": 3
+    }
+  }
+}

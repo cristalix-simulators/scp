@@ -1,0 +1,1 @@
+{"scp": {"mapGenerator": {"targetDir": "/server/maps", "maps": {"jungled": ["classpath:/config/rooms/jungled/map.json"]}}}}

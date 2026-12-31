@@ -1,0 +1,49 @@
+package dev.matswuuu.scp.glow;
+
+import dev.matswuuu.scp.Bean;
+import dev.matswuuu.scp.util.SCPChannel;
+import dev.matswuuu.message.MessageService;
+import dev.xdark.clientapi.entity.EntityPlayer;
+import dev.xdark.clientapi.event.lifecycle.GameLoop;
+import gg.cristalix.enginex.Enginex;
+import gg.cristalix.enginex.color.palette.Palette;
+import gg.cristalix.enginex.timer.task.CancellableTask;
+import gg.cristalix.enginex.timer.task.ScheduledTask;
+import gg.cristalix.enginex.transfer.ModTransfer;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class GlowService implements Bean {
+
+    Map<Integer, ScheduledTask> tasks = new HashMap<>();
+
+    @Override
+    public void init() {
+        ModTransfer.registerChannel(SCPChannel.GLOW, data -> {
+            val entityId = data.readInt();
+            val seconds = data.readLong() / 1_000;
+            val entity = (EntityPlayer) Enginex.getWorld().getEntity(entityId);
+            if (entity == null) return;
+
+            entity.setGlowing(true);
+            entity.setGlowColor(Palette.RED.getDecimal());
+            val task = Enginex.getTimerManager().after(seconds, self -> entity.setGlowing(false));
+            val old = tasks.put(entityId, task);
+            if (old != null) old.cancel();
+        });
+
+        Enginex.registerEvent(GameLoop.class, event -> {
+            val player = Enginex.getPlayer();
+            if (tasks.containsKey(player.getEntityId())) {
+                player.setGlowing(true);
+                player.setGlowColor(Palette.RED.getDecimal());
+            }
+        });
+    }
+
+}

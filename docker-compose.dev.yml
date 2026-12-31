@@ -1,0 +1,58 @@
+services:
+  game-server:
+    container_name: alien-dev-game
+    restart: unless-stopped
+    ports:
+      - "50100:50100"
+    networks:
+      - alien-simulator-dev-network
+    environment:
+      SERVER_PORT: 50100
+      REALM_TYPE: SCP
+      REALM_ID: 1
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: dev
+      MONGO_PLAYER_COLLECTION: alien-players-dev
+      MONGO_MATCH_COLLECTION: matches-dev
+      PROFILE: dev
+      DISABLE_AUTO_HELPER: true
+      JVM_OPTS: >
+        -Xms2048M
+        -Xmx2048M
+    volumes:
+      - ./game-server/plugins:/server/plugins
+      - ./game-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  event-server:
+    container_name: alien-dev-event
+    restart: unless-stopped
+    ports:
+      - "50101:50101"
+    networks:
+      - alien-simulator-dev-network
+    environment:
+      SERVER_PORT: 50101
+      REALM_TYPE: SCPG
+      REALM_ID: 1
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: dev
+      PROFILE: dev
+      DISABLE_AUTO_HELPER: true
+      JVM_OPTS: >
+        -Xms2048M
+        -Xmx2048M
+    volumes:
+      - ./event-server/plugins:/server/plugins
+      - ./event-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+networks:
+  alien-simulator-dev-network:
+    driver: bridge

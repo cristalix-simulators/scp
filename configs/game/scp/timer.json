@@ -1,0 +1,8 @@
+{
+  "scp": {
+    "timer": {
+      "waitingTime": "pt5s",
+      "speedMultiplier": 0.1
+    }
+  }
+}

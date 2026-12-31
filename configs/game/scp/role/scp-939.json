@@ -1,0 +1,10 @@
+{
+  "scp": {
+    "role": {
+      "scp939": {
+        "glowDistance": 2,
+        "updateIntervalTicks": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scp": {
+    "mapGenerator": {
+      "maps": {
+        "jungled-complex": [
+          "classpath:///config/rooms/test-map.json"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scp": {
+    "item": {
+      "items": [
+        {
+          "name": "9x19mm",
+          "group": "BULLET",
+          "type": "bullet"
+        },
+        {
+          "name": "44-mag-fmj",
+          "group": "BULLET",
+          "type": "bullet"
+        },
+        {
+          "name": "556x45mm",
+          "group": "BULLET",
+          "type": "bullet"
+        },
+        {
+          "name": "762x39mm",
+          "group": "BULLET",
+          "type": "bullet"
+        },
+        {
+          "name": "1270-buckshot",
+          "group": "BULLET",
+          "type": "bullet"
+        }
+      ]
+    }
+  }
+}

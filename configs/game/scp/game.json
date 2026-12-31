@@ -1,0 +1,14 @@
+{
+  "scp": {
+    "game": {
+      "loadingImageUrl": "${scp.storage}/textures/icon.png",
+      "sterilizationNotifications": {
+        "${scp.storage}/sounds/sterilization/kill_timer_15m.mp3": "pt15m",
+        "${scp.storage}/sounds/sterilization/kill_timer_10m.mp3": "pt10m",
+        "${scp.storage}/sounds/sterilization/kill_timer_5m.mp3": "pt5m",
+        "${scp.storage}/sounds/sterilization/kill_timer_1m.mp3": "pt1m",
+        "${scp.storage}/sounds/sterilization/kill_timer_30s.mp3": "pt30s"
+      }
+    }
+  }
+}

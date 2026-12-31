@@ -1,0 +1,63 @@
+{
+  "scp": {
+    "donate": {
+      "price": {
+        "scp-035": {
+          "1": 349
+        },
+        "time-traveller": {
+          "1": 349
+        },
+        "spy-chaos": {
+          "1": 349
+        },
+        "coin": {
+          "1500": 59,
+          "5000": 109,
+          "7500": 169
+        }
+      }
+    },
+    "core": {
+      "donate": {
+        "globalDiscount": 0,
+        "products": [
+          {
+            "id": "scp-035",
+            "price": {
+              "1": "${scp.donate.price.scp-035.1}"
+            },
+            "category": "GAME_CLASS",
+            "humanDescription": "Разблокировка роли SCP-035"
+          },
+          {
+            "id": "time-traveller",
+            "price": {
+              "1": "${scp.donate.price.time-traveller.1}"
+            },
+            "category": "GAME_CLASS",
+            "humanDescription": "Разблокировка роли Путешественник"
+          },
+          {
+            "id": "spy-chaos",
+            "price": {
+              "1": "${scp.donate.price.spy-chaos.1}"
+            },
+            "category": "GAME_CLASS",
+            "humanDescription": "Разблокировка роли Шпион Хаоса"
+          },
+          {
+            "id": "coin",
+            "price": {
+              "1500": "${scp.donate.price.coin.1500}",
+              "5000": "${scp.donate.price.coin.5000}",
+              "7500": "${scp.donate.price.coin.7500}"
+            },
+            "category": "GAME_CURRENCY",
+            "humanDescription": "%s монет"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scp": {
+    "reward": {
+      "win": {
+        "xp": 10,
+        "coins": 25,
+        "xpRequirement": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.git
+.idea
+.gradle
+**/build
+**/bin
+**/.settings
+**/.project
+**/.classpath
+**/.factorypath
+*.iml
+*.iws
+*.ipr
+.DS_Store

@@ -1,0 +1,1642 @@
+{
+  "data": {
+    "schemeData": {
+      "name": "test",
+      "path": "classpath:///config/rooms/jungled-complex/scheme.json",
+      "previewImagePath": "https://storage.c7x.dev/matswuuu/scp/v0.0.1/resources/textures/map/test-map-preview.png"
+    }
+  },
+  "sourceStructures": [
+    {
+      "schemeId": "hard-armory-0",
+      "type": "default",
+      "pos": [
+        -1,
+        0,
+        22
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-t-like-1",
+      "type": "default",
+      "pos": [
+        0,
+        0,
+        -3
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -14,
+        0,
+        -6
+      ],
+      "rotation": 270,
+      "accessLevel": "",
+      "autoCloseDelay": "",
+      "linkId": "",
+      "availableForSCP": ""
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        13,
+        0,
+        -6
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        7
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        -20
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        29
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-warhead-activation",
+      "type": "warhead-activation",
+      "pos": [
+        32,
+        0,
+        40
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        20,
+        0,
+        41
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        50
+      ],
+      "rotation": 0,
+      "accessLevel": "5"
+    },
+    {
+      "schemeId": "hard-door-empty",
+      "type": "default",
+      "pos": [
+        17,
+        0,
+        41
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-road-0",
+      "type": "default",
+      "pos": [
+        6,
+        0,
+        41
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door-empty",
+      "type": "default",
+      "pos": [
+        -5,
+        0,
+        41
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -8,
+        0,
+        40
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -21,
+        0,
+        54
+      ],
+      "rotation": 180,
+      "accessLevel": "5"
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -21,
+        0,
+        27
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-crossroads-2",
+      "type": "default",
+      "pos": [
+        -22,
+        0,
+        40
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -35,
+        0,
+        41
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -48,
+        0,
+        27
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-crossroads-1",
+      "type": "default",
+      "pos": [
+        -27,
+        0,
+        -6
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-corner-1",
+      "type": "default",
+      "pos": [
+        -25,
+        0,
+        17
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -35,
+        0,
+        13
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door-wall",
+      "type": "default",
+      "pos": [
+        -27,
+        0,
+        7
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-t-like-2",
+      "type": "default",
+      "pos": [
+        -48,
+        0,
+        17
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-scp096",
+      "type": "default",
+      "pos": [
+        -74,
+        0,
+        12
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -62,
+        0,
+        13
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -41,
+        0,
+        -7
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-corner-0",
+      "type": "default",
+      "pos": [
+        -51,
+        0,
+        -10
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -54,
+        0,
+        -20
+      ],
+      "rotation": 180,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "hard-elevator-zone-0",
+      "type": "default",
+      "pos": [
+        -55,
+        0,
+        -35
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-elevator-0",
+      "type": "elevator",
+      "pos": [
+        -64,
+        0,
+        -45
+      ],
+      "rotation": 0,
+      "linkId": "hard-light-1-1",
+      "floor": "0"
+    },
+    {
+      "schemeId": "hard-elevator-0",
+      "type": "elevator",
+      "pos": [
+        -46,
+        0,
+        -44
+      ],
+      "rotation": 180,
+      "linkId": "hard-light-1-0",
+      "floor": "0"
+    },
+    {
+      "schemeId": "hard-scp106",
+      "type": "default",
+      "pos": [
+        -31,
+        0,
+        66
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-armory-1",
+      "type": "default",
+      "pos": [
+        26,
+        0,
+        65
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        13,
+        0,
+        -34
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-t-like-2",
+      "type": "default",
+      "pos": [
+        -1,
+        0,
+        -37
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-t-like-0",
+      "type": "default",
+      "pos": [
+        -24,
+        0,
+        -34
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -27,
+        0,
+        -20
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -14,
+        0,
+        -33
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-crossroads-0",
+      "type": "default",
+      "pos": [
+        -49,
+        0,
+        40
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door-wall",
+      "type": "default",
+      "pos": [
+        -48,
+        0,
+        54
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-micro-hid",
+      "type": "default",
+      "pos": [
+        -71,
+        0,
+        37
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -62,
+        0,
+        40
+      ],
+      "rotation": 90,
+      "accessLevel": "4"
+    },
+    {
+      "schemeId": "hard-door-wall",
+      "type": "default",
+      "pos": [
+        -68,
+        0,
+        27
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-checkpoint",
+      "type": "default",
+      "pos": [
+        -1,
+        0,
+        -60
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -10,
+        0,
+        -60
+      ],
+      "rotation": 180,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "check-point",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        10,
+        0,
+        -60
+      ],
+      "rotation": 180,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "check-point",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "hard-scp939",
+      "type": "default",
+      "pos": [
+        -32,
+        0,
+        -60
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        -27,
+        0,
+        -47
+      ],
+      "rotation": 180,
+      "accessLevel": "",
+      "autoCloseDelay": "",
+      "linkId": ""
+    },
+    {
+      "schemeId": "hard-crossroads-0",
+      "type": "default",
+      "pos": [
+        26,
+        0,
+        -7
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        40,
+        0,
+        -6
+      ],
+      "rotation": 270,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "hard-elevator-zone-1",
+      "type": "default",
+      "pos": [
+        55,
+        0,
+        -7
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-elevator-1",
+      "type": "elevator",
+      "pos": [
+        65,
+        0,
+        3
+      ],
+      "rotation": 270,
+      "linkId": "hard-light-0-0",
+      "floor": "0"
+    },
+    {
+      "schemeId": "hard-elevator-1",
+      "type": "elevator",
+      "pos": [
+        64,
+        0,
+        -17
+      ],
+      "rotation": 90,
+      "linkId": "hard-light-0-1",
+      "floor": "0"
+    },
+    {
+      "schemeId": "hard-road-1",
+      "type": "default",
+      "pos": [
+        27,
+        0,
+        18
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-crossroads-2",
+      "type": "default",
+      "pos": [
+        -1,
+        0,
+        -88
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        13,
+        0,
+        -88
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -14,
+        0,
+        -88
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        0,
+        0,
+        -101
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-corner-1",
+      "type": "default",
+      "pos": [
+        23,
+        0,
+        -84
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        -74
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-room-0",
+      "type": "default",
+      "pos": [
+        23,
+        0,
+        -62
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-t-like-1",
+      "type": "default",
+      "pos": [
+        0,
+        0,
+        -111
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        13,
+        0,
+        -114
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        26,
+        0,
+        -128
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-door-wall",
+      "type": "default",
+      "pos": [
+        26,
+        0,
+        -101
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-crossroads-0",
+      "type": "default",
+      "pos": [
+        -27,
+        0,
+        -114
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -14,
+        0,
+        -115
+      ],
+      "rotation": 90,
+      "accessLevel": ""
+    },
+    {
+      "schemeId": "office-crossroads-1",
+      "type": "default",
+      "pos": [
+        0,
+        0,
+        -141
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-gate-a",
+      "type": "default",
+      "pos": [
+        4,
+        0,
+        -169
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        0,
+        0,
+        -155
+      ],
+      "rotation": 180,
+      "accessLevel": "4"
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        13,
+        0,
+        -141
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -14,
+        0,
+        -141
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door-wall",
+      "type": "default",
+      "pos": [
+        -1,
+        0,
+        -128
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-t-like-0",
+      "type": "default",
+      "pos": [
+        -24,
+        0,
+        -142
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -27,
+        0,
+        -128
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -27,
+        0,
+        -155
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -41,
+        0,
+        -115
+      ],
+      "rotation": 90,
+      "accessLevel": "4"
+    },
+    {
+      "schemeId": "office-t-like-2",
+      "type": "default",
+      "pos": [
+        -28,
+        0,
+        -91
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-crossroads-1",
+      "type": "default",
+      "pos": [
+        27,
+        0,
+        -115
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        40,
+        0,
+        -114
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-road-0",
+      "type": "default",
+      "pos": [
+        -28,
+        0,
+        -166
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -28,
+        0,
+        -177
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-room-2",
+      "type": "default",
+      "pos": [
+        -24,
+        0,
+        -187
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-t-like-1",
+      "type": "default",
+      "pos": [
+        27,
+        0,
+        -138
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        40,
+        0,
+        -141
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-corner-2",
+      "type": "default",
+      "pos": [
+        50,
+        0,
+        -145
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-room-1",
+      "type": "default",
+      "pos": [
+        50,
+        0,
+        -110
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-gate-b",
+      "type": "default",
+      "pos": [
+        -55,
+        0,
+        -119
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-gate-elevator",
+      "type": "elevator",
+      "pos": [
+        -62,
+        0,
+        -137
+      ],
+      "rotation": 90,
+      "linkId": "office-street-0-1",
+      "floor": 0
+    },
+    {
+      "schemeId": "office-gate-elevator",
+      "type": "elevator",
+      "pos": [
+        22,
+        0,
+        -176
+      ],
+      "rotation": 180,
+      "linkId": "office-street-1-1",
+      "floor": 0
+    },
+    {
+      "schemeId": "office-road-1",
+      "type": "default",
+      "pos": [
+        -52,
+        0,
+        -87
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-scp173",
+      "type": "default",
+      "pos": [
+        -113,
+        0,
+        5
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-t-like-0",
+      "type": "default",
+      "pos": [
+        -148,
+        0,
+        4
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -135,
+        0,
+        1
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -149,
+        0,
+        14
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -162,
+        0,
+        0
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -135,
+        0,
+        27
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -148,
+        0,
+        41
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-glass-box",
+      "type": "default",
+      "pos": [
+        -120,
+        0,
+        33
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-t-like-2",
+      "type": "default",
+      "pos": [
+        -152,
+        0,
+        55
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -162,
+        0,
+        55
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -149,
+        0,
+        68
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -135,
+        0,
+        81
+      ],
+      "rotation": 90,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "light-elevator-zone-0",
+      "type": "default",
+      "pos": [
+        -120,
+        0,
+        81
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-elevator-0",
+      "type": "elevator",
+      "pos": [
+        -110,
+        0,
+        72
+      ],
+      "rotation": 90,
+      "linkId": "hard-light-0-1",
+      "floor": "1"
+    },
+    {
+      "schemeId": "light-elevator-0",
+      "type": "elevator",
+      "pos": [
+        -111,
+        0,
+        90
+      ],
+      "rotation": 270,
+      "linkId": "hard-light-0-0",
+      "floor": "1"
+    },
+    {
+      "schemeId": "light-crossroads-0",
+      "type": "default",
+      "pos": [
+        -176,
+        0,
+        55
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -175,
+        0,
+        68
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -189,
+        0,
+        55
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -203,
+        0,
+        41
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -203,
+        0,
+        68
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-dormitory",
+      "type": "default",
+      "pos": [
+        -202,
+        0,
+        96
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-t-like-2",
+      "type": "default",
+      "pos": [
+        -172,
+        0,
+        81
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-toilet",
+      "type": "default",
+      "pos": [
+        -175,
+        0,
+        102
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -176,
+        0,
+        95
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -175,
+        0,
+        41
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -216,
+        0,
+        27
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -202,
+        0,
+        14
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-corner-0",
+      "type": "default",
+      "pos": [
+        -172,
+        0,
+        -3
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -175,
+        0,
+        -13
+      ],
+      "rotation": 180,
+      "accessLevel": "3",
+      "autoCloseDelay": "pt4s",
+      "linkId": "",
+      "availableForSCP": "true"
+    },
+    {
+      "schemeId": "light-elevator-zone-1",
+      "type": "default",
+      "pos": [
+        -176,
+        0,
+        -28
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-elevator-1",
+      "type": "elevator",
+      "pos": [
+        -186,
+        0,
+        -37
+      ],
+      "rotation": 0,
+      "linkId": "hard-light-1-1",
+      "floor": "1"
+    },
+    {
+      "schemeId": "light-elevator-1",
+      "type": "elevator",
+      "pos": [
+        -166,
+        0,
+        -38
+      ],
+      "rotation": 180,
+      "linkId": "hard-light-1-0",
+      "floor": "1"
+    },
+    {
+      "schemeId": "light-t-like-2",
+      "type": "default",
+      "pos": [
+        -145,
+        0,
+        27
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-crossroads-1",
+      "type": "default",
+      "pos": [
+        -202,
+        0,
+        54
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -216,
+        0,
+        54
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-corner-2",
+      "type": "default",
+      "pos": [
+        -226,
+        0,
+        58
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "light-canteen",
+      "type": "default",
+      "pos": [
+        -230,
+        0,
+        82
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -230,
+        0,
+        68
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-corner-1",
+      "type": "default",
+      "pos": [
+        -206,
+        0,
+        4
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -216,
+        0,
+        0
+      ],
+      "rotation": 90,
+      "accessLevel": "1"
+    },
+    {
+      "schemeId": "light-road-1",
+      "type": "default",
+      "pos": [
+        -227,
+        0,
+        27
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -238,
+        0,
+        28
+      ],
+      "rotation": 270,
+      "accessLevel": "4"
+    },
+    {
+      "schemeId": "light-crossroads-2",
+      "type": "default",
+      "pos": [
+        -148,
+        0,
+        82
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -149,
+        0,
+        95
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-road-0",
+      "type": "default",
+      "pos": [
+        -149,
+        0,
+        106
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door-wall",
+      "type": "default",
+      "pos": [
+        -149,
+        0,
+        117
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-t-like-1",
+      "type": "default",
+      "pos": [
+        -206,
+        0,
+        28
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "hard-corner-2",
+      "type": "default",
+      "pos": [
+        23,
+        0,
+        -30
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-corner-0",
+      "type": "default",
+      "pos": [
+        -73,
+        0,
+        -84
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -63,
+        0,
+        -87
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -77,
+        0,
+        -74
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-room-0",
+      "type": "default",
+      "pos": [
+        -80,
+        0,
+        -62
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-room-2",
+      "type": "default",
+      "pos": [
+        57,
+        0,
+        -165
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        53,
+        0,
+        -155
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "scp106-dimension",
+      "type": "scp106-dimension",
+      "pos": [
+        159,
+        0,
+        -17
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "street",
+      "type": "street",
+      "pos": [
+        353,
+        0,
+        -56
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        0,
+        0,
+        7
+      ],
+      "rotation": 180,
+      "accessLevel": "4"
+    },
+    {
+      "schemeId": "hard-door",
+      "type": "door",
+      "pos": [
+        0,
+        0,
+        -47
+      ],
+      "rotation": 180
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        0,
+        0,
+        -74
+      ],
+      "rotation": 180,
+      "accessLevel": ""
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -41,
+        0,
+        -87
+      ],
+      "rotation": 270
+    },
+    {
+      "schemeId": "office-door",
+      "type": "door",
+      "pos": [
+        -28,
+        0,
+        -101
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-door",
+      "type": "door",
+      "pos": [
+        -162,
+        0,
+        81
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-warehouse",
+      "type": "default",
+      "pos": [
+        -173,
+        0,
+        30
+      ],
+      "rotation": 90
+    },
+    {
+      "schemeId": "light-armory-0",
+      "type": "default",
+      "pos": [
+        -253,
+        0,
+        37
+      ],
+      "rotation": 0
+    },
+    {
+      "schemeId": "light-scp914",
+      "type": "scp-914",
+      "pos": [
+        -232,
+        0,
+        1
+      ],
+      "rotation": 0
+    }
+  ]
+}

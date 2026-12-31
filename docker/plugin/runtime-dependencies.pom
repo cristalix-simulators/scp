@@ -1,0 +1,33 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>dev.matswuuu.nnnights</groupId>
+    <artifactId>plugin-runtime-dependencies</artifactId>
+    <version>1.0.0</version>
+
+    <repositories>
+        <repository>
+            <id>c7x-repo</id>
+            <url>https://repo.c7x.dev/repository/maven-public</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>gg.cristalix</groupId>
+            <artifactId>diamondpaper</artifactId>
+            <version>1.4.16</version>
+        </dependency>
+        <dependency>
+            <groupId>ru.cristalix.core</groupId>
+            <artifactId>bukkit-api</artifactId>
+            <version>1.15.16</version>
+
+            <exclusions>
+                <exclusion>
+                    <groupId>ru.cristalix.core</groupId>
+                    <artifactId>custom-blocks</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+</project>

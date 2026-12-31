@@ -1,0 +1,31 @@
+package dev.matswuuu.scp.map.scheme;
+
+import dev.matswuuu.scp.condition.Condition;
+import dev.matswuuu.scp.condition.Conditional;
+import dev.matswuuu.scp.map.WorldObject;
+import dev.matswuuu.scp.item.config.GameItem;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import org.bukkit.block.BlockFace;
+import org.bukkit.util.Vector;
+
+import java.util.Collections;
+import java.util.Set;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+public class MapItem extends WorldObject implements Conditional {
+
+    private GameItem item;
+    private Set<Condition> conditions = Collections.emptySet();
+
+    public MapItem(Vector pos) {
+        super(pos, BlockFace.NORTH);
+    }
+
+    @Override
+    public Set<Condition> getConditions() {
+        return conditions;
+    }
+
+}

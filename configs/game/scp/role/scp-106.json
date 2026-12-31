@@ -1,0 +1,15 @@
+{
+  "scp": {
+    "role": {
+      "scp106": {
+        "attackSpeed": "pt5s",
+        "damage": 5,
+        "escapePlaces": 0.375,
+        "escapeRadius": 3,
+        "fatalDamage": 10000,
+        "minHealthThreshold": 1,
+        "updateIntervalTicks": 20
+      }
+    }
+  }
+}

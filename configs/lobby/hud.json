@@ -1,0 +1,14 @@
+{
+  "scp": {
+    "wada": {
+      "hud": {
+        "itemTooltip": {
+          "position": {
+            "x": 0,
+            "y": -128
+          }
+        }
+      }
+    }
+  }
+}

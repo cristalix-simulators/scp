@@ -1,0 +1,43 @@
+package dev.matswuuu.scp.item.provider.scp;
+
+import dev.matswuuu.scp.item.SCPNBT;
+import dev.matswuuu.scp.item.config.ItemDefinition;
+import dev.matswuuu.scp.item.config.scp.SCP207ItemDefinition;
+import dev.matswuuu.scp.item.provider.ItemNbtProvider;
+import dev.matswuuu.scp.util.i18n.I18nPattern;
+import ru.cristalix.core.i18n.I18n;
+import net.minecraft.server.v1_12_R1.NBTBase;
+import net.minecraft.server.v1_12_R1.NBTTagDouble;
+import net.minecraft.server.v1_12_R1.NBTTagString;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class SCP207ItemNbtProvider extends ItemNbtProvider<SCP207ItemDefinition> {
+
+    @Override
+    public boolean match(ItemDefinition itemDefinition) {
+        return itemDefinition instanceof SCP207ItemDefinition;
+    }
+
+    @Override
+    public List<String> getLore(SCP207ItemDefinition itemDefinition) {
+        var lore = new ArrayList<String>();
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.SCP_207_SPRINTING_DAMAGE), itemDefinition.getSprintingDamage()));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.SCP_207_WALKING_DAMAGE), itemDefinition.getWalkingDamage()));
+        lore.add(I18n.of(String.format(I18nPattern.ITEM_LORE, SCPNBT.SCP_207_SNEAKING_DAMAGE), itemDefinition.getSneakingDamage()));
+        return lore;
+    }
+
+    @Override
+    public Map<String, NBTBase> getNbt(SCP207ItemDefinition itemDefinition) {
+        var nbtMap = super.getNbt(itemDefinition);
+        nbtMap.put(SCPNBT.TYPE, new NBTTagString(SCPNBT.SCP_207));
+        nbtMap.put(SCPNBT.SCP_207_SPRINTING_DAMAGE, new NBTTagDouble(itemDefinition.getSprintingDamage()));
+        nbtMap.put(SCPNBT.SCP_207_WALKING_DAMAGE, new NBTTagDouble(itemDefinition.getWalkingDamage()));
+        nbtMap.put(SCPNBT.SCP_207_SNEAKING_DAMAGE, new NBTTagDouble(itemDefinition.getSneakingDamage()));
+        return nbtMap;
+    }
+
+}

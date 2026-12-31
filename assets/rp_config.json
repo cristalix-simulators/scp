@@ -1,0 +1,24 @@
+{
+  "general": {
+    "project_name": "SCP",
+    "project_version": "0.0.1",
+    "nbt_key": "scp",
+    "default_type": "CLAY_BALL"
+  },
+  "paths": {
+    "input_dir": "resourcepack",
+    "output_dir": "build/resourcepack"
+  },
+  "exact_types": {
+    "camouflage": "coal",
+    "camouflage-enabled": "coal",
+    "camouflage-disabled": "coal",
+    "scp-268": "blaze_rod",
+    "scp-428-v": "flint"
+  },
+  "keyword_types": {},
+  "cit_entries": {},
+  "no_cit_items": [
+    "case_particle"
+  ]
+}

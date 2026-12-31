@@ -1,0 +1,97 @@
+services:
+  lobby-server:
+    container_name: scp-prod-lobby
+    restart: unless-stopped
+    ports:
+      - "48100:48100"
+    environment:
+      SERVER_PORT: 48100
+      REALM_TYPE: SCPL
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      MONGO_PLAYER_COLLECTION: players-prod_data2
+      MONGO_MATCH_COLLECTION: matches-prod
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
+      JVM_OPTS: >
+        -Xms2G
+        -Xmx2G
+    volumes:
+      - ./lobby-server/plugins:/server/plugins
+      - ./lobby-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  game-server:
+    container_name: scp-prod-game
+    restart: unless-stopped
+    ports:
+      - "48101:48101"
+    environment:
+      SERVER_PORT: 48101
+      REALM_TYPE: SCPG
+      REALM_ID: 0
+      MULTIARENA_SERVER: true
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
+      JVM_OPTS: >
+        -Xms2G
+        -Xmx2G
+    volumes:
+      - ${HOME}/scp/arena:/server/arena
+      - ${HOME}/scp/maps:/server/maps
+      - ./game-server/plugins:/server/plugins
+      - ./game-server/mods:/server/mods
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  map-generator-server:
+    container_name: scp-prod-map
+    restart: unless-stopped
+    ports:
+      - "48102:48102"
+    environment:
+      SERVER_PORT: 48102
+      REALM_TYPE: SCPM
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      CONFIG_GIT_URL: https://config@gitlab.com/matswuuu_cristalix/scp/configs.git
+      CONFIG_GIT_BRANCH: prod
+      JVM_OPTS: >
+        -Xms2G
+        -Xmx2G
+    volumes:
+      - ${HOME}/scp/arena:/server/arena
+      - ${HOME}/scp/maps:/server/maps
+      - ./map-generator-server/plugins:/server/plugins
+    deploy:
+      resources:
+        limits:
+          memory: 2560M
+
+  queue-service:
+    container_name: scp-prod-queue
+    restart: unless-stopped
+    ports:
+      - "48103:48103"
+    environment:
+      SERVER_PORT: 48103
+      REALM_TYPE: SCPQ
+      REALM_ID: 0
+      PROFILE: prod
+      SCP_NAMESPACE: scp-prod
+      JVM_OPTS: >
+        -Xms1G
+        -Xmx1G
+    deploy:
+      resources:
+        limits:
+          memory: 1280M
